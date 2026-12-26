@@ -55,6 +55,14 @@ class QuickMenuTest {
     }
 
     @Test
+    void theCarButtonIsLeftOutForTheSpacePlugin() {
+        assertEquals(List.of(QuickMenu.Entry.values()), QuickMenu.entries(true));
+        List<QuickMenu.Entry> others = new ArrayList<>(QuickMenu.entries(true));
+        others.remove(QuickMenu.Entry.CAR);
+        assertEquals(others, QuickMenu.entries(false));
+    }
+
+    @Test
     void everyCarColorHasALabel() {
         Messages messages = Messages.bundled(LOGGER);
         for (String color : VehicleListener.COLOR_NAMES) {

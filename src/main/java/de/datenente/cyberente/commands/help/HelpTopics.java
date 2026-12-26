@@ -91,6 +91,11 @@ public final class HelpTopics {
         }
     }
 
+    /** Removes a topic of CyberEnte that another plugin brings itself. Call it before {@link #add}. */
+    public void remove(String name) {
+        this.topics.removeIf(topic -> topic.name().equals(name));
+    }
+
     private static List<Topic> load(Class<?> owner, Logger logger) {
         JsonObject root = JsonFiles.resource(owner, RESOURCE, logger)
                 .orElseThrow(() -> new IllegalStateException(RESOURCE + " is missing or broken in the jar"));

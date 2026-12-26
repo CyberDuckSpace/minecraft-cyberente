@@ -96,6 +96,17 @@ class HelpTopicsTest {
         assertEquals(this.topics.names(), empty.names());
     }
 
+    /** CyberEnte-Space brings the car itself, the UFO stays here. */
+    @Test
+    void aRemovedTopicFreesItsNames() {
+        this.topics.remove("car");
+        assertTrue(this.topics.find("auto").isEmpty());
+        assertTrue(this.topics.find("ufo").isPresent());
+
+        this.topics.add(HelpTopics.class, LOGGER);
+        assertEquals("car", this.topics.find("auto").orElseThrow().name());
+    }
+
     @Test
     void docsDescribeEveryTopic() throws IOException {
         String docs = Files.readString(Path.of("docs/help.md"), StandardCharsets.UTF_8);
