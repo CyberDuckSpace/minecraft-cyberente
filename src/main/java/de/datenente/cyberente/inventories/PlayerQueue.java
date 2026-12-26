@@ -54,6 +54,11 @@ final class PlayerQueue {
         return next;
     }
 
+    /** Whether a job of this player is unfinished. */
+    boolean isBusy(UUID player) {
+        return this.last.containsKey(player);
+    }
+
     /** Players with unfinished jobs. */
     int size() {
         return this.last.size();

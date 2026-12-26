@@ -76,7 +76,7 @@ Im Plugin abstrahiert durch `scheduler/TaskScheduler` (siehe [architecture.md](a
 | Flaggen | Spawnen per `runAt(mast)` bei Chunk-Load, Animation per `runOnTimer(anker)`, Cleanup beim Disable nur auf Paper | `flags/` |
 | `/sign` | im Thread des Spielers; das Schild ist in Reichweite und damit in derselben Region | `commands/SignCommand` |
 | `/info <spieler>` | Daten des Ziels per `runOn(target)`, Antwort per `runOn(sender)`; TPS = Region des Fragenden | `commands/stats/InfoCommand` |
-| `/invsee` | Schnappschuss im Thread des Ziels, Anzeige nur lesend (kein Live-Inventar über Regionen) | `commands/stats/InvseeCommand` |
+| `/invsee` | Fenster zeigt nur Kopien; jeder Klick wird im Thread des Ziels geprüft und gebucht, danach bekommt der Betrachter das Item in seinem Thread | `invsee/InvseeWindow`, `inventories/InventoryAccess` |
 | `/gm` | Spielmodus per `runOn(target)`, Antwort an einen Spieler per `runOn(sender)` | `commands/GameModeCommand` |
 | Schnellmenü `/menu` | Dialog im Thread des Spielers gebaut; Knopf-Callbacks (Thread nicht dokumentiert) per `runOn(player)`, dort `performCommand` | `menu/MenuDialogs` |
 | Quick Actions (Klick im Datapack-Dialog) | `PlayerCustomClickEvent` → `runOn(player)` | `listeners/QuickMenuListener` |

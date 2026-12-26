@@ -24,7 +24,7 @@
 | 🚫 Cheat-Sperre | Blockiert Spielmodus-Wechsel (außer Survival), Gamerule-Änderungen und Teleports per Befehl für alle; Standard aus, kollidiert mit dem Kreativmodus auf dem Mars und `/gm` | automatisch, wenn eingeschaltet | `features.cheatBlock` |
 | 📦 DropChest | Items in Kisten werfen | Item auf Kiste werfen | – |
 | 🌱 Replanter | Automatisches Nachpflanzen | Ernten | – |
-| 📊 Spieler-Statistik | Spielzeit, zuletzt gesehen und Tode werden in der Datenbank erfasst und angezeigt; Bestenlisten und Werte anderer für OPs; Inventare ansehen für OPs | `/seen`, `/playtime`, `/death`, `/info`, `/invsee` | – |
+| 📊 Spieler-Statistik | Spielzeit, zuletzt gesehen und Tode werden in der Datenbank erfasst und angezeigt; Bestenlisten und Werte anderer für OPs; Inventare und Endertruhen ansehen und bearbeiten für OPs, auch offline, mit Protokoll | `/seen`, `/playtime`, `/death`, `/info`, `/invsee` | – |
 | 🖼️ Bilder im Chat | Zeigt ein Bild aus dem Internet im Chat | `/ci` | – |
 | 🎮 Spielmodus | Spielmodus für sich oder andere ändern (nur OPs) | `/gm <modus> [spieler]` | – |
 | 🧭 Teleport | `/spawn` zum Spawn der Hauptwelt (Countdown, OPs sofort), `/tpa`/`/tpahere` als Anfrage mit Annehmen/Ablehnen (Klick im Chat, Bedrock-Formular, Spielerwahl ohne Namen), Countdown mit Abbruch beim Gehen; für OPs `/tp` über Welten hinweg und `/setspawn` | `/spawn`, `/tpa`, `/tpahere`, `/tpaccept`, `/tpdeny`, `/tp`, `/setspawn` | `config.json` (`teleport`) |

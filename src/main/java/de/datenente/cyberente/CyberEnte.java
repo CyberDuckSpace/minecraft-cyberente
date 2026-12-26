@@ -32,7 +32,6 @@ import de.datenente.cyberente.commands.staff.HealCommand;
 import de.datenente.cyberente.commands.staff.VanishCommand;
 import de.datenente.cyberente.commands.stats.DeathCommand;
 import de.datenente.cyberente.commands.stats.InfoCommand;
-import de.datenente.cyberente.commands.stats.InvseeCommand;
 import de.datenente.cyberente.commands.stats.PlaytimeCommand;
 import de.datenente.cyberente.commands.stats.SeenCommand;
 import de.datenente.cyberente.commands.teleport.SetSpawnCommand;
@@ -57,6 +56,8 @@ import de.datenente.cyberente.hibernate.database.PlayerDatabase;
 import de.datenente.cyberente.inventories.GroupInventories;
 import de.datenente.cyberente.inventories.GroupInventoryListener;
 import de.datenente.cyberente.inventories.LockedItemsListener;
+import de.datenente.cyberente.invsee.InvseeCommand;
+import de.datenente.cyberente.invsee.InvseeListener;
 import de.datenente.cyberente.listeners.*;
 import de.datenente.cyberente.listeners.UfoListener;
 import de.datenente.cyberente.listeners.chicken.ChickenReward;
@@ -167,6 +168,8 @@ public final class CyberEnte extends JavaPlugin {
 
     StairSittingListener stairSittingListener;
     VehicleListener vehicleListener;
+    GroupInventories groupInventories;
+    final InvseeListener invseeListener = new InvseeListener();
     UfoFleet ufoFleet;
     DeathSkullListener deathSkullListener;
     SignColorListener signColorListener;
@@ -306,6 +309,11 @@ public final class CyberEnte extends JavaPlugin {
             // Paper: close the silent container copies after a last sync (Folia: players are on other threads)
             safely("silent container close", this.silentContainers::closeAll);
         }
+        if (this.groupInventories != null && this.platform.supportsWorldEntityIteration()) {
+            // Folia: players are on other threads, the last copy is at most a few minutes old
+            safely("invsee stop", this.invseeListener::stop);
+            safely("inventory copies", this.groupInventories::copyAll);
+        }
         if (this.afkDetector != null) safely("AFK cleanup", this.afkDetector::removeAll);
         if (this.dayNight != null) safely("DayNight cleanup", this.dayNight::removeAll);
 
@@ -388,11 +396,11 @@ public final class CyberEnte extends JavaPlugin {
         pluginManager.registerEvents(new ResourcePackListener(this.updaterModule), this);
         pluginManager.registerEvents(new PlayerSessionListener(this.databases, this.afkDetector, this.dayNight), this);
         // Own inventory per world group
-        GroupInventories inventories =
+        this.groupInventories =
                 new GroupInventories(this, this.databases, this.taskScheduler, this.worldsConfig, this.messages);
-        pluginManager.registerEvents(new GroupInventoryListener(inventories), this);
-        pluginManager.registerEvents(new LockedItemsListener(inventories), this);
-        inventories.start();
+        pluginManager.registerEvents(new GroupInventoryListener(this.groupInventories), this);
+        pluginManager.registerEvents(new LockedItemsListener(this.groupInventories), this);
+        this.groupInventories.start();
         pluginManager.registerEvents(new MoveListener(this.afkDetector), this);
         pluginManager.registerEvents(new ReplantListener(), this);
         pluginManager.registerEvents(this.stairSittingListener, this);
@@ -493,9 +501,9 @@ public final class CyberEnte extends JavaPlugin {
                 this.bedrockPlayers,
                 this.messages));
         commands.add(new DeathMessagesCommand(this, this.messages));
-        InvseeCommand invseeCommand = new InvseeCommand(this.taskScheduler, this.platform, this.messages);
-        commands.add(invseeCommand);
-        getServer().getPluginManager().registerEvents(invseeCommand, this);
+        commands.add(new InvseeCommand(
+                this.databases.getPlayerDatabase(), this.groupInventories.access(), this.taskScheduler, this.messages));
+        getServer().getPluginManager().registerEvents(this.invseeListener, this);
 
         SignCommand signCommand =
                 new SignCommand(this.signColorListener, this.messages, this.pluginConfig.getSignRange());

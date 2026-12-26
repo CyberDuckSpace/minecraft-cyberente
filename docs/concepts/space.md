@@ -15,9 +15,9 @@ Pfade relativ zu `src/main/java/de/datenente/cyberente/`.
 
 „Zieht um“ heißt: auf dem Survival-Server gibt es die Funktion danach nicht mehr.
 
-- **Zieht um:** `/gm`, `/heal`, `/feed`, `/god`, Bearbeiten in `/invsee`, Zufallsrezepte, Lucky-Block- und
+- **Zieht um:** `/gm`, `/heal`, `/feed`, `/god`, Zufallsrezepte, Lucky-Block- und
   Test-Generator, Hühnchen anbauen samt Belohnung, Brot- und Cola-Rezepte.
-- **Bleibt:** `/tp`, `/vanish`, Ansehen in `/invsee`, Flaggen, Totenkopf, Drop-Kiste, Treppensitzen.
+- **Bleibt:** `/tp`, `/vanish`, `/invsee` samt Bearbeiten (ADR-051), Flaggen, Totenkopf, Drop-Kiste, Treppensitzen.
 - **Items zwischen den Servern:** nein.
 
 Annahmen, vom User nicht beantwortet:

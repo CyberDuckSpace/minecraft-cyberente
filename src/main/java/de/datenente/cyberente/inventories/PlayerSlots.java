@@ -25,6 +25,7 @@ package de.datenente.cyberente.inventories;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 
 /** The other groups of an online player, in memory. Used on the player's thread only. */
 final class PlayerSlots {
@@ -41,6 +42,11 @@ final class PlayerSlots {
     /** Newest known version of the group, 0 if none is known. */
     long version(String group) {
         return this.slots.get(group) instanceof Slot.Stored stored ? stored.version() : 0;
+    }
+
+    /** Groups with items. */
+    Set<String> groups() {
+        return Set.copyOf(this.slots.keySet());
     }
 
     /** The player left a group with these items. */

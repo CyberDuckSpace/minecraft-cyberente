@@ -28,6 +28,7 @@ import de.datenente.cyberente.configuration.mappings.MySQLObject;
 import de.datenente.cyberente.hibernate.database.FlagDatabase;
 import de.datenente.cyberente.hibernate.database.GroupInventoryDatabase;
 import de.datenente.cyberente.hibernate.database.HomeDatabase;
+import de.datenente.cyberente.hibernate.database.InventoryEditDatabase;
 import de.datenente.cyberente.hibernate.database.PlayerDatabase;
 import de.datenente.cyberente.scheduler.TaskHandle;
 import de.datenente.cyberente.scheduler.TaskScheduler;
@@ -70,6 +71,7 @@ public class Databases {
     final HomeDatabase homeDatabase;
     final FlagDatabase flagDatabase;
     final GroupInventoryDatabase groupInventoryDatabase;
+    final InventoryEditDatabase inventoryEditDatabase;
 
     final Logger logger;
     final MySQLConfig mySQLConfig;
@@ -85,6 +87,7 @@ public class Databases {
         this.homeDatabase = new HomeDatabase(this.hibernateConnection, this.executor);
         this.flagDatabase = new FlagDatabase(this.hibernateConnection, this.executor);
         this.groupInventoryDatabase = new GroupInventoryDatabase(this.hibernateConnection);
+        this.inventoryEditDatabase = new InventoryEditDatabase(this.hibernateConnection);
     }
 
     public void openDatabaseConnection() {

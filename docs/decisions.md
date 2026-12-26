@@ -793,3 +793,22 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
   die online sind. Welt-Inventare greifen jetzt auch auf Folia. Zwei Server dürfen sich die Tabelle nicht teilen. Nach
   einem Downgrade kennt die alte Version die Items in der Datenbank nicht. Die Endertruhe bleibt gemeinsam.
 - **Status:** akzeptiert, auf Paper 26.2 mit MariaDB und einem simulierten Spieler getestet
+
+## ADR-051: `/invsee` auch offline, Kopien in der Datenbank
+
+- **Kontext (User, 2026-12-26):** Inventar und Endertruhe sollen in die Datenbank, damit man sie mit `/invsee` bearbeiten
+  kann, auch offline. Dazu ein übersichtliches Fenster, andere Weltgruppen, Bearbeiten auf Folia und ein Protokoll. Löst
+  „nur für Online-Spieler“ und „Folia nur ansehen“ ab.
+- **Entscheidung (User):** Die Spielerdatei bleibt maßgeblich, in der Datenbank liegt eine Kopie. Offline-Änderungen
+  kommen beim nächsten Join an. Fällt die Datenbank aus, behalten Spieler ihre Items. Ansehen und Bearbeiten bleiben
+  zusammen in CyberEnte (nicht in CyberEnte-Space).
+- **Umsetzung:**
+  - Offline wird nie die Kopie oder die Gruppenzeile geändert, sondern je Slot eine offene Änderung mit „vorher“ und
+    „nachher“ gespeichert. Das Fenster rechnet sie ein.
+  - Angenommen wird eine Änderung nur, wenn Slot bzw. Kopie noch so sind, wie der Bearbeiter sie sah.
+  - Beim Join gilt „lieber doppelt als weg“ (ADR-050). Erledigte Nummern stehen im PDC, also in derselben Datei wie die
+    Items: Nach einem Absturz wird nichts zweimal gemacht.
+- **Konsequenzen:** Spieler, die seit dem Update nicht da waren, haben noch keine Kopie und sind offline nicht sichtbar.
+  Nach einem Absturz ist die Kopie bis zu 5 Minuten alt. Das Protokoll wird nicht gelöscht. Level und XP zeigt
+  `/invsee` nicht.
+- **Status:** akzeptiert, auf Paper 26.2 mit MariaDB und simulierten Spielern getestet
