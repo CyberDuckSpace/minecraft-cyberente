@@ -23,6 +23,8 @@
  */
 package de.datenente.cyberente.inventories;
 
+import io.papermc.paper.event.player.PlayerPickBlockEvent;
+import io.papermc.paper.event.player.PlayerPickEntityEvent;
 import org.bukkit.entity.HumanEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Cancellable;
@@ -40,6 +42,8 @@ import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerPickupArrowEvent;
+import org.bukkit.inventory.ItemStack;
+import org.jspecify.annotations.Nullable;
 
 /**
  * While a player carries items of another world group (database down, unreadable data), nothing goes in or out of the
@@ -58,8 +62,33 @@ public final class LockedItemsListener implements Listener {
         if (human instanceof Player player && this.inventories.isLocked(player)) event.setCancelled(true);
     }
 
+    /**
+     * The server also drops what is left on the cursor when a full inventory is closed. Cancelled, it would try to put
+     * the item back and delete it, so an item without room may fall to the ground.
+     */
     @EventHandler(priority = EventPriority.LOWEST)
     public void onDrop(PlayerDropItemEvent event) {
+        ItemStack[] storage = event.getPlayer().getInventory().getStorageContents();
+        if (hasRoom(storage, event.getItemDrop().getItemStack())) this.lock(event.getPlayer(), event);
+    }
+
+    static boolean hasRoom(@Nullable ItemStack[] storage, ItemStack item) {
+        int left = item.getAmount();
+        for (ItemStack stack : storage) {
+            if (stack == null || stack.isEmpty()) return true;
+            if (stack.isSimilar(item)) left -= Math.max(stack.getMaxStackSize() - stack.getAmount(), 0);
+        }
+        return left <= 0;
+    }
+
+    /** Creative mode adds the picked item to the inventory or replaces one, without any inventory event. */
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onPickBlock(PlayerPickBlockEvent event) {
+        this.lock(event.getPlayer(), event);
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onPickEntity(PlayerPickEntityEvent event) {
         this.lock(event.getPlayer(), event);
     }
 
