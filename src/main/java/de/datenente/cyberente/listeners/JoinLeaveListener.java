@@ -24,8 +24,10 @@
 package de.datenente.cyberente.listeners;
 
 import de.datenente.cyberente.messages.Messages;
+import de.datenente.cyberente.platform.BedrockPlayers;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.util.logging.Logger;
 import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -38,15 +40,22 @@ public class JoinLeaveListener implements Listener {
 
     static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("HH:mm:ss");
 
+    private final Logger logger;
+    private final BedrockPlayers bedrockPlayers;
     final Messages messages;
 
-    public JoinLeaveListener(Messages messages) {
+    public JoinLeaveListener(Logger logger, BedrockPlayers bedrockPlayers, Messages messages) {
+        this.logger = logger;
+        this.bedrockPlayers = bedrockPlayers;
         this.messages = messages;
     }
 
     @EventHandler
     public void onPlayerJoin(PlayerJoinEvent joinEvent) {
-        joinEvent.joinMessage(message("joinleave.join", joinEvent.getPlayer()));
+        Player player = joinEvent.getPlayer();
+        // One line per join: shows on the live server whether Bedrock players are detected
+        this.logger.info("Join " + player.getName() + ": " + this.bedrockPlayers.describe(player));
+        joinEvent.joinMessage(message("joinleave.join", player));
     }
 
     @EventHandler

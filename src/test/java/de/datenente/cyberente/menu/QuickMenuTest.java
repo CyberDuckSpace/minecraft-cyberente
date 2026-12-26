@@ -27,20 +27,15 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import de.datenente.cyberente.commands.SignCommand;
-import de.datenente.cyberente.listeners.VehicleListener;
-import de.datenente.cyberente.messages.Messages;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.logging.Logger;
 import org.junit.jupiter.api.Test;
 
 class QuickMenuTest {
-
-    static final Logger LOGGER = Logger.getLogger(QuickMenuTest.class.getName());
 
     @Test
     void everyPermissionIsDeclared() throws IOException {
@@ -51,22 +46,6 @@ class QuickMenuTest {
         for (QuickMenu.Stat stat : QuickMenu.STATS) permissions.add(stat.permission());
         for (String permission : permissions) {
             assertTrue(pluginYml.contains("  " + permission + ":"), () -> "Fehlt in paper-plugin.yml: " + permission);
-        }
-    }
-
-    @Test
-    void theCarButtonIsLeftOutForTheSpacePlugin() {
-        assertEquals(List.of(QuickMenu.Entry.values()), QuickMenu.entries(true));
-        List<QuickMenu.Entry> others = new ArrayList<>(QuickMenu.entries(true));
-        others.remove(QuickMenu.Entry.CAR);
-        assertEquals(others, QuickMenu.entries(false));
-    }
-
-    @Test
-    void everyCarColorHasALabel() {
-        Messages messages = Messages.bundled(LOGGER);
-        for (String color : VehicleListener.COLOR_NAMES) {
-            assertTrue(messages.keys().contains("menu.color." + color), () -> "Fehlt: menu.color." + color);
         }
     }
 

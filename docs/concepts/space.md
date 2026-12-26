@@ -1,13 +1,14 @@
 # Konzept: CyberEnte-Space
 
-Status: **in Arbeit**. Das Grundgerüst steht im Submodul `other/minecraft-cyberente-space`, umgezogen ist noch nichts.
+Status: **in Arbeit**. Auto, UFO, Mond und Mars sind im Submodul `other/minecraft-cyberente-space` (ab 0.1.1) und nicht
+mehr in CyberEnte (ab 3.10.8, ADR-052).
 Pfade relativ zu `src/main/java/de/datenente/cyberente/`.
 
 ## Entschieden (User, 2026-12-26, ADR-049)
 
 - Eigenes Plugin CyberEnte-Space, das CyberEnte als Abhängigkeit und Bibliothek nutzt. Es läuft auf einem eigenen
   Server; dort laufen CyberEnte, Extended und Space zusammen.
-- CyberEnte behält die Grundlagen. Mond, Mars, UFO, Auto und `/worlds` ziehen um und verhalten sich dort wie bisher.
+- CyberEnte behält die Grundlagen. Mond, Mars, UFO, Auto (umgezogen) und `/worlds` ziehen um und verhalten sich dort wie bisher.
 - Welt-Gruppen mit getrennten Inventaren bleiben, die Items kommen in die Datenbank.
 - Missionen laufen in der offenen Welt.
 
@@ -43,26 +44,22 @@ Anschlüsse in CyberEnte, zu nutzen im `onEnable` von Space über `JavaPlugin.ge
 | Spieler mit Resource Pack | `getResourcePackPlayers()` |
 | Welttypen | `getWorldTypes().register(…)`; für Welten aus der `bukkit.yml` braucht Space `load: STARTUP` |
 | Hilfe-Themen, Befehlsliste | `getHelpTopics().add(…)`, `getCyberEnteCommand().addCommands(…)` |
+| Abschaltbares | `WorldTypes#offerWhile`, `HelpTopics#showWhile`, `MenuButton#shown` |
 | Knöpfe im Schnellmenü | `getQuickMenu().addButton(…)`, eigene Dialoge über `MenuDialogs` |
 
 Noch offen, bis es gebraucht wird: eigene Datenbank-Entities (heute nur vor dem Verbinden und nur mit dem Classloader von
-CyberEnte). Die Regeln für Mond und Mars in `WorldChangeListener` ziehen mit den Welten um.
+CyberEnte).
 
 ## Reihenfolge
 
 1. ~~Entscheidungen klären, Anschlüsse öffnen.~~
 2. ~~CyberEnte veröffentlichen, erst danach baut Space gegen die Anschlüsse.~~ (3.10.4)
 3. ~~Inventare in die Datenbank (ADR-050).~~ (3.10.5)
-4. Umzug: Auto (in Space 0.1.0; CyberEnte lässt seines weg, wenn Space installiert ist), Mond, Mars, UFO, zuletzt `/worlds`. In CyberEnte erst entfernen, wenn Space es kann.
+4. Umzug: ~~Auto, Mond, Mars, UFO~~ (Space 0.1.1, CyberEnte 3.10.8), dann der Rest aus der Aufteilung, zuletzt `/worlds`.
+   In CyberEnte erst entfernen, wenn Space es kann.
 5. Missionen: zuerst Erz sammeln auf dem Mond, dann Tiere retten und Gefangene befreien.
 6. Weitere Schiffe und Planeten, je einer pro Schritt.
 7. Serverwechsel per UFO.
-
-**Vor dem Umzug des Mondes:** Zuerst die Version mit ADR-050 laufen lassen. Wer danach einmal da war, bekommt seine
-Survival-Items auch ohne Mondwelt zurück, die Mond-Items bleiben unter ihrer Gruppe in der Datenbank. Wer bis dahin nicht
-da war, dessen Mond-Items landen unter `?unknown` ([Konfiguration](../configuration.md#inventare-der-welt-gruppen)).
-Vorher sichern. Welten, deren Generator fehlt, lädt CyberEnte nicht (Fehler im Log); bei Welten aus der `bukkit.yml` gilt
-das nicht.
 
 ## Ideen für Inhalte (nicht bestätigt)
 

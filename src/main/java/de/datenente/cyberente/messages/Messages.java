@@ -94,13 +94,15 @@ public final class Messages {
             Optional<JsonObject> json = JsonFiles.file(this.file, this.logger);
             Map<String, List<String>> custom = new LinkedHashMap<>();
             json.ifPresent(root -> read(root, custom));
+            List<String> unknown = new ArrayList<>();
             custom.forEach((key, value) -> {
-                if (bundled.containsKey(key)) {
-                    merged.put(key, value);
-                } else {
-                    this.logger.warning("Unknown key '" + key + "' in " + this.file + " is ignored");
-                }
+                if (bundled.containsKey(key)) merged.put(key, value);
+                else unknown.add(key);
             });
+            // One line: a feature that moved to another plugin leaves many behind
+            if (!unknown.isEmpty()) {
+                this.logger.warning("Unknown keys in " + this.file + " are ignored: " + String.join(", ", unknown));
+            }
             // A broken file is left alone (the admin fixes it), a missing or incomplete one is completed
             boolean readable = !exists || json.isPresent();
             if (readable && !custom.keySet().containsAll(bundled.keySet())) write(merged);

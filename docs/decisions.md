@@ -815,3 +815,22 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
   Nach einem Absturz ist die Kopie bis zu 5 Minuten alt. Das Protokoll wird nicht gelöscht. Level und XP zeigt
   `/invsee` nicht.
 - **Status:** akzeptiert, auf Paper 26.2 mit MariaDB und simulierten Spielern getestet
+
+## ADR-052: Auto, UFO, Mond und Mars nur noch in CyberEnte-Space, jede Funktion schaltbar
+
+- **Kontext (User, 2026-12-26):** Der echte Server hat keine Mond- oder Marswelten. Auto und UFO sollen auf Survival auch
+  weg. In CyberEnte-Space soll man in der Config und im laufenden Betrieb per Befehl wählen, was man haben möchte.
+- **Entscheidung:** CyberEnte 3.10.8 enthält davon nichts mehr. Space 0.1.1 bringt alles, dazu `config.json` und `/space
+  enable|disable <funktion>`. Löst „CyberEnte lässt sein Auto weg, wenn Space installiert ist“ (3.10.6) ab.
+- **Umsetzung:**
+  - Listener und Aufgaben bleiben immer registriert und fragen den Schalter bei jedem Ereignis. Nur was auf- oder abgebaut
+    werden muss (fahrende Autos, fliegende UFOs, Effekte), hängt an der Änderung. So bleiben zum Beispiel
+    aufgestellte Laser geschützt, auch wenn Laser aus sind.
+  - Rezepte bleiben registriert, nur das Ergebnis fehlt (`SwitchedRecipe`): Rezepte im Betrieb zu ändern lädt die
+    Fortschritte aller Spieler neu. `NETHER_STAR` bleibt im Vorrat der Zufallsrezepte, sonst würden alle neu gemischt.
+  - Ob ein Spieler Mond- oder Mars-Regeln hat, steht am Spieler (PDC). So enden sie sicher, auch auf Folia.
+  - Der Generator einer abgeschalteten Welt bleibt registriert, sonst bekäme eine vorhandene Welt Vanilla-Gelände.
+  - Schlüssel von Items, Welten und Spielern bleiben im Namensraum `cyberente` (`SpaceKeys`).
+- **Konsequenzen:** Beide Plugins zusammen aktualisieren: Space 0.1.0 kann mit CyberEnte 3.10.8 keine Autos mehr spawnen, Space
+  0.1.1 schaltet sich mit älterem CyberEnte ab. Schon gecraftete UFOs und Laser sind ohne Space Items ohne Funktion.
+- **Status:** akzeptiert, auf Paper 26.2 mit einem simulierten Spieler getestet

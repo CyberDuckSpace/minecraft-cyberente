@@ -236,8 +236,9 @@ public class CyberEnteCommand extends Command implements TreeCommand {
             LiteralArgumentBuilder<CommandSourceStack> literal = nodes.literal(help);
             for (HelpTopics.Topic topic : this.topics.all()) {
                 for (String key : topic.keys()) {
-                    literal.then(
-                            nodes.literal(key).requires(source -> topic.visibleFor(source.getSender()::hasPermission)));
+                    literal.then(nodes.literal(key)
+                            .requires(source ->
+                                    this.topics.isShown(topic) && topic.visibleFor(source.getSender()::hasPermission)));
                 }
             }
             root.then(literal);

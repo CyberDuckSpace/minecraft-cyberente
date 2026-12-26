@@ -29,8 +29,11 @@ import de.datenente.cyberente.utils.configuration.JsonFiles;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.BooleanSupplier;
 import java.util.function.Predicate;
 import java.util.logging.Logger;
 import java.util.stream.Stream;
@@ -66,6 +69,9 @@ public final class HelpTopics {
 
     private final List<Topic> topics;
 
+    /** Topics that are not always shown, by name. */
+    private final Map<String, BooleanSupplier> conditions = new ConcurrentHashMap<>();
+
     HelpTopics(List<Topic> topics) {
         this.topics = new CopyOnWriteArrayList<>(topics);
     }
@@ -91,9 +97,18 @@ public final class HelpTopics {
         }
     }
 
-    /** Removes a topic of CyberEnte that another plugin brings itself. Call it before {@link #add}. */
-    public void remove(String name) {
-        this.topics.removeIf(topic -> topic.name().equals(name));
+    /**
+     * Shows a topic only while {@code shown} is true, for features that can be switched while the server runs. Its
+     * names stay taken.
+     */
+    public void showWhile(String name, BooleanSupplier shown) {
+        this.conditions.put(name, shown);
+    }
+
+    /** Whether the topic is there at the moment, see {@link #showWhile}. */
+    public boolean isShown(Topic topic) {
+        BooleanSupplier shown = this.conditions.get(topic.name());
+        return shown == null || shown.getAsBoolean();
     }
 
     private static List<Topic> load(Class<?> owner, Logger logger) {
@@ -132,7 +147,7 @@ public final class HelpTopics {
     /** The topics a sender with these permissions may see, in display order. */
     public List<Topic> visible(Predicate<String> hasPermission) {
         return this.topics.stream()
-                .filter(topic -> topic.visibleFor(hasPermission))
+                .filter(topic -> isShown(topic) && topic.visibleFor(hasPermission))
                 .toList();
     }
 

@@ -29,7 +29,6 @@ import de.datenente.cyberente.flags.FlagDesign;
 import de.datenente.cyberente.flags.FlagDesigns;
 import de.datenente.cyberente.flags.FlagItem;
 import de.datenente.cyberente.hibernate.database.HomeDatabase;
-import de.datenente.cyberente.listeners.VehicleListener;
 import de.datenente.cyberente.messages.Messages;
 import io.papermc.paper.dialog.DialogResponseView;
 import io.papermc.paper.registry.data.dialog.ActionButton;
@@ -38,7 +37,6 @@ import io.papermc.paper.registry.data.dialog.input.SingleOptionDialogInput;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
-import java.util.stream.Stream;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
@@ -67,7 +65,6 @@ public final class QuickMenu {
     // region Entries
     /** The buttons of the main menu, each only with the permission of its command. */
     public enum Entry {
-        CAR("menu.car", "cyberente.vehicle"),
         HOMES("menu.homes", "cyberente.home"),
         AFK("menu.afk", "cyberente.afk"),
         TRASH("menu.trash", "cyberente.trash"),
@@ -109,12 +106,8 @@ public final class QuickMenu {
     final MenuDialogs dialogs;
     final Messages messages;
     final FlagDesigns flagDesigns;
-    final CarMenu car;
     final HomesMenu homes;
     final SignMenu sign;
-
-    /** Whether the main menu has the car; CyberEnte-Space brings its own button. */
-    private final boolean withCar;
 
     /** Buttons of other plugins, below the own ones. */
     private final List<MenuButton> added = new CopyOnWriteArrayList<>();
@@ -124,21 +117,12 @@ public final class QuickMenu {
             Messages messages,
             HomeDatabase homeDatabase,
             FlagDesigns flagDesigns,
-            SignCommand signCommand,
-            VehicleListener vehicleListener,
-            boolean withCar) {
-        this.withCar = withCar;
+            SignCommand signCommand) {
         this.dialogs = dialogs;
         this.messages = messages;
         this.flagDesigns = flagDesigns;
-        this.car = new CarMenu(dialogs, messages, vehicleListener, this::open);
         this.homes = new HomesMenu(dialogs, messages, homeDatabase, this::open);
         this.sign = new SignMenu(dialogs, messages, signCommand, this::open);
-    }
-
-    /** The menus for model, colour and horn, also opened by {@code /vehicle}. */
-    public CarMenu car() {
-        return this.car;
     }
 
     /** Adds a button of another plugin to the main menu. */
@@ -146,23 +130,16 @@ public final class QuickMenu {
         this.added.add(button);
     }
 
-    /** The own buttons of the main menu, in display order. */
-    static List<Entry> entries(boolean withCar) {
-        return Stream.of(Entry.values())
-                .filter(entry -> withCar || entry != Entry.CAR)
-                .toList();
-    }
-
     // region Menus
     /** Opens the main menu. Call on the player's thread. */
     public void open(Player player) {
         List<ActionButton> buttons = new ArrayList<>();
-        for (Entry entry : entries(this.withCar)) {
+        for (Entry entry : Entry.values()) {
             if (!player.hasPermission(entry.permission)) continue;
             buttons.add(this.dialogs.button(this.messages.text(entry.key), (clicker, view) -> select(clicker, entry)));
         }
         for (MenuButton button : this.added) {
-            if (!player.hasPermission(button.permission())) continue;
+            if (!button.shown().getAsBoolean() || !player.hasPermission(button.permission())) continue;
             buttons.add(this.dialogs.button(
                     button.label(), (clicker, view) -> button.onClick().accept(clicker)));
         }
@@ -178,7 +155,6 @@ public final class QuickMenu {
 
     void select(Player player, Entry entry) {
         switch (entry) {
-            case CAR -> this.car.carMenu(player);
             case HOMES -> this.homes.homesMenu(player);
             case AFK -> this.dialogs.run(player, "afk");
             case TRASH -> this.dialogs.run(player, "trash");

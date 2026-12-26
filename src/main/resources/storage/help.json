@@ -30,34 +30,6 @@
       ]
     },
     {
-      "name": "car",
-      "aliases": ["auto"],
-      "permission": "cyberente.vehicle",
-      "title": "Auto fahren",
-      "lines": [
-        "<yellow>/vehicle</yellow> (oder <yellow>/auto</yellow>, <yellow>/car</yellow>, <yellow>/a</yellow>) setzt dich in dein Auto \u2013 mit deinem Modell, deiner Farbe und deiner Hupe.",
-        "<yellow>/car model [model]</yellow> wählt das Modell (Klassisch, Sportwagen, Limousine, Kleinwagen, Bus), <yellow>/car color [color]</yellow> die Farbe, <yellow>/car horn [kind]</yellow> die Hupe \u2013 das bleibt gespeichert.",
-        "<white>Vorwärts</white> gibt Gas, <white>Rückwärts</white> bremst bzw. fährt rückwärts.",
-        "Java: <white>A</white> und <white>D</white> lenken. Bedrock: Das Auto lenkt dorthin, wohin du schaust.",
-        "<white>Springen</white> hupt, <white>Schleichen</white> steigt aus \u2013 dann verschwindet das Auto.",
-        "Mitfahren: Rechtsklick bzw. Benutzen auf ein Auto setzt dich auf einen freien Platz (Sportwagen, Kleinwagen und Raumauto 2, Klassisch und Limousine 4, Bus 6 Plätze), <white>Schleichen</white> steigt aus.",
-        "Jedes Modell fährt anders schnell: Sportwagen am schnellsten, Bus am langsamsten.",
-        "Ohne Wert zeigen <yellow>/car model</yellow>, <yellow>/car color</yellow> und <yellow>/car horn</yellow> die Auswahl zum Anklicken (Hupen: Klassisch, Melodie, Martinshorn, Lkw, Fahrradklingel, Bootshupe) \u2013 auch im <yellow>/menu</yellow> unter Auto.",
-        "Das Raumauto (<yellow>/car model rover</yellow>) ist auf Mond und Mars am schnellsten.",
-        "Das Auto fährt Stufen von einem Block hoch, der Tacho steht in der Actionbar."
-      ]
-    },
-    {
-      "name": "ufo",
-      "aliases": ["raumschiff"],
-      "permission": null,
-      "title": "UFO fliegen",
-      "lines": [
-        "Das UFO craftest du: oben Glas, mittlere Reihe Eisenblock, Enderperle, Eisenblock, untere Reihe Diamant, Redstoneblock, Diamant. Rechtsklick bzw. Benutzen mit dem Item: Du sitzt drin, bis zu drei Spieler steigen per Rechtsklick zu. <white>Springen</white> steigt, <white>Sprinten</white> sinkt, <white>Schleichen</white> steigt aus und gibt das Item zurück.",
-        "Mit <white>F</white> (Hände tauschen) oder wenn du über den Himmel hinausfliegst, fliegt das UFO von selbst von der Hauptwelt zum Mond und vom Mond zurück an deinen Startplatz."
-      ]
-    },
-    {
       "name": "sit",
       "aliases": ["sitzen"],
       "permission": null,
@@ -95,8 +67,6 @@
       "title": "Welten",
       "lines": [
         "Welten können eine Gruppe mit eigenem Inventar bilden. Wechselst du die Gruppe, bekommst du das Inventar der neuen Gruppe.",
-        "Auf Mond und Mars gilt eigene Schwerkraft. Der Mond ist eine Survival-Welt mit Hügeln, Kratern, eigenen Biomen, Fundorten mit Truhen, Erzen, Höhlen, einer Raumstation und Mondkühen mit Helm; auf dem Mars bist du im Kreativmodus.",
-        "Auf dem Mond stürzen ab und zu Meteoroiden ein. Ein Abwehr-Laser schießt sie im Umkreis von 64 Blöcken ab. Rezept: oben in der Mitte eine Amethystscherbe, mittlere Reihe Eisenbarren, Diamant, Eisenbarren, untere Reihe Eisenbarren, Redstoneblock, Eisenbarren. Stell ihn auf 3\u00D73 Metallblöcke mit freiem Himmel; Rechtsklick bzw. Benutzen zeigt, ob er bereit ist.",
         "In einer Zufallsrezepte-Welt ergibt jedes Rezept etwas anderes. <yellow>/recipes</yellow> zeigt, was du dort schon entdeckt hast."
       ]
     },

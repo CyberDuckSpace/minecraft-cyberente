@@ -2,7 +2,6 @@ name: CyberEnte
 version: '${version}'
 
 main: de.datenente.cyberente.CyberEnte
-bootstrapper: de.datenente.cyberente.CyberEnteBootstrap
 api-version: '26.2'
 folia-supported: true
 
@@ -41,9 +40,6 @@ permissions:
   cyberente.clearchat:
     description: Erlaubt /clearchat (/cc) - leert den Chat für alle Spieler.
     default: op
-  cyberente.vehicle:
-    description: Erlaubt /vehicle (/auto, /car, /a, /av) - spawnt ein Auto.
-    default: true
   cyberente.chat.advanced:
     description: Voller MiniMessage-Tag-Satz im Chat (click, hover, insertion ...). Ohne Permission-Plugin = OPs.
     default: op

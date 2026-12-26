@@ -9,7 +9,7 @@ CyberEnte (Composition Root, erzeugt alles in onEnable)
  ├─ platform/ServerPlatform           Paper/Folia-Erkennung, Capability-Checks
  ├─ scheduler/TaskScheduler           Strategy-Interface für alle Tasks
  │    └─ PaperFoliaTaskScheduler      eine Implementierung für beide Plattformen
- ├─ MySQLConfig, PluginConfig, VehicleConfig, WorldsConfig  JSON-Configs (mysql.json, config.json, vehicle.json,
+ ├─ MySQLConfig, PluginConfig, WorldsConfig  JSON-Configs (mysql.json, config.json,
  │                                            worlds.json; Grenzwerte über BoundedConfig)
  ├─ UpdaterConfig, UpdaterState      updater.json (Fremd-Plugins, Resource Pack; Auswertung UpdaterReader,
  │                                            Umstellung UpdaterMigration), updater-lock.json (aktives Pack)
@@ -27,7 +27,7 @@ CyberEnte (Composition Root, erzeugt alles in onEnable)
  ├─ inventories/ GroupInventories (eigenes Inventar je Welt-Gruppe, ADR-050), InventoryAccess (ADR-051)
  ├─ invsee/      InvseeCommand, InvseeWindow (Items anderer Spieler, ADR-051)
  ├─ deathmessages/ DeathMessages, DeathCategory
- ├─ menu/     QuickMenu mit CarMenu, HomesMenu, SignMenu (Dialoge für /menu über MenuDialogs), QuickActionsDatapack
+ ├─ menu/     QuickMenu mit HomesMenu, SignMenu (Dialoge für /menu über MenuDialogs), QuickActionsDatapack
  ├─ updater/  Updater, Ziele (PluginTarget, pack/ResourcePackTarget), Quellen (GitHub, Modrinth), FileInstaller (ADR-025/026),
  │            server/ Server-Software Paper/Folia nur per Befehl (ADR-034)
  ├─ restart/  ServerRestart (/cyberente restart, Countdown), RestartMode, AutoRestart, CriticalWork (ADR-030)
@@ -62,7 +62,7 @@ Erkennt Folia einmalig über `io.papermc.paper.threadedregions.RegionizedServer`
 
 > Canvas (Folia-Fork) wird zur Laufzeit erkannt: `ServerPlatform` sucht per Reflection `Server#unloadWorldAsync(World, boolean, callback)`. Ist die Methode da, liefert `supportsWorldManagement()` auch auf Folia `true`, `getName()` = „Canvas“. Entladen läuft über die Strategy `WorldUnloader` (`BukkitWorldUnloader` für Paper, `CanvasWorldUnloader` für Canvas); `ServerPlatform#getWorldUnloader()` liefert die passende. Keine Canvas-Dependency im Build.
 | `supportsScoreboards()` | ✔ | ✘ | `AFKDetector` (AFK-Team/Prefix) |
-| `supportsWorldEntityIteration()` | ✔ | ✘ | `StairSittingListener.clean()`, `VehicleListener.clean()` |
+| `supportsWorldEntityIteration()` | ✔ | ✘ | `StairSittingListener.clean()` |
 
 ## Dependency Injection
 
@@ -70,7 +70,7 @@ Erkennt Folia einmalig über `io.papermc.paper.threadedregions.RegionizedServer`
   [Konzept](concepts/space.md).
 - `CyberEnte` ist die einzige Stelle, die Objekte erzeugt, und reicht sie per Konstruktor weiter. `CyberEnte.getInstance()` und die Lazy-Singletons (`Task`, `AFKDetector`, `DayNight`, `Databases`, `MySQLConfig`, `WorldsConfig`) gibt es nicht mehr.
 - `Base64Inventory` ist entfernt; Inventare laufen über `utils/serialization/NbtInventory`.
-- Statische Helfer, die das Plugin brauchen, bekommen es als Parameter (`FileConfig.getDeathSkull(plugin, …)`, `BreadRecipe.register(plugin)` …). Sitz-Schweine und Autos werden über ihre UUID in einem `ConcurrentHashMap`-Set bzw. einer Map erkannt (keine `FixedMetadataValue`s mehr).
+- Statische Helfer, die das Plugin brauchen, bekommen es als Parameter (`FileConfig.getDeathSkull(plugin, …)`, `BreadRecipe.register(plugin)` …). Sitz-Schweine werden über ihre UUID in einem `ConcurrentHashMap`-Set erkannt (keine `FixedMetadataValue`s mehr).
 
 Wichtige Konstruktoren:
 
@@ -80,16 +80,15 @@ AFKDetector(TaskScheduler, ServerPlatform)      DayNight(TaskScheduler)
 PlayTime(Logger, TaskScheduler, Databases)       WorldLoader(Logger, ServerPlatform, WorldsConfig, WorldTypes)
 ChatListener(TaskScheduler)                      ChickenPlantListener(TaskScheduler, ChickenReward)
 DeathListener(Databases)                         DeathSkullListener(Plugin)
-JoinLeaveListener()                              PlayerSessionListener(Databases, AFKDetector, DayNight)
-StairSittingListener(Plugin, ServerPlatform)     VehicleListener(Plugin, ServerPlatform, TaskScheduler, BedrockPlayers,
-                                                   CarModels, ResourcePackPlayers)  → HornSpeaker (Pack-Sound oder Noten)
+JoinLeaveListener(Logger, BedrockPlayers, Messages)
+PlayerSessionListener(Databases, AFKDetector, DayNight)
+StairSittingListener(Plugin, ServerPlatform)     MoveListener(AFKDetector)
 ResourcePackPlayers(BedrockPlayers)              (Listener: wer das Resource Pack geladen hat)
-WorldChangeListener(MoonRules, Messages)         MoveListener(AFKDetector)
 SignColorListener(Plugin, TaskScheduler)         FlagListener(FlagRegistry, FlagDesigns, FlagItem)
 HomeCommand(Databases, TaskScheduler)            ChatImageCommand(Logger, TaskScheduler)
 WorldsCommand(Logger, WorldsConfig, WorldTypes, ServerPlatform, TaskScheduler, FlagRegistry)
   → WorldManagement (tp, generate, remove, delete, forcedelete) + WorldGroups (list, groups, group)
-VehicleCommand(VehicleListener)                  AFKCommand(AFKDetector)
+AFKCommand(AFKDetector)
 SignCommand(SignColorListener)                   FlagCommand(FlagRegistry, FlagDesigns, FlagItem, TaskScheduler)
 ```
 
@@ -173,7 +172,7 @@ gespeichert.
 
 ## Schnellmenü (`menu/`)
 
-- `QuickMenu` (Hauptmenü und kleine Untermenüs; Auto, Homes und Schild in `CarMenu`, `HomesMenu`, `SignMenu`) baut über `MenuDialogs` bei jedem Öffnen Paper-Dialoge (`Dialog.create`, kein Registry-Eintrag) mit Knöpfen, die nur mit der Permission ihres Befehls erscheinen. Knöpfe sind Server-Callbacks (`DialogAction.customClick`, einmal nutzbar, 10 Minuten gültig); sie führen den Befehl per `performCommand` im Thread des Spielers aus, Eingaben laufen so durch dieselben Prüfungen wie im Chat. Ausnahme Schild: `SignCommand#setLines` setzt alle Zeilen auf einmal.
+- `QuickMenu` (Hauptmenü und kleine Untermenüs; Homes und Schild in `HomesMenu`, `SignMenu`) baut über `MenuDialogs` bei jedem Öffnen Paper-Dialoge (`Dialog.create`, kein Registry-Eintrag) mit Knöpfen, die nur mit der Permission ihres Befehls erscheinen. Knöpfe sind Server-Callbacks (`DialogAction.customClick`, einmal nutzbar, 10 Minuten gültig); sie führen den Befehl per `performCommand` im Thread des Spielers aus, Eingaben laufen so durch dieselben Prüfungen wie im Chat. Ausnahme Schild: `SignCommand#setLines` setzt alle Zeilen auf einmal.
 - `QuickActionsDatapack` schreibt ein Datapack mit einem Dialog im Tag `minecraft:quick_actions`; dessen Knopf sendet die Custom-Click-ID `cyberente:menu`, `listeners/QuickMenuListener` öffnet dann das Menü (ADR-023).
 - Bedrock: Geyser übersetzt Dialoge in Formulare, kein Floodgate-Code nötig.
 
@@ -233,6 +232,6 @@ gespeichert.
 
 **`onDisable`** – jeder Schritt einzeln in try/catch und null-geprüft (falls `onEnable` abbrach):
 1. `taskScheduler.shutdown()` – **zuerst** (bricht auch einen laufenden Neustart-Countdown ab), direkt danach `updaterModule.stop()` (bricht laufende Prüfungen und Downloads ab, danach wird nichts mehr verschoben)
-2. Death-Inventare sichern, Sitz-/Auto-/Flaggen-Cleanup (Folia: übersprungen), `afkDetector.removeAll()`, `dayNight.removeAll()`
+2. Death-Inventare sichern, Sitz-/Flaggen-Cleanup (Folia: übersprungen), `afkDetector.removeAll()`, `dayNight.removeAll()`
 3. `databases.close()` – laufende DB-Arbeit wird noch abgeschlossen
 4. `resetRecipes()`

@@ -33,7 +33,7 @@ Jeder sieht nur Knöpfe für Befehle, die er benutzen darf (wie `/cyberente help
   das Plugin prüft die Permission beim Klick erneut. Der Callback führt den Befehl per
   `scheduler.runOn(player, () -> player.performCommand(befehl))` aus.
 - **Untermenüs** für Befehle mit Argumenten:
-  - **Auto:** oben die aktuelle Wahl (Modell, Farbe, Hupe), Knöpfe „Losfahren“ (`/vehicle`), „Modell wählen“,
+  - **Auto** (seit 3.10.8 in CyberEnte-Space, eigener Knopf über `QuickMenu#addButton`): oben die aktuelle Wahl (Modell, Farbe, Hupe), Knöpfe „Losfahren“ (`/vehicle`), „Modell wählen“,
     „Farbe wählen“, „Hupe wählen“. Modell- und Farbwahl (aktuelle Wahl markiert) → `/vehicle model <model>` bzw.
     `/vehicle color <color>`, danach wieder das Auto-Menü; Hupenwahl bleibt zum Anhören in der Hupenliste
   - **Homes:** ein Knopf pro Home (teleportiert; Liste aus dem Cache, keine DB im Dialog-Aufbau),

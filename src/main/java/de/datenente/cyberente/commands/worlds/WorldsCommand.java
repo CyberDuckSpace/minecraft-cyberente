@@ -210,7 +210,7 @@ public class WorldsCommand extends Command implements TreeCommand {
             if (subcommand.equals("group")) return Message.filter(ACTIONS, typed);
         }
         if (args.length == 4) {
-            if (subcommand.equals("generate")) return Message.filter(this.worldTypes.ids(), typed);
+            if (subcommand.equals("generate")) return Message.filter(this.worldTypes.offeredIds(), typed);
             if (subcommand.equals("group")) return Message.filter(worlds, typed);
         }
         return List.of();

@@ -34,6 +34,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashSet;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Logger;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.junit.jupiter.api.Test;
@@ -69,18 +70,18 @@ class HelpTopicsTest {
         assertEquals("flags", this.topics.find("Flags").orElseThrow().name());
         assertEquals("flags", this.topics.find("Flaggen").orElseThrow().name());
         assertEquals(
-                List.of("car", "auto"), this.topics.find("auto").orElseThrow().keys());
+                List.of("sit", "sitzen"),
+                this.topics.find("sitzen").orElseThrow().keys());
         assertTrue(this.topics.find("gibtsnicht").isEmpty());
     }
 
     @Test
     void topicsNeedTheirPermission() {
-        assertTrue(this.topics.names().containsAll(List.of("flags", "car", "sit")));
+        assertTrue(this.topics.names().containsAll(List.of("flags", "sit")));
         List<String> withoutPermissions = this.topics.visible(permission -> false).stream()
                 .map(HelpTopics.Topic::name)
                 .toList();
         assertFalse(withoutPermissions.contains("flags"));
-        assertFalse(withoutPermissions.contains("car"));
         assertTrue(withoutPermissions.contains("sit"));
     }
 
@@ -96,15 +97,18 @@ class HelpTopicsTest {
         assertEquals(this.topics.names(), empty.names());
     }
 
-    /** CyberEnte-Space brings the car itself, the UFO stays here. */
+    /** Features of other plugins can be switched off while the server runs. */
     @Test
-    void aRemovedTopicFreesItsNames() {
-        this.topics.remove("car");
-        assertTrue(this.topics.find("auto").isEmpty());
-        assertTrue(this.topics.find("ufo").isPresent());
+    void aSwitchedOffTopicIsNotShown() {
+        AtomicBoolean on = new AtomicBoolean(true);
+        this.topics.showWhile("sit", on::get);
+        HelpTopics.Topic sit = this.topics.find("sit").orElseThrow();
+        assertTrue(this.topics.visible(permission -> true).contains(sit));
 
-        this.topics.add(HelpTopics.class, LOGGER);
-        assertEquals("car", this.topics.find("auto").orElseThrow().name());
+        on.set(false);
+        assertFalse(this.topics.isShown(sit));
+        assertFalse(this.topics.visible(permission -> true).contains(sit));
+        assertTrue(this.topics.find("sit").isPresent(), "the name stays taken");
     }
 
     @Test

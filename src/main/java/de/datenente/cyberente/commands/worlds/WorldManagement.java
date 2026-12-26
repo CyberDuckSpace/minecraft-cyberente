@@ -106,7 +106,7 @@ final class WorldManagement {
             return;
         }
         WorldType type = this.worldTypes.find(generatorName).orElse(null);
-        if (type == null) {
+        if (type == null || !this.worldTypes.isOffered(type)) {
             this.messages.send(sender, "worlds.unknown-generator", generatorName);
             return;
         }

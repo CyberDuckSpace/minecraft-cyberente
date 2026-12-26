@@ -14,38 +14,16 @@ Punkte entfernen und den Stand anpassen.
 
 ## Stand
 
-Plugin **3.10.7** und Resource Pack **3.0.10** sind auf `master` veröffentlicht, Mond und
-Zufallsrezepte-Welt sind im Spiel noch nicht getestet (siehe unten). Was das Plugin kann, steht in [features.md](features.md), die Entscheidungen in
+Plugin **3.10.8**, CyberEnte-Space **0.1.1** und Resource Pack **3.0.10** sind auf `master` veröffentlicht, die
+Zufallsrezepte-Welt ist im Spiel noch nicht getestet (siehe unten). Offene Prüfungen zu Auto, Mond und UFO:
+`docs/next-steps.md` in CyberEnte-Space. Was das Plugin kann, steht in [features.md](features.md), die Entscheidungen in
 [decisions.md](decisions.md).
-
-## Zu prüfen: Mond (3.9.8, 3.10.0, 3.10.1)
-
-Im Spiel noch nicht getestet: Aussehen und Zugänge der Raumstation, Sitz des Kuhhelms (Java und Bedrock, Bedrock-Höhe im
-Pack in `scripts/generate_cow_helmet.py`), Raumauto bei 100 km/h auf unebenem Gelände.
-
-Neues Gelände, Meteoroiden und Laser (ADR-046), im Spiel ungetestet (auf dem Paper-Testserver geprüft: Start mit Datapack, vier Biome, Station, Strukturen mit Beute): Aussehen von
-Gelände, Biomen und schwarzem Himmel (Java und Bedrock); Strukturen und Beute; Flug, Krater und Schaden der
-Meteoroiden; Laser setzen, Status und Schuss; Laser der Station; Laser-Kopf mit Pack und auf Bedrock (Höhe im Pack in
-`scripts/generate_laser_head.py`, `BEDROCK_Y_OFFSET`). Vorher den Server ganz neu starten und die Mondwelt neu anlegen.
-
-Strukturen als Datapack (ADR-047, 3.10.1): In 3.10.1 wurden sie gefunden, aber nicht gebaut (Dekorationsschritt
-fehlte, in 3.10.2 behoben); Chunks aus 3.10.1 bleiben leer. Die Korrektur ist nur gebaut und mit Unit-Tests geprüft: Serverstart mit dem Datapack, `/locate structure cyberente:moon_*`, Höhe und Drehung der Strukturen auf
-dem Gelände, Beute in den Truhen, keine Struktur an der Station.
-
-## Zu prüfen: UFO (ADR-048, 3.10.3)
-
-Nur gebaut und mit Unit-Tests geprüft, noch auf keinem Server gestartet: Rezept und Einsteigen, Flug von Hand (Java
-und Bedrock), Drehung der Unterseite und Neigung des Rumpfs (Pack-Modell und Block-Displays; ob beide gleich herum
-neigen, ist nur hergeleitet), Mitflieger, Reise zum Mond und zurück mit Mitfliegern, Landung neben der Station und
-am Startplatz, Item-Rückgabe (Aussteigen, Tod, Quit, Neustart), Welten mit eigenem Inventar, Fallschaden beim Aufsetzen und Aussteigen in der Luft, Decken über dem UFO. Folia: Der
-Server meldet dort keinen Weltwechsel, die Mond-Schwerkraft greift nach einer Reise nicht. Im Pack sind Höhe
-auf Bedrock (`BEDROCK_Y_OFFSET` in `scripts/generate_ufo.py`), Glaskuppel und Dreh-Animation ungesehen (Pack 3.0.10).
 
 ## Zu prüfen: Inventare in der Datenbank (ADR-050)
 
 Geprüft auf Paper 26.2 mit MariaDB und einem simulierten Spieler: Import der alten Dateien aus 3.10.4, 200 Wechsel
 hintereinander, Items mit Verzauberung, Shulker, Rüstung und Nebenhand, Datenbank-Ausfall mit Sperre und
-Freigabe, harter Absturz. Offen: Item am Cursor, Tod und Respawn in einer anderen Gruppe, Creative auf dem Mars bei
+Freigabe, harter Absturz. Offen: Item am Cursor, Tod und Respawn in einer anderen Gruppe, Creative-Welt bei
 Ausfall, fehlende Welt beim Join, Folia und echte Clients.
 
 ## Zu prüfen: `/invsee` (ADR-051)
@@ -69,7 +47,7 @@ Regeln und Konventionen stehen in [agents/rules.md](agents/rules.md) und
 ## Gelernte Stolperfallen
 
 - **Mobs mit `setAI(false)` bewegen sich gar nicht** (keine Velocity, keine Schwerkraft). Für
-  gesteuerte Entities `setAware(false)` nehmen (Auto, `vehicles/Car`).
+  gesteuerte Entities `setAware(false)` nehmen (Auto in CyberEnte-Space, `vehicles/Car`).
 - **Passagier-Positionen nicht direkt nach dem Aufsteigen messen:** Der Server meldet die
   Displays im ersten Tick noch an der Spawn-Position. Höhen berechnen statt messen.
 - Bukkit-Inventare nicht mit `==` vergleichen, sondern mit `equals` (Wrapper-Objekte).

@@ -24,12 +24,13 @@
 package de.datenente.cyberente.utils.worlds;
 
 import de.datenente.cyberente.utils.worlds.generators.LuckyBlockGenerator;
-import de.datenente.cyberente.utils.worlds.generators.MarsGenerator;
-import de.datenente.cyberente.utils.worlds.generators.MoonGenerator;
 import de.datenente.cyberente.utils.worlds.generators.MultiNoiseGenerator;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.BooleanSupplier;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -44,11 +45,12 @@ public final class WorldTypes {
 
     private final List<WorldType> types = new CopyOnWriteArrayList<>(List.of(NONE));
 
+    /** Types that are not always offered, by id. */
+    private final Map<String, BooleanSupplier> conditions = new ConcurrentHashMap<>();
+
     /** With the types of CyberEnte. */
     public static WorldTypes bundled() {
         WorldTypes types = new WorldTypes();
-        types.register(new WorldType("MOON", new MoonGenerator(), true));
-        types.register(new WorldType("MARS", new MarsGenerator(), true));
         types.register(new WorldType("LUCKY_BLOCK", new LuckyBlockGenerator(), false));
         types.register(new WorldType("TEST", new MultiNoiseGenerator(), false));
         return types;
@@ -70,6 +72,25 @@ public final class WorldTypes {
         return this.types.stream()
                 .filter(type -> type.id().equalsIgnoreCase(id))
                 .findFirst();
+    }
+
+    /**
+     * Allows new worlds of a type only while {@code offered} is true, for features that can be switched while the
+     * server runs. Existing worlds keep their terrain.
+     */
+    public void offerWhile(WorldType type, BooleanSupplier offered) {
+        this.conditions.put(type.id(), offered);
+    }
+
+    /** Whether {@code /worlds generate} may create this type, see {@link #offerWhile}. */
+    public boolean isOffered(WorldType type) {
+        BooleanSupplier offered = this.conditions.get(type.id());
+        return offered == null || offered.getAsBoolean();
+    }
+
+    /** The ids of the types {@code /worlds generate} offers. */
+    public List<String> offeredIds() {
+        return this.types.stream().filter(this::isOffered).map(WorldType::id).toList();
     }
 
     /** The ids in the order they were added. */
