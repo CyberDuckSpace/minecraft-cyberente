@@ -61,6 +61,9 @@ public final class RandomRecipes {
     /** Collects the results of all recipes, once all plugins have added theirs, and checks the world groups. */
     public void load(Iterator<Recipe> recipes) {
         Set<Material> results = ConcurrentHashMap.newKeySet();
+        // The UFO recipe brought it until 3.10.7 and is in CyberEnte-Space now: another pool would shuffle every
+        // existing world anew
+        results.add(Material.NETHER_STAR);
         recipes.forEachRemaining(recipe -> {
             Material material = recipe.getResult().getType();
             if (!material.isAir()) results.add(material);

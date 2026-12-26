@@ -24,12 +24,13 @@
 package de.datenente.cyberente.utils.worlds;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import de.datenente.cyberente.utils.worlds.generators.MoonGenerator;
+import de.datenente.cyberente.utils.worlds.generators.LuckyBlockGenerator;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
@@ -40,14 +41,27 @@ class WorldTypesTest {
     /** These ids are in worlds.json and bukkit.yml of existing servers. */
     @Test
     void idsOfExistingWorldsStay() {
-        assertEquals(List.of("NONE", "MOON", "MARS", "LUCKY_BLOCK", "TEST"), this.types.ids());
+        assertEquals(List.of("NONE", "LUCKY_BLOCK", "TEST"), this.types.ids());
         assertInstanceOf(
-                MoonGenerator.class, this.types.find("moon").orElseThrow().generator());
+                LuckyBlockGenerator.class,
+                this.types.find("lucky_block").orElseThrow().generator());
     }
 
     @Test
     void withoutAnIdTheTerrainIsVanilla() {
         assertSame(WorldTypes.NONE, this.types.find(null).orElseThrow());
+    }
+
+    @Test
+    void aSwitchedOffTypeIsOnlyNotOffered() {
+        WorldType titan = new WorldType("TITAN", null, true);
+        this.types.register(titan);
+        this.types.offerWhile(titan, () -> false);
+
+        assertFalse(this.types.isOffered(titan));
+        assertFalse(this.types.offeredIds().contains("TITAN"));
+        // Existing worlds still find their terrain
+        assertSame(titan, this.types.find("titan").orElseThrow());
     }
 
     @Test

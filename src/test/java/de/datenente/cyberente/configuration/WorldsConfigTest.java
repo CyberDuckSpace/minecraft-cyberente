@@ -27,6 +27,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import de.datenente.cyberente.utils.worlds.WorldType;
 import de.datenente.cyberente.utils.worlds.WorldTypes;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -96,10 +97,14 @@ class WorldsConfigTest {
 
     @Test
     void worldTypesKeepTheirNamesInTheFile(@TempDir Path folder) throws IOException {
-        WorldsConfig config = config(
-                folder,
+        WorldTypes types = WorldTypes.bundled();
+        types.register(new WorldType("MOON", null, true));
+        Files.writeString(
+                folder.resolve(WorldsConfig.FILE_NAME),
                 "{\"worlds\": {\"luna\": {\"generator\": \"MOON\", \"environment\": \"NORMAL\"},"
-                        + " \"flat\": {\"generator\": \"NONE\", \"environment\": \"NORMAL\"}}}");
+                        + " \"flat\": {\"generator\": \"NONE\", \"environment\": \"NORMAL\"}}}",
+                StandardCharsets.UTF_8);
+        WorldsConfig config = new WorldsConfig(LOGGER, folder, types);
 
         assertTrue(config.isSpaceWorld("luna"));
         assertFalse(config.isSpaceWorld("flat"));

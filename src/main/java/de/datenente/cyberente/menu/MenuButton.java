@@ -23,6 +23,7 @@
  */
 package de.datenente.cyberente.menu;
 
+import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
@@ -31,6 +32,13 @@ import org.bukkit.entity.Player;
  * A button another plugin adds to the main menu ({@link QuickMenu#addButton}).
  *
  * @param permission only players with it see the button
+ * @param shown asked on every open; false hides the button from everyone
  * @param onClick runs on the player's thread
  */
-public record MenuButton(Component label, String permission, Consumer<Player> onClick) {}
+public record MenuButton(Component label, String permission, BooleanSupplier shown, Consumer<Player> onClick) {
+
+    /** A button that is always there. */
+    public MenuButton(Component label, String permission, Consumer<Player> onClick) {
+        this(label, permission, () -> true, onClick);
+    }
+}

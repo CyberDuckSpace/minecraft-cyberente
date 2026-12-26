@@ -37,7 +37,7 @@ Im Plugin abstrahiert durch `scheduler/TaskScheduler` (siehe [architecture.md](a
 | `WorldCreator.createWorld` | `supportsWorldManagement()` | `special/WorldLoader.java:44` | Auf Folia: Welten aus `worlds.json` werden nicht geladen (Warnung im Log). Auf Canvas: werden geladen. |
 | `createWorld` / `Bukkit.unloadWorld` / Löschen | `supportsWorldManagement()` | `commands/worlds/WorldManagement.java` (`denyWorldManagement`) | Auf Folia: `generate`, `remove`, `delete` melden „nicht verfügbar“; auf Canvas funktionieren sie (Unload via `unloadWorldAsync`); `tp` geht überall |
 | Scoreboard-Teams | `supportsScoreboards()` | `special/AFKDetector.java:72, 167, 218` | kein AFK-Prefix, AFK-Status/Broadcast funktioniert |
-| `world.getEntities()` + `remove()` beim Disable | `supportsWorldEntityIteration()` | `StairSittingListener#clean`, `VehicleListener#clean`, `FlagRegistry#despawnAll` | Cleanup übersprungen; Sitz-Schweine und Autos (Sitz-Schwein + Block-Displays) sind `setPersistent(false)` und verschwinden beim Chunk-Unload/Neustart von selbst |
+| `world.getEntities()` + `remove()` beim Disable | `supportsWorldEntityIteration()` | `StairSittingListener#clean`, `FlagRegistry#despawnAll` | Cleanup übersprungen; Sitz-Schweine sind `setPersistent(false)` und verschwinden beim Chunk-Unload/Neustart von selbst |
 
 ## Canvas (Folia-Fork)
 
@@ -60,10 +60,6 @@ Im Plugin abstrahiert durch `scheduler/TaskScheduler` (siehe [architecture.md](a
 | DB-Watchdog | `runAsyncTimer(10 s, 30 s)`, bricht sich nach `close()` selbst ab | `hibernate/Databases` |
 | DB-Arbeit (Join/Quit/Death/Home/PlayTime) | eigener DB-Executor (2 Threads) über `CompletableFuture`; Antwort per `runOn(player)` | `hibernate/Databases`, `commands/HomeCommand` |
 | Inventare der Welt-Gruppen | Wechsel im Thread des Spielers (Events und `runGlobalTimer(…, 20, 20)` → `runOn(player)`), dort auch Journal und Spielerdatei schreiben, weil sie vor dem nächsten Schritt sicher sein müssen; Laden und Schreiben der Datenbank auf dem DB-Executor, je Spieler nacheinander, Ergebnis per `runOn(player)`. Folia meldet keinen Weltwechsel, dort greift der Timer (bis zu 1 s später) | `inventories/` |
-| Hupe vorspielen beim Wählen | je Notenstart `runOnLater(player, …, tick + 1)`, nur für den Spieler | `listeners/VehicleListener#previewHorn` |
-| Mitfahrer-Sitze des Autos | im Tick des Autos (`runOnTimer(seat)`): Velocity zum Platz neben dem Fahrersitz, kein Teleport je Tick (Folia nur async); weiter als 3 Blöcke weg → `teleportAsync` mit Fahrgast. Einsteigen im `PlayerInteractEntityEvent` (Thread des Klickenden = Region des Autos) | `vehicles/Car#moveSeats`, `listeners/VehicleListener#onSeatInteract` |
-| UFO | Tick auf `runOnTimer(seat)` wie das Auto; Reiseziel auf `runGlobal` (Welten, Stationsmarke), Antwort per `runOn(seat)`; Weltwechsel: UFO entfernen, `teleportAsync` des Piloten, danach auf `runOn(pilot)` neues UFO, Mitflieger per `teleportAsync` und `runOn(passenger)` auf die Sitze | `vehicles/Ufo`, `vehicles/UfoFleet`, `listeners/UfoListener` |
-| Hupe im Auto (Pack-Sound oder Noten je Zuhörer) | im Tick des Autos (`runOnTimer(seat)`); Zuhörer über `seat.getTrackedBy()` und Fahrgäste, keine Welt-Abfrage | `vehicles/HornSpeaker` |
 | Wer hat das Resource Pack | `PlayerResourcePackStatusEvent`/`PlayerQuitEvent` in ein `ConcurrentHashMap`-Set | `platform/ResourcePackPlayers` |
 | Chicken-Wachstum | `runOnTimer(chicken, …, 1, 20)`, 13 Schritte, danach `runOnLater(…, 2)` | `listeners/ChickenPlantListener` |
 | Chicken-Belohnung | `runAt(target, …)` | `listeners/ChickenPlantListener` |
@@ -94,8 +90,6 @@ Im Plugin abstrahiert durch `scheduler/TaskScheduler` (siehe [architecture.md](a
 | `/heal`, `/feed`, `/god`, `/vanish` | Aktion per `runOn(ziel)`, Antwort per `runOn(absender)`; Zustand im PDC des Spielers | `commands/staff/`, `staff/` |
 | Vanish: verstecken/zeigen | `hidePlayer`/`showPlayer` im Thread des **versteckten** Spielers (berührt seinen Tracker), Set der Unsichtbaren als `ConcurrentHashMap` | `staff/Vanish` |
 | Leise Kisten | Kopie im Thread des Spielers, Abgleich jeden Tick per `runOnTimer(spieler)`, Kiste nur, solange `Bukkit.isOwnedByCurrentRegion(kiste)` gilt (sonst schließt die Kopie und die Änderungen des Spielers seit dem letzten Abgleich werden an ihm rückgängig gemacht) | `staff/SilentContainers` |
-| Meteoroiden | `runGlobalTimer` je Minute, pro Spieler `runOn(player)` für Welt, Zufall und Ort; Prüfen und Start per `runAt(einschlag)` (nur, wenn die 3×3 Chunks geladen sind und zur Region gehören); Flug per `runOnTimer(display, …, 1, 1)`, nur Transformation, kein Teleport | `moon/meteor/` |
-| Abwehr-Laser | Liste in einer `ConcurrentHashMap` (aus jedem Thread lesbar); Kopf beim Chunk-Load per `runAtLater(block, …, 1)`, Drehung per `runOnTimer(kopf, …, 5, 5)`; Bereit-Prüfung und Schuss per `runAt(laser)`/`runAtLater`, der Strahl verschwindet per `runOnLater(strahl)`; Platzen des Meteoroiden per `runAt(einschlag)` | `moon/laser/` |
 | Todesnachrichten, `/cyberente help`, Befehle allgemein | im Thread des Spielers (Event bzw. Befehl), kein Scheduler nötig | – |
 
 ## Auf Folia testen

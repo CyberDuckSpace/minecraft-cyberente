@@ -33,27 +33,6 @@ Aktionen statt Java-Tasten (Schleichen statt Shift, „Rechtsklick bzw. Benutzen
 - `/sign copy` und `/sign paste` übertragen Text samt Formatierung auf ein anderes Schild.
 - Das Schild darf höchstens 5 Blöcke entfernt und nicht gewachst sein.
 
-## 🚗 Auto fahren – `/cyberente help car` (oder `auto`)
-
-- `/vehicle` (oder `/av`, `/auto`, `/car`, `/a`) setzt dich in dein Auto – mit deinem Modell, deiner Farbe und deiner Hupe.
-- `/car model [model]` wählt das Modell (Klassisch, Sportwagen, Limousine, Kleinwagen, Bus), `/car color [color]` die Farbe (12 Farben), `/car horn [kind]` die Hupe – das bleibt gespeichert.
-- **Vorwärts** (W) gibt Gas, **Rückwärts** (S) bremst bzw. fährt rückwärts.
-- Java: **A**/**D** lenken. Bedrock: Das Auto lenkt dorthin, wohin du schaust.
-- **Springen** hupt, **Schleichen** steigt aus – dann verschwindet das Auto.
-- Mitfahren: Rechtsklick bzw. Benutzen auf ein Auto setzt dich auf einen freien Platz (Sportwagen, Kleinwagen und Raumauto 2, Klassisch und Limousine 4, Bus 6 Plätze), **Schleichen** steigt aus.
-- Jedes Modell fährt anders schnell: Sportwagen am schnellsten, Bus am langsamsten.
-- Ohne Wert zeigen `/car model`, `/car color` und `/car horn` die Auswahl zum Anklicken (Hupen: Klassisch, Melodie, Martinshorn, Lkw, Fahrradklingel, Bootshupe) – auch im `/menu` unter Auto.
-- Das Raumauto (`/car model rover`) ist auf Mond und Mars am schnellsten.
-- Das Auto fährt Stufen von einem Block hoch, der Tacho steht in der Actionbar.
-
-## 🛸 UFO fliegen – `/cyberente help ufo` (oder `raumschiff`)
-
-- Das UFO craftest du: oben Glas, mittlere Reihe Eisenblock, Enderperle, Eisenblock, untere Reihe Diamant,
-  Redstoneblock, Diamant. Rechtsklick bzw. Benutzen mit dem Item: Du sitzt drin, bis zu drei Spieler steigen per
-  Rechtsklick zu. **Springen** steigt, **Sprinten** sinkt, **Schleichen** steigt aus und gibt das Item zurück.
-- Mit **F** (Hände tauschen) oder wenn du über den Himmel hinausfliegst, fliegt das UFO von selbst von der Hauptwelt
-  zum Mond und vom Mond zurück an deinen Startplatz.
-
 ## 🪑 Auf Treppen sitzen – `/cyberente help sit` (oder `sitzen`)
 
 - Stell ein Schild direkt neben eine Treppe (an eine der vier Seiten). Umgedrehte Treppen gehen nicht.
@@ -75,12 +54,6 @@ Aktionen statt Java-Tasten (Schleichen statt Shift, „Rechtsklick bzw. Benutzen
 
 - Welten können eine Gruppe mit eigenem Inventar bilden. Wechselst du in eine andere Gruppe,
   bekommst du das Inventar dieser Gruppe.
-- Auf Mond und Mars gilt eine eigene Schwerkraft. Der Mond ist eine Survival-Welt mit Hügeln, Kratern, eigenen Biomen,
-  Fundorten mit Truhen, Erzen, Höhlen, einer Raumstation und Mondkühen mit Helm; auf dem Mars bist du im Kreativmodus.
-- Auf dem Mond stürzen ab und zu Meteoroiden ein. Ein Abwehr-Laser schießt sie im Umkreis von 64 Blöcken ab. Rezept:
-  oben in der Mitte eine Amethystscherbe, mittlere Reihe Eisenbarren, Diamant, Eisenbarren, untere Reihe Eisenbarren,
-  Redstoneblock, Eisenbarren. Stell ihn auf 3×3 Metallblöcke mit freiem Himmel; Rechtsklick bzw. Benutzen zeigt, ob er
-  bereit ist.
 - In einer Zufallsrezepte-Welt ergibt jedes Rezept etwas anderes (nur Werkbank und Crafter, einzeln craften). `/recipes`
   zeigt, was du dort schon entdeckt hast. Endertruhen und Portale sind dort gesperrt.
 - OPs verwalten Welten mit `/worlds`.

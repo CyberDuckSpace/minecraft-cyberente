@@ -44,7 +44,6 @@ import de.datenente.cyberente.commands.teleport.TpaService;
 import de.datenente.cyberente.commands.worlds.WorldsCommand;
 import de.datenente.cyberente.configuration.MySQLConfig;
 import de.datenente.cyberente.configuration.PluginConfig;
-import de.datenente.cyberente.configuration.VehicleConfig;
 import de.datenente.cyberente.configuration.WorldsConfig;
 import de.datenente.cyberente.deathmessages.DeathMessages;
 import de.datenente.cyberente.flags.BedrockFlagModel;
@@ -59,7 +58,6 @@ import de.datenente.cyberente.inventories.LockedItemsListener;
 import de.datenente.cyberente.invsee.InvseeCommand;
 import de.datenente.cyberente.invsee.InvseeListener;
 import de.datenente.cyberente.listeners.*;
-import de.datenente.cyberente.listeners.UfoListener;
 import de.datenente.cyberente.listeners.chicken.ChickenReward;
 import de.datenente.cyberente.listeners.chicken.RandomChickenReward;
 import de.datenente.cyberente.menu.HelpMenu;
@@ -68,13 +66,6 @@ import de.datenente.cyberente.menu.MenuItem;
 import de.datenente.cyberente.menu.QuickActionsDatapack;
 import de.datenente.cyberente.menu.QuickMenu;
 import de.datenente.cyberente.messages.Messages;
-import de.datenente.cyberente.moon.MoonCows;
-import de.datenente.cyberente.moon.MoonRules;
-import de.datenente.cyberente.moon.laser.LaserItem;
-import de.datenente.cyberente.moon.laser.LaserListener;
-import de.datenente.cyberente.moon.laser.MoonLasers;
-import de.datenente.cyberente.moon.meteor.Meteoroids;
-import de.datenente.cyberente.moon.station.MoonStation;
 import de.datenente.cyberente.platform.BedrockPlayers;
 import de.datenente.cyberente.platform.ExtendedVersion;
 import de.datenente.cyberente.platform.ResourcePackPlayers;
@@ -97,15 +88,9 @@ import de.datenente.cyberente.special.WorldLoader;
 import de.datenente.cyberente.staff.GodMode;
 import de.datenente.cyberente.staff.SilentContainers;
 import de.datenente.cyberente.staff.Vanish;
-import de.datenente.cyberente.updater.UpdateTargets;
 import de.datenente.cyberente.updater.UpdaterModule;
 import de.datenente.cyberente.utils.worlds.WorldType;
 import de.datenente.cyberente.utils.worlds.WorldTypes;
-import de.datenente.cyberente.vehicles.CarModels;
-import de.datenente.cyberente.vehicles.CarSettings;
-import de.datenente.cyberente.vehicles.UfoFleet;
-import de.datenente.cyberente.vehicles.UfoItem;
-import de.datenente.cyberente.vehicles.UfoServices;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import java.nio.file.Path;
 import java.time.Instant;
@@ -141,7 +126,6 @@ public final class CyberEnte extends JavaPlugin {
 
     MySQLConfig mySQLConfig;
     PluginConfig pluginConfig;
-    VehicleConfig vehicleConfig;
     WorldsConfig worldsConfig;
     Databases databases;
 
@@ -167,10 +151,8 @@ public final class CyberEnte extends JavaPlugin {
     final CriticalWork criticalWork = new CriticalWork();
 
     StairSittingListener stairSittingListener;
-    VehicleListener vehicleListener;
     GroupInventories groupInventories;
     final InvseeListener invseeListener = new InvseeListener();
-    UfoFleet ufoFleet;
     DeathSkullListener deathSkullListener;
     SignColorListener signColorListener;
     GodMode godMode;
@@ -199,9 +181,7 @@ public final class CyberEnte extends JavaPlugin {
 
         // Configuration
         this.mySQLConfig = new MySQLConfig(logger, dataDirectory);
-        // Order matters: vehicle.json takes the vehicle section of config.json (up to 3.9.0) before config.json drops
-        // it; config.json takes the settings of storage.json (up to 3.7.0) before that becomes worlds.json
-        this.vehicleConfig = new VehicleConfig(logger, dataDirectory);
+        // Order matters: config.json takes the settings of storage.json (up to 3.7.0) before that becomes worlds.json
         this.pluginConfig = new PluginConfig(logger, dataDirectory);
         this.worldsConfig = new WorldsConfig(logger, dataDirectory, this.worldTypes);
         // All texts players see (messages.json); needed by almost everything below
@@ -299,8 +279,6 @@ public final class CyberEnte extends JavaPlugin {
             safely("death inventory save", this.deathSkullListener::saveOpenInventories);
         }
         if (this.stairSittingListener != null) safely("seat cleanup", this.stairSittingListener::clean);
-        if (this.vehicleListener != null) safely("car cleanup", this.vehicleListener::clean);
-        if (this.ufoFleet != null) safely("ufo cleanup", () -> this.ufoFleet.clean(this.platform));
         if (this.flagRegistry != null && this.platform.supportsWorldEntityIteration()) {
             // Folia: flags belong to different regions; they are not persistent and vanish with their chunks
             safely("flag cleanup", this.flagRegistry::despawnAll);
@@ -343,7 +321,9 @@ public final class CyberEnte extends JavaPlugin {
         if (id == null) return null;
         WorldType type = this.worldTypes.find(id).orElse(null);
         if (type == null) {
-            getLogger().warning("Unknown generator id '" + id + "' for world " + worldName + ", using default.");
+            getLogger()
+                    .severe("Unknown generator id '" + id + "' for world " + worldName
+                            + ": new chunks get vanilla terrain, for good. Is the plugin that brings it installed?");
             return null;
         }
         return type.generator();
@@ -351,27 +331,12 @@ public final class CyberEnte extends JavaPlugin {
     // endregion
 
     // region Registration
-    /** Whether CyberEnte-Space is there. It is enabled after this plugin, but all plugins are loaded before. */
-    private boolean isSpaceInstalled() {
-        return getServer().getPluginManager().getPlugin(UpdateTargets.SPACE_NAME) != null;
-    }
-
     void registerListeners() {
         PluginManager pluginManager = getServer().getPluginManager();
 
         this.resourcePackPlayers = new ResourcePackPlayers(this.bedrockPlayers);
         pluginManager.registerEvents(this.resourcePackPlayers, this);
         this.stairSittingListener = new StairSittingListener(this, this.platform, this.taskScheduler);
-        this.vehicleListener = new VehicleListener(
-                this,
-                this.platform,
-                this.taskScheduler,
-                this.bedrockPlayers,
-                this.messages,
-                CarSettings.of(this.vehicleConfig),
-                CarModels.bundled(getLogger()),
-                this.worldsConfig,
-                this.resourcePackPlayers);
         this.deathSkullListener = new DeathSkullListener(this, this.messages);
 
         pluginManager.registerEvents(new ChatListener(this.taskScheduler, this.messages), this);
@@ -387,11 +352,11 @@ public final class CyberEnte extends JavaPlugin {
                 this);
         pluginManager.registerEvents(new DropChestListener(this.pluginConfig.getDropChestRange()), this);
         // Off by default (config.json features.cheatBlock): it cancels every non-survival game mode
-        // change, which breaks the creative mode in mars worlds and /gm, and blocks all game rules.
+        // change, which breaks creative worlds and /gm, and blocks all game rules.
         if (this.pluginConfig.isCheatBlockEnabled()) {
             pluginManager.registerEvents(new CheatBlockListener(this.messages), this);
         }
-        pluginManager.registerEvents(new JoinLeaveListener(this.messages), this);
+        pluginManager.registerEvents(new JoinLeaveListener(getLogger(), this.bedrockPlayers, this.messages), this);
         pluginManager.registerEvents(new UpdateNotifyListener(this.updaterModule), this);
         pluginManager.registerEvents(new ResourcePackListener(this.updaterModule), this);
         pluginManager.registerEvents(new PlayerSessionListener(this.databases, this.afkDetector, this.dayNight), this);
@@ -404,37 +369,6 @@ public final class CyberEnte extends JavaPlugin {
         pluginManager.registerEvents(new MoveListener(this.afkDetector), this);
         pluginManager.registerEvents(new ReplantListener(), this);
         pluginManager.registerEvents(this.stairSittingListener, this);
-        pluginManager.registerEvents(this.vehicleListener, this);
-        // The moon: survival with low gravity, cows with helmets, the space station, meteoroids and lasers
-        MoonRules moonRules = new MoonRules(this);
-        pluginManager.registerEvents(moonRules, this);
-        pluginManager.registerEvents(new WorldChangeListener(moonRules, this.messages), this);
-        MoonCows moonCows = new MoonCows(this, this.taskScheduler, this.bedrockPlayers);
-        pluginManager.registerEvents(moonCows, this);
-        moonCows.start();
-        LaserItem laserItem = new LaserItem(this, this.messages);
-        laserItem.registerRecipe(this);
-        MoonLasers lasers =
-                new MoonLasers(this, this.taskScheduler, laserItem, this.resourcePackPlayers, this.bedrockPlayers);
-        pluginManager.registerEvents(new LaserListener(lasers, laserItem, this.taskScheduler, this.messages), this);
-        MoonStation moonStation = new MoonStation(this, getLogger(), this.taskScheduler, lasers);
-        pluginManager.registerEvents(moonStation, this);
-
-        UfoItem ufoItem = new UfoItem(this, this.messages);
-        ufoItem.registerRecipe(this);
-        this.ufoFleet = new UfoFleet(
-                new UfoServices(
-                        this,
-                        this.taskScheduler,
-                        this.bedrockPlayers,
-                        this.resourcePackPlayers::hasPack,
-                        this.messages),
-                ufoItem,
-                moonStation::landingPlace);
-        pluginManager.registerEvents(
-                new UfoListener(this, this.ufoFleet, ufoItem, this.taskScheduler, this.bedrockPlayers, this.messages),
-                this);
-        new Meteoroids(this.taskScheduler, lasers).start();
         this.signColorListener = new SignColorListener(this, this.taskScheduler);
         pluginManager.registerEvents(this.signColorListener, this);
         pluginManager.registerEvents(
@@ -518,24 +452,10 @@ public final class CyberEnte extends JavaPlugin {
                 new FlagItem.Limits(this.pluginConfig.getFlagMaxLength(), this.pluginConfig.getFlagMaxHeight())));
 
         MenuDialogs dialogs = new MenuDialogs(this.taskScheduler, this.messages);
-        boolean carInSpacePlugin = isSpaceInstalled();
-        this.quickMenu = new QuickMenu(
-                dialogs,
-                this.messages,
-                this.databases.getHomeDatabase(),
-                this.flagDesigns,
-                signCommand,
-                this.vehicleListener,
-                !carInSpacePlugin);
+        this.quickMenu =
+                new QuickMenu(dialogs, this.messages, this.databases.getHomeDatabase(), this.flagDesigns, signCommand);
         MenuItem menuItem = new MenuItem(this, this.messages);
         commands.add(new MenuCommand(this.quickMenu, menuItem, this.messages));
-        if (carInSpacePlugin) {
-            getLogger().info(UpdateTargets.SPACE_NAME + " is installed and brings the car, leaving out the own one");
-            // Both plugins declare it, the server would warn about the second one
-            getServer().getPluginManager().removePermission(QuickMenu.Entry.CAR.permission());
-        } else {
-            commands.add(new VehicleCommand(this.vehicleListener, this.quickMenu, this.bedrockPlayers, this.messages));
-        }
         getServer()
                 .getPluginManager()
                 .registerEvents(new QuickMenuListener(this.taskScheduler, this.quickMenu, menuItem), this);
@@ -569,7 +489,6 @@ public final class CyberEnte extends JavaPlugin {
 
         // The help lists all commands above, so it is created last
         this.helpTopics = HelpTopics.bundled(getLogger());
-        if (carInSpacePlugin) this.helpTopics.remove("car");
         HelpMenu helpMenu = new HelpMenu(dialogs, this.messages, this.helpTopics);
         this.cyberEnteCommand = new CyberEnteCommand(
                 commands,

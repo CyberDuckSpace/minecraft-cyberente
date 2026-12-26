@@ -101,7 +101,7 @@ unverändert.
   nie zweimal hintereinander denselben Spruch.
 - `listeners/DeathMessageListener`, `commands/DeathMessagesCommand` (`/deathmessages [on|off]`,
   Alias `/todesnachrichten`, ohne Argument umschalten).
-- Weltraum = Welt mit Generator `MOON`/`MARS` oder Welt-Gruppe `space`.
+- Weltraum = Welt mit einem Weltraum-Generator (`WorldType#space`: `MOON`/`MARS` aus CyberEnte-Space) oder Welt-Gruppe `space`.
 - Platzhalter `{player}`, `{killer}`, `{world}`; `{deaths}` gibt es nicht (siehe oben).
 - Mob-Namen von Namensschildern als reiner Text, ohne Namensschild der übersetzte Mob-Typ.
 

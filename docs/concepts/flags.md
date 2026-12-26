@@ -280,7 +280,7 @@ Mitgelieferte Entwürfe als Ressource, eigene in `plugins/CyberEnte/flags.json`
 flags/
  ├─ FlagDesign            Record: id, name, Pixelraster, Banner-Fallback
  ├─ FlagDesigns           lädt/validiert flags.json (Ressource + Plugin-Ordner)
- ├─ FlagModel             Raster → Spalten-Runs → BlockDisplays (wie vehicles/CarModel)
+ ├─ FlagModel             Raster → Spalten-Runs → BlockDisplays (wie vehicles/CarModel in CyberEnte-Space)
  ├─ WaveAnimation         berechnet Transformationen pro Tick, Wetter-Parameter
  ├─ FlagItem              Item bauen/lesen, PDC-Schlüssel (einzige Stelle)
  ├─ FlagRegistry          Laden, Platzieren, Entfernen

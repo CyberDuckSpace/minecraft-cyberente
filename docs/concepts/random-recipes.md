@@ -69,7 +69,7 @@ Lagerfeuer, Brauen, Amboss bleiben normal.
 ### Welt-Gruppe – wichtig
 
 Die Zufallswelt **muss eine eigene Welt-Gruppe** haben (`worldGroups`), sonst kann man
-billige Items in wertvolle verwandeln und mitnehmen. `WorldChangeListener` trennt die
+billige Items in wertvolle verwandeln und mitnehmen. `inventories/GroupInventories` trennt die
 Inventare bereits pro Gruppe. Beim Laden prüfen und warnen, wenn eine Zufallswelt in der
 Gruppe `default` liegt oder die Gruppe mit einer normalen Welt teilt.
 
