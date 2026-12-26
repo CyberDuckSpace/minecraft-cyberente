@@ -808,6 +808,9 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
   - Angenommen wird eine Änderung nur, wenn Slot bzw. Kopie noch so sind, wie der Bearbeiter sie sah.
   - Beim Join gilt „lieber doppelt als weg“ (ADR-050). Erledigte Nummern stehen im PDC, also in derselben Datei wie die
     Items: Nach einem Absturz wird nichts zweimal gemacht.
+  - Vor jeder Änderung stehen die Items des Bearbeiters in einer Datei (`inventory/owed/`), bis er sie sicher hat. So
+    gehen sie auch bei Absturz, Serverstopp oder Quit nicht verloren. Mitten in einer Änderung kann ein Item dadurch
+    doppelt entstehen.
 - **Konsequenzen:** Spieler, die seit dem Update nicht da waren, haben noch keine Kopie und sind offline nicht sichtbar.
   Nach einem Absturz ist die Kopie bis zu 5 Minuten alt. Das Protokoll wird nicht gelöscht. Level und XP zeigt
   `/invsee` nicht.

@@ -25,6 +25,7 @@ package de.datenente.cyberente.invsee;
 
 import de.datenente.cyberente.inventories.InventoryAccess;
 import de.datenente.cyberente.inventories.ItemContainer;
+import de.datenente.cyberente.inventories.TradeReceipt;
 import de.datenente.cyberente.inventories.ViewedItems;
 import de.datenente.cyberente.inventories.ViewedItems.Answer;
 import de.datenente.cyberente.inventories.ViewedItems.Found;
@@ -33,6 +34,7 @@ import de.datenente.cyberente.invsee.Layout.Button;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.scheduler.TaskHandle;
 import de.datenente.cyberente.scheduler.TaskScheduler;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import net.kyori.adventure.text.Component;
@@ -85,8 +87,8 @@ final class InvseeWindow implements InventoryHolder {
     /** A change is on its way, clicks wait. */
     private boolean busy;
 
-    /** What the viewer has paid while the answer is still open. */
-    private @Nullable ItemStack owed;
+    /** Trades whose item is on the cursor. */
+    private final List<TradeReceipt> onCursor = new ArrayList<>();
 
     InvseeWindow(
             Player viewer,
@@ -126,11 +128,14 @@ final class InvseeWindow implements InventoryHolder {
 
     void closed() {
         if (this.timer != null) this.timer.cancel();
+        // The server moves the cursor item into the inventory after the event, on a quit before it saves the player
+        this.scheduler.runOn(this.viewer, this::settleCursor, this::closeReceipts);
     }
 
     // region Showing
     private void tick() {
         this.refreshes++;
+        this.settleCursor();
         boolean online = Bukkit.getPlayer(this.target.uuid()) != null;
         boolean changed = this.shown != null && this.shown.online() != online;
         if (!this.busy && (online || changed || this.refreshes % OFFLINE_REFRESHES == 0)) this.refresh();
@@ -314,9 +319,11 @@ final class InvseeWindow implements InventoryHolder {
         ItemStack cursor = orNull(this.viewer.getItemOnCursor());
         Trade trade = Trade.click(type, items.contents()[slot], cursor);
         if (trade == null) return;
+        TradeReceipt receipt = this.openTrade(trade);
+        if (receipt == null) return;
         ItemStack paid = trade.paid();
         if (paid != null && cursor != null) this.viewer.setItemOnCursor(without(cursor, paid.getAmount()));
-        this.send(items, slot, trade, !type.isShiftClick());
+        this.send(items, slot, trade, receipt, !type.isShiftClick());
     }
 
     /** Shift click in the own inventory: into the shown one. */
@@ -328,48 +335,66 @@ final class InvseeWindow implements InventoryHolder {
         if (slot < 0) return;
         Trade trade = Trade.put(items.contents()[slot], item, item.getAmount());
         if (trade == null || trade.paid() == null) return;
+        TradeReceipt receipt = this.openTrade(trade);
+        if (receipt == null) return;
         this.viewer.getInventory().setItem(ownSlot, without(item, trade.paid().getAmount()));
-        this.send(items, slot, trade, false);
+        this.send(items, slot, trade, receipt, false);
+    }
+
+    /** Before the viewer pays. */
+    private @Nullable TradeReceipt openTrade(Trade trade) {
+        TradeReceipt receipt =
+                this.access.openTrade(this.viewer, trade.paid(), trade.gained()).orElse(null);
+        if (receipt == null) this.messages.send(this.viewer, "invsee.unavailable", this.target.name());
+        return receipt;
     }
 
     /** The viewer has paid already. */
-    private void send(ViewedItems items, int slot, Trade trade, boolean toCursor) {
+    private void send(ViewedItems items, int slot, Trade trade, TradeReceipt receipt, boolean toCursor) {
         this.busy = true;
-        this.owed = trade.paid();
         // An answer that is on its way still shows the old items
         this.request++;
         this.access
                 .replace(this.viewer, this.target.uuid(), items, slot, trade.after())
                 .thenAccept(done -> {
                     this.busy = false;
-                    this.owed = null;
                     ItemStack back = done ? trade.gained() : trade.paid();
-                    if (back != null) this.give(back, toCursor);
+                    if (back == null) {
+                        receipt.close();
+                    } else {
+                        this.give(receipt, back, toCursor);
+                    }
                     if (!this.viewer.isConnected()) return;
                     if (!done) this.messages.send(this.viewer, "invsee.changed-meanwhile", this.target.name());
                     this.refresh();
                 });
     }
 
-    /** Server stop: no answer will come any more. If the change was made after all, the item exists twice. */
-    void giveBackOwed() {
-        if (this.owed != null) this.give(this.owed, false);
-        this.owed = null;
-    }
-
-    private void give(ItemStack item, boolean toCursor) {
-        // After the quit, the own items are saved already; a dead player would lose it
+    private void give(TradeReceipt receipt, ItemStack item, boolean toCursor) {
         if (!this.viewer.isConnected() || this.viewer.isDead()) {
-            this.access.giveLater(this.viewer.getUniqueId(), this.viewer.getName(), item);
+            receipt.giveLater(item);
             return;
         }
         if (toCursor && this.isOpen() && orNull(this.viewer.getItemOnCursor()) == null) {
+            receipt.onCursor(item);
             this.viewer.setItemOnCursor(item);
+            this.onCursor.add(receipt);
             return;
         }
-        for (ItemStack rest : this.viewer.getInventory().addItem(item).values()) {
-            this.viewer.getWorld().dropItem(this.viewer.getLocation(), rest);
-        }
+        receipt.give(this.viewer, item);
+    }
+
+    /** Once the cursor is empty, its items are in an inventory, which is saved then. */
+    private void settleCursor() {
+        if (this.onCursor.isEmpty() || orNull(this.viewer.getItemOnCursor()) != null) return;
+        this.viewer.saveData();
+        this.closeReceipts();
+    }
+
+    /** Also on a server stop: the players are saved after it. */
+    void closeReceipts() {
+        this.onCursor.forEach(TradeReceipt::close);
+        this.onCursor.clear();
     }
 
     private static @Nullable ItemStack without(ItemStack item, int amount) {

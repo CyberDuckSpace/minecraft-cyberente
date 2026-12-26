@@ -135,7 +135,7 @@ gespeichert.
 - **`InventoryAccess`** liest und ändert die Items: online im Spiel (andere Gruppen über `GroupSwitch#store`), offline als
   offene Änderung in der Datenbank.
 - **`InvseeWindow`** zeigt nur Kopien. Ein Klick wird zu einem **`Trade`**: erst zahlt der Betrachter, dann wird der Slot
-  ersetzt, wenn er noch so aussieht wie im Fenster, dann bekommt er das Item. `Layout` kennt die Plätze.
+  ersetzt, wenn er noch so aussieht wie im Fenster, dann bekommt er das Item. So lange steht es als `TradeReceipt` in `OwedItems` auf der Platte. `Layout` kennt die Plätze.
 - **`SlotChange`** entscheidet beim Join: Passt der Slot nicht mehr, kommt ein neues Item auf einen freien Platz, und was
   weggenommen werden sollte, bleibt.
 

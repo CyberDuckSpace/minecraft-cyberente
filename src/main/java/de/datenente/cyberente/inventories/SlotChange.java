@@ -42,7 +42,7 @@ record SlotChange(
 
     /** Whether the slot holds exactly what is expected. */
     boolean matches(@Nullable ItemStack[] contents) {
-        return this.slot >= 0 && this.slot < contents.length && same(contents[this.slot], this.before);
+        return this.slot < contents.length && same(contents[this.slot], this.before);
     }
 
     /**

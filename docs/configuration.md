@@ -566,6 +566,7 @@ Sie liegen in der Tabelle `group_inventories`, je Spieler und Gruppe eine Zeile.
 | Datei | Bedeutung |
 |---|---|
 | `journal/<uuid>.<version>.<gruppe>.json` | noch nicht in der Datenbank; wird beim nächsten Join nachgeholt. **Nie löschen** |
+| `owed/<uuid>.<nummer>.json` | Item aus einer unterbrochenen Änderung mit `/invsee`; der Bearbeiter bekommt es beim nächsten Join. **Nie löschen** |
 | `conflicts/…` | Kopien, die durch neuere Items ersetzt wurden; nur zum Nachsehen |
 | `<gruppe>_<uuid>.json.imported` | alte Datei, schon übernommen |
 | `database-used` | die Datenbank wurde benutzt: antwortet sie nicht, wartet der Wechsel. Ohne diese Datei gelten nur die lokalen Dateien, ein Server ohne Datenbank wechselt also weiter |

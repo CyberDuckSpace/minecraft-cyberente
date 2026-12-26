@@ -51,8 +51,8 @@ Ausfall, fehlende Welt beim Join, Folia und echte Clients.
 ## Zu prüfen: `/invsee` (ADR-051)
 
 Geprüft auf Paper 26.2 mit MariaDB und simulierten Spielern: Nehmen, Ablegen, Teilen, Shift-Klick, gleichzeitige
-Änderung, Endertruhe, andere Weltgruppe, offline bearbeiten und beitreten, nur ansehen, Serverstopp, Datenbank-Ausfall.
-Offen: echte Clients (Java und Bedrock), Aussehen des Fensters, Folia, Absturz zwischen Änderung und Bestätigung.
+Änderung, Endertruhe, andere Weltgruppe, offline bearbeiten und beitreten, nur ansehen, Datenbank-Ausfall,
+Absturz und Stopp mitten in einer Änderung. Offen: echte Clients (Java und Bedrock), Aussehen des Fensters, Folia.
 
 ## Zu prüfen: Zufallsrezepte-Welt (3.9.9)
 

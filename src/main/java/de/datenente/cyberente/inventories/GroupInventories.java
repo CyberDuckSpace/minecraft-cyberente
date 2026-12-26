@@ -68,6 +68,7 @@ public final class GroupInventories {
     private final InventoryRepository repository;
     private final GroupSwitch groupSwitch;
     private final InventoryCopies copies;
+    private final OwedItems owedItems;
     private final InventoryAccess access;
 
     private final Map<UUID, PlayerSession> sessions = new ConcurrentHashMap<>();
@@ -106,10 +107,12 @@ public final class GroupInventories {
                 scheduler,
                 new NamespacedKey(plugin, "applied_inventory_edits"),
                 this.logger);
+        this.owedItems = new OwedItems(folder, this.logger);
         this.access = new InventoryAccess(
                 this,
                 this.repository,
                 this.copies,
+                this.owedItems,
                 databases.getInventoryEditDatabase(),
                 this.queue,
                 scheduler,
@@ -189,6 +192,7 @@ public final class GroupInventories {
     void check(Player player, boolean now) {
         // Before the respawn nobody knows yet which world comes next
         if (!player.isConnected() || player.isDead()) return;
+        if (now) this.owedItems.handOut(player);
         // Created here only after a plugin reload
         PlayerSession session = this.sessions.computeIfAbsent(player.getUniqueId(), uuid -> this.newSession(player));
         String before = session.group();

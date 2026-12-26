@@ -39,6 +39,7 @@ import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import java.util.stream.Stream;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
@@ -59,6 +60,7 @@ public final class InventoryAccess {
     private final GroupInventories inventories;
     private final InventoryRepository repository;
     private final InventoryCopies copies;
+    private final OwedItems owedItems;
     private final EditStore store;
     private final PlayerQueue queue;
     private final TaskScheduler scheduler;
@@ -68,6 +70,7 @@ public final class InventoryAccess {
             GroupInventories inventories,
             InventoryRepository repository,
             InventoryCopies copies,
+            OwedItems owedItems,
             EditStore store,
             PlayerQueue queue,
             TaskScheduler scheduler,
@@ -75,6 +78,7 @@ public final class InventoryAccess {
         this.inventories = inventories;
         this.repository = repository;
         this.copies = copies;
+        this.owedItems = owedItems;
         this.store = store;
         this.queue = queue;
         this.scheduler = scheduler;
@@ -293,29 +297,22 @@ public final class InventoryAccess {
                 null);
     }
 
-    /** Gives an item to a player who left in the middle of a change; it arrives on the next join. */
-    public void giveLater(UUID player, String name, ItemStack item) {
-        String text;
+    /**
+     * Keeps the items of a change on the disk until the editor has them.
+     *
+     * @return empty if they cannot be written; the change must not happen then
+     */
+    public Optional<TradeReceipt> openTrade(Player editor, @Nullable ItemStack paid, @Nullable ItemStack gained) {
+        List<ItemStack> items = Stream.of(Optional.ofNullable(paid), Optional.ofNullable(gained))
+                .flatMap(Optional::stream)
+                .toList();
         try {
-            text = ItemCodec.text(item);
+            return Optional.of(
+                    new TradeReceipt(this.owedItems, this.owedItems.open(editor.getUniqueId(), items), this.scheduler));
         } catch (IOException ex) {
-            this.logger.log(Level.SEVERE, name + " did not get back " + item, ex);
-            return;
+            this.logger.log(Level.SEVERE, "Could not secure the items of a change by " + editor.getName(), ex);
+            return Optional.empty();
         }
-        InventoryEdit edit = new InventoryEdit(
-                player, name, ItemContainer.INVENTORY, InventoryEdit.CARRIED, InventoryEdit.ANY_SLOT, null, text);
-        this.queue
-                .submit(player, () -> {
-                    this.store.add(edit, EditState.PENDING);
-                    return null;
-                })
-                .whenComplete((nothing, error) -> {
-                    if (error == null) {
-                        this.applyIfOnline(player);
-                    } else {
-                        this.logger.log(Level.SEVERE, name + " did not get back this item: " + text, error);
-                    }
-                });
     }
 
     private void log(InventoryEdit edit, SlotChange change) {

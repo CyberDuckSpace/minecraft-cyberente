@@ -30,8 +30,7 @@ import org.jspecify.annotations.Nullable;
  * One changed slot.
  *
  * @param editor name of who changed it
- * @param group world group, {@link #CARRIED} for whatever the player carries and for the ender chest
- * @param slot {@link #ANY_SLOT} for an item that goes to any free slot
+ * @param group world group, {@link #CARRIED} for the ender chest
  * @param before Base64 NBT of the item, null for an empty slot
  */
 public record InventoryEdit(
@@ -44,5 +43,4 @@ public record InventoryEdit(
         @Nullable String after) {
 
     public static final String CARRIED = "";
-    public static final int ANY_SLOT = -1;
 }

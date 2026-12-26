@@ -70,11 +70,10 @@ class SlotChangeTest {
         assertEquals("3 iron", FakeItem.text(contents[1]));
     }
 
+    /** Armor slots are not free slots. */
     @Test
-    void itemsForAnySlotSkipTheArmor() {
+    void addedItemsStayInTheStorage() {
         ItemStack[] contents = {this.dirt, null};
-        SlotChange change = new SlotChange(InventoryEdit.ANY_SLOT, null, this.sword);
-        assertEquals(Result.NO_ROOM, change.apply(contents, 1));
-        assertEquals(Result.APPLIED, change.apply(contents, 2));
+        assertEquals(Result.NO_ROOM, new SlotChange(0, null, this.sword).apply(contents, 1));
     }
 }

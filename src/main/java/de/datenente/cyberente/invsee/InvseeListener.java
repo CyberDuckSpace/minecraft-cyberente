@@ -41,11 +41,14 @@ public final class InvseeListener implements Listener {
         return top.getHolder(false) instanceof InvseeWindow window ? window : null;
     }
 
-    /** Server stop. Not on Folia, the players belong to other threads there. */
+    /**
+     * Server stop: items on a cursor go into the inventory and are saved. Changes without an answer stay on the disk and
+     * are handed out on the next join. Not on Folia, the players belong to other threads there.
+     */
     public void stop() {
         for (Player player : Bukkit.getOnlinePlayers()) {
             InvseeWindow window = windowOf(player.getOpenInventory().getTopInventory());
-            if (window != null) window.giveBackOwed();
+            if (window != null) window.closeReceipts();
         }
     }
 

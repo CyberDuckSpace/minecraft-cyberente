@@ -13,7 +13,7 @@ Die Daten für fast alle Befehle werden schon erfasst – es fehlt nur die Anzei
 | `/playtime` | `SQLPlayer.playtime` (Minuten) | ✔ `special/PlayTime`, jede Minute |
 | `/death` | `SQLPlayer.deaths` | ✔ `DeathListener.onDeathDatabase` |
 | `/info` | `SQLPlayer`, `ServerPlatform`, `AFKDetector`, Homes | ✔ |
-| `/invsee` | Inventar des Spielers | online ✔, offline nur über Spielerdatei |
+| `/invsee` | Inventar des Spielers | online ✔, offline aus der Kopie in der Datenbank |
 
 ## Gemeinsame Bausteine
 
@@ -91,7 +91,7 @@ Siehe ADR-051 in [decisions.md](../decisions.md).
 
 ```
 utils/PlayerLookup, utils/TimeFormat
-commands/stats/PlayerStatsCommand (Basis), SeenCommand, PlaytimeCommand, DeathCommand, InfoCommand, InvseeCommand
+commands/stats/PlayerStatsCommand (Basis), SeenCommand, PlaytimeCommand, DeathCommand, InfoCommand
 hibernate/database/PlayerDatabase   + topByPlaytime(int), topByDeaths(int), countPlayers()
 ```
 
@@ -107,7 +107,7 @@ hibernate/database/PlayerDatabase   + topByPlaytime(int), topByDeaths(int), coun
 
 - Klassen in `commands/stats/`: `PlayerStatsCommand` (gemeinsame Basis für `/seen`,
   `/playtime`, `/death`: eigene Werte, `cyberente.stats.others`, async DB, Antwort im Thread
-  des Absenders, `top`), `InfoCommand`, `InvseeCommand`; dazu `utils/TimeFormat` (mit Tests)
+  des Absenders, `top`), `InfoCommand`; dazu `utils/TimeFormat` (mit Tests)
   und `utils/PlayerLookup`.
 - Aliase: `/zuletzt`, `/spielzeit`, `/tode` bzw. `/deaths`.
 - `/info` auf Folia: TPS der Region des Fragenden, in der Konsole „–“.
