@@ -98,8 +98,7 @@ public class PluginConfig extends BoundedConfig<PluginObject> {
 
     // region Migration
     /**
-     * Takes the values that were in {@code storage.json} up to 3.7.0 ({@code chickenRewardEnabled},
-     * {@code cheatBlockEnabled}, {@code deathMessagesEnabled}, {@code flagMaxPerChunk}, {@code flagMaxDisplays},
+     * Takes the values that were in {@code storage.json} up to 3.7.0 ({@code cheatBlockEnabled}, {@code deathMessagesEnabled}, {@code flagMaxPerChunk}, {@code flagMaxDisplays},
      * {@code flagUpdatePeriod}, {@code restart.mode}). Missing keys keep their default. {@code storage.json} drops
      * them on its next save. Must run before {@link WorldsConfig} is created.
      */
@@ -115,7 +114,6 @@ public class PluginConfig extends BoundedConfig<PluginObject> {
         PluginObject.Features features = config.getFeatures();
         PluginObject.Flags flags = config.getFlags();
         int taken = 0;
-        taken += copy(old, "chickenRewardEnabled", value -> features.setChickenReward(value.getAsBoolean()));
         taken += copy(old, "cheatBlockEnabled", value -> features.setCheatBlock(value.getAsBoolean()));
         taken += copy(old, "deathMessagesEnabled", value -> features.setDeathMessages(value.getAsBoolean()));
         taken += copy(old, "flagMaxPerChunk", value -> flags.setMaxPerChunk(value.getAsInt()));
@@ -165,10 +163,6 @@ public class PluginConfig extends BoundedConfig<PluginObject> {
     // endregion
 
     // region Features
-    public boolean isChickenRewardEnabled() {
-        return this.getStorage().getFeatures().isChickenReward();
-    }
-
     public boolean isCheatBlockEnabled() {
         return this.getStorage().getFeatures().isCheatBlock();
     }

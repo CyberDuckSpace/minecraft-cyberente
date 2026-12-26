@@ -677,7 +677,7 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
 
 ## ADR-045: Zufallsrezepte-Welt mit fester Vertauschung
 
-- **Kontext:** In einer eigenen Welt soll jedes Rezept etwas anderes ergeben ([Konzept](concepts/random-recipes.md)).
+- **Kontext:** In einer eigenen Welt soll jedes Rezept etwas anderes ergeben ([Konzept](https://github.com/keksgauner/minecraft-cyberente-space/blob/master/docs/random-recipes.md)).
 - **Entscheidung:**
   - Die Ergebnisse aller Rezepte werden mit einem Seed gemischt und reihum abgebildet. So entsteht nichts, was vorher
     nicht herstellbar war, und die Zuordnung bleibt bis zum nächsten `/recipes reshuffle` gleich.
@@ -827,10 +827,28 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
     werden muss (fahrende Autos, fliegende UFOs, Effekte), hängt an der Änderung. So bleiben zum Beispiel
     aufgestellte Laser geschützt, auch wenn Laser aus sind.
   - Rezepte bleiben registriert, nur das Ergebnis fehlt (`SwitchedRecipe`): Rezepte im Betrieb zu ändern lädt die
-    Fortschritte aller Spieler neu. `NETHER_STAR` bleibt im Vorrat der Zufallsrezepte, sonst würden alle neu gemischt.
+    Fortschritte aller Spieler neu.
   - Ob ein Spieler Mond- oder Mars-Regeln hat, steht am Spieler (PDC). So enden sie sicher, auch auf Folia.
   - Der Generator einer abgeschalteten Welt bleibt registriert, sonst bekäme eine vorhandene Welt Vanilla-Gelände.
   - Schlüssel von Items, Welten und Spielern bleiben im Namensraum `cyberente` (`SpaceKeys`).
 - **Konsequenzen:** Beide Plugins zusammen aktualisieren: Space 0.1.0 kann mit CyberEnte 3.10.8 keine Autos mehr spawnen, Space
   0.1.1 schaltet sich mit älterem CyberEnte ab. Schon gecraftete UFOs und Laser sind ohne Space Items ohne Funktion.
 - **Status:** akzeptiert, auf Paper 26.2 mit einem simulierten Spieler getestet
+
+## ADR-053: Hühner und Zufallsrezepte in CyberEnte-Space, Datenbank für andere Plugins
+
+- **Kontext (User, 2026-12-26):** Hühner und Zufallsrezepte sollen nach Space, `/gm`, `/heal`, `/feed` und `/god` müssen
+  nicht umziehen. Space soll über CyberEnte auf die Datenbank zugreifen können.
+- **Entscheidung:**
+  - CyberEnte 3.10.9 enthält beides nicht mehr, Space 0.1.2 bringt es mit eigenen Schaltern (`chicken`, `chicken_reward`,
+    `recipes`).
+  - CyberEnte ist für Space die Brücke zu allem Internen. Fehlt ein Zugang, kommt er in CyberEnte dazu.
+  - `Databases#openFor` öffnet für ein Plugin die Datenbank aus `mysql.json` mit dessen eigenen Entities.
+- **Umsetzung:**
+  - `randomRecipes` und `recipeSeed` bleiben in der `worlds.json` von CyberEnte, die Entdeckungen am selben Schlüssel im
+    Spieler. So bleibt jede Vertauschung gleich.
+  - Jedes Plugin bekommt eine eigene Verbindung statt Platz in der von CyberEnte: Eine fehlerhafte Tabelle oder eine
+    langsame Abfrage dort trifft dann weder Homes noch Inventare, und es kann sich nach dem Start anmelden.
+- **Konsequenzen:** Ohne Space gelten in einer Zufallsrezepte-Welt normale Rezepte, Endertruhen und Portale sind offen.
+  Space 0.1.2 schaltet sich mit älterem CyberEnte ab. Jedes Plugin mit Datenbank braucht bis zu 4 Verbindungen mehr.
+- **Status:** akzeptiert, auf Paper 26.2 mit MariaDB und einem simulierten Spieler getestet

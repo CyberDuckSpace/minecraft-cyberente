@@ -64,8 +64,6 @@ public class PluginObject {
     @Getter
     @Setter
     public static class Features {
-        // Random reward (rabbit, lightning, particles, loot structure) after a planted chicken has grown
-        boolean chickenReward = true;
         // Blocks game mode changes (except survival), game rule changes and command teleports for everyone. Off by
         // default: it breaks the creative mode in moon/mars worlds and /gm
         boolean cheatBlock = false;

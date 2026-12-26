@@ -38,13 +38,6 @@ Aktionen statt Java-Tasten (Schleichen statt Shift, „Rechtsklick bzw. Benutzen
 - Stell ein Schild direkt neben eine Treppe (an eine der vier Seiten). Umgedrehte Treppen gehen nicht.
 - Rechtsklick bzw. Benutzen auf die Treppe setzt dich hin, mit **Schleichen** stehst du wieder auf.
 
-## 🐔 Huhn beschwören – `/cyberente help chicken` (oder `huhn`)
-
-- Rechtsklick bzw. Benutzen mit rohem oder gebratenem Hähnchen auf Ackerboden beschwört ein Huhn.
-- Ein Küken steigt aus dem Boden, dreht sich in einer Partikel-Spirale und wird nach 10 Sekunden zum
-  Huhn – jedes Mal mit einem anderen Effekt (Magie, Feuer, Natur, Frost, Party oder Seelen).
-- Je nach Server-Einstellung gibt es eine Überraschung dazu.
-
 ## 📦 DropChest – `/cyberente help dropchest`
 
 - Schau eine Truhe an (bis 10 Blöcke entfernt) und wirf ein Item weg – es landet direkt in der Truhe.
@@ -54,8 +47,6 @@ Aktionen statt Java-Tasten (Schleichen statt Shift, „Rechtsklick bzw. Benutzen
 
 - Welten können eine Gruppe mit eigenem Inventar bilden. Wechselst du in eine andere Gruppe,
   bekommst du das Inventar dieser Gruppe.
-- In einer Zufallsrezepte-Welt ergibt jedes Rezept etwas anderes (nur Werkbank und Crafter, einzeln craften). `/recipes`
-  zeigt, was du dort schon entdeckt hast. Endertruhen und Portale sind dort gesperrt.
 - OPs verwalten Welten mit `/worlds`.
 
 ## 💀 Tod – `/cyberente help death` (oder `tod`)

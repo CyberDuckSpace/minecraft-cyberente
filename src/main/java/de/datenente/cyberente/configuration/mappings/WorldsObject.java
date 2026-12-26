@@ -75,7 +75,7 @@ public class WorldsObject {
 
         World.Environment environment;
 
-        /** Crafting gives other items in this world ({@code /recipes}). */
+        /** Crafting gives other items in this world ({@code /recipes} of CyberEnte-Space). */
         boolean randomRecipes;
 
         /** Seed of the swapped recipes; null = the seed of the world. */

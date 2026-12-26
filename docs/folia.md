@@ -58,11 +58,10 @@ Im Plugin abstrahiert durch `scheduler/TaskScheduler` (siehe [architecture.md](a
 |---|---|---|
 | WorldLoader | `runGlobalLater(…, 2)`; Folia: übersprungen | `CyberEnte` |
 | DB-Watchdog | `runAsyncTimer(10 s, 30 s)`, bricht sich nach `close()` selbst ab | `hibernate/Databases` |
+| Datenbank anderer Plugins | je Plugin ein eigener Executor (2 Threads), Watchdog gemeinsam; Antwort per `runOn(player)` des Plugins | `hibernate/PluginDatabase` |
 | DB-Arbeit (Join/Quit/Death/Home/PlayTime) | eigener DB-Executor (2 Threads) über `CompletableFuture`; Antwort per `runOn(player)` | `hibernate/Databases`, `commands/HomeCommand` |
 | Inventare der Welt-Gruppen | Wechsel im Thread des Spielers (Events und `runGlobalTimer(…, 20, 20)` → `runOn(player)`), dort auch Journal und Spielerdatei schreiben, weil sie vor dem nächsten Schritt sicher sein müssen; Laden und Schreiben der Datenbank auf dem DB-Executor, je Spieler nacheinander, Ergebnis per `runOn(player)`. Folia meldet keinen Weltwechsel, dort greift der Timer (bis zu 1 s später) | `inventories/` |
 | Wer hat das Resource Pack | `PlayerResourcePackStatusEvent`/`PlayerQuitEvent` in ein `ConcurrentHashMap`-Set | `platform/ResourcePackPlayers` |
-| Chicken-Wachstum | `runOnTimer(chicken, …, 1, 20)`, 13 Schritte, danach `runOnLater(…, 2)` | `listeners/ChickenPlantListener` |
-| Chicken-Belohnung | `runAt(target, …)` | `listeners/ChickenPlantListener` |
 | PlayTime | `runGlobalTimer(1, 1200)` für den UUID-Snapshot, atomares `addPlaytime` auf dem DB-Executor | `special/PlayTime` |
 | AFK-Check | `runGlobalTimer(1, 20)`, pro Spieler `runOn(player, checkStatus)` | `special/AFKDetector` |
 | Tag/Nacht-BossBar | `runGlobalTimer(…, 20)`, Handle wird in `removeAll()` abgebrochen | `special/DayNight` |

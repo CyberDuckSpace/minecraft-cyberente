@@ -10,12 +10,12 @@ Punkte entfernen und den Stand anpassen.
 
 1. **CyberEnte-Space** – Aufteilung und Reihenfolge in [concepts/space.md](concepts/space.md).
 2. **Flaggen Phase 3** – Wind-Richtung pro Welt, evtl. Rezept für das Flaggen-Item.
-3. Zurückgestellt: InfoWorld, New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick).
+3. Zurückgestellt: InfoWorld, New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
 
 ## Stand
 
-Plugin **3.10.8**, CyberEnte-Space **0.1.1** und Resource Pack **3.0.10** sind auf `master` veröffentlicht, die
-Zufallsrezepte-Welt ist im Spiel noch nicht getestet (siehe unten). Offene Prüfungen zu Auto, Mond und UFO:
+Plugin **3.10.9**, CyberEnte-Space **0.1.2** und Resource Pack **3.0.10** sind auf `master` veröffentlicht.
+Offene Prüfungen zu Auto, Mond, UFO, Hühnern und Zufallsrezepten:
 `docs/next-steps.md` in CyberEnte-Space. Was das Plugin kann, steht in [features.md](features.md), die Entscheidungen in
 [decisions.md](decisions.md).
 
@@ -31,13 +31,6 @@ Ausfall, fehlende Welt beim Join, Folia und echte Clients.
 Geprüft auf Paper 26.2 mit MariaDB und simulierten Spielern: Nehmen, Ablegen, Teilen, Shift-Klick, gleichzeitige
 Änderung, Endertruhe, andere Weltgruppe, offline bearbeiten und beitreten, nur ansehen, Datenbank-Ausfall,
 Absturz und Stopp mitten in einer Änderung. Offen: echte Clients (Java und Bedrock), Aussehen des Fensters, Folia.
-
-## Zu prüfen: Zufallsrezepte-Welt (3.9.9)
-
-Im Spiel noch nicht getestet: Werkbank, 2×2-Feld und Crafter, Shift-Klick und Strg+Q (abgelehnt), Endertruhe und Portale
-gesperrt (Spieler, Items, Mobs), Shulkerkiste färben und Werkzeug reparieren normal, `/recipes`, Bedrock. Welt anlegen
-(Paper/Canvas): `/worlds generate chaos NORMAL NONE`, `/worlds groups add chaos`, `/worlds group chaos add chaos`,
-`/recipes reshuffle chaos`.
 
 ## Arbeitsweise im Repo
 

@@ -107,7 +107,7 @@ public class WorldsConfig extends JsonDocument<WorldsObject> {
         this.save();
     }
 
-    /** Whether crafting gives other items in this world. */
+    /** Whether crafting gives other items in this world; CyberEnte-Space does the crafting. */
     public boolean hasRandomRecipes(String world) {
         WorldsObject.Worlds definition = this.getWorld(world);
         return definition != null && definition.isRandomRecipes();

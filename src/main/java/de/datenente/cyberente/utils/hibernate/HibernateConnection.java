@@ -85,8 +85,17 @@ public class HibernateConnection {
     @Getter
     volatile boolean closed;
 
+    /** Finds the entities. */
+    private final ClassLoader classLoader;
+
     public HibernateConnection(final Logger logger) {
+        this(logger, HibernateConnection.class.getClassLoader());
+    }
+
+    /** @param classLoader the one of the plugin the entities belong to */
+    public HibernateConnection(final Logger logger, final ClassLoader classLoader) {
         this.logger = logger;
+        this.classLoader = classLoader;
     }
 
     public synchronized HibernateConnection addConnectionSettings(
@@ -158,10 +167,10 @@ public class HibernateConnection {
 
         this.shutdownFactory();
         try {
-            // Hibernate lives in CyberEnte-Extended and cannot see the classes of this Paper plugin (own
-            // classloader): hand it ours, so it finds the entities
+            // Hibernate lives in CyberEnte-Extended and cannot see the classes of a Paper plugin (own
+            // classloader): hand it that one, so it finds the entities
             final BootstrapServiceRegistry bootstrapRegistry = new BootstrapServiceRegistryBuilder()
-                    .applyClassLoader(HibernateConnection.class.getClassLoader())
+                    .applyClassLoader(this.classLoader)
                     .build();
             final StandardServiceRegistryBuilder registryBuilder =
                     new StandardServiceRegistryBuilder(bootstrapRegistry);
