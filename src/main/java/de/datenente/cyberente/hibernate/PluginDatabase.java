@@ -21,23 +21,32 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-package de.datenente.cyberente.listeners.chicken;
+package de.datenente.cyberente.hibernate;
 
-import org.bukkit.Location;
+import de.datenente.cyberente.utils.hibernate.HibernateConnection;
+import de.datenente.cyberente.utils.hibernate.HibernateDatabase;
+import java.util.concurrent.ExecutorService;
+import lombok.Getter;
 
 /**
- * Strategy for what happens after a planted chicken has grown up.
- * {@link #grant(Location)} is always called on the region owning the given location.
+ * The database for a plugin that builds on this one, see {@link Databases#openFor}: the same server and settings, but
+ * its own connection and threads, so slow or broken work there does not hold up inventories and homes. Use
+ * {@link #supplyAsync} directly or hand both getters to repositories.
  */
-@FunctionalInterface
-public interface ChickenReward {
+@Getter
+public final class PluginDatabase implements HibernateDatabase, AutoCloseable {
 
-    /** No reward, the grown chicken is all you get. */
-    ChickenReward NONE = location -> {};
+    private final HibernateConnection hibernateConnection;
+    private final ExecutorService executor;
 
-    /**
-     * Grants the reward at the given location.
-     * @param location the block location above the farmland
-     */
-    void grant(Location location);
+    PluginDatabase(HibernateConnection hibernateConnection, ExecutorService executor) {
+        this.hibernateConnection = hibernateConnection;
+        this.executor = executor;
+    }
+
+    /** Lets queued work finish and closes the connection for good. Call it in {@code onDisable} of the plugin. */
+    @Override
+    public void close() {
+        Databases.close(this.executor, this.hibernateConnection);
+    }
 }

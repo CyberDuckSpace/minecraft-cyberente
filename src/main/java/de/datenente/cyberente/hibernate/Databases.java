@@ -34,6 +34,8 @@ import de.datenente.cyberente.scheduler.TaskHandle;
 import de.datenente.cyberente.scheduler.TaskScheduler;
 import de.datenente.cyberente.utils.hibernate.HibernateConnection;
 import java.time.Duration;
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadFactory;
@@ -41,7 +43,9 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import lombok.AccessLevel;
 import lombok.Getter;
+import org.bukkit.plugin.Plugin;
 
 /**
  * Owns the database connection, the repositories and the database executor.
@@ -61,6 +65,10 @@ public class Databases {
     static final Duration WATCHDOG_DELAY = Duration.ofSeconds(10);
 
     static final Duration WATCHDOG_PERIOD = Duration.ofSeconds(30);
+
+    /** Databases of other plugins. */
+    @Getter(AccessLevel.NONE)
+    private final List<PluginDatabase> pluginDatabases = new CopyOnWriteArrayList<>();
 
     final HibernateConnection hibernateConnection;
     final ExecutorService executor;
@@ -82,7 +90,7 @@ public class Databases {
         this.mySQLConfig = mySQLConfig;
         this.scheduler = scheduler;
         this.hibernateConnection = new HibernateConnection(logger);
-        this.executor = Executors.newFixedThreadPool(EXECUTOR_THREADS, new DatabaseThreadFactory());
+        this.executor = Executors.newFixedThreadPool(EXECUTOR_THREADS, new DatabaseThreadFactory("CyberEnte"));
         this.playerDatabase = new PlayerDatabase(this.hibernateConnection, this.executor);
         this.homeDatabase = new HomeDatabase(this.hibernateConnection, this.executor);
         this.flagDatabase = new FlagDatabase(this.hibernateConnection, this.executor);
@@ -91,21 +99,42 @@ public class Databases {
     }
 
     public void openDatabaseConnection() {
-        final MySQLObject mysqlObject = this.mySQLConfig.getStorage();
+        connect(this.hibernateConnection);
+    }
 
-        this.hibernateConnection.addConnectionSettings(
-                mysqlObject.getHost(),
-                mysqlObject.getPort(),
-                mysqlObject.getDatabase(),
-                mysqlObject.getUsername(),
-                mysqlObject.getPassword(),
-                mysqlObject.isShowSql());
+    /**
+     * Opens the database of {@code mysql.json} for a plugin that builds on this one. Tables are created and extended from
+     * its entities; their names should start with the name of the plugin. Without a connection the work fails with a
+     * {@code DatabaseUnavailableException} until the watchdog has reached the database. Blocks until connected or failed.
+     *
+     * @param plugin has its own class loader, where the entities are
+     * @param entities all entity classes the plugin uses, also those of this plugin
+     */
+    public PluginDatabase openFor(Plugin plugin, Class<?>... entities) {
+        HibernateConnection connection =
+                new HibernateConnection(plugin.getLogger(), plugin.getClass().getClassLoader());
+        for (Class<?> entity : entities) connection.addAnnotatedClass(entity);
+        PluginDatabase database = new PluginDatabase(
+                connection,
+                Executors.newFixedThreadPool(EXECUTOR_THREADS, new DatabaseThreadFactory(plugin.getName())));
+        connect(connection);
+        this.pluginDatabases.add(database);
+        return database;
+    }
 
-        boolean connected = this.hibernateConnection.reconnect();
-        if (connected) {
-            this.logger.info("Database connection established.");
+    private void connect(HibernateConnection connection) {
+        MySQLObject settings = this.mySQLConfig.getStorage();
+        connection.addConnectionSettings(
+                settings.getHost(),
+                settings.getPort(),
+                settings.getDatabase(),
+                settings.getUsername(),
+                settings.getPassword(),
+                settings.isShowSql());
+        if (connection.reconnect()) {
+            connection.getLogger().info("Database connection established.");
         } else {
-            this.logger.warning("Initial database connection failed. Background task will retry.");
+            connection.getLogger().warning("Initial database connection failed. Background task will retry.");
         }
     }
 
@@ -121,10 +150,10 @@ public class Databases {
                             handle.cancel();
                             return;
                         }
-                        if (!this.hibernateConnection.test()) {
-                            this.logger.warning("Database connection lost! Attempting to reconnect...");
-                            this.hibernateConnection.reconnect();
-                        }
+                        reconnectIfLost(this.hibernateConnection);
+                        this.pluginDatabases.removeIf(
+                                database -> database.getHibernateConnection().isClosed());
+                        this.pluginDatabases.forEach(database -> reconnectIfLost(database.getHibernateConnection()));
                     } catch (RuntimeException ex) {
                         this.logger.log(
                                 Level.WARNING, "Error in database connection check task: " + ex.getMessage(), ex);
@@ -132,6 +161,12 @@ public class Databases {
                 },
                 WATCHDOG_DELAY,
                 WATCHDOG_PERIOD);
+    }
+
+    private static void reconnectIfLost(HibernateConnection connection) {
+        if (connection.isClosed() || connection.test()) return;
+        connection.getLogger().warning("Database connection lost! Attempting to reconnect...");
+        connection.reconnect();
     }
 
     /**
@@ -144,26 +179,37 @@ public class Databases {
             this.databaseConnectTask.cancel();
         }
 
-        this.executor.shutdown();
+        // Usually closed by their plugins already, which are disabled before this one
+        this.pluginDatabases.forEach(PluginDatabase::close);
+        close(this.executor, this.hibernateConnection);
+    }
+
+    static void close(ExecutorService executor, HibernateConnection connection) {
+        executor.shutdown();
         try {
-            if (!this.executor.awaitTermination(SHUTDOWN_TIMEOUT_SECONDS, TimeUnit.SECONDS)) {
-                this.logger.warning("Database tasks did not finish in time, cancelling them.");
-                this.executor.shutdownNow();
+            if (!executor.awaitTermination(SHUTDOWN_TIMEOUT_SECONDS, TimeUnit.SECONDS)) {
+                connection.getLogger().warning("Database tasks did not finish in time, cancelling them.");
+                executor.shutdownNow();
             }
         } catch (InterruptedException ex) {
-            this.executor.shutdownNow();
+            executor.shutdownNow();
             Thread.currentThread().interrupt();
         } finally {
-            this.hibernateConnection.close();
+            connection.close();
         }
     }
 
     static final class DatabaseThreadFactory implements ThreadFactory {
         final AtomicInteger counter = new AtomicInteger();
+        private final String owner;
+
+        DatabaseThreadFactory(String owner) {
+            this.owner = owner;
+        }
 
         @Override
         public Thread newThread(Runnable runnable) {
-            Thread thread = new Thread(runnable, "CyberEnte-DB-" + this.counter.incrementAndGet());
+            Thread thread = new Thread(runnable, this.owner + "-DB-" + this.counter.incrementAndGet());
             thread.setDaemon(true);
             return thread;
         }
