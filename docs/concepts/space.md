@@ -53,7 +53,7 @@ CyberEnte). Die Regeln für Mond und Mars in `WorldChangeListener` ziehen mit de
 1. ~~Entscheidungen klären, Anschlüsse öffnen.~~
 2. ~~CyberEnte veröffentlichen, erst danach baut Space gegen die Anschlüsse.~~ (3.10.4)
 3. ~~Inventare in die Datenbank (ADR-050).~~ (3.10.5)
-4. Umzug: Auto (in Space 0.1.0, in CyberEnte noch da), Mond, Mars, UFO, zuletzt `/worlds`. In CyberEnte erst entfernen, wenn Space es kann.
+4. Umzug: Auto (in Space 0.1.0; CyberEnte lässt seines weg, wenn Space installiert ist), Mond, Mars, UFO, zuletzt `/worlds`. In CyberEnte erst entfernen, wenn Space es kann.
 5. Missionen: zuerst Erz sammeln auf dem Mond, dann Tiere retten und Gefangene befreien.
 6. Weitere Schiffe und Planeten, je einer pro Schritt.
 7. Serverwechsel per UFO.

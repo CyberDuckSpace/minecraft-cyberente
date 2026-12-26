@@ -45,6 +45,9 @@ Aktionen statt Java-Tasten (Schleichen statt Shift, „Rechtsklick bzw. Benutzen
 - Ohne Wert zeigen `/car model`, `/car color` und `/car horn` die Auswahl zum Anklicken (Hupen: Klassisch, Melodie, Martinshorn, Lkw, Fahrradklingel, Bootshupe) – auch im `/menu` unter Auto.
 - Das Raumauto (`/car model rover`) ist auf Mond und Mars am schnellsten.
 - Das Auto fährt Stufen von einem Block hoch, der Tacho steht in der Actionbar.
+
+## 🛸 UFO fliegen – `/cyberente help ufo` (oder `raumschiff`)
+
 - Das UFO craftest du: oben Glas, mittlere Reihe Eisenblock, Enderperle, Eisenblock, untere Reihe Diamant,
   Redstoneblock, Diamant. Rechtsklick bzw. Benutzen mit dem Item: Du sitzt drin, bis zu drei Spieler steigen per
   Rechtsklick zu. **Springen** steigt, **Sprinten** sinkt, **Schleichen** steigt aus und gibt das Item zurück.

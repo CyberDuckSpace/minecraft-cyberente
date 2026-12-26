@@ -38,6 +38,7 @@ import io.papermc.paper.registry.data.dialog.input.SingleOptionDialogInput;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.stream.Stream;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
@@ -112,6 +113,9 @@ public final class QuickMenu {
     final HomesMenu homes;
     final SignMenu sign;
 
+    /** Whether the main menu has the car; CyberEnte-Space brings its own button. */
+    private final boolean withCar;
+
     /** Buttons of other plugins, below the own ones. */
     private final List<MenuButton> added = new CopyOnWriteArrayList<>();
 
@@ -121,7 +125,9 @@ public final class QuickMenu {
             HomeDatabase homeDatabase,
             FlagDesigns flagDesigns,
             SignCommand signCommand,
-            VehicleListener vehicleListener) {
+            VehicleListener vehicleListener,
+            boolean withCar) {
+        this.withCar = withCar;
         this.dialogs = dialogs;
         this.messages = messages;
         this.flagDesigns = flagDesigns;
@@ -140,11 +146,18 @@ public final class QuickMenu {
         this.added.add(button);
     }
 
+    /** The own buttons of the main menu, in display order. */
+    static List<Entry> entries(boolean withCar) {
+        return Stream.of(Entry.values())
+                .filter(entry -> withCar || entry != Entry.CAR)
+                .toList();
+    }
+
     // region Menus
     /** Opens the main menu. Call on the player's thread. */
     public void open(Player player) {
         List<ActionButton> buttons = new ArrayList<>();
-        for (Entry entry : Entry.values()) {
+        for (Entry entry : entries(this.withCar)) {
             if (!player.hasPermission(entry.permission)) continue;
             buttons.add(this.dialogs.button(this.messages.text(entry.key), (clicker, view) -> select(clicker, entry)));
         }

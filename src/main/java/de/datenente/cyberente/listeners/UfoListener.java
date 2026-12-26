@@ -86,6 +86,8 @@ public class UfoListener implements Listener {
     public void onUse(PlayerInteractEvent event) {
         if (event.getHand() != EquipmentSlot.HAND) return;
         if (event.getAction() != Action.RIGHT_CLICK_AIR && event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
+        // Not ignoreCancelled: clicks into the air arrive as cancelled
+        if (event.useItemInHand() == Event.Result.DENY) return;
         ItemStack used = event.getItem();
         if (!this.item.isUfo(used)) return;
         event.setUseItemInHand(Event.Result.DENY);

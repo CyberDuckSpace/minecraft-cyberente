@@ -14,7 +14,7 @@ Punkte entfernen und den Stand anpassen.
 
 ## Stand
 
-Plugin **3.10.5** und Resource Pack **3.0.10** sind auf `master` veröffentlicht, Mond und
+Plugin **3.10.6** und Resource Pack **3.0.10** sind auf `master` veröffentlicht, Mond und
 Zufallsrezepte-Welt sind im Spiel noch nicht getestet (siehe unten). Was das Plugin kann, steht in [features.md](features.md), die Entscheidungen in
 [decisions.md](decisions.md).
 

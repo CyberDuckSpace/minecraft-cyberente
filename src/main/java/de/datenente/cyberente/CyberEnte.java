@@ -96,6 +96,7 @@ import de.datenente.cyberente.special.WorldLoader;
 import de.datenente.cyberente.staff.GodMode;
 import de.datenente.cyberente.staff.SilentContainers;
 import de.datenente.cyberente.staff.Vanish;
+import de.datenente.cyberente.updater.UpdateTargets;
 import de.datenente.cyberente.updater.UpdaterModule;
 import de.datenente.cyberente.utils.worlds.WorldType;
 import de.datenente.cyberente.utils.worlds.WorldTypes;
@@ -342,6 +343,11 @@ public final class CyberEnte extends JavaPlugin {
     // endregion
 
     // region Registration
+    /** Whether CyberEnte-Space is there. It is enabled after this plugin, but all plugins are loaded before. */
+    private boolean isSpaceInstalled() {
+        return getServer().getPluginManager().getPlugin(UpdateTargets.SPACE_NAME) != null;
+    }
+
     void registerListeners() {
         PluginManager pluginManager = getServer().getPluginManager();
 
@@ -504,16 +510,24 @@ public final class CyberEnte extends JavaPlugin {
                 new FlagItem.Limits(this.pluginConfig.getFlagMaxLength(), this.pluginConfig.getFlagMaxHeight())));
 
         MenuDialogs dialogs = new MenuDialogs(this.taskScheduler, this.messages);
+        boolean carInSpacePlugin = isSpaceInstalled();
         this.quickMenu = new QuickMenu(
                 dialogs,
                 this.messages,
                 this.databases.getHomeDatabase(),
                 this.flagDesigns,
                 signCommand,
-                this.vehicleListener);
+                this.vehicleListener,
+                !carInSpacePlugin);
         MenuItem menuItem = new MenuItem(this, this.messages);
         commands.add(new MenuCommand(this.quickMenu, menuItem, this.messages));
-        commands.add(new VehicleCommand(this.vehicleListener, this.quickMenu, this.bedrockPlayers, this.messages));
+        if (carInSpacePlugin) {
+            getLogger().info(UpdateTargets.SPACE_NAME + " is installed and brings the car, leaving out the own one");
+            // Both plugins declare it, the server would warn about the second one
+            getServer().getPluginManager().removePermission(QuickMenu.Entry.CAR.permission());
+        } else {
+            commands.add(new VehicleCommand(this.vehicleListener, this.quickMenu, this.bedrockPlayers, this.messages));
+        }
         getServer()
                 .getPluginManager()
                 .registerEvents(new QuickMenuListener(this.taskScheduler, this.quickMenu, menuItem), this);
@@ -547,6 +561,7 @@ public final class CyberEnte extends JavaPlugin {
 
         // The help lists all commands above, so it is created last
         this.helpTopics = HelpTopics.bundled(getLogger());
+        if (carInSpacePlugin) this.helpTopics.remove("car");
         HelpMenu helpMenu = new HelpMenu(dialogs, this.messages, this.helpTopics);
         this.cyberEnteCommand = new CyberEnteCommand(
                 commands,
