@@ -1,6 +1,6 @@
 # Konzept: Spieler-Befehle `/seen`, `/playtime`, `/death`, `/info`, `/invsee`
 
-Status: **umgesetzt**. `/invsee` gibt es nur für Online-Spieler (Entscheidung des Users).
+Status: **umgesetzt**. `/invsee` geht seit ADR-051 auch offline.
 Pfade relativ zu `src/main/java/de/datenente/cyberente/`.
 
 ## Ausgangslage
@@ -13,7 +13,7 @@ Die Daten für fast alle Befehle werden schon erfasst – es fehlt nur die Anzei
 | `/playtime` | `SQLPlayer.playtime` (Minuten) | ✔ `special/PlayTime`, jede Minute |
 | `/death` | `SQLPlayer.deaths` | ✔ `DeathListener.onDeathDatabase` |
 | `/info` | `SQLPlayer`, `ServerPlatform`, `AFKDetector`, Homes | ✔ |
-| `/invsee` | Inventar des Spielers | online ✔, offline nur über Spielerdatei |
+| `/invsee` | Inventar des Spielers | online ✔, offline aus der Kopie in der Datenbank |
 
 ## Gemeinsame Bausteine
 
@@ -75,18 +75,7 @@ Ohne Argument: **Server-Info**, mit Spielername: **Spieler-Info**.
 
 ## `/invsee <spieler>`
 
-Das ist der einzige Befehl mit echtem Risiko und wird deshalb getrennt behandelt.
-
-### Online-Spieler
-
-- **Paper:** Direkt `viewer.openInventory(target.getInventory())` → Live-Ansicht.
-  **OPs dürfen bearbeiten** (entschieden) über `cyberente.invsee.modify` (`default: op`), sonst werden Klicks abgebrochen
-  (`InventoryClickEvent`/`InventoryDragEvent` mit Merker in einer `ConcurrentHashMap`).
-- **Folia:** Viewer und Ziel können in verschiedenen Regionen sein – ein Live-Zugriff auf
-  fremde Inventare ist dann nicht thread-sicher. Daher: **Schnappschuss** auf dem Thread
-  des Ziels (`runOn(target)`: Inhalte kopieren), anzeigen auf dem Thread des Viewers als
-  eigenes Nur-Lese-Inventar mit Button „Aktualisieren“. Kein Bearbeiten auf Folia.
-- Optional: `/invsee <spieler> ender` für die Endertruhe (gleiches Muster).
+Siehe ADR-051 in [decisions.md](../decisions.md).
 
 ## Rechte
 
@@ -102,7 +91,7 @@ Das ist der einzige Befehl mit echtem Risiko und wird deshalb getrennt behandelt
 
 ```
 utils/PlayerLookup, utils/TimeFormat
-commands/stats/PlayerStatsCommand (Basis), SeenCommand, PlaytimeCommand, DeathCommand, InfoCommand, InvseeCommand
+commands/stats/PlayerStatsCommand (Basis), SeenCommand, PlaytimeCommand, DeathCommand, InfoCommand
 hibernate/database/PlayerDatabase   + topByPlaytime(int), topByDeaths(int), countPlayers()
 ```
 
@@ -118,14 +107,12 @@ hibernate/database/PlayerDatabase   + topByPlaytime(int), topByDeaths(int), coun
 
 - Klassen in `commands/stats/`: `PlayerStatsCommand` (gemeinsame Basis für `/seen`,
   `/playtime`, `/death`: eigene Werte, `cyberente.stats.others`, async DB, Antwort im Thread
-  des Absenders, `top`), `InfoCommand`, `InvseeCommand`; dazu `utils/TimeFormat` (mit Tests)
+  des Absenders, `top`), `InfoCommand`; dazu `utils/TimeFormat` (mit Tests)
   und `utils/PlayerLookup`.
 - Aliase: `/zuletzt`, `/spielzeit`, `/tode` bzw. `/deaths`.
-- `/invsee`: „Aktualisieren“-Button weggelassen – auf Folia den Befehl erneut ausführen.
 - `/info` auf Folia: TPS der Region des Fragenden, in der Konsole „–“.
 
 ## Testen
 
 - Online/offline, unbekannter Name, Konsole als Absender, DB nicht erreichbar.
-- `/invsee` auf Folia mit Viewer und Ziel in verschiedenen Regionen.
 - Absturz-Fall bei `/seen` (Server killen, danach abfragen).

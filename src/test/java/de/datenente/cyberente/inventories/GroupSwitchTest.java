@@ -163,4 +163,21 @@ class GroupSwitchTest {
         this.server.runJobs();
         assertEquals("earth 2", this.server.row("default"));
     }
+
+    /** {@code /invsee} changes a group the player is not in: the player gets the new items on the next switch. */
+    @Test
+    void itemsOfAnotherGroupCanBeChanged() throws IOException {
+        this.server.store.put(FakeServer.PLAYER, "space", "moonstone", 5);
+        this.server.joinLoaded("default");
+        this.server.groupSwitch.store(
+                FakeServer.PLAYER, this.server.session.slots(), "space", new GroupItems("changed", 1, 0f));
+        assertEquals(1, this.server.files(InventoryJournal.FOLDER).size());
+        this.assertStillCarriesEarth();
+
+        this.server.runJobs();
+        assertEquals("changed", this.server.row("space"));
+        assertEquals(List.of(), this.server.files(InventoryJournal.CONFLICT_FOLDER));
+        assertEquals(Outcome.SWITCHED, this.server.enter("space"));
+        assertEquals("changed", this.player.items.contents());
+    }
 }

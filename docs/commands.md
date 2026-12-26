@@ -40,7 +40,7 @@ Auf dem Server gibt es **kein Permission-Plugin** – `default: op` bedeutet dah
 | `/playtime [spieler\|top]` | `/spielzeit` | Spielzeit und erster Besuch; `top` = Bestenliste | `cyberente.playtime` | alle (eigene Werte) |
 | `/death [spieler\|top]` | `/tode`, `/deaths` | Wie oft ein Spieler gestorben ist; `top` = Bestenliste | `cyberente.death` | alle (eigene Werte) |
 | `/info [spieler]` | – | Ohne Name: Server (Version, Plattform, Spieler, TPS, Uhrzeit); mit Name: Spieler (erster Besuch, zuletzt online, Spielzeit, Tode, Homes, online: Welt, Ping, Java/Bedrock, AFK) | `cyberente.info` | alle (eigene Werte) |
-| `/invsee <spieler> [ender]` | – | Inventar bzw. Endertruhe eines Online-Spielers ansehen; Paper live, Folia als Schnappschuss | `cyberente.invsee` | OP |
+| `/invsee <spieler> [ender\|log [seite]]` | – | Inventar, Endertruhe und andere Weltgruppen eines Spielers ansehen und bearbeiten, auch offline (kommt beim nächsten Join an) und auf Folia; `log` zeigt, wer was geändert hat | `cyberente.invsee` | OP |
 | `/deathmessages [on\|off]` | `/todesnachrichten` | Lustige Todesnachrichten für die eigenen Tode an- oder abschalten (ohne Argument umschalten) | `cyberente.deathmessages` | alle |
 | `/afk` | – | AFK-Modus umschalten | `cyberente.afk` | alle |
 | `/ping [spieler]` | – | Zeigt den eigenen Ping oder den eines Spielers; bei Bedrock-Spielern samt der Strecke vom Bedrock-Gerät zu Geyser (Geyser-API, nur wenn Geyser auf diesem Server läuft) | `cyberente.ping` | alle |
@@ -67,7 +67,7 @@ Auf dem Server gibt es **kein Permission-Plugin** – `default: op` bedeutet dah
 | `cyberente.sign.color` | Farbig auf Schildern schreiben (`&`-Codes, MiniMessage-Style-Tags) | alle |
 | `cyberente.stats.others` | `/seen`, `/playtime`, `/death`, `/info` für andere Spieler und die Bestenlisten (`top`) | OP |
 | `cyberente.info.location` | `/info <spieler>` zeigt die Position | OP |
-| `cyberente.invsee.modify` | `/invsee` darf fremde Inventare bearbeiten (nur Paper) | OP |
+| `cyberente.invsee.modify` | `/invsee` darf fremde Inventare und Endertruhen bearbeiten | OP |
 | `cyberente.chat.advanced` | Voller MiniMessage-Tag-Satz im Chat (click, hover, insertion …) | OP |
 | `cyberente.chatimage.bypasscooldown` | Umgeht den Cooldown von `/ci` (Standard 30 s) | OP |
 | `cyberente.update` | Neben `/cyberente update`: mit `notify: true` (Standard) Hinweis beim Join, wenn ein Update verfügbar ist (nur diese Einträge, je eine Zeile), und nach einer Installation bis zum Neustart ein Neustart-Hinweis mit Klick auf `/cyberente restart`; mit `notify: false` nur in der Konsole | OP |

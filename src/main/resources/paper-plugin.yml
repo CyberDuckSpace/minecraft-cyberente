@@ -99,10 +99,10 @@ permissions:
     description: /info zeigt die Position anderer Spieler.
     default: op
   cyberente.invsee:
-    description: Erlaubt /invsee - Inventar und Endertruhe anderer Spieler ansehen.
+    description: Erlaubt /invsee - Inventar und Endertruhe anderer Spieler ansehen, auch offline.
     default: op
   cyberente.invsee.modify:
-    description: /invsee darf fremde Inventare bearbeiten (nur Paper, auf Folia nur ansehen).
+    description: /invsee darf fremde Inventare und Endertruhen bearbeiten.
     default: op
   cyberente.deathmessages:
     description: Erlaubt /deathmessages (/todesnachrichten) - Todesnachrichten für die eigenen Tode an- oder abschalten.

@@ -67,6 +67,20 @@ final class GroupSwitch {
         this.logger = logger;
     }
 
+    /**
+     * Changes the items of a group the player is not in.
+     *
+     * @throws IOException if they are not safe on the disk; nothing changed then
+     */
+    void store(UUID player, PlayerSlots slots, String group, GroupItems items) throws IOException {
+        long base = slots.version(group);
+        InventoryWrite write =
+                new InventoryWrite(player, group, items, base, Math.max(this.clock.getAsLong(), base + 1));
+        this.journal.write(write);
+        slots.left(write);
+        this.database.accept(write);
+    }
+
     Outcome run(UUID player, PlayerSlots slots, Carrier carrier, String target) {
         String held = carrier.group();
         if (target.equals(held)) return Outcome.UNCHANGED;

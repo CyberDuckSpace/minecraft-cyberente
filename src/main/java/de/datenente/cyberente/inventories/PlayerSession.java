@@ -136,6 +136,15 @@ final class PlayerSession {
         return this.outcome.isStuck();
     }
 
+    /** Group of the carried items, null until it is known. */
+    @Nullable String group() {
+        return this.carrier.group();
+    }
+
+    PlayerSlots slots() {
+        return this.slots;
+    }
+
     // region Messages
     /** Key of the message about the last {@link #check}, null if there is nothing new. */
     @Nullable String news() {

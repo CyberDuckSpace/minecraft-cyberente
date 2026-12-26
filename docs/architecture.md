@@ -19,11 +19,13 @@ CyberEnte (Composition Root, erzeugt alles in onEnable)
  │    ├─ PlayerDatabase               async Repository (SQLPlayer) + Bestenlisten
  │    ├─ HomeDatabase                 async Repository (SQLHome) + Home-Namen-Cache
  │    ├─ FlagDatabase                 async Repository (SQLFlag)
+ │    ├─ InventoryEditDatabase        Kopien und Änderungen für /invsee (SQLInventoryCopy, SQLInventoryEdit), blockierend
  │    └─ GroupInventoryDatabase       Inventare der Welt-Gruppen (SQLGroupInventory), blockierend
  ├─ special/  AFKDetector, DayNight, PlayTime, WorldLoader
  ├─ staff/    GodMode, Vanish, SilentContainers (/god, /vanish)
  ├─ flags/    FlagDesigns, FlagItem, FlagRegistry (+ FlagIndex, FlagSpawner, Modell, Welle, Bedrock-Modell)
- ├─ inventories/ GroupInventories (eigenes Inventar je Welt-Gruppe, ADR-050)
+ ├─ inventories/ GroupInventories (eigenes Inventar je Welt-Gruppe, ADR-050), InventoryAccess (ADR-051)
+ ├─ invsee/      InvseeCommand, InvseeWindow (Items anderer Spieler, ADR-051)
  ├─ deathmessages/ DeathMessages, DeathCategory
  ├─ menu/     QuickMenu mit CarMenu, HomesMenu, SignMenu (Dialoge für /menu über MenuDialogs), QuickActionsDatapack
  ├─ updater/  Updater, Ziele (PluginTarget, pack/ResourcePackTarget), Quellen (GitHub, Modrinth), FileInstaller (ADR-025/026),
@@ -125,6 +127,18 @@ gespeichert.
 - Alles außer `GroupInventories`, `PlayerCarrier` und den Listenern läuft ohne Bukkit und wird mit einer Datenbank im
   Speicher getestet.
 
+## Invsee (`invsee/`, ADR-051)
+
+- **`InventoryCopies`** legt eine Kopie der getragenen Items und der Endertruhe in `inventory_copies` ab: nach dem Laden,
+  beim Gruppenwechsel, alle 5 Minuten, beim Quit und beim Serverstopp (Paper). Beim Join macht es die Änderungen aus
+  `inventory_edits`, die noch offen sind.
+- **`InventoryAccess`** liest und ändert die Items: online im Spiel (andere Gruppen über `GroupSwitch#store`), offline als
+  offene Änderung in der Datenbank.
+- **`InvseeWindow`** zeigt nur Kopien. Ein Klick wird zu einem **`Trade`**: erst zahlt der Betrachter, dann wird der Slot
+  ersetzt, wenn er noch so aussieht wie im Fenster, dann bekommt er das Item. So lange steht es als `TradeReceipt` in `OwedItems` auf der Platte. `Layout` kennt die Plätze.
+- **`SlotChange`** entscheidet beim Join: Passt der Slot nicht mehr, kommt ein neues Item auf einen freien Platz, und was
+  weggenommen werden sollte, bleibt.
+
 ## Hühnchen anbauen
 
 - **Ein** `ChickenPlantListener` (`@EventHandler(ignoreCancelled = true)`); `ChickenPlantRandomEntityListener` ist gelöscht.
@@ -150,7 +164,7 @@ gespeichert.
 
 - **`PlayerStatsCommand`**: gemeinsame Basis für `/seen`, `/playtime`, `/death` – eigene Werte für alle, andere Spieler und `top` mit `cyberente.stats.others`; Abfrage über `utils/PlayerLookup` (online per UUID, sonst Name), Antwort per `runOn(player)` bzw. `runGlobal`.
 - **`InfoCommand`**: Server-Info bzw. Spieler-Info; Daten eines Online-Spielers werden auf dessen Thread gelesen (`runOn(target)`), Folia-TPS über `getRegionTPS`.
-- **`InvseeCommand`** (auch Listener): Paper live, Folia Nur-Lese-Schnappschuss; Klicks in Nur-Lese-Ansichten werden abgebrochen.
+- **`InvseeCommand`** liegt in `invsee/`, siehe [unten](#invsee-invsee-adr-051).
 - Zeiten über `utils/TimeFormat` (Europe/Berlin).
 
 ## Todesnachrichten (`deathmessages/`)

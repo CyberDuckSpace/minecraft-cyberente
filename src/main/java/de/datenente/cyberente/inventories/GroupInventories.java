@@ -29,6 +29,7 @@ import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.scheduler.TaskScheduler;
 import java.nio.file.Path;
 import java.util.Map;
+import java.util.Objects;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.logging.Level;
@@ -53,6 +54,9 @@ public final class GroupInventories {
     /** Finds what the events miss: regrouped worlds, waiting switches, world changes on Folia (no event there). */
     private static final long CHECK_PERIOD_TICKS = 20;
 
+    /** A crash loses the copy for {@code /invsee} of at most this time, never items. */
+    private static final long COPY_PERIOD_TICKS = 5 * 60 * 20;
+
     private final TaskScheduler scheduler;
     private final WorldsConfig worldsConfig;
     private final Messages messages;
@@ -63,6 +67,9 @@ public final class GroupInventories {
     private final PlayerQueue queue;
     private final InventoryRepository repository;
     private final GroupSwitch groupSwitch;
+    private final InventoryCopies copies;
+    private final OwedItems owedItems;
+    private final InventoryAccess access;
 
     private final Map<UUID, PlayerSession> sessions = new ConcurrentHashMap<>();
     private final Map<UUID, Boolean> lastWorldMissing = new ConcurrentHashMap<>();
@@ -93,6 +100,28 @@ public final class GroupInventories {
                     return null;
                 }),
                 this.logger);
+        this.copies = new InventoryCopies(
+                databases.getInventoryEditDatabase(),
+                this.queue,
+                this.groupSwitch,
+                scheduler,
+                new NamespacedKey(plugin, "applied_inventory_edits"),
+                this.logger);
+        this.owedItems = new OwedItems(folder, this.logger);
+        this.access = new InventoryAccess(
+                this,
+                this.repository,
+                this.copies,
+                this.owedItems,
+                databases.getInventoryEditDatabase(),
+                this.queue,
+                scheduler,
+                this.logger);
+    }
+
+    /** For looking at and changing the items of any player. */
+    public InventoryAccess access() {
+        return this.access;
     }
 
     public void start() {
@@ -104,6 +133,36 @@ public final class GroupInventories {
                 },
                 CHECK_PERIOD_TICKS,
                 CHECK_PERIOD_TICKS);
+        this.scheduler.runGlobalTimer(
+                handle -> {
+                    for (Player player : Bukkit.getOnlinePlayers()) {
+                        // While the database is down, the copies must not pile up
+                        if (this.queue.isBusy(player.getUniqueId())) continue;
+                        this.scheduler.runOn(player, () -> this.synchronize(player), null);
+                    }
+                },
+                COPY_PERIOD_TICKS,
+                COPY_PERIOD_TICKS);
+    }
+
+    /** Server stop: no quit events come any more. Not on Folia, the players belong to other threads there. */
+    public void copyAll() {
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            PlayerSession session = this.session(player);
+            if (session != null) this.copies.copy(player, session);
+        }
+    }
+
+    @Nullable PlayerSession session(Player player) {
+        return this.sessions.get(player.getUniqueId());
+    }
+
+    /** Copies the items for {@code /invsee} and makes the changes from there. */
+    private void synchronize(Player player) {
+        PlayerSession session = this.session(player);
+        if (session == null) return;
+        this.copies.copy(player, session);
+        this.copies.applyPending(player, session);
     }
 
     /** Before the join: the world the player logged out in no longer exists. From any thread. */
@@ -121,7 +180,8 @@ public final class GroupInventories {
     }
 
     void quit(Player player) {
-        this.sessions.remove(player.getUniqueId());
+        PlayerSession session = this.sessions.remove(player.getUniqueId());
+        if (session != null) this.copies.copy(player, session);
     }
 
     /**
@@ -132,9 +192,12 @@ public final class GroupInventories {
     void check(Player player, boolean now) {
         // Before the respawn nobody knows yet which world comes next
         if (!player.isConnected() || player.isDead()) return;
+        if (now) this.owedItems.handOut(player);
         // Created here only after a plugin reload
         PlayerSession session = this.sessions.computeIfAbsent(player.getUniqueId(), uuid -> this.newSession(player));
+        String before = session.group();
         session.check(this.groupOf(player), now);
+        if (!Objects.equals(before, session.group())) this.copies.copy(player, session);
         if (session.startLoading()) this.load(player, session);
         this.tell(player, session.news());
     }
@@ -170,7 +233,9 @@ public final class GroupInventories {
                         () -> {
                             session.loaded(snapshot);
                             // The player may have rejoined with a new session
-                            if (this.sessions.get(player.getUniqueId()) == session) this.check(player, true);
+                            if (this.session(player) != session) return;
+                            this.check(player, true);
+                            this.synchronize(player);
                         },
                         null));
     }

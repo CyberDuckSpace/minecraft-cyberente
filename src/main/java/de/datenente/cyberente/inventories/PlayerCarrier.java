@@ -76,20 +76,12 @@ final class PlayerCarrier implements Carrier {
     @Override
     public Runnable prepare(@Nullable GroupItems items) throws IOException {
         if (items == null) return () -> this.replace(new ItemStack[0], 0, 0f);
-        ItemStack[] contents = decode(items.contents());
+        ItemStack[] contents = ItemCodec.decode(items.contents());
         int size = this.player.getInventory().getSize();
         if (contents.length > size) throw new IOException(contents.length + " slots do not fit into " + size);
         int level = Math.max(items.level(), 0);
         float exp = Float.isNaN(items.exp()) ? 0f : Math.clamp(items.exp(), 0f, 1f);
         return () -> this.replace(contents, level, exp);
-    }
-
-    private static ItemStack[] decode(String contents) throws IOException {
-        try {
-            return NbtInventory.itemStackArrayFromBase64(contents);
-        } catch (RuntimeException | LinkageError ex) {
-            throw new IOException("The NBT API could not read the items", ex);
-        }
     }
 
     private void replace(ItemStack[] contents, int level, float exp) {
