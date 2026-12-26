@@ -73,7 +73,6 @@ class PluginConfigTest {
         }) {
             assertTrue(json.has(section), section);
         }
-        assertTrue(config.isChickenRewardEnabled());
         assertFalse(config.isCheatBlockEnabled());
         assertTrue(config.isDeathMessagesEnabled());
         assertEquals(RestartMode.STOP, config.getRestartMode());
@@ -99,13 +98,12 @@ class PluginConfigTest {
         write(
                 folder,
                 "storage.json",
-                "{\"chickenRewardEnabled\": false, \"cheatBlockEnabled\": true, \"deathMessagesEnabled\": false,"
+                "{\"cheatBlockEnabled\": true, \"deathMessagesEnabled\": false,"
                         + " \"flagMaxPerChunk\": 4, \"flagMaxDisplays\": 256, \"flagUpdatePeriod\": 2,"
                         + " \"restart\": {\"mode\": \"auto\"}}");
 
         PluginConfig config = new PluginConfig(LOGGER, folder);
 
-        assertFalse(config.isChickenRewardEnabled());
         assertTrue(config.isCheatBlockEnabled());
         assertFalse(config.isDeathMessagesEnabled());
         assertEquals(4, config.getFlagMaxPerChunk());

@@ -28,7 +28,7 @@ Start gelesen, Änderungen brauchen einen Neustart.** Werte außerhalb ihres Ber
 ```json
 {
   "configVersion": 1,
-  "features": { "chickenReward": true, "cheatBlock": false, "deathMessages": true },
+  "features": { "cheatBlock": false, "deathMessages": true },
   "restart": { "mode": "stop", "countdownSeconds": 30 },
   "flags": {
     "maxPerChunk": 8, "maxDisplays": 128, "updatePeriod": 4,
@@ -48,7 +48,6 @@ Start gelesen, Änderungen brauchen einen Neustart.** Werte außerhalb ihres Ber
 | Schlüssel | Standard | Bereich | Bedeutung |
 |---|---|---|---|
 | `configVersion` | `1` | – | Aufbau der Datei, nicht von Hand ändern |
-| `features.chickenReward` | `true` | – | Zufalls-Belohnung nach dem Wachsen eines gepflanzten Huhns |
 | `features.cheatBlock` | `false` | – | Cheat-Sperre: verhindert für alle Spieler Spielmodus-Wechsel außer zu Survival, Gamerule-Änderungen und Teleports per Befehl. Kollidiert mit Creative-Welten und mit `/gm`, daher nur bei Bedarf einschalten |
 | `features.deathMessages` | `true` | – | Todesnachrichten unter der Vanilla-Meldung |
 | `restart.mode` | `stop` | `stop`, `auto`, `restart` | Wie `/cyberente restart` den Server beendet: `stop` = immer Stopp (das Panel startet den Server danach neu); `auto` = Neustart über das Restart-Skript, wenn in `spigot.yml` `settings.restart-script` gesetzt ist und die Datei existiert, sonst Stopp; `restart` = immer `Bukkit.restart()` (ohne Skript stoppt der Server). Unbekannte Werte → `stop` |
@@ -75,7 +74,7 @@ Start gelesen, Änderungen brauchen einen Neustart.** Werte außerhalb ihres Ber
 | `vanish.glow` | `true` | – | Unsichtbare sehen andere Unsichtbare leuchtend |
 
 **Umzug aus `storage.json`:** Bis 3.7.0 standen die Schalter, die Flaggen-Grenzen und `restart.mode` in
-`storage.json` (`chickenRewardEnabled`, `cheatBlockEnabled`, `deathMessagesEnabled`, `flagMaxPerChunk`,
+`storage.json` (`cheatBlockEnabled`, `deathMessagesEnabled`, `flagMaxPerChunk`,
 `flagMaxDisplays`, `flagUpdatePeriod`, `restart.mode`). Fehlt in `config.json` die `configVersion` (neue Datei), übernimmt
 das Plugin diese Werte beim Start einmal (Meldung im Log); `storage.json` verliert die Schlüssel beim nächsten Speichern (die Datei heißt seit 3.9.1 `worlds.json`).
 
@@ -99,7 +98,7 @@ Welt-Gruppen (Daten, die das Plugin per Befehl selbst schreibt):
 - `worlds` – per `/worlds generate` angelegte Welten, werden beim Start geladen (nicht auf Folia).
   Ist der `generator` unbekannt, zum Beispiel weil sein Plugin fehlt, wird die Welt nicht geladen (Fehler im Log).
   - `randomRecipes` (Standard `false`) – Zufallsrezepte in dieser Welt, geschaltet mit `/recipes reshuffle` bzw.
-    `disable`. Die Welt braucht eine eigene Gruppe in `worldGroups`, sonst lassen sich Items mitnehmen (Warnung im Log).
+    `disable`. Wirkt nur mit CyberEnte-Space. Die Welt braucht eine eigene Gruppe in `worldGroups`, sonst lassen sich Items mitnehmen (Warnung im Log).
   - `recipeSeed` – Seed der Vertauschung; fehlt er, gilt der Seed der Welt.
 - `worldGroups` – Welten einer Gruppe teilen sich ein Inventar; Welten ohne Gruppe gehören zu `default`.
   Creative-Welten brauchen eine **eigene** Gruppe, sonst lassen sich ihre Items mitnehmen.

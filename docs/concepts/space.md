@@ -1,7 +1,7 @@
 # Konzept: CyberEnte-Space
 
-Status: **in Arbeit**. Auto, UFO, Mond und Mars sind im Submodul `other/minecraft-cyberente-space` (ab 0.1.1) und nicht
-mehr in CyberEnte (ab 3.10.8, ADR-052).
+Status: **in Arbeit**. Auto, UFO, Mond, Mars (ADR-052), Hühner und Zufallsrezepte (ADR-053) sind im Submodul
+`other/minecraft-cyberente-space` und nicht mehr in CyberEnte (ab 3.10.9).
 Pfade relativ zu `src/main/java/de/datenente/cyberente/`.
 
 ## Entschieden (User, 2026-12-26, ADR-049)
@@ -16,9 +16,9 @@ Pfade relativ zu `src/main/java/de/datenente/cyberente/`.
 
 „Zieht um“ heißt: auf dem Survival-Server gibt es die Funktion danach nicht mehr.
 
-- **Zieht um:** `/gm`, `/heal`, `/feed`, `/god`, Zufallsrezepte, Lucky-Block- und
-  Test-Generator, Hühnchen anbauen samt Belohnung, Brot- und Cola-Rezepte.
-- **Bleibt:** `/tp`, `/vanish`, `/invsee` samt Bearbeiten (ADR-051), Flaggen, Totenkopf, Drop-Kiste, Treppensitzen.
+- **Umgezogen:** Hühnchen anbauen samt Belohnung, Zufallsrezepte.
+- **Zieht um, noch offen:** Lucky-Block- und Test-Generator, Brot- und Cola-Rezepte.
+- **Bleibt:** `/gm`, `/heal`, `/feed`, `/god` (User: egal, ADR-053), `/tp`, `/vanish`, `/invsee` samt Bearbeiten (ADR-051), Flaggen, Totenkopf, Drop-Kiste, Treppensitzen.
 - **Items zwischen den Servern:** nein.
 
 Annahmen, vom User nicht beantwortet:
@@ -29,6 +29,7 @@ Annahmen, vom User nicht beantwortet:
 
 ## Technik
 
+- **Brücke (User, 2026-12-26):** Space erreicht Internes (Datenbank, Server-Interna, Bedrock) nur über CyberEnte.
 - **Bibliothek:** die öffentlichen Klassen der CyberEnte-Jar, kein weiteres Modul. Space kompiliert gegen das
   GitHub-Release von CyberEnte.
 - **Datenbank:** Vorschlag: eine eigene je Server (`database` in `mysql.json`). Mit einer gemeinsamen würde ein Server
@@ -45,17 +46,16 @@ Anschlüsse in CyberEnte, zu nutzen im `onEnable` von Space über `JavaPlugin.ge
 | Welttypen | `getWorldTypes().register(…)`; für Welten aus der `bukkit.yml` braucht Space `load: STARTUP` |
 | Hilfe-Themen, Befehlsliste | `getHelpTopics().add(…)`, `getCyberEnteCommand().addCommands(…)` |
 | Abschaltbares | `WorldTypes#offerWhile`, `HelpTopics#showWhile`, `MenuButton#shown` |
+| Eigene Tabellen | `getDatabases().openFor(plugin, Entity.class, …)`, Tabellennamen mit `space_` beginnen, im `onDisable` schließen (ADR-053) |
 | Knöpfe im Schnellmenü | `getQuickMenu().addButton(…)`, eigene Dialoge über `MenuDialogs` |
-
-Noch offen, bis es gebraucht wird: eigene Datenbank-Entities (heute nur vor dem Verbinden und nur mit dem Classloader von
-CyberEnte).
 
 ## Reihenfolge
 
 1. ~~Entscheidungen klären, Anschlüsse öffnen.~~
 2. ~~CyberEnte veröffentlichen, erst danach baut Space gegen die Anschlüsse.~~ (3.10.4)
 3. ~~Inventare in die Datenbank (ADR-050).~~ (3.10.5)
-4. Umzug: ~~Auto, Mond, Mars, UFO~~ (Space 0.1.1, CyberEnte 3.10.8), dann der Rest aus der Aufteilung, zuletzt `/worlds`.
+4. Umzug: ~~Auto, Mond, Mars, UFO~~ (Space 0.1.1, CyberEnte 3.10.8), ~~Hühner, Zufallsrezepte~~ (Space 0.1.2, CyberEnte
+   3.10.9), dann der Rest aus der Aufteilung, zuletzt `/worlds`.
    In CyberEnte erst entfernen, wenn Space es kann.
 5. Missionen: zuerst Erz sammeln auf dem Mond, dann Tiere retten und Gefangene befreien.
 6. Weitere Schiffe und Planeten, je einer pro Schritt.

@@ -31,7 +31,7 @@ CyberEnte (Composition Root, erzeugt alles in onEnable)
  ├─ updater/  Updater, Ziele (PluginTarget, pack/ResourcePackTarget), Quellen (GitHub, Modrinth), FileInstaller (ADR-025/026),
  │            server/ Server-Software Paper/Folia nur per Befehl (ADR-034)
  ├─ restart/  ServerRestart (/cyberente restart, Countdown), RestartMode, AutoRestart, CriticalWork (ADR-030)
- ├─ recipes/  BreadRecipe, PotionRecipe, RandomRecipes (Zufallsrezepte-Welt)
+ ├─ recipes/  BreadRecipe, PotionRecipe
  └─ listeners/*, commands/* (+ commands/stats, commands/worlds, commands/teleport, commands/staff)   Abhängigkeiten per Konstruktor
 ```
 
@@ -78,7 +78,7 @@ Wichtige Konstruktoren:
 Databases(Logger, MySQLConfig, TaskScheduler)
 AFKDetector(TaskScheduler, ServerPlatform)      DayNight(TaskScheduler)
 PlayTime(Logger, TaskScheduler, Databases)       WorldLoader(Logger, ServerPlatform, WorldsConfig, WorldTypes)
-ChatListener(TaskScheduler)                      ChickenPlantListener(TaskScheduler, ChickenReward)
+ChatListener(TaskScheduler)
 DeathListener(Databases)                         DeathSkullListener(Plugin)
 JoinLeaveListener(Logger, BedrockPlayers, Messages)
 PlayerSessionListener(Databases, AFKDetector, DayNight)
@@ -102,6 +102,9 @@ SignCommand(SignColorListener)                   FlagCommand(FlagRegistry, FlagD
   - `isConnected()`, `isClosed()`, `test()`.
 - **`HibernateDatabase`** (Repository-Interface): `getExecutor()` + Default-Methode `supplyAsync(action, Function<Session,T>)` – führt die Arbeit in einer Transaktion auf dem DB-Executor aus und loggt Fehler zentral.
 - **`Databases`**: besitzt einen **eigenen Executor** (2 Daemon-Threads `CyberEnte-DB-n`) und den Watchdog (Async-Timer 10 s / 30 s, `test()` → `reconnect()`). `close()`: Watchdog abbrechen, Executor leeren (max. 5 s warten), dann Verbindung schließen.
+- **`PluginDatabase`** (ADR-053): Datenbank für Plugins, die auf CyberEnte aufbauen, geöffnet mit
+  `getDatabases().openFor(plugin, Entity.class, …)`. Gleiche Zugangsdaten, aber eigene `SessionFactory`, eigener
+  Executor und der Classloader des Plugins. Der Watchdog prüft sie mit.
 - **`PlayerDatabase`** (alle Methoden `CompletableFuture`): `createOrUpdate(uuid, name)` (ein UPDATE, Insert nur beim ersten Join), `updateLastLeave`, `incrementDeaths`, `addPlaytime(Collection<UUID>, minutes)` – atomare HQL-`UPDATE`s statt Read-Modify-Merge; `getPlayer(UUID|String)` → `Optional`.
 - **`HomeDatabase`**: `getHomes`, `getHome`, `createOrUpdate(…, maxHomes)` → `SetHomeResult {CREATED, UPDATED, LIMIT_REACHED}` (Lookup, Limit und Schreiben in einer Transaktion), `deleteHome` (ein HQL-Delete). **Home-Namen-Cache** (`ConcurrentHashMap`) für Tab-Complete: `getCachedHomeNames` (nie DB), `refreshHomeNames` bei Join und nach set/delete, `evictHomeNames` bei Quit.
 - Aufrufer: Join/Quit/Death/PlayTime schreiben fire-and-forget; `HomeCommand` springt für Nachrichten/Teleport per `runOn(player, …)` zurück. DB weg → Spieler bekommt „Die Datenbank ist gerade nicht erreichbar…“.
@@ -138,13 +141,6 @@ gespeichert.
 - **`SlotChange`** entscheidet beim Join: Passt der Slot nicht mehr, kommt ein neues Item auf einen freien Platz, und was
   weggenommen werden sollte, bleibt.
 
-## Hühnchen anbauen
-
-- **Ein** `ChickenPlantListener` (`@EventHandler(ignoreCancelled = true)`); `ChickenPlantRandomEntityListener` ist gelöscht.
-- Ablauf: Baby-Huhn spawnen → `runOnTimer(chicken, …, 1, 20)` mit `GROWTH_STEPS = 13` → `runOnLater(chicken, growUp, 2)` → Belohnung über `runAt(target, () -> reward.grant(target))`.
-- Strategy `listeners/chicken/ChickenReward` mit `ChickenReward.NONE` und `RandomChickenReward` (Hase, Blitz, Partikel, Loot-Struktur; Texte als Adventure-Components).
-- Config: **`features.chickenReward`** (Default `true`) in `config.json` (`PluginObject`). Wird beim Start gelesen → Änderung braucht Neustart.
-
 ## Flaggen (`flags/`)
 
 - **`FlagDesigns`** lädt `flags.json` (Ressource + Plugin-Ordner), **`FlagGrid`** zerlegt ein Bild in Spalten-Runs, **`WaveAnimation`** berechnet Winkel und Kette (beides reine Logik mit Unit-Tests).
@@ -175,10 +171,6 @@ gespeichert.
 - `QuickMenu` (Hauptmenü und kleine Untermenüs; Homes und Schild in `HomesMenu`, `SignMenu`) baut über `MenuDialogs` bei jedem Öffnen Paper-Dialoge (`Dialog.create`, kein Registry-Eintrag) mit Knöpfen, die nur mit der Permission ihres Befehls erscheinen. Knöpfe sind Server-Callbacks (`DialogAction.customClick`, einmal nutzbar, 10 Minuten gültig); sie führen den Befehl per `performCommand` im Thread des Spielers aus, Eingaben laufen so durch dieselben Prüfungen wie im Chat. Ausnahme Schild: `SignCommand#setLines` setzt alle Zeilen auf einmal.
 - `QuickActionsDatapack` schreibt ein Datapack mit einem Dialog im Tag `minecraft:quick_actions`; dessen Knopf sendet die Custom-Click-ID `cyberente:menu`, `listeners/QuickMenuListener` öffnet dann das Menü (ADR-023).
 - Bedrock: Geyser übersetzt Dialoge in Formulare, kein Floodgate-Code nötig.
-
-## Zufallsrezepte (`recipes/`, ADR-045)
-
-- `RandomRecipes` sammelt nach dem Start die Ergebnisse aller Rezepte und hält je Welt und Seed eine `RandomRecipeMapping` (reine Logik: Vertauschung ohne Fixpunkte). `RandomRecipeListener` tauscht Ergebnisse an Werkbank, 2×2-Feld und Crafter und sperrt Endertruhe und Portale. `RecipeDiscoveries` merkt Entdeckungen im PDC des Spielers, `RecipesCommand` zeigt sie.
 
 ## Updater (`updater/`, ADR-025/026)
 
