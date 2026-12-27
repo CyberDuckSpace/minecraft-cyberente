@@ -61,10 +61,38 @@ Anschlüsse in CyberEnte, zu nutzen im `onEnable` von Space über `JavaPlugin.ge
 6. Weitere Schiffe und Planeten, je einer pro Schritt.
 7. Serverwechsel per UFO.
 
-## Ideen für Inhalte (nicht bestätigt)
+## Missionen und Welten
 
-- **Ablauf:** Mission an der Station annehmen, Schiff wählen, landen, Auftrag erfüllen, abgeben, Belohnung.
-- **Planeten:** Mond (Kühe schützen), Mars (Marserz, Gefangene befreien), Saturn (Forscher retten),
-  Verdania (letzte Tiere einer Art retten).
-- **Schiffe:** Erkunder (1 Platz, schnell), UFO (4 Plätze), Rettungsschiff (6 Plätze, Boxen für Tiere und Gefangene),
-  Frachter (2 Plätze, Laderaum).
+Vom User gewählt (2026-12-27): alle Planeten, Schiffe und Missionen unten, der Mars wird Survival. Die Lobby ist die
+Hauptstation, jeder Planet hat eine gebaute Landestation und ein eigenes Erz. Mit „(Vorschlag)“ Markiertes ist nicht bestätigt.
+
+**Ablauf (Vorschlag):** Mission beim Missionsleiter annehmen, Ziel im Schiff wählen, landen, Auftrag erfüllen, abgeben, Belohnung.
+
+| Welt | Besonderheit | Missionen |
+|---|---|---|
+| Mond (da) | wenig Schwerkraft | Mondkristalle (da); Mondkühe vor Meteoroiden zur Station führen; Datenspeicher aus der Sonde bergen |
+| Mars (da, wird Survival) | Schluchten | Marserz; Gefangene aus einem bewachten Lager befreien und wegbringen |
+| Verdania | leuchtender Dschungel | Letzte Tiere einer Art vor Wilderern retten |
+| Saturn | schwebende Eisringe | Verschüttete Forscher finden, bevor die Luft ausgeht |
+| Aquaria | fast nur Wasser | Taucher retten, Riff aufbauen |
+| Vulkanplanet | Lava und Asche | Seltenes Erz holen, Arbeiter aus der Mine retten |
+
+Zuerst: Mondkühe, Gefangene, Erze, Sonde und zwei weitere (Vorschlag: Tiere auf Verdania, Forscher auf Saturn).
+
+| Schiff | Plätze | Aufgabe |
+|---|---|---|
+| UFO (da) | 4 | Allrounder |
+| Erkunder | 1 | sehr schnell |
+| Rettungsschiff | 6 | Boxen für Tiere und Gefangene |
+| Frachter | 2 | langsam, großer Laderaum für Erze |
+| Kampfschiff | 2 | Laser gegen Gegner |
+
+**Schritte (Vorschlag, je eine Version):**
+
+1. UFO, Raumanzug, Landestationen, Menüs (Anforderungen in [next-steps.md](../next-steps.md))
+2. Mars auf Survival, Marserz, Mondkühe und Sonde
+3. Rettungsschiff und Gefangene auf dem Mars; Gerettete erscheinen in der Lobby (Vorschlag)
+4. Verdania und Erkunder
+5. Saturn und Frachter
+6. Vulkanplanet und Kampfschiff
+7. Aquaria

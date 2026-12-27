@@ -8,9 +8,35 @@ fortgesetzt werden. Pfade relativ zu `src/main/java/de/datenente/cyberente/`.
 Auf die Frage „Was sind die nächsten Punkte?“ gilt diese Liste, in dieser Reihenfolge. Erledigte
 Punkte entfernen und den Stand anpassen.
 
-1. **CyberEnte-Space** – weitere Missionen: [concepts/space.md](concepts/space.md).
-2. **Flaggen Phase 3** – Wind-Richtung pro Welt, evtl. Rezept für das Flaggen-Item.
-3. Zurückgestellt: InfoWorld, New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
+1. **Nächste Version** – Anforderungen unten.
+2. **CyberEnte-Space** – weitere Missionen und Welten: [concepts/space.md](concepts/space.md).
+3. **Flaggen Phase 3** – Wind-Richtung pro Welt, evtl. Rezept für das Flaggen-Item.
+4. Zurückgestellt: InfoWorld, New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
+
+### Anforderungen für die nächste Version (User, 2026-12-27)
+
+UFO:
+
+- [ ] Hinstellen, einsteigen und einpacken wie ein Auto; schönere Texturen
+- [ ] Ziel auswählen: Lobby, Erde, Mond, Mars
+- [ ] Landet immer am Spawn bzw. auf der Landebahn; jeder Planet hat eine gebaute Landestation, die Lobby ist die Hauptstation
+- [ ] Schlagen löst unten einen kleinen Blitz aus, dauerhaftes Schlagen zieht Spieler darunter langsam hoch
+
+Raumanzug:
+
+- [ ] Netherit-Rüstung mit eigener Textur im Resource Pack
+- [ ] Mit Anzug schneller abbauen
+
+Welten:
+
+- [ ] In den Raumstationen auf Mond und Mars normale Schwerkraft (dort ist Luft)
+- [ ] Leiste oben auf dem Mond: Tagseite oder Nachtseite statt Tag und Nacht
+
+Menüs:
+
+- [ ] Als Klickmenü (Dialog) oder als Kiste, per Befehl umstellbar
+
+Missionen: Personen retten, bedrohte Tiere retten, weitere Welten, siehe [Konzept](concepts/space.md#missionen-und-welten).
 
 ## Stand
 
