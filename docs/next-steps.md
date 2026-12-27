@@ -20,6 +20,10 @@ Punkte entfernen und den Stand anpassen.
    - Man arbeitet sich hoch: Abgeschlossene Missionen schalten bessere frei, zum Beispiel dreimal Kühe retten.
    - Nach einer abgeschlossenen Mission 5 Minuten Pause, bevor man sie wieder machen kann.
    - Auf jedem Planeten steht ein anderer Missionsleiter mit eigenen Missionen und passendem Skin, kein Standard-Skin.
+   - Dazu ein interstellarer NPC, dessen Aufträge mit dem Raumschiff auf andere Planeten führen.
+   - Verschiedene Missionstypen zur Auswahl, jeder mit eigenem Level. Wer eine Mission öfter gemacht hat, bekommt neue Inhalte.
+   - Darstellung per `/settings` wählbar, zum Beispiel als Inventar. Der Baustein für Inventar- und Chat-Menüs gehört in Core, damit
+     CyberEnte und Space ihn gleich nutzen.
 3. **CyberEnte-Space** – weitere Planeten und Schiffe: [concepts/space.md](concepts/space.md).
 4. **Flaggen Phase 3** – Wind-Richtung pro Welt, evtl. Rezept für das Flaggen-Item.
 5. Zurückgestellt: InfoWorld, New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
