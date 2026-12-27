@@ -16,7 +16,7 @@ Jede Funktion lässt sich einzeln [an- und ausschalten](configuration.md#funktio
 | 🚩 Flaggen | Länderflaggen (alle 27 EU-Staaten, Schweiz, Regenbogen, eigene in `flags.json`) wehen an einem selbst gebauten Fahnenmast (an der Spitze oder weiter unten), oben auf einer Säule oder seitlich an einer Wand (je mind. 3 Blöcke hoch) im Wind – stärker bei Regen und Gewitter. Flaggen-Item per Rechtsklick setzen (am Mast und auf der Säule hängt die Flagge rechts, mit Shift links; an der Wand ragt sie heraus), mit der Hand abschlagen, Rechtsklick zeigt Infos. Größe auch als Länge × Höhe (`4x2`). Bedrock-Spieler sehen ein wehendes Modell aus dem Resource Pack | `/flag`, Rechtsklick mit Flaggen-Item | `flags.json`, `config.json` (`flags`) |
 | 🪧 Farbige Schilder | Beim Beschriften `&`-Codes (`&c`, `&l`, `&#ff8800` …) und MiniMessage-Style-Tags (`<red>`, `<gradient:…>`), auch gemischt; Farben bleiben beim erneuten Bearbeiten erhalten. `/sign` für ganze Zeilen, Verläufe über alle Zeilen, Formatierung entfernen und Schilder kopieren | Schild beschriften, `/sign` | `cyberente.sign.color` |
 | 🪑 Auf Treppen sitzen | Auf eine Treppe mit einem Schild daneben setzen (nicht auf umgedrehte Treppen) | Rechtsklick auf Treppe | – |
-| 🍞 Rezepte | Eigene Brot- und Trank-Rezepte | Werkbank / Braustand | – |
+| 🍞 Rezepte | Eigene Brot- und Trank-Rezepte, auch im Rezeptbuch ([Bilder](#-rezepte)). OPs bekommen die Items mit `/cyberente give <item>` | Werkbank | `features.recipes` |
 | 👋 Join-/Leave-Messages | Nachricht beim Betreten und Verlassen des Servers | automatisch | – |
 | ✨ Begrüßung | Beim Betreten eine Zeile „CyberEnte“. Java-Spieler ohne die [Mod](https://github.com/keksgauner/minecraft-cyberente-java-addon) bekommen dazu einen Hinweis mit Link; wer sie hat, nicht. Bedrock-Spieler auch nicht: Das Addon wirkt nur in eigenen Welten | automatisch | `config.json` (`welcome`), Texte in `messages.json` |
 | 📋 Tabliste | Über der Spielerliste stehen das Logo und der Name des Servers, darunter die anderen Server im Netzwerk mit ihren Spielern. Das Logo sehen Java-Spieler mit Resource Pack, alle anderen den Schriftzug. Der Name ist `network.server`, ohne ihn steht dort „CyberEnte“ | Tab-Taste | `features.tabList`, [`config.json` von Core](configuration.md#corejson) |
@@ -38,3 +38,19 @@ Jede Funktion lässt sich einzeln [an- und ausschalten](configuration.md#funktio
 | ⏱️ Neustart | Neustart mit Countdown und Chat-Ansagen, abbrechbar, wartet am Ende auf laufende Installationen und Welt-Aktionen; Standard Stopp (das Panel startet neu), je nach `restart.mode` auch über das Restart-Skript | `/cyberente restart [sekunden\|cancel]` | `config.json` (`restart`) |
 
 Befehle und Berechtigungen: [commands.md](commands.md) · Konfiguration: [configuration.md](configuration.md)
+
+## 🔨 Rezepte
+
+<img src="images/recipes/half_bread.svg" alt="Rezept: half bread" width="420">
+
+<img src="images/recipes/quarter_bread.svg" alt="Rezept: quarter bread" width="420">
+
+<img src="images/recipes/rett_bread.svg" alt="Rezept: rett bread" width="420">
+
+<img src="images/recipes/drill_bread.svg" alt="Rezept: drill" width="420">
+
+<img src="images/recipes/bire_bread.svg" alt="Rezept: bire bread" width="420">
+
+<img src="images/recipes/cola_potion.svg" alt="Rezept: cola potion" width="420">
+
+UFO, Laser und Autos: [Rezepte in Space](https://github.com/keksgauner/minecraft-cyberente-space/blob/master/docs/features.md#-rezepte).

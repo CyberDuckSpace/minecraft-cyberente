@@ -45,6 +45,7 @@ Rest in `docs/findings.md` notieren.
   `args[x]` zuerst einer benannten Variable zuweisen. Hauptbefehle englisch, Aliase dürfen deutsch sein.
 - **Texte** in `src/main/resources/storage/messages.json` (MiniMessage), im Code
   `this.messages.send(spieler, "bereich.name", werte…)` (ADR-022). Spielereingaben nur als Platzhalter `{0}`.
+- **Rezeptbilder:** nach einem geänderten Rezept `python3 scripts/recipe_images.py` ausführen.
 - **Hilfe:** neue Themen in `storage/help.json` **und** `docs/help.md`, im Projekt, zu dem die Funktion gehört.
 - **Gemeinsames gehört nach Core:** Datenbank, Coins, ihre Hilfe und Texte, die mehrere
   Plugins benutzen (`common.*`). Nur Daten einer einzelnen Funktion (Flaggen, Missionen)
