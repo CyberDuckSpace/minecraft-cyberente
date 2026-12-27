@@ -181,11 +181,13 @@ public class AFKDetector {
     }
 
     /**
-     * Distinct scoreboards of all online players (usually just the main scoreboard) plus the one of
-     * the given player, so every team is touched only once.
+     * Distinct scoreboards of all online players plus the one of the given player, so every team is touched only once.
+     * Always with the main scoreboard: a player who gets or gives back an own one (sidebar of CyberEnte-Space) finds the
+     * marks there.
      */
     Set<Scoreboard> scoreboards(Player player) {
         Set<Scoreboard> scoreboards = Collections.newSetFromMap(new IdentityHashMap<>());
+        scoreboards.add(Bukkit.getScoreboardManager().getMainScoreboard());
         scoreboards.add(player.getScoreboard());
         for (Player other : Bukkit.getOnlinePlayers()) {
             scoreboards.add(other.getScoreboard());
@@ -242,13 +244,12 @@ public class AFKDetector {
             this.checkTask.cancel();
             this.checkTask = null;
         }
-        Set<Scoreboard> scoreboards = Collections.newSetFromMap(new IdentityHashMap<>());
-        for (Player player : Bukkit.getOnlinePlayers()) {
-            cleanUp(player);
-            scoreboards.add(player.getScoreboard());
-        }
+        Bukkit.getOnlinePlayers().forEach(this::cleanUp);
         // The team (persisted with the scoreboard) is not needed anymore
         if (this.platform.supportsScoreboards()) {
+            Set<Scoreboard> scoreboards = Collections.newSetFromMap(new IdentityHashMap<>());
+            scoreboards.add(Bukkit.getScoreboardManager().getMainScoreboard());
+            Bukkit.getOnlinePlayers().forEach(player -> scoreboards.add(player.getScoreboard()));
             for (Scoreboard scoreboard : scoreboards) {
                 Team team = scoreboard.getTeam(TEAM_NAME);
                 if (team != null) team.unregister();
