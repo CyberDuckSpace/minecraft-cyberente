@@ -27,7 +27,6 @@ import de.datenente.cyberente.commands.Replies;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.scheduler.TaskScheduler;
 import java.util.List;
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
@@ -36,7 +35,7 @@ import org.jetbrains.annotations.NotNull;
 
 /**
  * {@code /setspawn}: sets the world spawn of the sender's world to the sender's position and view direction (saved by
- * the server in the world). {@code /spawn} leads to the spawn of the main world.
+ * the server in the world). {@code /spawn} leads there from within this world.
  */
 public class SetSpawnCommand extends Command {
 
@@ -63,7 +62,6 @@ public class SetSpawnCommand extends Command {
             return true;
         }
         Location location = player.getLocation();
-        boolean mainWorld = location.getWorld().equals(Bukkit.getWorlds().getFirst());
         // Folia: the world spawn is world data, change it on the global region
         this.scheduler.runGlobal(() -> {
             location.getWorld().setSpawnLocation(location);
@@ -71,7 +69,7 @@ public class SetSpawnCommand extends Command {
                     this.scheduler,
                     this.messages,
                     player,
-                    mainWorld ? "spawn.set" : "spawn.set-other-world",
+                    "spawn.saved",
                     location.getWorld().getName(),
                     location.getBlockX(),
                     location.getBlockY(),

@@ -467,8 +467,8 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
   Permission-Plugin (OP = `default: op`), kein ProtocolLib/packetevents.
 - **Entscheidung:**
   - **Spawn:** `/setspawn` setzt den Welt-Spawn der aktuellen Welt (Vanilla-Speicher in der Welt, mit Blickrichtung);
-    `/spawn` führt immer zum Spawn der Hauptwelt (erste Welt). Kein eigener Speicher. Countdown wie bei `/tpa`
-    (`TeleportWarmup`, `teleport.spawnWarmupSeconds`, Standard 3 s), OPs (`cyberente.spawn.nowarmup`) sofort (3.8.1).
+    `/spawn` führt zum Spawn der eigenen oder genannten Welt (User, 2026-12-27). Kein eigener Speicher. Countdown wie bei `/tpa`
+    (`TeleportWarmup`, `teleport.spawnWarmupSeconds`, Standard 3 s), mit `cyberente.spawn.nowarmup` sofort (3.8.1).
   - **`/tp`** ersetzt den Vanilla-`/tp` (nur die Plugin-Formen Name/Koordinaten/Welt, freier Text mit eigener
     Tab-Vervollständigung). Selektoren (`@p`) und `~`/`^` werden an `minecraft:tp` weitergereicht, `/teleport` bleibt
     Vanilla – so geht für OPs nichts verloren, ohne Selektoren selbst auszuwerten (das ginge auf Folia nicht über

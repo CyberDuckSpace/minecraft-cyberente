@@ -83,7 +83,7 @@
       "permission": "cyberente.tpa",
       "title": "Teleportieren",
       "lines": [
-        { "feature": "spawn", "text": "<yellow>/spawn</yellow> bringt dich nach kurzem Countdown zum Spawn (nicht bewegen)." },
+        { "feature": "spawn", "text": "<yellow>/spawn</yellow> bringt dich nach kurzem Countdown zum Spawn deiner Welt, <yellow>/spawn \\<welt></yellow> zu dem einer anderen (nicht bewegen)." },
         { "feature": "tpa", "text": "<yellow>/tpa \\<spieler></yellow> fragt, ob du dich zu ihm teleportieren darfst, <yellow>/tpahere \\<spieler></yellow>, ob er zu dir kommt. Ohne Namen wählst du den Spieler aus einer Liste." },
         { "feature": "tpa", "text": "Wer gefragt wird, klickt <green>[Annehmen]</green> oder <red>[Ablehnen]</red> (Bedrock: Formular) bzw. schreibt <yellow>/tpaccept</yellow> oder <yellow>/tpdeny</yellow>. Die Anfrage gilt eine Minute." },
         { "feature": "tpa", "text": "Nach dem Annehmen läuft ein kurzer Countdown: stehen bleiben \u2013 wer geht oder Schaden nimmt, bricht den Teleport ab." }

@@ -59,7 +59,7 @@ Aktionen statt Java-Tasten (Schleichen statt Shift, „Rechtsklick bzw. Benutzen
 
 ## 🧭 Teleportieren – `/cyberente help teleport` (oder `teleportieren`, `tpa`)
 
-- `/spawn` bringt dich nach kurzem Countdown zum Spawn (nicht bewegen).
+- `/spawn` bringt dich nach kurzem Countdown zum Spawn deiner Welt, `/spawn <welt>` zu dem einer anderen (nicht bewegen).
 - `/tpa <spieler>` fragt, ob du dich zu ihm teleportieren darfst, `/tpahere <spieler>`, ob er zu dir kommt. Ohne
   Namen wählst du den Spieler aus einer Liste.
 - Wer gefragt wird, klickt **[Annehmen]** oder **[Ablehnen]** (Bedrock: Formular) bzw. schreibt `/tpaccept` oder

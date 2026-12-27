@@ -100,9 +100,12 @@ permissions:
   cyberente.spawn:
     description: Erlaubt /spawn - zum Spawn der Hauptwelt teleportieren (nach dem Countdown teleport.spawnWarmupSeconds).
     default: true
+  cyberente.spawn.worlds:
+    description: Erlaubt /spawn <welt> - zum Spawn einer anderen Welt.
+    default: true
   cyberente.spawn.nowarmup:
-    description: /spawn teleportiert sofort, ohne Countdown.
-    default: op
+    description: /spawn ohne Countdown.
+    default: false
   cyberente.setspawn:
     description: Erlaubt /setspawn - den Spawn der aktuellen Welt setzen.
     default: op

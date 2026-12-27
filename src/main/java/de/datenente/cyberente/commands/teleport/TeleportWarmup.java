@@ -120,7 +120,7 @@ public class TeleportWarmup implements Listener {
         if (task == null) return;
         warmup.task = task;
         this.warmups.put(mover.getUniqueId(), warmup);
-        this.messages.send(mover, "tpa.warmup", seconds);
+        this.messages.send(mover, "teleport.warmup", seconds);
     }
 
     void tick(Player mover, Warmup warmup, TaskHandle handle) {
@@ -135,7 +135,7 @@ public class TeleportWarmup implements Listener {
             warmup.teleport.accept(mover);
             return;
         }
-        mover.sendActionBar(this.messages.text("tpa.countdown", warmup.secondsLeft));
+        mover.sendActionBar(this.messages.text("teleport.countdown", warmup.secondsLeft));
         warmup.secondsLeft--;
     }
 
@@ -153,7 +153,7 @@ public class TeleportWarmup implements Listener {
         if (warmup == null || !cancel(mover.getUniqueId())) return;
         mover.sendActionBar(Component.empty());
         this.messages.send(mover, reasonKey);
-        if (warmup.partner != null) tell(warmup.partner, "tpa.cancelled-other", mover.getName());
+        if (warmup.partner != null) tell(warmup.partner, "teleport.cancelled-other", mover.getName());
     }
 
     /** {@code /tpa} was switched off: stops the countdowns to other players. */
@@ -169,7 +169,7 @@ public class TeleportWarmup implements Listener {
     private void cancelAll(Predicate<Warmup> filter) {
         for (Warmup warmup : this.warmups.values()) {
             Player mover = filter.test(warmup) ? Bukkit.getPlayer(warmup.mover) : null;
-            if (mover != null) this.scheduler.runOn(mover, () -> abort(mover, "tpa.cancelled-disabled"), null);
+            if (mover != null) this.scheduler.runOn(mover, () -> abort(mover, "teleport.cancelled-disabled"), null);
         }
     }
 
@@ -185,13 +185,13 @@ public class TeleportWarmup implements Listener {
     public void onMove(PlayerMoveEvent moveEvent) {
         Warmup warmup = this.warmups.get(moveEvent.getPlayer().getUniqueId());
         if (warmup == null || !leftBlock(warmup.origin, moveEvent.getTo())) return;
-        abort(moveEvent.getPlayer(), "tpa.cancelled-move");
+        abort(moveEvent.getPlayer(), "teleport.cancelled-move");
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onDamage(EntityDamageEvent damageEvent) {
         if (!(damageEvent.getEntity() instanceof Player player)) return;
-        if (this.warmups.containsKey(player.getUniqueId())) abort(player, "tpa.cancelled-damage");
+        if (this.warmups.containsKey(player.getUniqueId())) abort(player, "teleport.cancelled-damage");
     }
 
     @EventHandler
@@ -200,7 +200,10 @@ public class TeleportWarmup implements Listener {
         cancel(player);
         for (Map.Entry<UUID, Warmup> entry : this.warmups.entrySet()) {
             if (player.equals(entry.getValue().partner) && cancel(entry.getKey())) {
-                tell(entry.getKey(), "tpa.cancelled-quit", quitEvent.getPlayer().getName());
+                tell(
+                        entry.getKey(),
+                        "teleport.cancelled-quit",
+                        quitEvent.getPlayer().getName());
             }
         }
     }
