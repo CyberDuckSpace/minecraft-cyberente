@@ -1,6 +1,6 @@
 ![CyberEnte](images/banner.png)
 
-> CyberEnte – Plugin für Minecraft: Homes, Teleport, Flaggen und weitere Grundfunktionen. Für den CyberEnte-Server.
+> CyberEnte – Paper-Plugin für Minecraft: Homes, Teleport, Flaggen und weitere Grundfunktionen. Für den CyberEnte-Server.
 
 [![Release](https://img.shields.io/github/v/release/keksgauner/minecraft-cyberente?label=Release&style=for-the-badge)](https://github.com/keksgauner/minecraft-cyberente/releases/latest)
 [![Build](https://img.shields.io/github/actions/workflow/status/keksgauner/minecraft-cyberente/ci.yaml?branch=master&label=Build&style=for-the-badge)](https://github.com/keksgauner/minecraft-cyberente/actions)
@@ -34,7 +34,7 @@ Mit JDK 25:
 ./gradlew serverTest   # automatische Tests auf einem echten Server
 ```
 
-Die anderen Plugins, das Resource-Pack und die Add-ons liegen als Submodule in `other/`
+Die anderen Plugins, das Resource-Pack und die Addons liegen als Submodule in `other/`
 (`git clone --recurse-submodules …`). Zum Bauen braucht man sie nicht.
 
 ## 👥 Autoren

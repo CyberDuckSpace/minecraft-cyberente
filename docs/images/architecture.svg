@@ -5,11 +5,11 @@
 <rect x="40" y="40" width="330" height="100" rx="10" fill="#13243a" stroke="#5fd38a" stroke-width="2.5"/>
 <text x="205.0" y="72" font-size="19" font-weight="bold" fill="#5fd38a" text-anchor="middle">Spieler: Java Edition</text>
 <text x="205.0" y="97" font-size="14.5" fill="#d5e0ec" text-anchor="middle">mit oder ohne Mod</text>
-<text x="205.0" y="118" font-size="14.5" fill="#d5e0ec" text-anchor="middle">(Java-Add-on ist optional)</text>
+<text x="205.0" y="118" font-size="14.5" fill="#d5e0ec" text-anchor="middle">(Java-Addon ist optional)</text>
 <rect x="830" y="40" width="330" height="100" rx="10" fill="#13243a" stroke="#ff9d42" stroke-width="2.5"/>
 <text x="995.0" y="72" font-size="19" font-weight="bold" fill="#ff9d42" text-anchor="middle">Spieler: Bedrock Edition</text>
 <text x="995.0" y="97" font-size="14.5" fill="#d5e0ec" text-anchor="middle">Handy, Konsole, Windows</text>
-<text x="995.0" y="118" font-size="14.5" fill="#d5e0ec" text-anchor="middle">über Geyser, ohne Add-on</text>
+<text x="995.0" y="118" font-size="14.5" fill="#d5e0ec" text-anchor="middle">über Geyser, ohne Addon</text>
 <rect x="455" y="40" width="290" height="100" rx="10" fill="#13243a" stroke="#ff6fa5" stroke-width="2.5"/>
 <text x="600.0" y="72" font-size="19" font-weight="bold" fill="#ff6fa5" text-anchor="middle">Resource-Pack</text>
 <text x="600.0" y="97" font-size="14.5" fill="#d5e0ec" text-anchor="middle">Modelle, Texturen, Sounds</text>

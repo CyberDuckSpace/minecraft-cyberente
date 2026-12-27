@@ -20,8 +20,8 @@ Status: **geplant**, Umsetzung läuft in den Schritten unten.
 - **Server verbinden:** nur über die Datenbank, ohne Proxy. Gemeinsam sind Geld, Chat, Spielerliste und Serverwechsel
   (`/server <name>`, Menü, NPC; die Server stehen in der Datenbank).
 - **Autos:** als Item holen, hinstellen, wieder abbauen. Ein hingestelltes Auto ist markiert und bleibt stehen, auch nach
-  einem Neustart. Alle sehen dasselbe Auto, je nach Ausstattung: ohne Pack aus Blöcken, mit Pack das Modell der Add-ons
-  (das Pack darf dafür größer werden), mit Mod oder Add-on noch schöner.
+  einem Neustart. Alle sehen dasselbe Auto, je nach Ausstattung: ohne Pack aus Blöcken, mit Pack das Modell der Addons
+  (das Pack darf dafür größer werden), mit Mod oder Addon noch schöner.
 - **Repos:** Beschreibung und Tag einheitlich ([Konventionen](../agents/conventions.md#repos)), überall Doku und Bild,
   Releases gleich aufgebaut.
 
@@ -47,7 +47,7 @@ Status: **geplant**, Umsetzung läuft in den Schritten unten.
 3. NBTAPI ersetzen.
 4. Geld und Vault, Sternpunkte umrechnen.
 5. Netzwerk: Serverliste, Chat, Spielerliste, `/server`, Menü, NPC.
-6. Autos als Item, neue Modelle im Pack, Erkennung von Mod und Add-on.
+6. Autos als Item, neue Modelle im Pack, Erkennung von Mod und Addon.
 7. Testserver und automatische Tests in allen Repos.
 8. Kurze READMEs, Architektur mit Bildern, Release-Texte angleichen.
 

@@ -10,8 +10,8 @@
 | **Core** | Datenbank, Inventare, Geld, Menüs, Texte, Updater, Server verbinden | – | `other/minecraft-cyberente-extended` |
 | **Space** | Planeten, Autos, Missionen, `/worlds` | Core, CyberEnte | `other/minecraft-cyberente-space` |
 | **Resource-Pack** | Modelle, Texturen, Sounds für Java und Bedrock | – | `other/minecraft-cyberente-resource-pack` |
-| **Java-Add-on** | Fabric-Mod, optional | – | `other/minecraft-cyberente-java-addon` |
-| **Bedrock-Add-on** | Add-on für eigene Bedrock-Welten, optional | – | `other/minecraft-cyberente-bedrock-addon` |
+| **Java-Addon** | Fabric-Mod, optional | – | `other/minecraft-cyberente-java-addon` |
+| **Bedrock-Addon** | Addon für eigene Bedrock-Welten, optional | – | `other/minecraft-cyberente-bedrock-addon` |
 
 - **Java und Bedrock zusammen:** Bedrock-Spieler kommen über Geyser auf denselben Paper-Server. Die Mods sind dafür nicht
   nötig.
