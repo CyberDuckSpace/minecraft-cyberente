@@ -63,7 +63,7 @@ Anschlüsse in CyberEnte, zu nutzen im `onEnable` von Space über `JavaPlugin.ge
 
 ## Missionen und Welten
 
-Vom User gewählt (2026-12-27): alle Planeten, Schiffe und Missionen unten, der Mars wird Survival. Die Lobby ist die
+Vom User gewählt (2026-12-27): alle Planeten, Schiffe und Missionen unten. Die Lobby ist die
 Hauptstation, jeder Planet hat eine gebaute Landestation und ein eigenes Erz. Mit „(Vorschlag)“ Markiertes ist nicht bestätigt.
 
 **Ablauf (Vorschlag):** Mission beim Missionsleiter annehmen, Ziel im Schiff wählen, landen, Auftrag erfüllen, abgeben, Belohnung.
@@ -71,7 +71,7 @@ Hauptstation, jeder Planet hat eine gebaute Landestation und ein eigenes Erz. Mi
 | Welt | Besonderheit | Missionen |
 |---|---|---|
 | Mond (da) | wenig Schwerkraft | Mondkristalle (da); Mondkühe vor Meteoroiden zur Station führen; Datenspeicher aus der Sonde bergen |
-| Mars (da, wird Survival) | Schluchten | Marserz; Gefangene aus einem bewachten Lager befreien und wegbringen |
+| Mars (da) | Schluchten | Marserz; Gefangene aus einem bewachten Lager befreien und wegbringen |
 | Verdania | leuchtender Dschungel | Letzte Tiere einer Art vor Wilderern retten |
 | Saturn | schwebende Eisringe | Verschüttete Forscher finden, bevor die Luft ausgeht |
 | Aquaria | fast nur Wasser | Taucher retten, Riff aufbauen |
@@ -89,8 +89,8 @@ Zuerst: Mondkühe, Gefangene, Erze, Sonde und zwei weitere (Vorschlag: Tiere auf
 
 **Schritte (Vorschlag, je eine Version):**
 
-1. UFO, Raumanzug, Landestationen, Menüs (Anforderungen in [next-steps.md](../next-steps.md))
-2. Mars auf Survival, Marserz, Mondkühe und Sonde
+1. ~~UFO, Raumanzug, Landestationen, Menüs, Mars auf Survival~~ (Space 0.2.4)
+2. Marserz, Mondkühe und Sonde
 3. Rettungsschiff und Gefangene auf dem Mars; Gerettete erscheinen in der Lobby (Vorschlag)
 4. Verdania und Erkunder
 5. Saturn und Frachter

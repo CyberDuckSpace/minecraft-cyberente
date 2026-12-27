@@ -23,6 +23,7 @@ NAMES = {
     "REDSTONE_BLOCK": "Redstoneblock", "AMETHYST_SHARD": "Amethystscherbe", "IRON_INGOT": "Eisenbarren",
     "LEATHER": "Leder", "SUGAR": "Zucker", "POTION": "Wasserflasche", "BREAD": "Brot", "APPLE": "Apfel",
     "halfBread": "half bread", "quarterBread": "quarter bread", "X": "Zutat je Modell",
+    "WHITE_WOOL": "Weiße Wolle", "crystal": "Mondkristall", "armor": "Netherit-Teil", "extra": "Zutat je Teil",
 }
 
 
@@ -63,6 +64,15 @@ ICONS = {
     "halfBread": bread(26),
     "quarterBread": bread(16),
     "X": '<text x="24" y="35" font-size="32" font-weight="bold" fill="#ffd45e" text-anchor="middle">X</text>',
+    "WHITE_WOOL": block("#ffffff", "#dfe3e6", "#c6ccd1"),
+    "crystal": '<path d="M24 4 34 16 30 42H18L14 16Z" fill="#7fd8ff"/><path d="M24 4 24 42H18L14 16Z" fill="#c9f1ff"/>',
+    "armor": '<path d="M10 10H18L24 14 30 10H38L44 20 37 24V42H11V24L4 20Z" fill="#4a4046"/><path d="M11 24H37V28H11Z" '
+             'fill="#6d5f66"/>',
+    "extra": '<text x="24" y="35" font-size="32" font-weight="bold" fill="#ffd45e" text-anchor="middle">X</text>',
+    "suit": '<path d="M10 14H18L24 17 30 14H38L44 23 37 27V43H11V27L4 23Z" fill="#f2f5f8"/><path d="M4 21 11 25 9 28 3 '
+            '25ZM44 21 37 25 39 28 45 25Z" fill="#f07c1e"/><rect x="18" y="26" width="12" height="9" fill="#2c313a"/>'
+            '<rect x="21" y="28" width="6" height="5" fill="#3ee0f0"/><circle cx="24" cy="9" r="7" fill="#f6b73c" '
+            'stroke="#f2f5f8" stroke-width="3"/>',
     "ufo": '<path d="M14 23A10 11 0 0 1 34 23Z" fill="#a9ecff"/><ellipse cx="24" cy="27" rx="21" ry="8" fill="#b9c2cc"/>'
            '<ellipse cx="24" cy="25" rx="21" ry="6" fill="#e5ebf0"/><circle cx="10" cy="29" r="2" fill="#ffd45e"/>'
            '<circle cx="24" cy="32" r="2" fill="#ffd45e"/><circle cx="38" cy="29" r="2" fill="#ffd45e"/>',
@@ -92,6 +102,15 @@ def recipes(file):
             material = re.search(r"Material\.(\w+)", value)
             ingredients[letter] = material.group(1) if material else ("X" if "model" in value else value)
         yield key, rows, ingredients
+
+
+def suit(file):
+    """The parts of the space suit share one shape, made in a loop."""
+    text = file.read_text(encoding="utf-8")
+    rows = re.findall(r'"([^"]{3})"', re.search(r"\.shape\(([^)]*)\)", text).group(1))
+    values = dict(re.findall(r"\.setIngredient\('(.)', ([^;]*)\);", text))
+    meaning = {"Material.WHITE_WOOL": "WHITE_WOOL", "piece.extra()": "extra", "piece.armor()": "armor"}
+    return rows, {letter: meaning.get(value, "crystal") for letter, value in values.items()}
 
 
 def picture(key, title, rows, ingredients):
@@ -143,3 +162,7 @@ for project, source, titles in PICTURES:
     for key, rows, ingredients in recipes(project / source):
         (folder / f"{key}.svg").write_text(picture(key, titles[key], rows, ingredients), encoding="utf-8")
         print(folder.relative_to(ROOT) / f"{key}.svg")
+
+path = SPACE / "docs/images/recipes/suit.svg"
+path.write_text(picture("suit", "Raumanzug", *suit(SPACE / f"{JAVA}/space/suit/SuitItems.java")), encoding="utf-8")
+print(path.relative_to(ROOT))
