@@ -17,19 +17,22 @@ Punkte entfernen und den Stand anpassen.
    - Verschiedene Missionstypen zur Auswahl, jeder mit eigenem Level. Wer eine Mission öfter gemacht hat, bekommt neue Inhalte.
    - Der Leiter zeigt eine feste Liste (Gesperrtes mit dem, was fehlt) und einen Tagesauftrag mit Extra-Belohnung. Das eigene Level
      sieht man bei ihm und per Befehl.
-   - Zuerst Mond, Mars, interstellar und Verdania.
+   - Zuerst Mond, Mars und interstellar, dann Verdania.
    - Per `/settings` wählt man für alle Menüs Inventar oder Formular. Der Baustein für Inventar- und Chat-Menüs gehört in Core, damit
      CyberEnte und Space ihn gleich nutzen.
-2. **Party (Core, Missionen in Space):** Wer in einer Party ist, wird beim Serverwechsel mitgenommen. Alle in der Party haben dieselbe
+2. **Raumschiffe und Shop (User, 2026-12-27):** Raumschiffe kommen zu den Fahrzeugen dazu (`/vehicle`), Schiffe:
+   [concepts/space.md](concepts/space.md). `/shop` und ein NPC verkaufen sie und wichtige Sachen für Missionen.
+3. **Party (Core, Missionen in Space):** Wer in einer Party ist, wird beim Serverwechsel mitgenommen. Alle in der Party haben dieselbe
    Mission mit demselben Ziel; die eigene laufende Mission wird beim Beitritt abgebrochen, davor kommt eine Warnung (User, 2026-12-27).
    Jeder darf eine Mission annehmen; läuft schon eine, wird sie nach einer Warnung für alle abgebrochen. Zur Auswahl: gemeinsamer Stand mit
    geteilter Belohnung oder jeder für sich. Wer die Party verlässt, verliert die Mission. Beim Serverwechsel nimmt nur der Leiter die
    anderen mit.
    Es gibt einen Leiter und Co-Leiter mit mehr Rechten: befördern, zurückstufen, Leitung übergeben, dazu Einstellungen für die Party.
    Vorgeschlagene Befehle: `/party invite|accept|deny|leave|kick|promote|demote|transfer|list|chat|follow|settings`.
-3. **CyberEnte-Space** – weitere Planeten und Schiffe: [concepts/space.md](concepts/space.md).
-4. **Flaggen Phase 3** – Wind-Richtung pro Welt, evtl. Rezept für das Flaggen-Item.
-5. Zurückgestellt: InfoWorld, New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
+4. **Verdania** mit eigenem Missionsleiter, danach die weiteren Planeten: [concepts/space.md](concepts/space.md).
+5. **Flugzeuge** als Fahrzeuge.
+6. **Flaggen Phase 3** – Wind-Richtung pro Welt, evtl. Rezept für das Flaggen-Item.
+7. Zurückgestellt: InfoWorld, New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
 
 ## Stand
 
