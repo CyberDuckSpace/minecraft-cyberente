@@ -25,6 +25,7 @@ package de.datenente.cyberente.listeners;
 
 import de.datenente.cyberente.hibernate.Databases;
 import de.datenente.cyberente.messages.Messages;
+import java.util.function.BooleanSupplier;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -38,13 +39,18 @@ public class DeathListener implements Listener {
 
     final Messages messages;
 
-    public DeathListener(Databases databases, Messages messages) {
+    /** Whether the player is told the place. */
+    private final BooleanSupplier location;
+
+    public DeathListener(Databases databases, Messages messages, BooleanSupplier location) {
+        this.location = location;
         this.databases = databases;
         this.messages = messages;
     }
 
     @EventHandler
     public void onDeathLocation(PlayerDeathEvent deathEvent) {
+        if (!this.location.getAsBoolean()) return;
         Player player = deathEvent.getEntity();
         Location deathLocation = player.getLocation();
 

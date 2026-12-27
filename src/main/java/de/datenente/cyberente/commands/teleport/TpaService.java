@@ -247,6 +247,12 @@ public class TpaService implements Listener {
     }
     // endregion
 
+    /** The feature was switched off: open requests and running countdowns end. */
+    public void clear() {
+        this.book.clear();
+        this.warmup.cancelRequests();
+    }
+
     // region Teleport
     /** Reads the destination's position on its thread, then teleports the mover on his. */
     void teleport(Player mover, Player destination) {

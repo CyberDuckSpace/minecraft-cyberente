@@ -27,10 +27,12 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import de.datenente.cyberente.commands.brigadier.Nodes;
 import de.datenente.cyberente.commands.brigadier.TreeCommand;
 import de.datenente.cyberente.commands.help.HelpTopics;
+import de.datenente.cyberente.features.Feature;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.platform.BedrockPlayers;
 import de.datenente.cyberente.quickmenu.HelpMenu;
 import de.datenente.cyberente.restart.ServerRestart;
+import de.datenente.cyberente.switches.SwitchCommands;
 import de.datenente.cyberente.updater.Updater;
 import de.datenente.cyberente.updater.UpdaterModule;
 import de.datenente.cyberente.updater.server.ServerCommands;
@@ -51,8 +53,9 @@ import org.jetbrains.annotations.NotNull;
  * {@code /cyberente [help|hilfe] [topic]}: lists the plugin commands and help topics the sender may use, or
  * shows a short guide for a feature without a command of its own ({@link HelpTopics}).
  *
- * <p>{@code /cyberente update ...} (overview of its subcommands: {@code /cyberente update [help]}) and
- * {@code /cyberente restart [seconds|cancel]} are handled by {@link UpdateSubcommand} and {@link RestartSubcommand};
+ * <p>{@code /cyberente update ...} (overview of its subcommands: {@code /cyberente update [help]}),
+ * {@code /cyberente restart [seconds|cancel]} and {@code /cyberente features [enable|disable <feature>]} are handled by
+ * {@link UpdateSubcommand}, {@link RestartSubcommand} and {@link FeaturesSubcommand};
  * the command list shows them as {@link #SUBCOMMANDS}.
  *
  * <p>Bedrock players get the help as dialogs ({@link HelpMenu}): the chat help relies on click and
@@ -74,7 +77,7 @@ public class CyberEnteCommand extends Command implements TreeCommand {
      */
     public record Subcommand(String name, String permission, String descriptionKey, String usageKey) {}
 
-    /** {@code /cyberente update}, {@code update server} and {@code /cyberente restart} in the command list (chat and Bedrock dialog). */
+    /** The subcommands for OPs in the command list (chat and Bedrock dialog). */
     public static final List<Subcommand> SUBCOMMANDS = List.of(
             new Subcommand(
                     "cyberente update",
@@ -90,7 +93,12 @@ public class CyberEnteCommand extends Command implements TreeCommand {
                     "cyberente restart",
                     ServerRestart.PERMISSION,
                     "command.cyberente.restart.description",
-                    "command.cyberente.restart.usage"));
+                    "command.cyberente.restart.usage"),
+            new Subcommand(
+                    "cyberente features",
+                    FeaturesSubcommand.PERMISSION,
+                    "command.cyberente.features.description",
+                    "command.cyberente.features.usage"));
 
     /** All plugin commands by name, replaced as a whole by {@link #addCommands}. */
     private volatile List<Command> commands;
@@ -101,6 +109,7 @@ public class CyberEnteCommand extends Command implements TreeCommand {
     final BedrockPlayers bedrockPlayers;
     final UpdateSubcommand update;
     final RestartSubcommand restart;
+    private final FeaturesSubcommand features;
     final Messages messages;
 
     /**
@@ -113,6 +122,7 @@ public class CyberEnteCommand extends Command implements TreeCommand {
             BedrockPlayers bedrockPlayers,
             UpdaterModule updater,
             ServerRestart restart,
+            SwitchCommands<Feature> switches,
             Messages messages) {
         super(
                 "cyberente",
@@ -127,6 +137,7 @@ public class CyberEnteCommand extends Command implements TreeCommand {
         this.bedrockPlayers = bedrockPlayers;
         this.update = new UpdateSubcommand(updater, messages, helpMenu, bedrockPlayers);
         this.restart = new RestartSubcommand(restart, messages);
+        this.features = new FeaturesSubcommand(switches, messages);
         this.messages = messages;
     }
 
@@ -150,6 +161,10 @@ public class CyberEnteCommand extends Command implements TreeCommand {
             this.restart.execute(sender, args);
             return true;
         }
+        if (FeaturesSubcommand.NAME.equalsIgnoreCase(subcommand)) {
+            this.features.execute(sender, args);
+            return true;
+        }
         String topicName = args.length == 2 ? args[1] : null;
         Player bedrockPlayer = sender instanceof Player player && this.bedrockPlayers.isBedrock(player) ? player : null;
         if (args.length <= 1 && isHelp(subcommand)) {
@@ -159,8 +174,9 @@ public class CyberEnteCommand extends Command implements TreeCommand {
                 sendOverview(sender);
             }
         } else if (topicName != null && isHelp(subcommand)) {
-            Optional<HelpTopics.Topic> topic =
-                    this.topics.find(topicName).filter(t -> t.visibleFor(sender::hasPermission));
+            Optional<HelpTopics.Topic> topic = this.topics
+                    .find(topicName)
+                    .filter(t -> this.topics.isShown(t) && t.visibleFor(sender::hasPermission));
             if (topic.isPresent() && bedrockPlayer != null) {
                 this.helpMenu.topic(bedrockPlayer, topic.get(), this.commands);
             } else if (topic.isPresent()) {
@@ -200,7 +216,7 @@ public class CyberEnteCommand extends Command implements TreeCommand {
         this.messages.send(sender, "help.topic-title", topic.title());
         // Help lines are fixed texts from help.json, no player input
         String template = this.messages.raw("help.topic-line");
-        for (String line : topic.lines()) {
+        for (String line : this.topics.lines(topic)) {
             sender.sendMessage(Message.text(template.replace(LINE_TOKEN, line)));
         }
     }
@@ -245,5 +261,6 @@ public class CyberEnteCommand extends Command implements TreeCommand {
         }
         root.then(this.update.node(nodes));
         root.then(this.restart.node(nodes));
+        root.then(this.features.node(nodes));
     }
 }

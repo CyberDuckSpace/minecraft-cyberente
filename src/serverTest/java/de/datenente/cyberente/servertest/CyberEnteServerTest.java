@@ -25,15 +25,42 @@ package de.datenente.cyberente.servertest;
 
 import de.datenente.cyberente.CyberEnte;
 import de.datenente.cyberente.CyberEnteServices;
+import de.datenente.cyberente.features.Feature;
 import de.datenente.cyberente.hibernate.database.HomeDatabase;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
+import java.util.regex.Pattern;
 
 /** CyberEnte with the core. */
 public final class CyberEnteServerTest extends ServerTestPlugin {
 
     private static final List<String> COMMANDS =
-            List.of("cyberente", "gm", "home", "menu", "flag", "invsee", "spawn", "tpa", "vanish");
+            List.of("cyberente", "gm", "home", "menu", "flag", "invsee", "spawn", "tp", "tpa", "vanish");
+
+    /** Commands of a feature that do no harm from the console; the others only listen. */
+    private static final Map<Feature, List<String>> FEATURE_COMMANDS = Map.ofEntries(
+            Map.entry(Feature.CLEAR_CHAT, List.of("clearchat")),
+            Map.entry(Feature.CHAT_IMAGE, List.of("chatimage")),
+            Map.entry(Feature.HOMES, List.of("home")),
+            Map.entry(Feature.SPAWN, List.of("spawn", "setspawn")),
+            Map.entry(Feature.TPA, List.of("tpa", "tpahere", "tpaccept", "tpdeny")),
+            Map.entry(Feature.MENU, List.of("menu")),
+            Map.entry(Feature.AFK, List.of("afk")),
+            Map.entry(Feature.STATS, List.of("playtime", "death", "seen", "info")),
+            Map.entry(Feature.PING, List.of("ping")),
+            Map.entry(Feature.TRASH, List.of("trash")),
+            Map.entry(Feature.FLAGS, List.of("flag")),
+            Map.entry(Feature.SIGNS, List.of("sign")),
+            Map.entry(Feature.DEATH_MESSAGES, List.of("deathmessages")),
+            Map.entry(Feature.GAME_MODE, List.of("gm")),
+            Map.entry(Feature.HEAL, List.of("heal", "feed")),
+            Map.entry(Feature.GOD, List.of("god")),
+            Map.entry(Feature.VANISH, List.of("vanish")),
+            Map.entry(Feature.INVSEE, List.of("invsee")));
 
     @Override
     protected void checks() {
@@ -55,7 +82,50 @@ public final class CyberEnteServerTest extends ServerTestPlugin {
                 () -> isTrue(
                         onServer(() -> getServer().dispatchCommand(getServer().getConsoleSender(), "cyberente help")),
                         "command failed"));
+        for (Feature feature : Feature.values()) {
+            check("feature " + feature.id() + " is switched", () -> isSwitched(feature));
+        }
+        check("without teleport /tp is the command of Minecraft", this::forwardsTeleport);
+        check("the list names every feature", () -> {
+            String list = answer("cyberente features");
+            isTrue(list.lines().count() > Feature.values().length, list);
+        });
+        check("/worlds is gone", () -> isTrue(!isUsable("worlds list"), "still there"));
         if (DATABASE) check("a home is saved", () -> savesHome(services));
+    }
+
+    /** Off and on again through the command: at once and in the file. */
+    private void isSwitched(Feature feature) throws Exception {
+        List<String> commands = FEATURE_COMMANDS.getOrDefault(feature, List.of());
+        boolean before = config().contains(entry(feature, true));
+        for (boolean on : new boolean[] {!before, before}) {
+            String answer = answer("cyberente features " + (on ? "enable " : "disable ") + feature.word());
+            eventually(() -> config().contains(entry(feature, on)), "not saved: " + answer);
+            for (String command : commands) {
+                isTrue(isUsable(command) == on, "/" + command + " with the feature " + (on ? "on" : "off"));
+                String help = answer("cyberente help");
+                boolean listed =
+                        Pattern.compile("/" + command + "\\b").matcher(help).find();
+                isTrue(listed == on, "/" + command + " in the help with the feature " + (on ? "on" : "off"));
+            }
+        }
+    }
+
+    private void forwardsTeleport() throws Exception {
+        String on = answer("tp Nobody 0 64 0");
+        answer("cyberente features disable teleport");
+        String off = answer("tp Nobody 0 64 0");
+        answer("cyberente features enable teleport");
+        isTrue(off.equals(answer("minecraft:tp Nobody 0 64 0")), off);
+        isTrue(!on.isBlank(), "no answer");
+    }
+
+    private static String entry(Feature feature, boolean on) {
+        return "\"" + feature.id() + "\": " + on;
+    }
+
+    private static String config() throws IOException {
+        return Files.readString(Path.of("plugins", "CyberEnte", "config.json"));
     }
 
     private static void savesHome(CyberEnteServices services) throws Exception {

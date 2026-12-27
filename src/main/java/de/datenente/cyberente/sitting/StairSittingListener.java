@@ -28,6 +28,7 @@ import de.datenente.cyberente.scheduler.TaskScheduler;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.BooleanSupplier;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Tag;
@@ -75,7 +76,11 @@ public class StairSittingListener implements Listener {
      */
     final Map<UUID, Location> seats = new ConcurrentHashMap<>();
 
-    public StairSittingListener(Plugin plugin, ServerPlatform platform, TaskScheduler scheduler) {
+    private final BooleanSupplier enabled;
+
+    public StairSittingListener(
+            Plugin plugin, ServerPlatform platform, TaskScheduler scheduler, BooleanSupplier enabled) {
+        this.enabled = enabled;
         this.plugin = plugin;
         this.platform = platform;
         this.scheduler = scheduler;
@@ -94,6 +99,19 @@ public class StairSittingListener implements Listener {
             }
         }
         this.seats.clear();
+    }
+
+    /** The feature was switched off: everybody gets up, which removes the seats. */
+    public void standAllUp() {
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            this.scheduler.runOn(
+                    player,
+                    () -> {
+                        Entity vehicle = player.getVehicle();
+                        if (vehicle != null && isSeat(vehicle)) player.leaveVehicle();
+                    },
+                    null);
+        }
     }
 
     boolean isSeat(Entity entity) {
@@ -124,7 +142,7 @@ public class StairSittingListener implements Listener {
 
     @EventHandler
     public void onClickStair(PlayerInteractEvent playerInteractEvent) {
-        if (playerInteractEvent.getAction() != Action.RIGHT_CLICK_BLOCK) return;
+        if (!this.enabled.getAsBoolean() || playerInteractEvent.getAction() != Action.RIGHT_CLICK_BLOCK) return;
 
         Block clickedBlock = playerInteractEvent.getClickedBlock();
         if (clickedBlock == null || !(clickedBlock.getBlockData() instanceof Stairs stairs)) return;

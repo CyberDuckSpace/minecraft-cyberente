@@ -31,6 +31,7 @@ import java.util.Objects;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
+import java.util.function.Predicate;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -153,6 +154,23 @@ public class TeleportWarmup implements Listener {
         mover.sendActionBar(Component.empty());
         this.messages.send(mover, reasonKey);
         if (warmup.partner != null) tell(warmup.partner, "tpa.cancelled-other", mover.getName());
+    }
+
+    /** {@code /tpa} was switched off: stops the countdowns to other players. */
+    void cancelRequests() {
+        cancelAll(warmup -> warmup.partner != null);
+    }
+
+    /** {@code /spawn} was switched off: stops the countdowns to fixed places. */
+    public void cancelPlaces() {
+        cancelAll(warmup -> warmup.partner == null);
+    }
+
+    private void cancelAll(Predicate<Warmup> filter) {
+        for (Warmup warmup : this.warmups.values()) {
+            Player mover = filter.test(warmup) ? Bukkit.getPlayer(warmup.mover) : null;
+            if (mover != null) this.scheduler.runOn(mover, () -> abort(mover, "tpa.cancelled-disabled"), null);
+        }
     }
 
     /** Whether the player left the block of {@code origin} (turning the head does not count). */

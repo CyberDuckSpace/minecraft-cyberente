@@ -7,7 +7,7 @@
 | Teil | Aufgabe | Braucht | Repo |
 |---|---|---|---|
 | **CyberEnte** | Basis-Befehle, lädt Core und Space nach | Core | dieses |
-| **Core** | Datenbank, Inventare, Geld, Menüs, Texte, Updater, Server verbinden | – | `other/minecraft-cyberente-extended` |
+| **Core** | Datenbank, Inventare, Geld, Menüs, Texte, Updater, Server verbinden | – | `other/minecraft-cyberente-core` |
 | **Space** | Planeten, Autos, Missionen, `/worlds` | Core, CyberEnte | `other/minecraft-cyberente-space` |
 | **Resource-Pack** | Modelle, Texturen, Sounds für Java und Bedrock | – | `other/minecraft-cyberente-resource-pack` |
 | **Java-Addon** | Fabric-Mod, optional | – | `other/minecraft-cyberente-java-addon` |
@@ -26,8 +26,8 @@ Pfade unten sind relativ zu `src/main/java/de/datenente/cyberente/` in CyberEnte
 
 | Plugin | Pakete |
 |---|---|
-| Core | `core` (Start), `platform`, `scheduler`, `hibernate`, `configuration`, `messages`, `menu`, `inventories`, `invsee`, `updater`, `restart`, `utils` |
-| CyberEnte | `settings`, `flags`, `quickmenu`, `chat`, `sitting`, `staff`, `special`, `recipes`, `deathmessages`, `install`, `commands`, `listeners` |
+| Core | `core` (Start), `platform`, `scheduler`, `hibernate`, `configuration`, `messages`, `menu`, `inventories`, `invsee`, `money`, `network`, `updater`, `restart`, `utils` |
+| CyberEnte | `settings`, `switches`, `flags`, `quickmenu`, `chat`, `sitting`, `staff`, `special`, `recipes`, `deathmessages`, `install`, `commands`, `listeners` |
 
 Start: `CyberEnteCore#onEnable` erzeugt die gemeinsamen Dienste. `CyberEnte` prüft, ob Core da ist, und startet dann
 `CyberEnteServices`. Beide erzeugen alles an einer Stelle und reichen es per Konstruktor weiter.
@@ -55,7 +55,7 @@ Erkennt Folia einmalig über `io.papermc.paper.threadedregions.RegionizedServer`
 | Methode | Paper | Folia | Genutzt von |
 |---|---|---|---|
 | `isFolia()`, `getName()` | false / "Paper" | true / "Folia" | Log beim Start |
-| `supportsWorldManagement()` | ✔ | ✘ | `WorldLoader`, `WorldsCommand` (generate/remove/delete) |
+| `supportsWorldManagement()` | ✔ | ✘ | `WorldLoader`, `WorldsCommand` in Space (generate/remove/delete) |
 
 > Canvas (Folia-Fork) wird zur Laufzeit erkannt: `ServerPlatform` sucht per Reflection `Server#unloadWorldAsync(World, boolean, callback)`. Ist die Methode da, liefert `supportsWorldManagement()` auch auf Folia `true`, `getName()` = „Canvas“. Entladen läuft über die Strategy `WorldUnloader` (`BukkitWorldUnloader` für Paper, `CanvasWorldUnloader` für Canvas); `ServerPlatform#getWorldUnloader()` liefert die passende. Keine Canvas-Dependency im Build.
 | `supportsScoreboards()` | ✔ | ✘ | `AFKDetector` (AFK-Team/Prefix) |
@@ -82,11 +82,19 @@ StairSittingListener(Plugin, ServerPlatform)     MoveListener(AFKDetector)
 ResourcePackPlayers(BedrockPlayers)              (Listener: wer das Resource Pack geladen hat)
 SignColorListener(Plugin, TaskScheduler)         FlagListener(FlagRegistry, FlagDesigns, FlagItem)
 HomeCommand(Databases, TaskScheduler)            ChatImageCommand(Logger, TaskScheduler)
-WorldsCommand(Logger, WorldsConfig, WorldTypes, ServerPlatform, TaskScheduler, FlagRegistry)
-  → WorldManagement (tp, generate, remove, delete, forcedelete) + WorldGroups (list, groups, group)
 AFKCommand(AFKDetector)
 SignCommand(SignColorListener)                   FlagCommand(FlagRegistry, FlagDesigns, FlagItem, TaskScheduler)
 ```
+
+## Schalter (`switches/`, `features/`)
+
+- **`Feature`** zählt die Funktionen von CyberEnte auf, **`Switches`** kennt ihren Zustand (`isOn`, `when`, `onChange`) und
+  speichert über `SwitchStore` (`PluginConfig`). Space nutzt dieselben Klassen mit eigenem `Feature`.
+- **Befehle** stecken in `SwitchedCommand`: Sie bleiben registriert, sind ausgeschaltet aber für niemanden da.
+- **Listener ohne Zustand** werden an- und abgemeldet (`CyberEnteServices#listenWhile`), Aufgaben gestartet und beendet
+  (`runWhile`). Alle anderen fragen den Schalter selbst und räumen über `onChange` auf.
+- **Rezepte** bleiben registriert, nur das Ergebnis fehlt (`SwitchedRecipe`, ADR-052).
+- `CommandSetup` erzeugt die Befehle mit Menü und Hilfe, `CyberEnteServices` den Rest.
 
 ## Datenbank
 

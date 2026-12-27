@@ -30,6 +30,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import de.datenente.cyberente.configuration.WorldsConfig;
+import de.datenente.cyberente.features.Feature;
 import de.datenente.cyberente.utils.worlds.WorldTypes;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -63,8 +64,8 @@ class PluginConfigTest {
         }) {
             assertTrue(json.has(section), section);
         }
-        assertFalse(config.isCheatBlockEnabled());
-        assertTrue(config.isDeathMessagesEnabled());
+        assertFalse(config.isOn(Feature.CHEAT_BLOCK));
+        assertTrue(config.isOn(Feature.DEATH_MESSAGES));
         assertEquals(8, config.getFlagMaxPerChunk());
         assertEquals(128, config.getFlagMaxDisplays());
         assertEquals(4, config.getFlagUpdatePeriod());
@@ -91,8 +92,8 @@ class PluginConfigTest {
 
         PluginConfig config = new PluginConfig(LOGGER, folder);
 
-        assertTrue(config.isCheatBlockEnabled());
-        assertFalse(config.isDeathMessagesEnabled());
+        assertTrue(config.isOn(Feature.CHEAT_BLOCK));
+        assertFalse(config.isOn(Feature.DEATH_MESSAGES));
         assertEquals(4, config.getFlagMaxPerChunk());
         assertEquals(256, config.getFlagMaxDisplays());
         assertEquals(2, config.getFlagUpdatePeriod());

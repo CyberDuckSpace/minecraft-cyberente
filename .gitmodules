@@ -1,9 +1,9 @@
 [submodule "other/minecraft-cyberente-resource-pack"]
 	path = other/minecraft-cyberente-resource-pack
 	url = https://github.com/keksgauner/minecraft-cyberente-resource-pack
-[submodule "other/minecraft-cyberente-extended"]
-	path = other/minecraft-cyberente-extended
-	url = https://github.com/keksgauner/minecraft-cyberente-extended
+[submodule "other/minecraft-cyberente-core"]
+	path = other/minecraft-cyberente-core
+	url = https://github.com/keksgauner/minecraft-cyberente-core
 [submodule "other/minecraft-cyberente-space"]
 	path = other/minecraft-cyberente-space
 	url = https://github.com/keksgauner/minecraft-cyberente-space

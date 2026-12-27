@@ -146,6 +146,11 @@ public final class TpaBook {
         return now - request.created() >= this.timeoutNanos;
     }
 
+    /** Forgets all requests. */
+    public void clear() {
+        this.requests.clear();
+    }
+
     /** Forgets every request from or to the player (quit); returns them. */
     public List<Request> removeAll(UUID player) {
         List<Request> removed = new ArrayList<>();

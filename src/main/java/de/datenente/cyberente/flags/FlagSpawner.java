@@ -67,6 +67,8 @@ final class FlagSpawner {
     /** Hitbox entity → flag. */
     final Map<UUID, UUID> byHitbox = new ConcurrentHashMap<>();
 
+    private volatile boolean shown = true;
+
     final Set<String> warnedDesigns = ConcurrentHashMap.newKeySet();
 
     FlagSpawner(
@@ -120,6 +122,26 @@ final class FlagSpawner {
         this.byHitbox.clear();
     }
 
+    /** Hidden flags stay in the index and are spawned again later; each on the region thread of its mast. */
+    void setShown(boolean shown) {
+        if (this.shown == shown) return;
+        this.shown = shown;
+        for (FlagData data : this.index.all()) {
+            if (shown) {
+                scheduleSpawn(data);
+                continue;
+            }
+            Location mast = data.mastLocation();
+            if (mast == null) forget(data.id());
+            else this.scheduler.runAt(mast, () -> despawnHidden(data.id()));
+        }
+    }
+
+    /** Unless it was switched on again meanwhile. */
+    private void despawnHidden(UUID id) {
+        if (!this.shown) despawn(id);
+    }
+
     void scheduleSpawn(FlagData data) {
         Location mast = data.mastLocation();
         if (mast == null) return; // world not loaded (yet): its ChunkLoadEvents spawn the flag later
@@ -129,7 +151,7 @@ final class FlagSpawner {
     /** Spawns the model if the chunk is loaded and it is not spawned yet. On the region thread of the mast. */
     void spawn(UUID id) {
         FlagData data = this.index.get(id);
-        if (data == null) return;
+        if (data == null || !this.shown) return;
         World world = Bukkit.getWorld(data.world());
         if (world == null || !world.isChunkLoaded(data.x() >> 4, data.z() >> 4)) return;
 

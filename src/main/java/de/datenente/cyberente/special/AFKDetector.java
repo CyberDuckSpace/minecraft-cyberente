@@ -34,6 +34,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
+import java.util.function.BooleanSupplier;
 import lombok.Getter;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -62,7 +63,16 @@ public class AFKDetector {
 
     final Messages messages;
 
-    public AFKDetector(TaskScheduler scheduler, ServerPlatform platform, Messages messages, long afkTimeSeconds) {
+    /** Whether the feature is on; without it nobody is AFK and nothing is remembered. */
+    private final BooleanSupplier enabled;
+
+    public AFKDetector(
+            TaskScheduler scheduler,
+            ServerPlatform platform,
+            Messages messages,
+            long afkTimeSeconds,
+            BooleanSupplier enabled) {
+        this.enabled = enabled;
         this.afkTimeSeconds = afkTimeSeconds;
         this.scheduler = scheduler;
         this.platform = platform;
@@ -91,6 +101,7 @@ public class AFKDetector {
      * @param player The player who moved.
      */
     public void detectedMovement(Player player) {
+        if (!this.enabled.getAsBoolean()) return;
         UUID uuid = player.getUniqueId();
         this.getLastMovement().put(uuid, System.currentTimeMillis());
         status(player, false);
@@ -127,6 +138,7 @@ public class AFKDetector {
      * @param status The AFK status to set.
      */
     public void status(Player player, boolean status) {
+        if (!this.enabled.getAsBoolean()) return;
         UUID uuid = player.getUniqueId();
         // Atomic swap, the status can be changed from several region threads
         boolean oldStatus = Boolean.TRUE.equals(this.getStatus().put(uuid, status));
@@ -195,6 +207,7 @@ public class AFKDetector {
     }
 
     public void updateTeam() {
+        if (!this.enabled.getAsBoolean()) return;
         for (Player player : Bukkit.getOnlinePlayers()) {
             updateTeam(player);
         }
@@ -211,6 +224,7 @@ public class AFKDetector {
     }
 
     public void startAFKCheckTask() {
+        if (this.checkTask != null) return;
         this.checkTask = this.scheduler.runGlobalTimer(
                 handle -> {
                     for (Player player : Bukkit.getOnlinePlayers()) {
@@ -222,6 +236,7 @@ public class AFKDetector {
                 CHECK_INTERVAL_TICKS);
     }
 
+    /** Nobody is AFK anymore: on shutdown and when the feature is switched off. */
     public void removeAll() {
         if (this.checkTask != null) {
             this.checkTask.cancel();
@@ -232,7 +247,7 @@ public class AFKDetector {
             cleanUp(player);
             scoreboards.add(player.getScoreboard());
         }
-        // Plugin shutdown: the team (persisted with the scoreboard) is not needed anymore
+        // The team (persisted with the scoreboard) is not needed anymore
         if (this.platform.supportsScoreboards()) {
             for (Scoreboard scoreboard : scoreboards) {
                 Team team = scoreboard.getTeam(TEAM_NAME);

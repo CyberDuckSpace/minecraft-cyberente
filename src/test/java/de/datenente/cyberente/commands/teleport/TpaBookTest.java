@@ -66,6 +66,13 @@ class TpaBookTest {
     }
 
     @Test
+    void nothingIsLeftWhenTheFeatureIsSwitchedOff() {
+        this.book.add(ALICE, "Alice", CAROL, TpaBook.Direction.TO_TARGET, 0);
+        this.book.clear();
+        assertTrue(this.book.take(CAROL, null, SECOND).isEmpty());
+    }
+
+    @Test
     void buttonOfAReplacedRequestDoesNotAcceptTheNewOne() {
         // Alice asks /tpa, then replaces it with /tpahere: the old button must not take the new request
         TpaBook.Request tpa = this.book.add(ALICE, "Alice", CAROL, TpaBook.Direction.TO_TARGET, 0);

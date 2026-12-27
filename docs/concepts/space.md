@@ -7,7 +7,7 @@ Pfade relativ zu `src/main/java/de/datenente/cyberente/`.
 ## Entschieden (User, 2026-12-26, ADR-049)
 
 - Eigenes Plugin CyberEnte-Space, das CyberEnte als Abhängigkeit und Bibliothek nutzt. Es läuft auf einem eigenen
-  Server; dort laufen CyberEnte, Extended und Space zusammen.
+  Server; dort laufen CyberEnte, Core und Space zusammen.
 - CyberEnte behält die Grundlagen. Mond, Mars, UFO, Auto (umgezogen) und `/worlds` ziehen um und verhalten sich dort wie bisher.
 - Welt-Gruppen mit getrennten Inventaren bleiben, die Items kommen in die Datenbank.
 - Missionen laufen in der offenen Welt.

@@ -23,13 +23,16 @@
  */
 package de.datenente.cyberente.settings;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
 import lombok.Getter;
 import lombok.Setter;
 
 /**
  * {@code plugins/CyberEnte/config.json}: values a server admin may change (limits, times, switches). Gson keeps the
  * defaults below for keys missing in the file; the file is saved once on start, so new keys show up. The defaults are
- * the values the plugin had built in before (3.7.0). Read on start, changes need a restart. Limits are checked in
+ * the values the plugin had built in before (3.7.0). Read on start, changes need a restart; {@code /cyberente features}
+ * changes the switches while the server runs. Limits are checked in
  * {@code PluginConfig}.
  */
 @Getter
@@ -39,8 +42,8 @@ public class PluginObject {
     int configVersion = 0;
     // Loads CyberEnte-Space if it is missing
     boolean installSpace = true;
-    // Features that can be switched off (moved here from storage.json)
-    Features features = new Features();
+    // Whether a feature (Feature#id) is on
+    Map<String, Boolean> features = new LinkedHashMap<>();
     // Flags: limits per chunk and of the designs, wave animation, size of the flag items
     Flags flags = new Flags();
     // /home
@@ -59,17 +62,6 @@ public class PluginObject {
     Teleport teleport = new Teleport();
     // /vanish
     Vanish vanish = new Vanish();
-
-    /** {@code "features"}. */
-    @Getter
-    @Setter
-    public static class Features {
-        // Blocks game mode changes (except survival), game rule changes and command teleports for everyone. Off by
-        // default: it breaks the creative mode in moon/mars worlds and /gm
-        boolean cheatBlock = false;
-        // Funny death messages below the vanilla one (or instead, see death-messages.json)
-        boolean deathMessages = true;
-    }
 
     /** {@code "flags"}. */
     @Getter

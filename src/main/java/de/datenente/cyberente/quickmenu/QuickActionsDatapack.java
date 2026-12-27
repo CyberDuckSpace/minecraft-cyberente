@@ -28,11 +28,16 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.utils.configuration.JsonFiles;
+import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.logging.Level;
 import java.util.logging.Logger;
+import java.util.stream.Stream;
 import net.kyori.adventure.text.serializer.gson.GsonComponentSerializer;
 
 /**
@@ -80,6 +85,19 @@ public final class QuickActionsDatapack {
         }
         if (changed) logger.info("Quick actions datapack written to " + pack + ", active after the next restart.");
         return changed;
+    }
+
+    /** Deletes the pack, the dialog is gone after the next restart. Blocking IO: call async. */
+    public static void remove(Path datapacksFolder, Logger logger) {
+        Path pack = datapacksFolder.resolve(FOLDER);
+        if (Files.notExists(pack)) return;
+        try (Stream<Path> content = Files.walk(pack)) {
+            // Files before their folder
+            for (Path path : content.sorted(Comparator.reverseOrder()).toList()) Files.delete(path);
+            logger.info("Quick actions datapack removed, active after the next restart.");
+        } catch (IOException ex) {
+            logger.log(Level.WARNING, "Could not remove " + pack, ex);
+        }
     }
 
     /** The files of the pack, by path inside the pack folder. */

@@ -29,6 +29,7 @@ import de.datenente.cyberente.utils.PlayerFormatting;
 import io.papermc.paper.event.player.PlayerOpenSignEvent;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.BooleanSupplier;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Location;
@@ -65,7 +66,10 @@ public class SignColorListener implements Listener {
     final NamespacedKey rawFrontKey;
     final NamespacedKey rawBackKey;
 
-    public SignColorListener(Plugin plugin, TaskScheduler scheduler) {
+    private final BooleanSupplier enabled;
+
+    public SignColorListener(Plugin plugin, TaskScheduler scheduler, BooleanSupplier enabled) {
+        this.enabled = enabled;
         this.scheduler = scheduler;
         this.rawFrontKey = new NamespacedKey(plugin, "sign_raw_front");
         this.rawBackKey = new NamespacedKey(plugin, "sign_raw_back");
@@ -77,7 +81,8 @@ public class SignColorListener implements Listener {
      */
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onSignChange(SignChangeEvent event) {
-        boolean allowed = event.getPlayer().hasPermission(PERMISSION);
+        // Also while the feature is off: the stored input of the old text would be wrong
+        boolean allowed = this.enabled.getAsBoolean() && event.getPlayer().hasPermission(PERMISSION);
         List<String> raw = new ArrayList<>(event.lines().size());
         boolean formatted = false;
 
@@ -96,7 +101,7 @@ public class SignColorListener implements Listener {
     /** Opening a formatted sign again: show the raw input with the codes instead of plain text. */
     @EventHandler(ignoreCancelled = true)
     public void onOpenSign(PlayerOpenSignEvent event) {
-        if (event.getCause() != PlayerOpenSignEvent.Cause.INTERACT) return;
+        if (!this.enabled.getAsBoolean() || event.getCause() != PlayerOpenSignEvent.Cause.INTERACT) return;
         Player player = event.getPlayer();
         if (!player.hasPermission(PERMISSION)) return;
         Sign sign = event.getSign();

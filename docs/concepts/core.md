@@ -42,11 +42,11 @@ Status: **geplant**, Umsetzung läuft in den Schritten unten.
 
 ## Schritte
 
-1. Core: Extended umbenennen, Grundlagen umziehen, CyberEnte und Space darauf umstellen, Core und Space nachladen.
-2. Alle Funktionen von CyberEnte schaltbar, `/worlds` nach Space.
-3. NBTAPI ersetzen.
-4. Geld und Vault, Sternpunkte umrechnen.
-5. Netzwerk: Serverliste, Chat, Spielerliste, `/server`, Menü, NPC.
+1. Core: Extended umbenennen, Grundlagen umziehen, CyberEnte und Space darauf umstellen, Core und Space nachladen, umgesetzt.
+2. Alle Funktionen von CyberEnte schaltbar, `/worlds` nach Space ([ADR-057](../decisions.md)), umgesetzt.
+3. NBTAPI ersetzen ([ADR-056](../decisions.md)), umgesetzt.
+4. Geld und Vault, Sternpunkte umrechnen ([ADR-058](../decisions.md)), umgesetzt.
+5. Netzwerk: Serverliste, Chat, Spielerliste, `/server`, Menü, NPC ([ADR-059](../decisions.md)), umgesetzt.
 6. Autos als Item, neue Modelle im Pack, Erkennung von Mod und Addon.
 7. Testserver und automatische Tests in allen Repos.
 8. Kurze READMEs, Architektur mit Bildern, Release-Texte angleichen.
@@ -54,3 +54,5 @@ Status: **geplant**, Umsetzung läuft in den Schritten unten.
 ## Annahmen
 
 - Sternpunkte werden 1 zu 1 zu Space Coins, der Name ist einstellbar.
+- Beträge: 100 zum Start (auch für vorhandene Spieler, einmal), 10 am Tag, 5 je 30 Minuten Spielzeit. Das Geld ist an.
+- Volle Server nehmen niemanden auf, auch keine OPs. Server, die 30 Tage aus waren, verschwinden aus der Liste.

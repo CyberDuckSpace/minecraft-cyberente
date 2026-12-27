@@ -35,7 +35,7 @@ Im Plugin abstrahiert durch `scheduler/TaskScheduler` (siehe [architecture.md](a
 | API | Guard | Stelle | Verhalten auf Folia |
 |---|---|---|---|
 | `WorldCreator.createWorld` | `supportsWorldManagement()` | `special/WorldLoader.java:44` | Auf Folia: Welten aus `worlds.json` werden nicht geladen (Warnung im Log). Auf Canvas: werden geladen. |
-| `createWorld` / `Bukkit.unloadWorld` / Löschen | `supportsWorldManagement()` | `commands/worlds/WorldManagement.java` (`denyWorldManagement`) | Auf Folia: `generate`, `remove`, `delete` melden „nicht verfügbar“; auf Canvas funktionieren sie (Unload via `unloadWorldAsync`); `tp` geht überall |
+| `createWorld` / `Bukkit.unloadWorld` / Löschen | `supportsWorldManagement()` | `worlds/WorldManagement` in Space (`denyWorldManagement`) | Auf Folia: `generate`, `remove`, `delete` melden „nicht verfügbar“; auf Canvas funktionieren sie (Unload via `unloadWorldAsync`); `tp` geht überall |
 | Scoreboard-Teams | `supportsScoreboards()` | `special/AFKDetector.java:72, 167, 218` | kein AFK-Prefix, AFK-Status/Broadcast funktioniert |
 | `world.getEntities()` + `remove()` beim Disable | `supportsWorldEntityIteration()` | `StairSittingListener#clean`, `FlagRegistry#despawnAll` | Cleanup übersprungen; Sitz-Schweine sind `setPersistent(false)` und verschwinden beim Chunk-Unload/Neustart von selbst |
 
@@ -63,10 +63,11 @@ Im Plugin abstrahiert durch `scheduler/TaskScheduler` (siehe [architecture.md](a
 | Inventare der Welt-Gruppen | Wechsel im Thread des Spielers (Events und `runGlobalTimer(…, 20, 20)` → `runOn(player)`), dort auch Journal und Spielerdatei schreiben, weil sie vor dem nächsten Schritt sicher sein müssen; Laden und Schreiben der Datenbank auf dem DB-Executor, je Spieler nacheinander, Ergebnis per `runOn(player)`. Folia meldet keinen Weltwechsel, dort greift der Timer (bis zu 1 s später) | `inventories/` |
 | Wer hat das Resource Pack | `PlayerResourcePackStatusEvent`/`PlayerQuitEvent` in ein `ConcurrentHashMap`-Set | `platform/ResourcePackPlayers` |
 | PlayTime | `runGlobalTimer(1, 1200)` für den UUID-Snapshot, atomares `addPlaytime` auf dem DB-Executor | `special/PlayTime` |
+| Schalter (`/cyberente features`) | Schalten und Aufräumen per `runGlobal`; Spieler per `runOn(player)`, Flaggen per `runAt(mast)`. Der Zustand ist aus jedem Thread lesbar und wird bei jedem Ereignis gefragt | `switches/Switches`, `CyberEnteServices` |
 | AFK-Check | `runGlobalTimer(1, 20)`, pro Spieler `runOn(player, checkStatus)` | `special/AFKDetector` |
 | Tag/Nacht-BossBar | `runGlobalTimer(…, 20)`, Handle wird in `removeAll()` abgebrochen | `special/DayNight` |
 | ChatImage-Download | `runAsync` → `runGlobal` → pro Spieler `runOn` | `commands/ChatImageCommand` |
-| `/worlds tp`, World-Unload | `whenComplete` → `runGlobal`/`runOn`; Unload erst nach `allOf(teleports)` | `commands/worlds/WorldManagement`, `utils/worlds/CustomWorldCreator` |
+| `/worlds tp`, World-Unload | `whenComplete` → `runGlobal`/`runOn`; Unload erst nach `allOf(teleports)` | `worlds/WorldManagement` in Space, `utils/worlds/CustomWorldCreator` |
 | Ping-Sound im Chat | `runOn(player, …)` | `listeners/ChatListener` |
 | Flaggen | Spawnen per `runAt(mast)` bei Chunk-Load, Animation per `runOnTimer(anker)`, Cleanup beim Disable nur auf Paper | `flags/` |
 | `/sign` | im Thread des Spielers; das Schild ist in Reichweite und damit in derselben Region | `commands/SignCommand` |
@@ -81,7 +82,7 @@ Im Plugin abstrahiert durch `scheduler/TaskScheduler` (siehe [architecture.md](a
 | Resource Pack an Java-Spieler | `PlayerJoinEvent` im Thread des Spielers, `sendResourcePacks` mit dem im Speicher gehaltenen Stand (kein IO) | `listeners/ResourcePackListener`, `updater/pack/ResourcePackSender` |
 | Neustart-Countdown | `runGlobalTimer(…, 20, 20)` (Ansagen per `broadcast`, am Ende `Bukkit.restart()`/`Bukkit.shutdown()` im Global-Thread; läuft `CriticalWork`, tickt er weiter, bis sie fertig ist); `spigot.yml` lesen per `runAsync` beim Start des Countdowns; `cancel` bricht den Timer ab, `shutdown()` beim Disable ebenso | `restart/ServerRestart` |
 | Automatischer Neustart | `restartNeeded()` aus dem Async-Thread des Updaters → `runGlobal(evaluate)`; Spielerzahl nur im Global-Thread lesen; Warten auf leeren Server per `runGlobalTimer(…, 600, 600)`, beendet bei `stop()`/`cancel` | `restart/AutoRestart` |
-| Kritische Vorgänge | `CriticalWork` (`ConcurrentHashMap`, aus jedem Thread); Tickets um Installationen (`Updater#install`, Async) und Welt-Aktionen (Erstellen im Global-Thread, Entladen/Löschen bis zum `whenComplete`) | `restart/CriticalWork`, `commands/worlds/WorldManagement` |
+| Kritische Vorgänge | `CriticalWork` (`ConcurrentHashMap`, aus jedem Thread); Tickets um Installationen (`Updater#install`, Async) und Welt-Aktionen (Erstellen im Global-Thread, Entladen/Löschen bis zum `whenComplete`) | `restart/CriticalWork`, `worlds/WorldManagement` in Space |
 | Server-Software (`/cyberente update server`, `info server`) | nur per Befehl, nie per Timer: Fill-API-Abfragen, Download, Hash, Backup und Umbenennen der Server-Jar per `runAsync` (eine Sperre, `CriticalWork`-Ticket); Antwort per `runOn(sender)` bzw. `runGlobal` (Konsole); Join-Hinweis `runOnLater(player, …, 60)` ohne IO; `ServerBuildInfo` beim Plugin-Start | `updater/server/ServerCommands`, `ServerUpdates` |
 | Updater-Schalter per Befehl | `runAsync`: Datei neu lesen, ändern, speichern, alten `Updater` unter seiner Sperre stoppen (`retire`), neuen bauen und starten (Ziele, `updater.secrets`); Antwort per `runOn(sender)`; ein Wechsel zur Zeit | `updater/UpdaterModule` |
 | `/spawn`, `/setspawn` | Countdown wie bei `/tpa` (`TeleportWarmup`), danach Welt-Spawn lesen bzw. setzen per `runGlobal`, Teleport per `runOn(player)` + `teleportAsync` | `commands/teleport/SpawnCommand`, `SetSpawnCommand` |
