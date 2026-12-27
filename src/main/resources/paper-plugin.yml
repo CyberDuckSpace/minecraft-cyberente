@@ -98,16 +98,19 @@ permissions:
     description: Erlaubt /cyberente features - Funktionen des Plugins an- und ausschalten.
     default: op
   cyberente.spawn:
-    description: Erlaubt /spawn - zum Spawn der Hauptwelt teleportieren (nach dem Countdown teleport.spawnWarmupSeconds).
-    default: true
-  cyberente.spawn.worlds:
-    description: Erlaubt /spawn <welt> - zum Spawn einer anderen Welt.
+    description: Erlaubt /spawn - zum Spawn des Servers teleportieren (nach dem Countdown teleport.spawnWarmupSeconds).
     default: true
   cyberente.spawn.nowarmup:
-    description: /spawn ohne Countdown.
+    description: /spawn und /warp ohne Countdown.
     default: false
   cyberente.setspawn:
-    description: Erlaubt /setspawn - den Spawn der aktuellen Welt setzen.
+    description: Erlaubt /setspawn - den Spawn des Servers verschieben.
+    default: op
+  cyberente.warp:
+    description: Erlaubt /warp - zu den Warps teleportieren (Countdown wie bei /spawn).
+    default: true
+  cyberente.warp.manage:
+    description: Erlaubt /setwarp und /delwarp - Warps anlegen, verschieben und löschen.
     default: op
   cyberente.tp:
     description: Erlaubt /tp - zu Spielern oder Koordinaten teleportieren, auch andere Spieler und über Welten hinweg (mit @p, ~ oder ^ der Vanilla-Befehl).

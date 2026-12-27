@@ -37,6 +37,8 @@ import de.datenente.cyberente.flags.SQLFlag;
 import de.datenente.cyberente.hibernate.PluginDatabase;
 import de.datenente.cyberente.listeners.*;
 import de.datenente.cyberente.messages.Messages;
+import de.datenente.cyberente.places.MainSpawn;
+import de.datenente.cyberente.places.PlacesFile;
 import de.datenente.cyberente.platform.AfkState;
 import de.datenente.cyberente.quickmenu.QuickActionsDatapack;
 import de.datenente.cyberente.quickmenu.QuickMenu;
@@ -60,6 +62,7 @@ import de.datenente.cyberente.switches.SwitchedRecipe;
 import de.datenente.cyberente.switches.Switches;
 import de.datenente.cyberente.tablist.TabList;
 import de.datenente.cyberente.updater.JavaUpdateHttp;
+import de.datenente.cyberente.warps.Warps;
 import de.datenente.cyberente.welcome.NewestMod;
 import de.datenente.cyberente.welcome.WelcomeListener;
 import java.nio.file.Path;
@@ -107,6 +110,12 @@ public final class CyberEnteServices {
     PlayTime playTime;
     WorldLoader worldLoader;
     private TabList tabList;
+
+    /** Where {@code /spawn} leads; other plugins can name the home world. */
+    private MainSpawn mainSpawn;
+
+    /** Other plugins can add fixed ones. */
+    private Warps warps;
 
     FlagDesigns flagDesigns;
     FlagItem flagItem;
@@ -168,6 +177,10 @@ public final class CyberEnteServices {
                 this.core.getNetwork(),
                 this.core.getCoreConfig().getServerName(),
                 this.messages);
+
+        PlacesFile places = new PlacesFile(logger, dataDirectory, this.taskScheduler::runAsync);
+        this.mainSpawn = new MainSpawn(places);
+        this.warps = new Warps(places);
 
         // Flags
         this.flagDesigns = new FlagDesigns(

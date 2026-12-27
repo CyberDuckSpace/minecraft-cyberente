@@ -45,7 +45,7 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Countdown before a teleport ({@code /tpa}, {@code /spawn}): the player waits the given seconds (countdown in the
+ * Countdown before a teleport ({@code /tpa}, {@code /spawn}, {@code /warp}): the player waits the given seconds (countdown in the
  * action bar); moving to another block, taking damage or the partner leaving cancels it. One countdown per player, a
  * new one replaces the old.
  *
@@ -54,6 +54,9 @@ import org.jspecify.annotations.Nullable;
 public class TeleportWarmup implements Listener {
 
     static final long TICKS_PER_SECOND = 20L;
+
+    /** For fixed places. */
+    private static final String NO_WARMUP_PERMISSION = "cyberente.spawn.nowarmup";
 
     /** A running countdown. */
     static final class Warmup {
@@ -90,6 +93,11 @@ public class TeleportWarmup implements Listener {
     public TeleportWarmup(TaskScheduler scheduler, Messages messages) {
         this.scheduler = scheduler;
         this.messages = messages;
+    }
+
+    /** The countdown to a fixed place: none with the permission. */
+    public static int secondsFor(Player player, int seconds) {
+        return player.hasPermission(NO_WARMUP_PERMISSION) ? 0 : seconds;
     }
 
     /**
@@ -161,7 +169,7 @@ public class TeleportWarmup implements Listener {
         cancelAll(warmup -> warmup.partner != null);
     }
 
-    /** {@code /spawn} was switched off: stops the countdowns to fixed places. */
+    /** {@code /spawn} or the warps were switched off: stops the countdowns to fixed places. */
     public void cancelPlaces() {
         cancelAll(warmup -> warmup.partner == null);
     }

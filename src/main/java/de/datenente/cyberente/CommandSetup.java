@@ -46,6 +46,7 @@ import de.datenente.cyberente.features.Feature;
 import de.datenente.cyberente.flags.FlagItem;
 import de.datenente.cyberente.hibernate.database.PlayerDatabase;
 import de.datenente.cyberente.listeners.*;
+import de.datenente.cyberente.menu.MenuButton;
 import de.datenente.cyberente.menu.MenuDialogs;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.quickmenu.HelpMenu;
@@ -58,10 +59,15 @@ import de.datenente.cyberente.switches.SwitchCommands;
 import de.datenente.cyberente.switches.SwitchLinks;
 import de.datenente.cyberente.switches.SwitchedCommand;
 import de.datenente.cyberente.switches.Switches;
+import de.datenente.cyberente.warps.WarpCommand;
+import de.datenente.cyberente.warps.WarpCommands;
+import de.datenente.cyberente.warps.WarpMenu;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.BooleanSupplier;
 import java.util.stream.Stream;
+import org.bukkit.Material;
 import org.bukkit.command.Command;
 
 /** Creates all commands with what belongs to them (menu, help) and registers them; part of {@link CyberEnteServices}. */
@@ -121,7 +127,9 @@ final class CommandSetup {
         MenuDialogs dialogs = new MenuDialogs(this.taskScheduler, this.messages);
         QuickMenu quickMenu = quickMenu(dialogs, signCommand);
         commands.add(menuCommand(quickMenu));
-        commands.addAll(teleportCommands(dialogs));
+        TeleportWarmup warmup = warmup();
+        commands.addAll(teleportCommands(dialogs, warmup));
+        commands.addAll(warpCommands(dialogs, quickMenu, warmup));
 
         // Not switched itself: while the feature is off it is the command of vanilla, which it replaces
         Command teleport = new TeleportCommand(this.taskScheduler, this.messages, this.features.when(Feature.TELEPORT));
@@ -228,13 +236,42 @@ final class CommandSetup {
         return switched(Feature.MENU, new MenuCommand(quickMenu, menuItem, this.messages));
     }
 
-    /** {@code /spawn}, {@code /setspawn} and the requests between players. */
-    private List<Command> teleportCommands(MenuDialogs dialogs) {
+    /** The countdown all teleports share: a player has only one. */
+    private TeleportWarmup warmup() {
         TeleportWarmup warmup = new TeleportWarmup(this.taskScheduler, this.messages);
         this.services.listen(warmup);
-        this.features.onChange(Feature.SPAWN, on -> {
-            if (!on) warmup.cancelPlaces();
-        });
+        for (Feature feature : List.of(Feature.SPAWN, Feature.WARPS)) {
+            this.features.onChange(feature, on -> {
+                if (!on) warmup.cancelPlaces();
+            });
+        }
+        return warmup;
+    }
+
+    /** {@code /warp}, {@code /setwarp}, {@code /delwarp} and the button in the quick menu. */
+    private List<Command> warpCommands(MenuDialogs dialogs, QuickMenu quickMenu, TeleportWarmup warmup) {
+        BooleanSupplier enabled = this.features.when(Feature.WARPS);
+        WarpMenu menu = new WarpMenu(dialogs, this.messages, this.services.getWarps());
+        quickMenu.addButton(new MenuButton(
+                this.messages.text("menu.warps"),
+                WarpCommand.PERMISSION,
+                enabled,
+                Material.ENDER_PEARL,
+                player -> menu.open(player, quickMenu::open)));
+        return WarpCommands.create(
+                        this.taskScheduler,
+                        this.messages,
+                        this.services.getWarps(),
+                        menu,
+                        warmup,
+                        this.config.getSpawnWarmupSeconds())
+                .stream()
+                .map(command -> switched(Feature.WARPS, command))
+                .toList();
+    }
+
+    /** {@code /spawn}, {@code /setspawn} and the requests between players. */
+    private List<Command> teleportCommands(MenuDialogs dialogs, TeleportWarmup warmup) {
         TpaService tpaService = new TpaService(
                 this.taskScheduler,
                 this.messages,
@@ -253,8 +290,14 @@ final class CommandSetup {
                 switched(
                         Feature.SPAWN,
                         new SpawnCommand(
-                                this.taskScheduler, this.messages, warmup, this.config.getSpawnWarmupSeconds())),
-                switched(Feature.SPAWN, new SetSpawnCommand(this.taskScheduler, this.messages)),
+                                this.taskScheduler,
+                                this.messages,
+                                this.services.getMainSpawn(),
+                                warmup,
+                                this.config.getSpawnWarmupSeconds())),
+                switched(
+                        Feature.SPAWN,
+                        new SetSpawnCommand(this.taskScheduler, this.messages, this.services.getMainSpawn())),
                 switched(Feature.TPA, TpaCommand.tpa(tpaService, this.messages)),
                 switched(Feature.TPA, TpaCommand.tpaHere(tpaService, this.messages)),
                 switched(Feature.TPA, TpaAnswerCommand.accept(tpaService, this.messages)),

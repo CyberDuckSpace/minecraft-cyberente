@@ -60,10 +60,11 @@ class FeatureTest {
     }
 
     @Test
-    void everythingButTheCheatBlockIsOnByDefault() throws IOException {
+    void everythingButTheCheatBlockAndTheWarpsIsOnByDefault() throws IOException {
         Switches<Feature> features = load();
         for (Feature feature : Feature.values()) {
-            assertEquals(feature != Feature.CHEAT_BLOCK, features.isOn(feature), feature.id());
+            boolean off = feature == Feature.CHEAT_BLOCK || feature == Feature.WARPS;
+            assertEquals(!off, features.isOn(feature), feature.id());
             assertTrue(written().contains("\"" + feature.id() + "\": "), written());
         }
     }
@@ -78,6 +79,7 @@ class FeatureTest {
         assertTrue(features.isOn(Feature.CHEAT_BLOCK));
         assertFalse(features.isOn(Feature.DEATH_MESSAGES));
         assertTrue(features.isOn(Feature.HOMES));
+        assertFalse(features.isOn(Feature.WARPS), "new and off");
         assertTrue(written().contains("\"later\": false"), "unknown names stay: " + written());
     }
 

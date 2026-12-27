@@ -40,6 +40,8 @@ public enum Feature implements Switch<Feature> {
     // Players
     HOMES("homes", "feature.homes"),
     SPAWN("spawn", "feature.spawn"),
+    /** Off unless switched on: fixed places are not wanted on every server. */
+    WARPS("warps", "feature.warps", false),
     TPA("tpa", "feature.tpa"),
     MENU("menu", "feature.menu"),
     AFK("afk", "feature.afk"),
