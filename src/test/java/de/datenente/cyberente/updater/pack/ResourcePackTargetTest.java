@@ -65,6 +65,7 @@ class ResourcePackTargetTest {
     static final byte[] ZIP = "java zip".getBytes(StandardCharsets.UTF_8);
     static final byte[] MCPACK = "bedrock pack".getBytes(StandardCharsets.UTF_8);
     static final byte[] MAPPINGS = "{}".getBytes(StandardCharsets.UTF_8);
+    static final byte[] BLOCK_MAPPINGS = "{\"blocks\":{}}".getBytes(StandardCharsets.UTF_8);
 
     /** Answers from a map instead of the network. */
     static final class Http implements UpdateHttp {
@@ -113,6 +114,7 @@ class ResourcePackTargetTest {
         this.http.answers.put(URI.create(BASE + ResourcePackTarget.JAVA_ZIP), ZIP);
         this.http.answers.put(URI.create(BASE + ResourcePackTarget.BEDROCK_PACK), MCPACK);
         this.http.answers.put(URI.create(BASE + ResourcePackTarget.MAPPINGS), MAPPINGS);
+        this.http.answers.put(URI.create(BASE + ResourcePackTarget.BLOCK_MAPPINGS), BLOCK_MAPPINGS);
     }
 
     ResourcePackTarget target() {
@@ -152,7 +154,8 @@ class ResourcePackTargetTest {
                 List.of(
                         file(ResourcePackTarget.JAVA_ZIP, ZIP, sha256),
                         file(ResourcePackTarget.BEDROCK_PACK, MCPACK, sha256),
-                        file(ResourcePackTarget.MAPPINGS, MAPPINGS, sha256)));
+                        file(ResourcePackTarget.MAPPINGS, MAPPINGS, sha256),
+                        file(ResourcePackTarget.BLOCK_MAPPINGS, BLOCK_MAPPINGS, sha256)));
     }
 
     @Test
@@ -184,6 +187,24 @@ class ResourcePackTargetTest {
                 Files.readString(this.geyser.resolve("packs").resolve(ResourcePackTarget.BEDROCK_PACK)));
         assertEquals("{}", Files.readString(oldMappings));
         assertEquals("alt", Files.readString(this.folder.resolve("backup").resolve("geyser_mappings-unknown.json")));
+    }
+
+    /** CyberEnte up to 3.10.9 installed the same pack without the blocks. */
+    @Test
+    void missingBlockMappingsAreInstalledLater() throws IOException {
+        Files.createDirectories(this.geyser);
+        ResourcePackTarget target = target();
+        target.install(release(true));
+        Path blocks = this.geyser.resolve("custom_mappings").resolve(ResourcePackTarget.BLOCK_MAPPINGS);
+        assertEquals("{\"blocks\":{}}", Files.readString(blocks));
+        assertTrue(target.hasAllMappings());
+
+        Files.delete(blocks);
+
+        assertNull(target.installed().version());
+        assertTrue(target.verifiable(release(true)));
+        assertTrue(target.install(release(true)).restartNeeded());
+        assertTrue(Files.exists(blocks));
     }
 
     @Test

@@ -56,7 +56,8 @@ import org.jspecify.annotations.Nullable;
  *       {@code SHA256SUMS.txt}), then remember link, SHA-1 and version ({@link ActivePackStore}); the plugin
  *       sends it on join ({@link ResourcePackSender}). No restart needed.
  *   <li>Bedrock (if Geyser's folder exists): {@code .mcpack} into {@code packs/}, {@code geyser_mappings.json}
- *       into {@code custom_mappings/}, each with backup and atomic move. Only with SHA-256 from
+ *       (items) and {@code geyser_block_mappings.json} (blocks, another format) into {@code custom_mappings/},
+ *       each with backup and atomic move. Only with SHA-256 from
  *       {@code SHA256SUMS.txt}, otherwise only a notice. Geyser reads them on the next start.
  * </ul>
  *
@@ -70,8 +71,13 @@ public final class ResourcePackTarget implements UpdateTarget {
     public static final String BEDROCK_PACK = "CyberEnte-ResourcePack-Bedrock.mcpack";
     public static final String MAPPINGS = "geyser_mappings.json";
 
-    /** The files that are backed up when they are replaced. */
-    public static final List<String> BACKUP_FILES = List.of(BEDROCK_PACK, MAPPINGS);
+    /** Geyser reads blocks only in format 1 and items in format 2, so they are in another file. */
+    public static final String BLOCK_MAPPINGS = "geyser_block_mappings.json";
+
+    static final List<String> ALL_MAPPINGS = List.of(MAPPINGS, BLOCK_MAPPINGS);
+
+    /** The files for Geyser; they are backed up when they are replaced. */
+    public static final List<String> BACKUP_FILES = List.of(BEDROCK_PACK, MAPPINGS, BLOCK_MAPPINGS);
 
     /** Names of the two parts in overviews. */
     static final String JAVA = "Java";
@@ -110,7 +116,11 @@ public final class ResourcePackTarget implements UpdateTarget {
         this.logger = logger;
         this.settings = settings;
         GitHubSource releases = new GitHubSource(
-                http, settings.repository(), List.of(JAVA_ZIP, BEDROCK_PACK, MAPPINGS), null, settings.preReleases());
+                http,
+                settings.repository(),
+                List.of(JAVA_ZIP, BEDROCK_PACK, MAPPINGS, BLOCK_MAPPINGS),
+                null,
+                settings.preReleases());
         this.source = new UpdateSource() {
             @Override
             public UpdateCandidates check(Installed installed) throws IOException {
@@ -169,8 +179,13 @@ public final class ResourcePackTarget implements UpdateTarget {
         return geyserFolder().resolve(PACKS_FOLDER).resolve(BEDROCK_PACK);
     }
 
-    Path mappings() {
-        return geyserFolder().resolve(MAPPINGS_FOLDER).resolve(MAPPINGS);
+    Path mappings(String name) {
+        return geyserFolder().resolve(MAPPINGS_FOLDER).resolve(name);
+    }
+
+    /** A pack installed by a version that did not know all mappings lacks some of them. */
+    boolean hasAllMappings() {
+        return ALL_MAPPINGS.stream().allMatch(name -> Files.isRegularFile(mappings(name)));
     }
 
     // region Installed
@@ -187,7 +202,7 @@ public final class ResourcePackTarget implements UpdateTarget {
         if (bedrock()) {
             Version bedrockVersion = bedrockVersion().orElse(null);
             parts.add(BEDROCK + " " + (bedrockVersion == null ? Installed.NOTHING : bedrockVersion.toString()));
-            versions.add(bedrockVersion);
+            versions.add(hasAllMappings() ? bedrockVersion : null);
         }
         return new Installed(
                 parts.isEmpty() ? Installed.NOTHING : String.join(", ", parts),
@@ -266,6 +281,7 @@ public final class ResourcePackTarget implements UpdateTarget {
 
     boolean bedrockNeeded(Candidate candidate) {
         if (!bedrock()) return false;
+        if (!hasAllMappings()) return true;
         Version wanted = candidate.version();
         return bedrockVersion()
                 .map(installed -> wanted == null || !installed.sameAs(wanted))
@@ -273,14 +289,11 @@ public final class ResourcePackTarget implements UpdateTarget {
     }
 
     static boolean bedrockVerifiable(Candidate candidate) {
-        return candidate
-                        .file(BEDROCK_PACK)
+        return BACKUP_FILES.stream()
+                .allMatch(name -> candidate
+                        .file(name)
                         .filter(Candidate.Artifact::hasStrongChecksum)
-                        .isPresent()
-                && candidate
-                        .file(MAPPINGS)
-                        .filter(Candidate.Artifact::hasStrongChecksum)
-                        .isPresent();
+                        .isPresent());
     }
 
     @Override
@@ -342,14 +355,19 @@ public final class ResourcePackTarget implements UpdateTarget {
     /** Mappings and pack into Geyser's folders; the replaced files are backed up first. */
     FileInstaller.Result installBedrock(Candidate candidate) throws IOException {
         String old = bedrockVersion().map(Version::toString).orElse(UNKNOWN_VERSION);
-        FileInstaller.Result mappings = this.installer.install(
-                candidate.file(MAPPINGS).orElseThrow(), mappings(), mappings(), old, MAX_MAPPINGS_BYTES);
-        if (mappings != FileInstaller.Result.INSTALLED && mappings != FileInstaller.Result.ALREADY_PRESENT) {
-            return mappings;
+        List<FileInstaller.Result> results = new ArrayList<>();
+        for (String name : ALL_MAPPINGS) {
+            FileInstaller.Result result = this.installer.install(
+                    candidate.file(name).orElseThrow(), mappings(name), mappings(name), old, MAX_MAPPINGS_BYTES);
+            if (result != FileInstaller.Result.INSTALLED && result != FileInstaller.Result.ALREADY_PRESENT) {
+                return result;
+            }
+            results.add(result);
         }
         FileInstaller.Result pack = this.installer.install(
                 candidate.file(BEDROCK_PACK).orElseThrow(), bedrockPack(), bedrockPack(), old, MAX_PACK_BYTES);
-        return pack == FileInstaller.Result.ALREADY_PRESENT ? mappings : pack;
+        if (pack != FileInstaller.Result.ALREADY_PRESENT) return pack;
+        return overall(results);
     }
 
     /** INSTALLED if any part was put in place, else the most telling problem. */

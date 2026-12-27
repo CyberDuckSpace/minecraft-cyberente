@@ -852,3 +852,22 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
 - **Konsequenzen:** Ohne Space gelten in einer Zufallsrezepte-Welt normale Rezepte, Endertruhen und Portale sind offen.
   Space 0.1.2 schaltet sich mit älterem CyberEnte ab. Jedes Plugin mit Datenbank braucht bis zu 4 Verbindungen mehr.
 - **Status:** akzeptiert, auf Paper 26.2 mit MariaDB und einem simulierten Spieler getestet
+
+## ADR-054: Erste Mission mit Mondkristallen, eigener Erzblock
+
+- **Kontext (User, 2026-12-27):** Die erste Mission ist Erz sammeln auf dem Mond: ein neuer Erzblock, Annahme und Abgabe bei
+  einer Figur in der Station, Items, Erfahrung und eine eigene Währung als Belohnung, jeder für sich in Stufen.
+- **Entscheidung:**
+  - Space 0.1.3 bringt Mondkristall-Erz, den Missionsleiter und `/missions`, abschaltbar mit `missions`.
+  - Fortschritt und Sternpunkte stehen in `space_missions` und `space_points`, den ersten eigenen Tabellen von Space.
+  - Die Zahlen (8, 16, 32 Kristalle, Belohnungen, Häufigkeit) und der Name „Sternpunkte“ sind Vorschläge und stehen im Code.
+- **Umsetzung:**
+  - Der Erzblock ist ein Pilzstiel ohne Rinde auf allen Seiten, nur diesen Zustand zeigt das Pack (ab 3.0.11) als Erz. Er ändert
+    sich durch Nachbarblöcke nicht. Ein Attribut am Spieler bremst den Abbau auf das Tempo von Eisenerz.
+  - Geyser liest Blöcke nur im Format 1, Items stehen im Format 2. Deshalb gibt es im Pack eine zweite Datei,
+    `geyser_block_mappings.json`. Der Updater installiert sie ab CyberEnte 3.10.10 mit und holt sie nach, wenn sie fehlt.
+  - Der Missionsleiter wird nicht in der Welt gespeichert, sondern erscheint mit seinem Chunk. So steht nie ein zweiter da.
+  - Eine fertige Mission wird mit offener Belohnung gespeichert. Wer vorher geht, bekommt sie beim nächsten Besuch.
+- **Konsequenzen:** Kristalle gibt es nur in Mond-Chunks, die nach dem Update entstehen. Ein Pilzstiel, der rundum von
+  Pilzstielen umgeben war, sieht mit dem Pack überall wie das Erz aus, gibt aber nur auf dem Mond Kristalle.
+- **Status:** akzeptiert, auf Paper 26.2 mit MariaDB und einem simulierten Spieler getestet
