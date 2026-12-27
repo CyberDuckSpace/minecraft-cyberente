@@ -8,31 +8,12 @@ fortgesetzt werden. Pfade relativ zu `src/main/java/de/datenente/cyberente/`.
 Auf die Frage „Was sind die nächsten Punkte?“ gilt diese Liste, in dieser Reihenfolge. Erledigte
 Punkte entfernen und den Stand anpassen.
 
-1. **Missionen (Space, User, 2026-12-27):**
-   - Jeder Planet hat eigene, neue Missionen; angeboten wird, was zu dem Planeten gehört, auf dem man ist.
-   - Man arbeitet sich hoch: Abgeschlossene Missionen schalten bessere frei, zum Beispiel dreimal Kühe retten.
-   - Nach einer abgeschlossenen Mission 5 Minuten Pause für genau diese Mission.
-   - Auf jedem Planeten steht ein anderer Missionsleiter mit eigenen Missionen und passendem Skin, kein Standard-Skin.
-   - Dazu ein interstellarer NPC, dessen Aufträge mit dem Raumschiff auf andere Planeten führen.
-   - Verschiedene Missionstypen zur Auswahl, jeder mit eigenem Level. Wer eine Mission öfter gemacht hat, bekommt neue Inhalte.
-   - Der Leiter zeigt eine feste Liste (Gesperrtes mit dem, was fehlt) und einen Tagesauftrag mit Extra-Belohnung. Das eigene Level
-     sieht man bei ihm und per Befehl.
-   - Zuerst Mond, Mars und interstellar, dann Verdania.
-   - Per `/settings` wählt man für alle Menüs Inventar oder Formular. Der Baustein für Inventar- und Chat-Menüs gehört in Core, damit
-     CyberEnte und Space ihn gleich nutzen.
-2. **Raumschiffe und Shop (User, 2026-12-27):** Raumschiffe kommen zu den Fahrzeugen dazu (`/vehicle`), Schiffe:
-   [concepts/space.md](concepts/space.md). `/shop` und ein NPC verkaufen sie und wichtige Sachen für Missionen.
-3. **Party (Core, Missionen in Space):** Wer in einer Party ist, wird beim Serverwechsel mitgenommen. Alle in der Party haben dieselbe
-   Mission mit demselben Ziel; die eigene laufende Mission wird beim Beitritt abgebrochen, davor kommt eine Warnung (User, 2026-12-27).
-   Jeder darf eine Mission annehmen; läuft schon eine, wird sie nach einer Warnung für alle abgebrochen. Zur Auswahl: gemeinsamer Stand mit
-   geteilter Belohnung oder jeder für sich. Wer die Party verlässt, verliert die Mission. Beim Serverwechsel nimmt nur der Leiter die
-   anderen mit.
-   Es gibt einen Leiter und Co-Leiter mit mehr Rechten: befördern, zurückstufen, Leitung übergeben, dazu Einstellungen für die Party.
-   Vorgeschlagene Befehle: `/party invite|accept|deny|leave|kick|promote|demote|transfer|list|chat|follow|settings`.
-4. **Verdania** mit eigenem Missionsleiter, danach die weiteren Planeten: [concepts/space.md](concepts/space.md).
-5. **Flugzeuge** als Fahrzeuge.
-6. **Flaggen Phase 3** – Wind-Richtung pro Welt, evtl. Rezept für das Flaggen-Item.
-7. Zurückgestellt: InfoWorld, New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
+1. **Missionen, Raumschiffe, Shop, Party und Einstellungen** (User, 2026-12-27), in Arbeit:
+   [concepts/missions-ships-party.md](concepts/missions-ships-party.md).
+2. **Verdania** mit eigenem Missionsleiter, danach die weiteren Planeten: [concepts/space.md](concepts/space.md).
+3. **Flugzeuge** als Fahrzeuge.
+4. **Flaggen Phase 3** – Wind-Richtung pro Welt, evtl. Rezept für das Flaggen-Item.
+5. Zurückgestellt: InfoWorld, New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
 
 ## Stand
 
