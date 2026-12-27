@@ -25,6 +25,7 @@ package de.datenente.cyberente.quickmenu;
 
 import de.datenente.cyberente.commands.FlagCommand;
 import de.datenente.cyberente.commands.SignCommand;
+import de.datenente.cyberente.features.Feature;
 import de.datenente.cyberente.flags.FlagDesign;
 import de.datenente.cyberente.flags.FlagDesigns;
 import de.datenente.cyberente.flags.FlagItem;
@@ -32,6 +33,7 @@ import de.datenente.cyberente.hibernate.database.HomeDatabase;
 import de.datenente.cyberente.menu.MenuButton;
 import de.datenente.cyberente.menu.MenuDialogs;
 import de.datenente.cyberente.messages.Messages;
+import de.datenente.cyberente.switches.Switches;
 import io.papermc.paper.dialog.DialogResponseView;
 import io.papermc.paper.registry.data.dialog.ActionButton;
 import io.papermc.paper.registry.data.dialog.input.DialogInput;
@@ -41,9 +43,8 @@ import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
-import org.bukkit.Bukkit;
-import org.bukkit.World;
 import org.bukkit.entity.Player;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The quick menu ({@code /menu}): dialogs with buttons for the most used commands, for Java and
@@ -65,25 +66,28 @@ public final class QuickMenu {
     static final List<String> GAME_MODES = List.of("survival", "creative", "adventure", "spectator");
 
     // region Entries
-    /** The buttons of the main menu, each only with the permission of its command. */
+    /** The buttons of the main menu, each only with the permission of its command and while its feature is on. */
     public enum Entry {
-        HOMES("menu.homes", "cyberente.home"),
-        AFK("menu.afk", "cyberente.afk"),
-        TRASH("menu.trash", "cyberente.trash"),
-        DEATH_MESSAGES("menu.deathmessages", "cyberente.deathmessages"),
-        STATS("menu.stats", "cyberente.playtime"),
-        SIGN("menu.sign", "cyberente.sign.color"),
-        FLAG("menu.flag", "cyberente.flag"),
-        HELP("menu.help", "cyberente.help"),
-        GAME_MODE("menu.gamemode", "cyberente.gamemode"),
-        WORLDS("menu.worlds", "cyberente.worlds");
+        HOMES("menu.homes", "cyberente.home", Feature.HOMES),
+        AFK("menu.afk", "cyberente.afk", Feature.AFK),
+        TRASH("menu.trash", "cyberente.trash", Feature.TRASH),
+        DEATH_MESSAGES("menu.deathmessages", "cyberente.deathmessages", Feature.DEATH_MESSAGES),
+        STATS("menu.stats", "cyberente.playtime", Feature.STATS),
+        SIGN("menu.sign", "cyberente.sign.color", Feature.SIGNS),
+        FLAG("menu.flag", "cyberente.flag", Feature.FLAGS),
+        HELP("menu.help", "cyberente.help", null),
+        GAME_MODE("menu.gamemode", "cyberente.gamemode", Feature.GAME_MODE);
 
         final String key;
         final String permission;
 
-        Entry(String key, String permission) {
+        /** The button is there while this feature is on; null for always. */
+        final @Nullable Feature feature;
+
+        Entry(String key, String permission, @Nullable Feature feature) {
             this.key = key;
             this.permission = permission;
+            this.feature = feature;
         }
 
         public String key() {
@@ -110,6 +114,7 @@ public final class QuickMenu {
     final FlagDesigns flagDesigns;
     final HomesMenu homes;
     final SignMenu sign;
+    private final Switches<Feature> features;
 
     /** Buttons of other plugins, below the own ones. */
     private final List<MenuButton> added = new CopyOnWriteArrayList<>();
@@ -119,7 +124,9 @@ public final class QuickMenu {
             Messages messages,
             HomeDatabase homeDatabase,
             FlagDesigns flagDesigns,
-            SignCommand signCommand) {
+            SignCommand signCommand,
+            Switches<Feature> features) {
+        this.features = features;
         this.dialogs = dialogs;
         this.messages = messages;
         this.flagDesigns = flagDesigns;
@@ -133,11 +140,15 @@ public final class QuickMenu {
     }
 
     // region Menus
-    /** Opens the main menu. Call on the player's thread. */
+    /** Opens the main menu, if the feature is on. Call on the player's thread. */
     public void open(Player player) {
+        if (!this.features.isOn(Feature.MENU)) {
+            this.messages.send(player, "menu.disabled");
+            return;
+        }
         List<ActionButton> buttons = new ArrayList<>();
         for (Entry entry : Entry.values()) {
-            if (!player.hasPermission(entry.permission)) continue;
+            if (!isShown(entry) || !player.hasPermission(entry.permission)) continue;
             buttons.add(this.dialogs.button(this.messages.text(entry.key), (clicker, view) -> select(clicker, entry)));
         }
         for (MenuButton button : this.added) {
@@ -155,6 +166,10 @@ public final class QuickMenu {
                 player, this.messages.text("menu.title"), List.of(), List.of(), buttons, MenuDialogs.COLUMNS, close);
     }
 
+    boolean isShown(Entry entry) {
+        return entry.feature == null || this.features.isOn(entry.feature);
+    }
+
     void select(Player player, Entry entry) {
         switch (entry) {
             case HOMES -> this.homes.homesMenu(player);
@@ -166,7 +181,6 @@ public final class QuickMenu {
             case FLAG -> flagMenu(player);
             case HELP -> this.dialogs.run(player, "cyberente help");
             case GAME_MODE -> gameModeMenu(player);
-            case WORLDS -> worldsMenu(player);
         }
     }
 
@@ -235,16 +249,6 @@ public final class QuickMenu {
         }
         this.dialogs.showSubmenu(
                 player, "menu.gamemode", List.of(), List.of(), buttons, MenuDialogs.COLUMNS, this::open);
-    }
-
-    void worldsMenu(Player player) {
-        List<ActionButton> buttons = new ArrayList<>();
-        for (World world : Bukkit.getWorlds()) {
-            String name = world.getName();
-            buttons.add(this.dialogs.button(
-                    Component.text(name), (clicker, view) -> this.dialogs.run(clicker, "worlds tp " + name)));
-        }
-        this.dialogs.showSubmenu(player, "menu.worlds", List.of(), List.of(), buttons, MenuDialogs.COLUMNS, this::open);
     }
     // endregion
 }

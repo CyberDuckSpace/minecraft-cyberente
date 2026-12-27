@@ -74,5 +74,10 @@ class QuickActionsDatapackTest {
         assertTrue(Files.exists(pack.resolve(QuickActionsDatapack.DIALOG_FILE)));
         assertTrue(Files.exists(pack.resolve(QuickActionsDatapack.TAG_FILE)));
         assertFalse(QuickActionsDatapack.install(datapacks, messages, LOGGER));
+
+        QuickActionsDatapack.remove(datapacks, LOGGER);
+        assertFalse(Files.exists(pack));
+        assertTrue(Files.exists(datapacks));
+        QuickActionsDatapack.remove(datapacks, LOGGER);
     }
 }

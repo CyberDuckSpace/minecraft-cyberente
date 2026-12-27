@@ -28,8 +28,13 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
 import de.datenente.cyberente.configuration.BoundedConfig;
 import de.datenente.cyberente.configuration.WorldsConfig;
+import de.datenente.cyberente.features.Feature;
+import de.datenente.cyberente.switches.SwitchStore;
 import de.datenente.cyberente.utils.configuration.JsonFiles;
+import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.logging.Logger;
@@ -40,7 +45,7 @@ import java.util.logging.Logger;
  * the flag limits were in {@code storage.json} up to 3.7.0: a file without
  * {@code configVersion} takes them from there once ({@link #migrateFromStorage}).
  */
-public class PluginConfig extends BoundedConfig<PluginObject> {
+public class PluginConfig extends BoundedConfig<PluginObject> implements SwitchStore<Feature> {
 
     public static final String FILE_NAME = "config.json";
 
@@ -87,6 +92,7 @@ public class PluginConfig extends BoundedConfig<PluginObject> {
         if (this.getStorage() == null) return;
         if (this.getStorage().getConfigVersion() < 1) migrateFromStorage();
         fillDefaults(this.getStorage());
+        fillSwitches(this.getStorage());
         this.getStorage()
                 .setConfigVersion(Math.max(CONFIG_VERSION, this.getStorage().getConfigVersion()));
         // Save once so keys added in newer versions show up in the file
@@ -105,13 +111,14 @@ public class PluginConfig extends BoundedConfig<PluginObject> {
         if (storage.isEmpty()) return;
         JsonObject old = storage.get();
         PluginObject config = this.getStorage();
-        if (config.getFeatures() == null) config.setFeatures(new PluginObject.Features());
+        if (config.getFeatures() == null) config.setFeatures(new LinkedHashMap<>());
         if (config.getFlags() == null) config.setFlags(new PluginObject.Flags());
-        PluginObject.Features features = config.getFeatures();
+        Map<String, Boolean> features = config.getFeatures();
         PluginObject.Flags flags = config.getFlags();
         int taken = 0;
-        taken += copy(old, "cheatBlockEnabled", value -> features.setCheatBlock(value.getAsBoolean()));
-        taken += copy(old, "deathMessagesEnabled", value -> features.setDeathMessages(value.getAsBoolean()));
+        taken += copy(old, "cheatBlockEnabled", value -> features.put(Feature.CHEAT_BLOCK.id(), value.getAsBoolean()));
+        taken += copy(
+                old, "deathMessagesEnabled", value -> features.put(Feature.DEATH_MESSAGES.id(), value.getAsBoolean()));
         taken += copy(old, "flagMaxPerChunk", value -> flags.setMaxPerChunk(value.getAsInt()));
         taken += copy(old, "flagMaxDisplays", value -> flags.setMaxDisplays(value.getAsInt()));
         taken += copy(old, "flagUpdatePeriod", value -> flags.setUpdatePeriod(value.getAsInt()));
@@ -137,7 +144,6 @@ public class PluginConfig extends BoundedConfig<PluginObject> {
 
     /** Sections set to {@code null} in the file get their defaults. */
     static void fillDefaults(PluginObject config) {
-        if (config.getFeatures() == null) config.setFeatures(new PluginObject.Features());
         if (config.getFlags() == null) config.setFlags(new PluginObject.Flags());
         if (config.getHomes() == null) config.setHomes(new PluginObject.Homes());
         if (config.getAfk() == null) config.setAfk(new PluginObject.Afk());
@@ -148,6 +154,18 @@ public class PluginConfig extends BoundedConfig<PluginObject> {
         if (config.getTeleport() == null) config.setTeleport(new PluginObject.Teleport());
         if (config.getVanish() == null) config.setVanish(new PluginObject.Vanish());
     }
+
+    /** Adds missing switches, in the order of the enum; names this version does not know stay at the end. */
+    static void fillSwitches(PluginObject config) {
+        Map<String, Boolean> written = config.getFeatures() == null ? Map.of() : config.getFeatures();
+        Map<String, Boolean> features = new LinkedHashMap<>();
+        for (Feature feature : Feature.values()) {
+            Boolean on = written.get(feature.id());
+            features.put(feature.id(), on == null ? feature.isOnByDefault() : on);
+        }
+        written.forEach(features::putIfAbsent);
+        config.setFeatures(features);
+    }
     // endregion
 
     // region Features
@@ -155,12 +173,32 @@ public class PluginConfig extends BoundedConfig<PluginObject> {
         return this.getStorage().isInstallSpace();
     }
 
-    public boolean isCheatBlockEnabled() {
-        return this.getStorage().getFeatures().isCheatBlock();
+    @Override
+    public boolean isOn(Feature feature) {
+        return Boolean.TRUE.equals(this.getStorage().getFeatures().get(feature.id()));
     }
 
-    public boolean isDeathMessagesEnabled() {
-        return this.getStorage().getFeatures().isDeathMessages();
+    /**
+     * Changes only this switch in the file: the admin may have edited other values since the start, they apply with the next
+     * one. A broken file is left alone, the switch then lasts until the restart.
+     */
+    @Override
+    public void set(Feature feature, boolean on) {
+        this.getStorage().getFeatures().put(feature.id(), on);
+        Path path = this.getFile().toPath();
+        if (Files.notExists(path)) {
+            this.save();
+            return;
+        }
+        Optional<JsonObject> file = JsonFiles.file(path, this.getPluginLogger());
+        if (file.isEmpty()) {
+            this.getPluginLogger().warning(FILE_NAME + " is broken, " + feature.id() + " is not saved");
+            return;
+        }
+        JsonObject root = file.get();
+        if (!(root.get("features") instanceof JsonObject)) root.add("features", new JsonObject());
+        root.getAsJsonObject("features").addProperty(feature.id(), on);
+        JsonFiles.write(path, root, this.getPluginLogger());
     }
     // endregion
 

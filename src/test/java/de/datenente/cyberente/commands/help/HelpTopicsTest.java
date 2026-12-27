@@ -28,14 +28,18 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import de.datenente.cyberente.features.Feature;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Logger;
+import java.util.stream.Collectors;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.junit.jupiter.api.Test;
 
@@ -59,7 +63,7 @@ class HelpTopicsTest {
     void linesAreValidMiniMessage() {
         MiniMessage strict = MiniMessage.builder().strict(true).build();
         for (HelpTopics.Topic topic : this.topics.all()) {
-            for (String line : topic.lines()) {
+            for (String line : this.topics.lines(topic)) {
                 assertDoesNotThrow(() -> strict.deserialize("<gray>" + line + "</gray>"), line);
             }
         }
@@ -109,6 +113,27 @@ class HelpTopicsTest {
         assertFalse(this.topics.isShown(sit));
         assertFalse(this.topics.visible(permission -> true).contains(sit));
         assertTrue(this.topics.find("sit").isPresent(), "the name stays taken");
+    }
+
+    /** Every feature that is named exists, and the topics follow it. */
+    @Test
+    void featuresHideTheirTopicsAndLines() {
+        Set<String> ids = Arrays.stream(Feature.values()).map(Feature::id).collect(Collectors.toSet());
+        for (HelpTopics.Topic topic : this.topics.all()) {
+            assertTrue(topic.feature() == null || ids.contains(topic.feature()), topic.name());
+            for (HelpTopics.Line line : topic.lines()) {
+                assertTrue(line.feature() == null || ids.contains(line.feature()), line.text());
+            }
+        }
+        Set<String> off = new HashSet<>(Set.of("flags", "deathSkull"));
+        for (String id : ids) this.topics.feature(id, () -> !off.contains(id));
+        HelpTopics.Topic death = this.topics.find("death").orElseThrow();
+        assertFalse(this.topics.isShown(this.topics.find("flags").orElseThrow()));
+        assertTrue(this.topics.isShown(death));
+        assertEquals(3, this.topics.lines(death).size());
+
+        off.addAll(List.of("deathMessages", "stats"));
+        assertFalse(this.topics.isShown(death), "no line is left");
     }
 
     @Test

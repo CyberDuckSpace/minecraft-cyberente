@@ -1,0 +1,255 @@
+/*
+ * MIT License
+ *
+ * Copyright (c) 2025 - 2026 KeksGauner, CyberEnte
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+package de.datenente.cyberente;
+
+import de.datenente.cyberente.commands.*;
+import de.datenente.cyberente.commands.brigadier.BrigadierCommands;
+import de.datenente.cyberente.commands.help.HelpTopics;
+import de.datenente.cyberente.commands.staff.FeedCommand;
+import de.datenente.cyberente.commands.staff.GodCommand;
+import de.datenente.cyberente.commands.staff.HealCommand;
+import de.datenente.cyberente.commands.staff.VanishCommand;
+import de.datenente.cyberente.commands.stats.DeathCommand;
+import de.datenente.cyberente.commands.stats.InfoCommand;
+import de.datenente.cyberente.commands.stats.PlaytimeCommand;
+import de.datenente.cyberente.commands.stats.SeenCommand;
+import de.datenente.cyberente.commands.teleport.SetSpawnCommand;
+import de.datenente.cyberente.commands.teleport.SpawnCommand;
+import de.datenente.cyberente.commands.teleport.TeleportCommand;
+import de.datenente.cyberente.commands.teleport.TeleportWarmup;
+import de.datenente.cyberente.commands.teleport.TpaAnswerCommand;
+import de.datenente.cyberente.commands.teleport.TpaCommand;
+import de.datenente.cyberente.commands.teleport.TpaService;
+import de.datenente.cyberente.core.CyberEnteCore;
+import de.datenente.cyberente.features.Feature;
+import de.datenente.cyberente.flags.FlagItem;
+import de.datenente.cyberente.hibernate.database.PlayerDatabase;
+import de.datenente.cyberente.listeners.*;
+import de.datenente.cyberente.menu.MenuDialogs;
+import de.datenente.cyberente.messages.Messages;
+import de.datenente.cyberente.quickmenu.HelpMenu;
+import de.datenente.cyberente.quickmenu.MenuItem;
+import de.datenente.cyberente.quickmenu.QuickMenu;
+import de.datenente.cyberente.scheduler.TaskScheduler;
+import de.datenente.cyberente.settings.PluginConfig;
+import de.datenente.cyberente.switches.SwitchCommands;
+import de.datenente.cyberente.switches.SwitchedCommand;
+import de.datenente.cyberente.switches.Switches;
+import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Stream;
+import org.bukkit.command.Command;
+
+/** Creates all commands with what belongs to them (menu, help) and registers them; part of {@link CyberEnteServices}. */
+final class CommandSetup {
+
+    /** Section of the texts of {@code /cyberente features} in {@code messages.json}. */
+    static final String SWITCH_TEXTS = "features";
+
+    /** What other plugins add to. */
+    record Result(QuickMenu quickMenu, HelpTopics helpTopics, CyberEnteCommand cyberEnteCommand) {}
+
+    private final CyberEnte plugin;
+    private final CyberEnteServices services;
+    private final CyberEnteCore core;
+    private final TaskScheduler taskScheduler;
+    private final Messages messages;
+    private final PluginConfig config;
+    private final Switches<Feature> features;
+
+    /** @param services with everything but the commands */
+    CommandSetup(CyberEnte plugin, CyberEnteServices services) {
+        this.plugin = plugin;
+        this.services = services;
+        this.core = services.getCore();
+        this.taskScheduler = services.getTaskScheduler();
+        this.messages = services.getMessages();
+        this.config = services.getPluginConfig();
+        this.features = services.getFeatures();
+    }
+
+    Result register() {
+        List<Command> commands = new ArrayList<>();
+        commands.addAll(chatCommands());
+        commands.addAll(statsCommands());
+        commands.addAll(staffCommands());
+        commands.add(switched(Feature.TRASH, new TrashCommand(this.messages)));
+        commands.add(switched(Feature.AFK, new AFKCommand(this.services.getAfkDetector(), this.messages)));
+        commands.add(switched(
+                Feature.HOMES,
+                new HomeCommand(
+                        this.core.getDatabases(), this.taskScheduler, this.messages, this.config.getMaxHomes())));
+        commands.add(switched(Feature.DEATH_MESSAGES, new DeathMessagesCommand(this.plugin, this.messages)));
+        commands.add(switched(
+                Feature.FLAGS,
+                new FlagCommand(
+                        this.services.getFlagRegistry(),
+                        this.services.getFlagDesigns(),
+                        this.services.getFlagItem(),
+                        this.taskScheduler,
+                        this.messages,
+                        new FlagItem.Limits(this.config.getFlagMaxLength(), this.config.getFlagMaxHeight()))));
+        SignCommand signCommand =
+                new SignCommand(this.services.getSignColorListener(), this.messages, this.config.getSignRange());
+        commands.add(switched(Feature.SIGNS, signCommand));
+        this.services.listen(signCommand);
+
+        MenuDialogs dialogs = new MenuDialogs(this.taskScheduler, this.messages);
+        QuickMenu quickMenu = quickMenu(dialogs, signCommand);
+        commands.add(menuCommand(quickMenu));
+        commands.addAll(teleportCommands(dialogs));
+
+        // Not switched itself: while the feature is off it is the command of vanilla, which it replaces
+        Command teleport = new TeleportCommand(this.taskScheduler, this.messages, this.features.when(Feature.TELEPORT));
+        List<Command> registered = new ArrayList<>(commands);
+        registered.add(teleport);
+        commands.add(switched(Feature.TELEPORT, teleport));
+
+        // The help lists all commands above, so it is created last
+        HelpTopics topics = HelpTopics.bundled(this.plugin.getLogger());
+        for (Feature feature : Feature.values()) topics.feature(feature.id(), this.features.when(feature));
+        HelpMenu helpMenu = new HelpMenu(dialogs, this.messages, topics);
+        CyberEnteCommand cyberEnteCommand = new CyberEnteCommand(
+                commands,
+                topics,
+                helpMenu,
+                this.core.getBedrockPlayers(),
+                this.core.getUpdaterModule(),
+                this.core.getServerRestart(),
+                new SwitchCommands<>(
+                        this.features, this.taskScheduler, this.messages, this.plugin.getLogger(), SWITCH_TEXTS),
+                this.messages);
+        registered.add(cyberEnteCommand);
+        // Brigadier: the client gets the whole command tree (Bedrock via Geyser as choice lists)
+        this.plugin
+                .getLifecycleManager()
+                .registerEventHandler(
+                        LifecycleEvents.COMMANDS, event -> BrigadierCommands.register(event.registrar(), registered));
+        return new Result(quickMenu, topics, cyberEnteCommand);
+    }
+
+    private Command switched(Feature feature, Command command) {
+        return new SwitchedCommand(command, this.features.when(feature));
+    }
+
+    private List<Command> chatCommands() {
+        return List.of(
+                switched(Feature.PING, new PingCommand(this.core.getBedrockPlayers(), this.messages)),
+                switched(Feature.CLEAR_CHAT, new ClearChatCommand(this.messages)),
+                switched(
+                        Feature.CHAT_IMAGE,
+                        new ChatImageCommand(
+                                this.plugin.getLogger(),
+                                this.taskScheduler,
+                                this.messages,
+                                this.config.getChatImageCooldownSeconds(),
+                                this.config.getChatImageMaxWidth(),
+                                this.config.getChatImageMaxHeight())));
+    }
+
+    private List<Command> statsCommands() {
+        PlayerDatabase playerDatabase = this.core.getDatabases().getPlayerDatabase();
+        int topLimit = this.config.getStatsTopLimit();
+        return Stream.of(
+                        new SeenCommand(
+                                playerDatabase, this.taskScheduler, this.services.getAfkDetector(), this.messages),
+                        new PlaytimeCommand(playerDatabase, this.taskScheduler, this.messages, topLimit),
+                        new DeathCommand(playerDatabase, this.taskScheduler, this.messages, topLimit),
+                        new InfoCommand(
+                                this.plugin,
+                                this.core.getDatabases(),
+                                this.taskScheduler,
+                                this.core.getPlatform(),
+                                this.services.getAfkDetector(),
+                                this.core.getBedrockPlayers(),
+                                this.messages))
+                .map(command -> switched(Feature.STATS, command))
+                .toList();
+    }
+
+    private List<Command> staffCommands() {
+        return List.of(
+                switched(Feature.GAME_MODE, new GameModeCommand(this.taskScheduler, this.messages)),
+                switched(Feature.HEAL, new HealCommand(this.taskScheduler, this.messages)),
+                switched(Feature.HEAL, new FeedCommand(this.taskScheduler, this.messages)),
+                switched(Feature.GOD, new GodCommand(this.services.getGodMode(), this.taskScheduler, this.messages)),
+                switched(
+                        Feature.VANISH,
+                        new VanishCommand(this.services.getVanish(), this.taskScheduler, this.messages)),
+                // Registered here: the core creates it too late for its own registration
+                switched(Feature.INVSEE, this.core.getInvseeCommand()));
+    }
+
+    private QuickMenu quickMenu(MenuDialogs dialogs, SignCommand signCommand) {
+        return new QuickMenu(
+                dialogs,
+                this.messages,
+                this.core.getDatabases().getHomeDatabase(),
+                this.services.getFlagDesigns(),
+                signCommand,
+                this.features);
+    }
+
+    private Command menuCommand(QuickMenu quickMenu) {
+        MenuItem menuItem = new MenuItem(this.plugin, this.messages);
+        this.services.listen(
+                new QuickMenuListener(this.taskScheduler, quickMenu, menuItem, this.features.when(Feature.MENU)));
+        this.features.onChange(Feature.MENU, on -> this.services.installQuickActions());
+        return switched(Feature.MENU, new MenuCommand(quickMenu, menuItem, this.messages));
+    }
+
+    /** {@code /spawn}, {@code /setspawn} and the requests between players. */
+    private List<Command> teleportCommands(MenuDialogs dialogs) {
+        TeleportWarmup warmup = new TeleportWarmup(this.taskScheduler, this.messages);
+        this.services.listen(warmup);
+        this.features.onChange(Feature.SPAWN, on -> {
+            if (!on) warmup.cancelPlaces();
+        });
+        TpaService tpaService = new TpaService(
+                this.taskScheduler,
+                this.messages,
+                this.core.getBedrockPlayers(),
+                dialogs,
+                warmup,
+                new TpaService.Settings(
+                        this.config.getTpaTimeoutSeconds(),
+                        this.config.getTpaCooldownSeconds(),
+                        this.config.getTpaWarmupSeconds()));
+        this.services.listen(tpaService);
+        this.features.onChange(Feature.TPA, on -> {
+            if (!on) tpaService.clear();
+        });
+        return List.of(
+                switched(
+                        Feature.SPAWN,
+                        new SpawnCommand(
+                                this.taskScheduler, this.messages, warmup, this.config.getSpawnWarmupSeconds())),
+                switched(Feature.SPAWN, new SetSpawnCommand(this.taskScheduler, this.messages)),
+                switched(Feature.TPA, TpaCommand.tpa(tpaService, this.messages)),
+                switched(Feature.TPA, TpaCommand.tpaHere(tpaService, this.messages)),
+                switched(Feature.TPA, TpaAnswerCommand.accept(tpaService, this.messages)),
+                switched(Feature.TPA, TpaAnswerCommand.deny(tpaService, this.messages)));
+    }
+}

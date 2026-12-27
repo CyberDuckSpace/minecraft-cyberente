@@ -24,26 +24,10 @@
 package de.datenente.cyberente;
 
 import de.datenente.cyberente.commands.*;
-import de.datenente.cyberente.commands.brigadier.BrigadierCommands;
 import de.datenente.cyberente.commands.help.HelpTopics;
-import de.datenente.cyberente.commands.staff.FeedCommand;
-import de.datenente.cyberente.commands.staff.GodCommand;
-import de.datenente.cyberente.commands.staff.HealCommand;
-import de.datenente.cyberente.commands.staff.VanishCommand;
-import de.datenente.cyberente.commands.stats.DeathCommand;
-import de.datenente.cyberente.commands.stats.InfoCommand;
-import de.datenente.cyberente.commands.stats.PlaytimeCommand;
-import de.datenente.cyberente.commands.stats.SeenCommand;
-import de.datenente.cyberente.commands.teleport.SetSpawnCommand;
-import de.datenente.cyberente.commands.teleport.SpawnCommand;
-import de.datenente.cyberente.commands.teleport.TeleportCommand;
-import de.datenente.cyberente.commands.teleport.TeleportWarmup;
-import de.datenente.cyberente.commands.teleport.TpaAnswerCommand;
-import de.datenente.cyberente.commands.teleport.TpaCommand;
-import de.datenente.cyberente.commands.teleport.TpaService;
-import de.datenente.cyberente.commands.worlds.WorldsCommand;
 import de.datenente.cyberente.core.CyberEnteCore;
 import de.datenente.cyberente.deathmessages.DeathMessages;
+import de.datenente.cyberente.features.Feature;
 import de.datenente.cyberente.flags.BedrockFlagModel;
 import de.datenente.cyberente.flags.FlagDatabase;
 import de.datenente.cyberente.flags.FlagDesigns;
@@ -51,18 +35,15 @@ import de.datenente.cyberente.flags.FlagItem;
 import de.datenente.cyberente.flags.FlagRegistry;
 import de.datenente.cyberente.flags.SQLFlag;
 import de.datenente.cyberente.hibernate.PluginDatabase;
-import de.datenente.cyberente.hibernate.database.PlayerDatabase;
 import de.datenente.cyberente.listeners.*;
-import de.datenente.cyberente.menu.MenuDialogs;
 import de.datenente.cyberente.messages.Messages;
-import de.datenente.cyberente.quickmenu.HelpMenu;
-import de.datenente.cyberente.quickmenu.MenuItem;
 import de.datenente.cyberente.quickmenu.QuickActionsDatapack;
 import de.datenente.cyberente.quickmenu.QuickMenu;
 import de.datenente.cyberente.recipes.BreadRecipe;
 import de.datenente.cyberente.recipes.PotionRecipe;
 import de.datenente.cyberente.scheduler.PaperFoliaTaskScheduler;
 import de.datenente.cyberente.scheduler.TaskScheduler;
+import de.datenente.cyberente.settings.MovedTexts;
 import de.datenente.cyberente.settings.PluginConfig;
 import de.datenente.cyberente.sitting.StairSittingListener;
 import de.datenente.cyberente.special.AFKDetector;
@@ -72,17 +53,18 @@ import de.datenente.cyberente.special.WorldLoader;
 import de.datenente.cyberente.staff.GodMode;
 import de.datenente.cyberente.staff.SilentContainers;
 import de.datenente.cyberente.staff.Vanish;
-import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
+import de.datenente.cyberente.switches.SwitchedRecipe;
+import de.datenente.cyberente.switches.Switches;
 import java.nio.file.Path;
 import java.time.Instant;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import lombok.AccessLevel;
 import lombok.Getter;
-import org.bukkit.command.Command;
-import org.bukkit.plugin.PluginManager;
+import org.bukkit.Keyed;
+import org.bukkit.NamespacedKey;
+import org.bukkit.event.HandlerList;
+import org.bukkit.event.Listener;
 
 /**
  * Composition root: creates all services in {@link #start()} and hands them to listeners, commands and features via
@@ -106,6 +88,9 @@ public final class CyberEnteServices {
     private PluginDatabase flagConnection;
 
     PluginConfig pluginConfig;
+
+    /** What is switched on, see {@code /cyberente features}. */
+    private Switches<Feature> features;
 
     AFKDetector afkDetector;
     DayNight dayNight;
@@ -144,12 +129,18 @@ public final class CyberEnteServices {
         // Order matters: config.json takes the settings of storage.json (up to 3.7.0) before the core renames that file
         this.pluginConfig = new PluginConfig(logger, dataDirectory);
         this.core.startInventories();
+        this.features = new Switches<>(Feature.class, this.pluginConfig);
+        MovedTexts.toSpace(dataDirectory, this.pluginConfig.isInstallSpace(), logger);
         this.messages = new Messages(CyberEnte.class, logger, dataDirectory);
         this.messages.load();
 
         // Features
         this.afkDetector = new AFKDetector(
-                this.taskScheduler, this.core.getPlatform(), this.messages, this.pluginConfig.getAfkTimeoutSeconds());
+                this.taskScheduler,
+                this.core.getPlatform(),
+                this.messages,
+                this.pluginConfig.getAfkTimeoutSeconds(),
+                this.features.when(Feature.AFK));
         this.dayNight = new DayNight(this.taskScheduler, this.messages);
         this.playTime = new PlayTime(logger, this.taskScheduler, this.core.getDatabases());
         this.worldLoader = new WorldLoader(
@@ -174,23 +165,33 @@ public final class CyberEnteServices {
                 this.pluginConfig.getFlagMaxPerChunk(),
                 this.pluginConfig.getFlagUpdatePeriod(),
                 this.messages);
+        this.flagRegistry.setShown(this.features.isOn(Feature.FLAGS));
 
         this.deathMessages = new DeathMessages(logger, dataDirectory);
         this.deathMessages.load();
 
         registerListeners();
-        registerCommands();
+        CommandSetup.Result commands = new CommandSetup(this.plugin, this).register();
+        this.quickMenu = commands.quickMenu();
+        this.helpTopics = commands.helpTopics();
+        this.cyberEnteCommand = commands.cyberEnteCommand();
 
         // Special Features
         BreadRecipe.register(this.plugin, this.messages);
         PotionRecipe.register(this.plugin, this.messages);
         this.playTime.startPlayTimeTask();
-        this.afkDetector.startAFKCheckTask();
-        this.dayNight.startDayNightCycleTask();
+        runWhile(Feature.AFK, this.afkDetector::startAFKCheckTask, this.afkDetector::removeAll);
+        runWhile(Feature.DAY_NIGHT, this.dayNight::startDayNightCycleTask, this.dayNight::removeAll);
 
         this.taskScheduler.runGlobalLater(this.worldLoader::load, WORLD_LOAD_DELAY_TICKS);
         this.taskScheduler.runGlobalLater(this::installQuickActions, WORLD_LOAD_DELAY_TICKS);
         this.flagRegistry.load();
+    }
+
+    /** Starts something now if the feature is on, and starts or stops it with the switch. */
+    private void runWhile(Feature feature, Runnable start, Runnable stop) {
+        if (this.features.isOn(feature)) start.run();
+        this.features.onChange(feature, on -> (on ? start : stop).run());
     }
 
     void stop() {
@@ -221,11 +222,19 @@ public final class CyberEnteServices {
         safely("recipe reset", this.plugin.getServer()::resetRecipes);
     }
 
-    /** Writes the quick actions datapack into the main world (async; active after the next restart). */
+    /**
+     * Writes the quick actions datapack into the main world or removes it, as the menu is on or off (async; active after the
+     * next restart).
+     */
     void installQuickActions() {
         Path datapacks = this.plugin.getServer().getLevelDirectory().resolve("datapacks");
-        this.taskScheduler.runAsync(
-                () -> QuickActionsDatapack.install(datapacks, this.messages, this.plugin.getLogger()));
+        this.taskScheduler.runAsync(() -> {
+            if (this.features.isOn(Feature.MENU)) {
+                QuickActionsDatapack.install(datapacks, this.messages, this.plugin.getLogger());
+            } else {
+                QuickActionsDatapack.remove(datapacks, this.plugin.getLogger());
+            }
+        });
     }
 
     void safely(String step, Runnable runnable) {
@@ -239,48 +248,69 @@ public final class CyberEnteServices {
     // endregion
 
     // region Registration
+    void listen(Listener listener) {
+        this.plugin.getServer().getPluginManager().registerEvents(listener, this.plugin);
+    }
+
+    /** For listeners without state: registered only while the feature is on. */
+    private void listenWhile(Feature feature, Listener listener) {
+        if (this.features.isOn(feature)) listen(listener);
+        this.features.onChange(feature, on -> {
+            if (on) listen(listener);
+            else HandlerList.unregisterAll(listener);
+        });
+    }
+
     void registerListeners() {
-        PluginManager pluginManager = this.plugin.getServer().getPluginManager();
+        // Base: player data, updater
+        listen(new PlayerSessionListener(this.core.getDatabases(), this.afkDetector, this.dayNight));
+        listen(new UpdateNotifyListener(this.core.getUpdaterModule()));
+        listen(new ResourcePackListener(this.core.getUpdaterModule()));
 
-        this.stairSittingListener = new StairSittingListener(this.plugin, this.core.getPlatform(), this.taskScheduler);
-        this.deathSkullListener = new DeathSkullListener(this.plugin, this.messages);
+        listenWhile(Feature.CHAT, new ChatListener(this.taskScheduler, this.messages));
+        listenWhile(
+                Feature.JOIN_LEAVE,
+                new JoinLeaveListener(this.plugin.getLogger(), this.core.getBedrockPlayers(), this.messages));
+        listenWhile(
+                Feature.DEATH_MESSAGES,
+                new DeathMessageListener(this.plugin, this.deathMessages, this.core.getWorldsConfig()));
+        listenWhile(Feature.DROP_CHEST, new DropChestListener(this.pluginConfig.getDropChestRange()));
+        listenWhile(Feature.REPLANT, new ReplantListener());
+        listenWhile(Feature.AFK, new MoveListener(this.afkDetector));
+        // It cancels every change to another game mode than survival and all game rules
+        listenWhile(Feature.CHEAT_BLOCK, new CheatBlockListener(this.messages));
 
-        pluginManager.registerEvents(new ChatListener(this.taskScheduler, this.messages), this.plugin);
-        pluginManager.registerEvents(new DeathListener(this.core.getDatabases(), this.messages), this.plugin);
-        pluginManager.registerEvents(this.deathSkullListener, this.plugin);
-        pluginManager.registerEvents(
-                new DeathMessageListener(
-                        this.plugin,
-                        this.deathMessages,
-                        this.core.getWorldsConfig(),
-                        this.pluginConfig.isDeathMessagesEnabled()),
-                this.plugin);
-        pluginManager.registerEvents(new DropChestListener(this.pluginConfig.getDropChestRange()), this.plugin);
-        // Off by default (config.json features.cheatBlock): it cancels every non-survival game mode
-        // change, which breaks creative worlds and /gm, and blocks all game rules.
-        if (this.pluginConfig.isCheatBlockEnabled()) {
-            pluginManager.registerEvents(new CheatBlockListener(this.messages), this.plugin);
-        }
-        pluginManager.registerEvents(
-                new JoinLeaveListener(this.plugin.getLogger(), this.core.getBedrockPlayers(), this.messages),
-                this.plugin);
-        pluginManager.registerEvents(new UpdateNotifyListener(this.core.getUpdaterModule()), this.plugin);
-        pluginManager.registerEvents(new ResourcePackListener(this.core.getUpdaterModule()), this.plugin);
-        pluginManager.registerEvents(
-                new PlayerSessionListener(this.core.getDatabases(), this.afkDetector, this.dayNight), this.plugin);
-        pluginManager.registerEvents(new MoveListener(this.afkDetector), this.plugin);
-        pluginManager.registerEvents(new ReplantListener(), this.plugin);
-        pluginManager.registerEvents(this.stairSittingListener, this.plugin);
-        this.signColorListener = new SignColorListener(this.plugin, this.taskScheduler);
-        pluginManager.registerEvents(this.signColorListener, this.plugin);
-        pluginManager.registerEvents(
-                new FlagListener(this.flagRegistry, this.flagDesigns, this.flagItem, this.messages), this.plugin);
+        // Counts the deaths in any case
+        listen(new DeathListener(this.core.getDatabases(), this.messages, this.features.when(Feature.DEATH_LOCATION)));
+        this.deathSkullListener =
+                new DeathSkullListener(this.plugin, this.messages, this.features.when(Feature.DEATH_SKULL));
+        listen(this.deathSkullListener);
+        this.stairSittingListener = new StairSittingListener(
+                this.plugin, this.core.getPlatform(), this.taskScheduler, this.features.when(Feature.SIT));
+        listen(this.stairSittingListener);
+        this.features.onChange(Feature.SIT, on -> {
+            if (!on) this.stairSittingListener.standAllUp();
+        });
+        this.signColorListener =
+                new SignColorListener(this.plugin, this.taskScheduler, this.features.when(Feature.SIGNS));
+        listen(this.signColorListener);
+        listen(new FlagListener(
+                this.flagRegistry, this.flagDesigns, this.flagItem, this.messages, this.features.when(Feature.FLAGS)));
+        this.features.onChange(Feature.FLAGS, this.flagRegistry::setShown);
+        String recipes = new NamespacedKey(this.plugin, "recipes").getNamespace();
+        listen(new SwitchedRecipe(
+                recipe -> recipe instanceof Keyed keyed
+                        && keyed.getKey().getNamespace().equals(recipes),
+                this.features.when(Feature.RECIPES)));
+        registerStaffListeners();
+    }
 
-        // Staff tools (/god, /vanish)
-        this.godMode = new GodMode(this.plugin);
-        pluginManager.registerEvents(this.godMode, this.plugin);
+    /** {@code /god} and {@code /vanish}. */
+    private void registerStaffListeners() {
+        this.godMode = new GodMode(this.plugin, this.features.when(Feature.GOD));
+        listen(this.godMode);
         this.silentContainers = new SilentContainers(this.taskScheduler, this.plugin.getLogger());
-        pluginManager.registerEvents(this.silentContainers, this.plugin);
+        listen(this.silentContainers);
         this.vanish = new Vanish(
                 this.plugin,
                 this.taskScheduler,
@@ -289,120 +319,10 @@ public final class CyberEnteServices {
                         this.pluginConfig.isVanishSilentContainers(),
                         this.pluginConfig.isVanishGlow()),
                 this.silentContainers,
-                this.messages);
-        pluginManager.registerEvents(this.vanish, this.plugin);
-    }
-
-    void registerCommands() {
-        List<Command> commands = new ArrayList<>();
-
-        commands.add(new PingCommand(this.core.getBedrockPlayers(), this.messages));
-        commands.add(new ClearChatCommand(this.messages));
-        commands.add(new ChatImageCommand(
-                this.plugin.getLogger(),
-                this.taskScheduler,
                 this.messages,
-                this.pluginConfig.getChatImageCooldownSeconds(),
-                this.pluginConfig.getChatImageMaxWidth(),
-                this.pluginConfig.getChatImageMaxHeight()));
-        commands.add(new WorldsCommand(
-                this.plugin.getLogger(),
-                this.core.getWorldsConfig(),
-                this.core.getWorldTypes(),
-                this.core.getPlatform(),
-                this.taskScheduler,
-                this.flagRegistry,
-                this.core.getCriticalWork(),
-                this.messages));
-        commands.add(new TrashCommand(this.messages));
-        commands.add(new GameModeCommand(this.taskScheduler, this.messages));
-        commands.add(new AFKCommand(this.afkDetector, this.messages));
-        commands.add(new HomeCommand(
-                this.core.getDatabases(), this.taskScheduler, this.messages, this.pluginConfig.getMaxHomes()));
-        PlayerDatabase playerDatabase = this.core.getDatabases().getPlayerDatabase();
-        commands.add(new SeenCommand(playerDatabase, this.taskScheduler, this.afkDetector, this.messages));
-        commands.add(new PlaytimeCommand(
-                playerDatabase, this.taskScheduler, this.messages, this.pluginConfig.getStatsTopLimit()));
-        commands.add(new DeathCommand(
-                playerDatabase, this.taskScheduler, this.messages, this.pluginConfig.getStatsTopLimit()));
-        commands.add(new InfoCommand(
-                this.plugin,
-                this.core.getDatabases(),
-                this.taskScheduler,
-                this.core.getPlatform(),
-                this.afkDetector,
-                this.core.getBedrockPlayers(),
-                this.messages));
-        commands.add(new DeathMessagesCommand(this.plugin, this.messages));
-        // Registered here: the core creates it too late for its own registration
-        commands.add(this.core.getInvseeCommand());
-
-        SignCommand signCommand =
-                new SignCommand(this.signColorListener, this.messages, this.pluginConfig.getSignRange());
-        commands.add(signCommand);
-        this.plugin.getServer().getPluginManager().registerEvents(signCommand, this.plugin);
-        commands.add(new FlagCommand(
-                this.flagRegistry,
-                this.flagDesigns,
-                this.flagItem,
-                this.taskScheduler,
-                this.messages,
-                new FlagItem.Limits(this.pluginConfig.getFlagMaxLength(), this.pluginConfig.getFlagMaxHeight())));
-
-        MenuDialogs dialogs = new MenuDialogs(this.taskScheduler, this.messages);
-        this.quickMenu = new QuickMenu(
-                dialogs, this.messages, this.core.getDatabases().getHomeDatabase(), this.flagDesigns, signCommand);
-        MenuItem menuItem = new MenuItem(this.plugin, this.messages);
-        commands.add(new MenuCommand(this.quickMenu, menuItem, this.messages));
-        this.plugin
-                .getServer()
-                .getPluginManager()
-                .registerEvents(new QuickMenuListener(this.taskScheduler, this.quickMenu, menuItem), this.plugin);
-
-        // Teleports and staff tools
-        TeleportWarmup teleportWarmup = new TeleportWarmup(this.taskScheduler, this.messages);
-        this.plugin.getServer().getPluginManager().registerEvents(teleportWarmup, this.plugin);
-        commands.add(new SpawnCommand(
-                this.taskScheduler, this.messages, teleportWarmup, this.pluginConfig.getSpawnWarmupSeconds()));
-        commands.add(new SetSpawnCommand(this.taskScheduler, this.messages));
-        commands.add(new TeleportCommand(this.taskScheduler, this.messages));
-        TpaService tpaService = new TpaService(
-                this.taskScheduler,
-                this.messages,
-                this.core.getBedrockPlayers(),
-                dialogs,
-                teleportWarmup,
-                new TpaService.Settings(
-                        this.pluginConfig.getTpaTimeoutSeconds(),
-                        this.pluginConfig.getTpaCooldownSeconds(),
-                        this.pluginConfig.getTpaWarmupSeconds()));
-        this.plugin.getServer().getPluginManager().registerEvents(tpaService, this.plugin);
-        commands.add(TpaCommand.tpa(tpaService, this.messages));
-        commands.add(TpaCommand.tpaHere(tpaService, this.messages));
-        commands.add(TpaAnswerCommand.accept(tpaService, this.messages));
-        commands.add(TpaAnswerCommand.deny(tpaService, this.messages));
-        commands.add(new HealCommand(this.taskScheduler, this.messages));
-        commands.add(new FeedCommand(this.taskScheduler, this.messages));
-        commands.add(new GodCommand(this.godMode, this.taskScheduler, this.messages));
-        commands.add(new VanishCommand(this.vanish, this.taskScheduler, this.messages));
-
-        // The help lists all commands above, so it is created last
-        this.helpTopics = HelpTopics.bundled(this.plugin.getLogger());
-        HelpMenu helpMenu = new HelpMenu(dialogs, this.messages, this.helpTopics);
-        this.cyberEnteCommand = new CyberEnteCommand(
-                commands,
-                this.helpTopics,
-                helpMenu,
-                this.core.getBedrockPlayers(),
-                this.core.getUpdaterModule(),
-                this.core.getServerRestart(),
-                this.messages);
-        commands.add(this.cyberEnteCommand);
-        // Brigadier: the client gets the whole command tree (Bedrock via Geyser as choice lists)
-        this.plugin
-                .getLifecycleManager()
-                .registerEventHandler(
-                        LifecycleEvents.COMMANDS, event -> BrigadierCommands.register(event.registrar(), commands));
+                this.features.when(Feature.VANISH));
+        listen(this.vanish);
+        this.features.onChange(Feature.VANISH, this.vanish::switched);
     }
     // endregion
 }

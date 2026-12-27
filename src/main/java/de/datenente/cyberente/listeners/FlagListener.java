@@ -37,6 +37,7 @@ import io.papermc.paper.event.player.PrePlayerAttackEntityEvent;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.BooleanSupplier;
 import org.bukkit.GameMode;
 import org.bukkit.Sound;
 import org.bukkit.block.Block;
@@ -78,7 +79,12 @@ public class FlagListener implements Listener {
 
     final Messages messages;
 
-    public FlagListener(FlagRegistry registry, FlagDesigns designs, FlagItem flagItem, Messages messages) {
+    /** While the feature is off flags are neither placed nor removed; flag items stay protected. */
+    private final BooleanSupplier enabled;
+
+    public FlagListener(
+            FlagRegistry registry, FlagDesigns designs, FlagItem flagItem, Messages messages, BooleanSupplier enabled) {
+        this.enabled = enabled;
         this.registry = registry;
         this.designs = designs;
         this.flagItem = flagItem;
@@ -105,6 +111,10 @@ public class FlagListener implements Listener {
         if (wasDenied || block == null) return;
 
         Player player = event.getPlayer();
+        if (!this.enabled.getAsBoolean()) {
+            this.messages.send(player, "flag.disabled");
+            return;
+        }
         if (!player.hasPermission(PERMISSION)) {
             this.messages.send(player, "flag.not-allowed");
             return;
@@ -211,17 +221,21 @@ public class FlagListener implements Listener {
     // endregion
 
     // region Mast
+    /** Flags that need this block; none while the feature is off, a lost mast is noticed when they are shown again. */
+    private List<FlagData> dependingOn(Block block) {
+        return this.enabled.getAsBoolean() ? this.registry.dependingOn(block) : List.of();
+    }
+
     /** MONITOR: protection plugins decide first whether the block may be broken. */
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onBlockBreak(BlockBreakEvent event) {
         FlagRegistry.Removal removal = removalBy(event.getPlayer());
-        this.registry.dependingOn(event.getBlock()).forEach(flag -> this.registry.remove(flag.id(), removal));
+        dependingOn(event.getBlock()).forEach(flag -> this.registry.remove(flag.id(), removal));
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onBlockBurn(BlockBurnEvent event) {
-        this.registry
-                .dependingOn(event.getBlock())
+        dependingOn(event.getBlock())
                 .forEach(flag -> this.registry.remove(flag.id(), FlagRegistry.Removal.DROP_SILENTLY));
     }
 
@@ -237,9 +251,7 @@ public class FlagListener implements Listener {
 
     void removeExploded(List<Block> blocks) {
         for (Block block : blocks) {
-            this.registry
-                    .dependingOn(block)
-                    .forEach(flag -> this.registry.remove(flag.id(), FlagRegistry.Removal.DROP_SILENTLY));
+            dependingOn(block).forEach(flag -> this.registry.remove(flag.id(), FlagRegistry.Removal.DROP_SILENTLY));
         }
     }
 
@@ -256,7 +268,7 @@ public class FlagListener implements Listener {
 
     boolean movesFlagMast(List<Block> blocks) {
         for (Block block : blocks) {
-            if (!this.registry.dependingOn(block).isEmpty()) return true;
+            if (!dependingOn(block).isEmpty()) return true;
         }
         return false;
     }

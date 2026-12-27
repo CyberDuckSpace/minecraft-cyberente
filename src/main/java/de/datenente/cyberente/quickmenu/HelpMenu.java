@@ -86,7 +86,7 @@ public final class HelpMenu {
     /** One help topic. Its lines are fixed texts from help.json, no player input. */
     public void topic(Player player, HelpTopics.Topic topic, List<Command> commands) {
         List<Component> lines = new ArrayList<>();
-        for (String line : topic.lines()) {
+        for (String line : this.topics.lines(topic)) {
             lines.add(Message.text(line));
         }
         page(player, this.messages.text("help.topic-title", topic.title()), lines, commands);

@@ -28,6 +28,7 @@ import de.datenente.cyberente.scheduler.TaskScheduler;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.BooleanSupplier;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.NamespacedKey;
@@ -78,13 +79,16 @@ public class Vanish implements Listener {
     final Messages messages;
     final NamespacedKey key;
     final Set<UUID> vanished = ConcurrentHashMap.newKeySet();
+    private final BooleanSupplier enabled;
 
     public Vanish(
             Plugin plugin,
             TaskScheduler scheduler,
             Settings settings,
             SilentContainers silentContainers,
-            Messages messages) {
+            Messages messages,
+            BooleanSupplier enabled) {
+        this.enabled = enabled;
         this.messages = messages;
         this.plugin = plugin;
         this.scheduler = scheduler;
@@ -108,6 +112,32 @@ public class Vanish implements Listener {
             this.vanished.remove(player.getUniqueId());
         }
         refresh(player);
+        return on;
+    }
+
+    /**
+     * The feature was switched: off shows everybody, on hides those again who had not switched vanish off themselves. On the
+     * global region.
+     */
+    public void switched(boolean on) {
+        if (!on) this.vanished.clear();
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            this.scheduler.runOn(player, () -> restore(player), null);
+        }
+    }
+
+    private void restore(Player player) {
+        this.silentContainers.close(player);
+        boolean hidden = restoreState(player);
+        refresh(player);
+        if (hidden) this.messages.send(player, "vanish.reminder");
+    }
+
+    /** Reads the saved state; whether the player is vanished. */
+    private boolean restoreState(Player player) {
+        boolean on = this.enabled.getAsBoolean()
+                && Boolean.TRUE.equals(player.getPersistentDataContainer().get(this.key, PersistentDataType.BOOLEAN));
+        if (on) this.vanished.add(player.getUniqueId());
         return on;
     }
 
@@ -152,9 +182,7 @@ public class Vanish implements Listener {
     @EventHandler(priority = EventPriority.LOWEST)
     public void onJoinState(PlayerJoinEvent joinEvent) {
         Player player = joinEvent.getPlayer();
-        if (Boolean.TRUE.equals(player.getPersistentDataContainer().get(this.key, PersistentDataType.BOOLEAN))) {
-            this.vanished.add(player.getUniqueId());
-        }
+        restoreState(player);
         // Also for players who are not vanished: they must not see the vanished ones
         refresh(player);
     }

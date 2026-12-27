@@ -34,6 +34,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.BooleanSupplier;
 import java.util.logging.Level;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -76,7 +77,11 @@ public class DeathSkullListener implements Listener {
 
     final Messages messages;
 
-    public DeathSkullListener(Plugin plugin, Messages messages) {
+    /** Whether new skulls appear; those in the world hold items and always work. */
+    private final BooleanSupplier enabled;
+
+    public DeathSkullListener(Plugin plugin, Messages messages, BooleanSupplier enabled) {
+        this.enabled = enabled;
         this.plugin = plugin;
         this.messages = messages;
     }
@@ -84,7 +89,7 @@ public class DeathSkullListener implements Listener {
     @EventHandler(ignoreCancelled = true)
     public void onDeathSkull(PlayerDeathEvent deathEvent) {
         // keepInventory: the player keeps the items, there is nothing to put into a skull
-        if (deathEvent.getKeepInventory()) return;
+        if (!this.enabled.getAsBoolean() || deathEvent.getKeepInventory()) return;
 
         Player player = deathEvent.getEntity();
         Block deathBlock = findFreeBlock(player.getLocation());
