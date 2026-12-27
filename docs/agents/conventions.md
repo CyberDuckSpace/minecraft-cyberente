@@ -42,7 +42,8 @@ Rest in `docs/findings.md` notieren.
 - **Felder `private`;** package-private nur mit Grund.
 - **Gliederung:** größere Klassen mit `// region Name` … `// endregion`, keine `// ----`-Trennkommentare.
 - **Befehle** über Paper-Brigadier (ADR-021): neue Befehle in `registerCommands()`, bei festen Werten `TreeCommand`.
-  `args[x]` zuerst einer benannten Variable zuweisen. Hauptbefehle englisch, Aliase dürfen deutsch sein.
+  `args[x]` zuerst einer benannten Variable zuweisen. Hauptbefehle englisch, Aliase dürfen deutsch sein
+  (`/vehicle`, `/fahrzeug`). Missionen nur `/mission` und `/miss`.
 - **Texte** in `src/main/resources/storage/messages.json` (MiniMessage), im Code
   `this.messages.send(spieler, "bereich.name", werte…)` (ADR-022). Spielereingaben nur als Platzhalter `{0}`.
 - **Rezepte immer mit Bild,** in der README des Projekts. Nach einem neuen oder geänderten Rezept
