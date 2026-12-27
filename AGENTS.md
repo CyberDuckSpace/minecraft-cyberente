@@ -16,7 +16,7 @@ Bei Bedarf: [docs/folia.md](docs/folia.md), [docs/architecture.md](docs/architec
 - **CyberEnte** (dieses Repo): Basis-Befehle.
 - **Core** (`other/minecraft-cyberente-core`): alles Gemeinsame, Datenbank bis Updater. Nur Core installiert man selbst, es lädt die
   anderen.
-- **Space** (`other/minecraft-cyberente-space`): Planeten, Autos, Missionen, `/worlds`. Nutzt Core und CyberEnte.
+- **Space** (`other/minecraft-cyberente-space`): Planeten, Autos, Boote, Missionen, `/worlds`. Nutzt Core und CyberEnte.
 - **Resource-Pack, Java-Addon, Bedrock-Addon** (`other/…`): Die Mods sind optional, Java und Bedrock spielen über das
   Plugin zusammen.
 

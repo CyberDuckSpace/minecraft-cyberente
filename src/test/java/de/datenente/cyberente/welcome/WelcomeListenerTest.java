@@ -21,11 +21,13 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-package de.datenente.cyberente.listeners;
+package de.datenente.cyberente.welcome;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -34,7 +36,9 @@ import static org.mockito.Mockito.when;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.platform.BedrockPlayers;
 import de.datenente.cyberente.scheduler.TaskScheduler;
+import de.datenente.cyberente.updater.Version;
 import java.util.Set;
+import java.util.function.Consumer;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.junit.jupiter.api.Test;
@@ -45,26 +49,77 @@ class WelcomeListenerTest {
     private final TaskScheduler scheduler = mock();
     private final BedrockPlayers bedrockPlayers = mock();
     private final Messages messages = mock();
+    private final NewestMod newestMod = mock();
 
     @Test
     void withoutTheModThereIsAHint() {
         join(false, Set.of("minecraft:brand"));
         verify(this.messages).send(this.player, "welcome.line");
-        verify(this.messages).send(this.player, "welcome.mod");
+        verify(this.messages).send(this.player, "welcome.mod-tip");
     }
 
     @Test
     void withTheModThereIsNone() {
         join(false, Set.of("minecraft:brand", WelcomeListener.MOD_CHANNEL));
         verify(this.messages).send(this.player, "welcome.line");
-        verify(this.messages, never()).send(this.player, "welcome.mod");
+        verify(this.messages, never()).send(this.player, "welcome.mod-tip");
+    }
+
+    @Test
+    void anOldModIsNamed() {
+        newest("1.0.6");
+        join(false, Set.of(WelcomeListener.MOD_CHANNEL, WelcomeListener.VERSION_CHANNEL + "1.0.5"));
+        verify(this.messages).send(this.player, "welcome.mod-old", Version.of(1, 0, 6));
+    }
+
+    @Test
+    void aModThatDoesNotTellItsVersionIsOld() {
+        newest("1.0.6");
+        join(false, Set.of(WelcomeListener.MOD_CHANNEL));
+        verify(this.messages).send(this.player, "welcome.mod-old", Version.of(1, 0, 6));
+    }
+
+    @Test
+    void theNewestModIsFine() {
+        newest("1.0.6");
+        join(false, Set.of(WelcomeListener.MOD_CHANNEL, WelcomeListener.VERSION_CHANNEL + "1.0.6"));
+        verify(this.messages, never()).send(eq(this.player), eq("welcome.mod-old"), any());
+    }
+
+    @Test
+    void draftsAndPreReleasesDoNotCount() {
+        assertEquals(
+                Version.of(1, 0, 10),
+                NewestMod.newestOf("[" + release("v1.0.9", false) + "," + release("v1.0.10", false) + ","
+                                + release("v2.0.0", true) + "]")
+                        .orElseThrow());
+    }
+
+    private static String release(String tag, boolean preRelease) {
+        return """
+                {"tag_name": "%s", "draft": false, "prerelease": %s, "html_url": "https://github.com/x", "body": "",
+                "assets": []}""".formatted(tag, preRelease);
+    }
+
+    private void newest(String version) {
+        doAnswer(call -> {
+                    call.<Consumer<Version>>getArgument(0)
+                            .accept(Version.parse(version).orElseThrow());
+                    return null;
+                })
+                .when(this.newestMod)
+                .find(any());
+        when(this.scheduler.runOn(eq(this.player), any(), any())).thenAnswer(call -> {
+            call.<Runnable>getArgument(1).run();
+            return null;
+        });
     }
 
     @Test
     void bedrockPlayersOnlySeeTheLine() {
         join(true, Set.of());
         verify(this.messages).send(this.player, "welcome.line");
-        verify(this.messages, never()).send(this.player, "welcome.mod");
+        verify(this.messages, never()).send(this.player, "welcome.mod-tip");
     }
 
     private void join(boolean bedrock, Set<String> channels) {
@@ -77,6 +132,6 @@ class WelcomeListenerTest {
                 });
         PlayerJoinEvent event = mock();
         when(event.getPlayer()).thenReturn(this.player);
-        new WelcomeListener(this.scheduler, this.bedrockPlayers, this.messages).onPlayerJoin(event);
+        new WelcomeListener(this.scheduler, this.bedrockPlayers, this.messages, this.newestMod).onPlayerJoin(event);
     }
 }

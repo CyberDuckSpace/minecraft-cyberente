@@ -42,10 +42,13 @@ Rest in `docs/findings.md` notieren.
 - **Felder `private`;** package-private nur mit Grund.
 - **Gliederung:** größere Klassen mit `// region Name` … `// endregion`, keine `// ----`-Trennkommentare.
 - **Befehle** über Paper-Brigadier (ADR-021): neue Befehle in `registerCommands()`, bei festen Werten `TreeCommand`.
-  `args[x]` zuerst einer benannten Variable zuweisen. Hauptbefehle englisch, Aliase dürfen deutsch sein.
+  `args[x]` zuerst einer benannten Variable zuweisen. Hauptbefehle englisch, Aliase dürfen deutsch sein
+  (`/vehicle`, `/fahrzeug`). Missionen nur `/mission` und `/miss`.
 - **Texte** in `src/main/resources/storage/messages.json` (MiniMessage), im Code
   `this.messages.send(spieler, "bereich.name", werte…)` (ADR-022). Spielereingaben nur als Platzhalter `{0}`.
-- **Rezeptbilder:** nach einem geänderten Rezept `python3 scripts/recipe_images.py` ausführen.
+- **Rezepte immer mit Bild,** in der README des Projekts. Nach einem neuen oder geänderten Rezept
+  `python3 scripts/recipe_images.py` ausführen, neue Bilder dort einbinden.
+- **Fahrzeuge:** Autos, Boote und alles Weitere heißen für Spieler „Fahrzeug“, Befehl `/vehicle` (`/fahrzeug`).
 - **Hilfe:** neue Themen in `storage/help.json` **und** `docs/help.md`, im Projekt, zu dem die Funktion gehört.
 - **Gemeinsames gehört nach Core:** Datenbank, Coins, ihre Hilfe und Texte, die mehrere
   Plugins benutzen (`common.*`). Nur Daten einer einzelnen Funktion (Flaggen, Missionen)
@@ -67,12 +70,12 @@ Rest in `docs/findings.md` notieren.
 - **Beschreibung** auf GitHub, im Plugin und in der README: `CyberEnte <Name> – <Art> für Minecraft: <Inhalt>. Für den
   CyberEnte-Server.`
   Der Inhalt nennt den Zweck, keine einzelnen Funktionen, auch im Banner: Space = `Extra-Funktionen, die nicht in CyberEnte
-  gehören`. Was ein Projekt kann, steht in `docs/`.
+  gehören`. Was ein Projekt kann, steht in `docs/`. In der Mod-Liste des Java-Addons stehen Version und Inhalt als kurze Liste.
 - **Logo:** Überall dieselbe Ente, je Projekt eigene Farbe und eigenes Zeichen (`images/logo.svg`, `images/banner.png`).
   Das Logo ohne Zeichen liegt im Resource-Pack (`images/cyberente.svg`).
 - **Tag** `minecraft-cyberente` in jedem Repo, dazu die passenden für die Art (`papermc`, `fabric`, `minecraft-bedrock` …).
 - **Schreibweise:** „Addon“, nicht „Add-on“ (Java-Addon, Bedrock-Addon).
-- **README** kurz: Bild, ein Satz, Installation, Links. In allen Repos gleich aufgebaut, Einzelheiten stehen in `docs/`.
+- **README** kurz: Bild, ein Satz, Installation, Rezepte, Links. In allen Repos gleich aufgebaut, Einzelheiten stehen in `docs/`.
 - **Architektur:** Wie die Plugins, Mods und das Pack zusammenhängen, steht mit Bildern in
   [architecture.md](../architecture.md). Die Mods sind optional: Java und Bedrock spielen über das Plugin zusammen.
 - **Testserver und Tests:** Jedes Repo hat einen Befehl für einen Testserver und automatische Tests, auch in der CI.

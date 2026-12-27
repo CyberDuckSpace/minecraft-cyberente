@@ -118,6 +118,17 @@ class TabListTextsTest {
         List<OtherServer> others = OtherServer.of(List.of(server("survival", true, 12, names)), "space");
         assertEquals(OtherServer.MAX_NAMES, others.getFirst().names().size());
         String footer = plain(new TabListTexts(MESSAGES, "space").footer(others));
-        assertTrue(footer.endsWith("Ph +4"), footer);
+        assertTrue(footer.endsWith("Pf und 6 weitere"), footer);
+    }
+
+    @Test
+    void longNamesAreCutEarlier() {
+        String[] names = IntStream.range(0, 5)
+                .mapToObj(i -> (char) ('a' + i) + "x".repeat(15))
+                .toArray(String[]::new);
+        OtherServer other = OtherServer.of(List.of(server("survival", true, 5, names)), "space")
+                .getFirst();
+        assertEquals(3, other.names().size());
+        assertEquals(2, other.more());
     }
 }

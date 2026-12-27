@@ -21,11 +21,14 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-package de.datenente.cyberente.listeners;
+package de.datenente.cyberente.welcome;
 
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.platform.BedrockPlayers;
 import de.datenente.cyberente.scheduler.TaskScheduler;
+import de.datenente.cyberente.updater.Version;
+import java.util.Optional;
+import java.util.Set;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -41,17 +44,23 @@ public class WelcomeListener implements Listener {
     /** The mod registers it, only so that servers can see it. */
     static final String MOD_CHANNEL = "cyberente:cars";
 
+    /** The mod registers a channel with its version behind this since 1.0.5. */
+    static final String VERSION_CHANNEL = "cyberente:mod/";
+
     /** The client tells its channels shortly after the join. */
     static final long HINT_DELAY_TICKS = 60L;
 
     private final TaskScheduler scheduler;
     private final BedrockPlayers bedrockPlayers;
     private final Messages messages;
+    private final NewestMod newestMod;
 
-    public WelcomeListener(TaskScheduler scheduler, BedrockPlayers bedrockPlayers, Messages messages) {
+    public WelcomeListener(
+            TaskScheduler scheduler, BedrockPlayers bedrockPlayers, Messages messages, NewestMod newestMod) {
         this.scheduler = scheduler;
         this.bedrockPlayers = bedrockPlayers;
         this.messages = messages;
+        this.newestMod = newestMod;
     }
 
     /** Before everything else that is told on join. */
@@ -64,7 +73,23 @@ public class WelcomeListener implements Listener {
 
     private void suggestMod(Player player) {
         if (this.bedrockPlayers.isBedrock(player)) return;
-        if (player.getListeningPluginChannels().contains(MOD_CHANNEL)) return;
-        this.messages.send(player, "welcome.mod");
+        Set<String> channels = player.getListeningPluginChannels();
+        if (!channels.contains(MOD_CHANNEL)) {
+            this.messages.send(player, "welcome.mod-tip");
+            return;
+        }
+        Optional<Version> installed = versionOf(channels);
+        this.newestMod.find(newest -> {
+            // Mods that do not tell their version are older than the first one that does
+            if (installed.isPresent() && !newest.isNewerThan(installed.get())) return;
+            this.scheduler.runOn(player, () -> this.messages.send(player, "welcome.mod-old", newest), null);
+        });
+    }
+
+    private static Optional<Version> versionOf(Set<String> channels) {
+        return channels.stream()
+                .filter(channel -> channel.startsWith(VERSION_CHANNEL))
+                .findFirst()
+                .flatMap(channel -> Version.parse(channel.substring(VERSION_CHANNEL.length())));
     }
 }

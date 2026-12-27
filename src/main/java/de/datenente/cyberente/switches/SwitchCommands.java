@@ -29,11 +29,13 @@ import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.scheduler.TaskScheduler;
 import de.datenente.cyberente.utils.Message;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.logging.Logger;
 import java.util.stream.Stream;
+import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -104,7 +106,8 @@ public final class SwitchCommands<S extends Enum<S> & Switch<S>> {
     /** @param words what was typed after the command */
     public void execute(CommandSender sender, List<String> words) {
         if (words.isEmpty()) {
-            list(sender);
+            if (sender instanceof Player player) open(player, List.of());
+            else list(sender);
             return;
         }
         String action = words.getFirst().toLowerCase(Locale.ROOT);
@@ -118,15 +121,54 @@ public final class SwitchCommands<S extends Enum<S> & Switch<S>> {
             send(sender, "unknown", name, String.join(", ", this.switches.words()));
             return;
         }
-        this.scheduler.runGlobal(() -> set(sender, feature.get(), action.equals(ENABLE)));
+        this.scheduler.runGlobal(() -> {
+            List<Component> news = set(sender, feature.get(), action.equals(ENABLE));
+            // Who clicks through the list keeps it in front of him
+            if (sender instanceof Player) list(sender);
+            news.forEach(sender::sendMessage);
+        });
+    }
+
+    /** The window for players. It comes back after each click, on the player's thread. */
+    private void open(Player player, List<Component> news) {
+        List<SwitchMenu.Item> items = this.switches.all().stream()
+                .map(feature -> new SwitchMenu.Item(
+                        feature.word(),
+                        this.messages.text(feature.messageKey()),
+                        stateOf(feature),
+                        clicker -> flip(clicker, feature)))
+                .toList();
+        this.links
+                .menu()
+                .show(
+                        player,
+                        this.messages.text(this.prefix + "title"),
+                        news,
+                        items,
+                        this.links.allowed(player, this.link));
+    }
+
+    private void flip(Player player, S feature) {
+        // The window may be older than his rights
+        if (!player.hasPermission(this.link.permission())) {
+            player.closeDialog();
+            return;
+        }
+        this.scheduler.runGlobal(() -> {
+            List<Component> news = set(player, feature, !this.switches.isSwitchedOn(feature));
+            this.scheduler.runOn(player, () -> open(player, news), null);
+        });
+    }
+
+    private SwitchMenu.State stateOf(S feature) {
+        if (this.switches.isOn(feature)) return SwitchMenu.State.ON;
+        return this.switches.isSwitchedOn(feature) ? SwitchMenu.State.WAITING : SwitchMenu.State.OFF;
     }
 
     private void list(CommandSender sender) {
         send(sender, "title");
         for (S feature : this.switches.all()) {
-            String key = ENTRY + "off";
-            if (this.switches.isOn(feature)) key = ENTRY + "on";
-            else if (this.switches.isSwitchedOn(feature)) key = ENTRY + "waiting";
+            String key = ENTRY + stateOf(feature).name().toLowerCase(Locale.ROOT);
             String template = this.messages.raw(this.prefix + key).replace(FEATURE_TOKEN, feature.word());
             sender.sendMessage(Message.text(
                     template, feature.word(), this.messages.text(feature.messageKey()), parentOf(feature)));
@@ -138,21 +180,28 @@ public final class SwitchCommands<S extends Enum<S> & Switch<S>> {
         return feature.parent().map(Switch::word).orElse("");
     }
 
-    /** On the global region. */
-    private void set(CommandSender sender, S feature, boolean on) {
+    /**
+     * On the global region.
+     *
+     * @return what to tell the sender
+     */
+    private List<Component> set(CommandSender sender, S feature, boolean on) {
         if (!this.switches.set(feature, on)) {
-            send(sender, on ? "already-on" : "already-off", feature.word());
-            return;
+            return List.of(text(on ? "already-on" : "already-off", feature.word()));
         }
         this.logger.info(sender.getName() + " switched " + feature.id() + (on ? " on" : " off"));
-        // Who clicks through the list keeps it in front of him
-        if (sender instanceof Player) list(sender);
-        send(sender, on ? "on" : "off", feature.word());
-        if (on && !this.switches.isOn(feature)) send(sender, "needs", feature.word(), parentOf(feature));
+        List<Component> news = new ArrayList<>();
+        news.add(text(on ? "on" : "off", feature.word()));
+        if (on && !this.switches.isOn(feature)) news.add(text("needs", feature.word(), parentOf(feature)));
         // Commands of a feature appear and disappear with it
         for (Player player : Bukkit.getOnlinePlayers()) {
             this.scheduler.runOn(player, player::updateCommands, null);
         }
+        return news;
+    }
+
+    private Component text(String key, Object... replacements) {
+        return this.messages.text(this.prefix + key, replacements);
     }
 
     private void send(CommandSender sender, String key, Object... replacements) {

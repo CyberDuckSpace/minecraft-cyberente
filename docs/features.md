@@ -5,7 +5,7 @@ Jede Funktion lässt sich einzeln [an- und ausschalten](configuration.md#funktio
 | Funktion | Beschreibung | Befehl / Auslöser | Konfiguration |
 |---|---|---|---|
 | ❓ Hilfe | Liste aller Befehle, die der Spieler benutzen darf, und kurze Anleitungen zu Flaggen, Schildern, Sitzen, DropChest, Tod und Chat; dieselben Texte in [help.md](help.md). Bedrock-Spieler bekommen die Hilfe als Formular (Dialog) | `/cyberente help [thema]` bzw. `/ce` | – |
-| 🧭 Schnellmenü | Dialog mit Knöpfen für die wichtigsten Befehle, auf Wunsch als Kiste (`/menu style`), für Java und Bedrock gleich (Geyser zeigt ihn als Formular); Untermenüs für Autofarbe, Homes, Schild (alle Zeilen auf einmal, Farbverlauf), Flaggen (Design, Größe, Anzahl), Statistiken, Spielmodus und Welten. Jeder sieht nur, was er benutzen darf. Zusätzlich in den Quick Actions über ein Datapack, das das Plugin in die Hauptwelt schreibt, und per Rechtsklick oder Linksklick in die Luft mit dem Menü-Item (leuchtende Uhr aus `/menu item`) | `/menu` bzw. `/m`, `/menu item`, Quick Actions | Datapack `cyberente-menu` |
+| 🧭 Schnellmenü | Dialog mit Knöpfen für die wichtigsten Befehle, auf Wunsch als Kiste (`/menu style`), für Java und Bedrock gleich (Geyser zeigt ihn als Formular); Untermenüs für Fahrzeuge, Homes, Schild (alle Zeilen auf einmal, Farbverlauf), Flaggen (Design, Größe, Anzahl), Statistiken, Spielmodus und Welten. Jeder sieht nur, was er benutzen darf. Zusätzlich in den Quick Actions über ein Datapack, das das Plugin in die Hauptwelt schreibt, und per Rechtsklick oder Linksklick in die Luft mit dem Menü-Item (leuchtende Uhr aus `/menu item`) | `/menu` bzw. `/m`, `/menu item`, Quick Actions | Datapack `cyberente-menu` |
 | 😵 Todesnachrichten | Beim Tod erscheint unter der normalen Meldung ein frecher Spruch passend zur Ursache (Sturz, Lava, Mob, Spieler, Weltraum …); eigene Sprüche in `death-messages.json`, pro Spieler abschaltbar | Tod, `/deathmessages` | `features.deathMessages`, `death-messages.json` |
 | 🏠 Homes | Eigene Homes setzen, auflisten, löschen und dorthin teleportieren; gespeichert in der Datenbank | `/home` | – |
 | 💀 Death-Skull | Beim Tod erscheint ein Spielerkopf, der Items und XP aufbewahrt; Rechtsklick öffnet ihn, geschützt vor Abbau und Explosionen | Tod eines Spielers | – |
@@ -18,8 +18,8 @@ Jede Funktion lässt sich einzeln [an- und ausschalten](configuration.md#funktio
 | 🪑 Auf Treppen sitzen | Auf eine Treppe mit einem Schild daneben setzen (nicht auf umgedrehte Treppen) | Rechtsklick auf Treppe | – |
 | 🍞 Rezepte | Eigene Brot- und Trank-Rezepte, auch im Rezeptbuch ([Bilder](#-rezepte)). OPs bekommen die Items mit `/cyberente give <item>` | Werkbank | `features.recipes` |
 | 👋 Join-/Leave-Messages | Nachricht beim Betreten und Verlassen des Servers | automatisch | – |
-| ✨ Begrüßung | Beim Betreten eine Zeile „CyberEnte“. Java-Spieler ohne die [Mod](https://github.com/keksgauner/minecraft-cyberente-java-addon) bekommen dazu einen Hinweis mit Link; wer sie hat, nicht. Bedrock-Spieler auch nicht: Das Addon wirkt nur in eigenen Welten | automatisch | `config.json` (`welcome`), Texte in `messages.json` |
-| 📋 Tabliste | Über der Spielerliste stehen das Logo und der Name des Servers, darunter die anderen Server im Netzwerk mit ihren Spielern. Das Logo sehen Java-Spieler mit Resource Pack, alle anderen den Schriftzug. Der Name ist `network.server`, ohne ihn steht dort „CyberEnte“ | Tab-Taste | `features.tabList`, [`config.json` von Core](configuration.md#corejson) |
+| ✨ Begrüßung | Beim Betreten eine Zeile „CyberEnte“. Java-Spieler ohne die [Mod](https://github.com/keksgauner/minecraft-cyberente-java-addon) bekommen dazu einen Hinweis mit Link, wer eine veraltete hat, einen auf die neue Version. Bedrock-Spieler auch nicht: Das Addon wirkt nur in eigenen Welten | automatisch | `config.json` (`welcome`), Texte in `messages.json` |
+| 📋 Tabliste | Über der Spielerliste stehen das Logo und der Name des Servers, darunter die anderen Server im Netzwerk mit ihren Spielern (bis zu sechs Namen, dann „und 4 weitere“). Das Logo sehen Java-Spieler mit Resource Pack, alle anderen den Schriftzug. Der Name ist `network.server`, ohne ihn steht dort „CyberEnte“ | Tab-Taste | `features.tabList`, [`config.json` von Core](configuration.md#corejson) |
 | 🚫 Cheat-Sperre | Blockiert Spielmodus-Wechsel (außer Survival), Gamerule-Änderungen und Teleports per Befehl für alle; Standard aus, kollidiert mit Creative-Welten und `/gm` | automatisch, wenn eingeschaltet | `features.cheatBlock` |
 | 📦 DropChest | Items in Kisten werfen | Item auf Kiste werfen | – |
 | 🌱 Replanter | Automatisches Nachpflanzen | Ernten | – |
@@ -53,4 +53,4 @@ Befehle und Berechtigungen: [commands.md](commands.md) · Konfiguration: [config
 
 <img src="images/recipes/cola_potion.svg" alt="Rezept: cola potion" width="420">
 
-UFO, Laser und Autos: [Rezepte in Space](https://github.com/keksgauner/minecraft-cyberente-space/blob/master/docs/features.md#-rezepte).
+UFO, Laser, Raumanzug, Autos und Boote: [Rezepte in Space](https://github.com/keksgauner/minecraft-cyberente-space#-rezepte).

@@ -123,7 +123,7 @@ public final class QuickActionsDatapack {
     static JsonObject dialog(Messages messages) {
         JsonObject body = new JsonObject();
         body.addProperty("type", "minecraft:plain_message");
-        body.add("contents", component(messages, "menu.quick.body"));
+        body.add("contents", component(messages, "menu.quick.about"));
         JsonArray bodies = new JsonArray();
         bodies.add(body);
 
