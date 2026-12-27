@@ -1,8 +1,10 @@
 # 📦 Funktionen
 
+Jede Funktion lässt sich einzeln [an- und ausschalten](configuration.md#funktionen-schalten).
+
 | Funktion | Beschreibung | Befehl / Auslöser | Konfiguration |
 |---|---|---|---|
-| ❓ Hilfe | Liste aller Befehle, die der Spieler benutzen darf, und kurze Anleitungen zu Flaggen, Schildern, Sitzen, DropChest, Welten, Tod und Chat; dieselben Texte in [help.md](help.md). Bedrock-Spieler bekommen die Hilfe als Formular (Dialog) | `/cyberente help [thema]` bzw. `/ce` | – |
+| ❓ Hilfe | Liste aller Befehle, die der Spieler benutzen darf, und kurze Anleitungen zu Flaggen, Schildern, Sitzen, DropChest, Tod und Chat; dieselben Texte in [help.md](help.md). Bedrock-Spieler bekommen die Hilfe als Formular (Dialog) | `/cyberente help [thema]` bzw. `/ce` | – |
 | 🧭 Schnellmenü | Dialog mit Knöpfen für die wichtigsten Befehle, für Java und Bedrock gleich (Geyser zeigt ihn als Formular); Untermenüs für Autofarbe, Homes, Schild (alle Zeilen auf einmal, Farbverlauf), Flaggen (Design, Größe, Anzahl), Statistiken, Spielmodus und Welten. Jeder sieht nur, was er benutzen darf. Zusätzlich in den Quick Actions über ein Datapack, das das Plugin in die Hauptwelt schreibt, und per Rechtsklick oder Linksklick in die Luft mit dem Menü-Item (leuchtende Uhr aus `/menu item`) | `/menu` bzw. `/m`, `/menu item`, Quick Actions | Datapack `cyberente-menu` |
 | 😵 Todesnachrichten | Beim Tod erscheint unter der normalen Meldung ein frecher Spruch passend zur Ursache (Sturz, Lava, Mob, Spieler, Weltraum …); eigene Sprüche in `death-messages.json`, pro Spieler abschaltbar | Tod, `/deathmessages` | `features.deathMessages`, `death-messages.json` |
 | 🏠 Homes | Eigene Homes setzen, auflisten, löschen und dorthin teleportieren; gespeichert in der Datenbank | `/home` | – |
@@ -10,7 +12,7 @@
 | 💤 AFK | Nach 5 Minuten ohne Bewegung automatisch AFK, manuell umschaltbar | `/afk` | `afk.timeoutSeconds` |
 | 🌗 Tag/Nacht-Anzeige | BossBar mit Ingame-Uhrzeit und Countdown bis zur Nacht bzw. zum Tag (`☀ 14:30 Uhr · Nacht in 4:12`), Leiste läuft bis zum Wechsel leer | automatisch | – |
 | 💬 Chat-Formatierung | MiniMessage-Styles (Farben, Gradient, Rainbow …) für alle, voller Tag-Satz (click, hover, insertion …) nur mit Permission; `@Name`-Pings mit Sound, klickbare Links | Chat | `cyberente.chat.advanced` |
-| 🌍 Eigene Welten | Generatoren `LUCKY_BLOCK`, `TEST` (mit CyberEnte-Space auch `MOON`, `MARS`); Welt-Gruppen mit getrennten Inventaren | `/worlds` | `worlds`, `worldGroups` |
+| 🌍 Welten und Gruppen | Lädt eigene Welten beim Start (Generatoren `LUCKY_BLOCK`, `TEST`), Welt-Gruppen haben getrennte Inventare. Verwalten mit `/worlds` aus CyberEnte-Space | automatisch | `worlds`, `worldGroups` |
 | 🚩 Flaggen | Länderflaggen (alle 27 EU-Staaten, Schweiz, Regenbogen, eigene in `flags.json`) wehen an einem selbst gebauten Fahnenmast (an der Spitze oder weiter unten), oben auf einer Säule oder seitlich an einer Wand (je mind. 3 Blöcke hoch) im Wind – stärker bei Regen und Gewitter. Flaggen-Item per Rechtsklick setzen (am Mast und auf der Säule hängt die Flagge rechts, mit Shift links; an der Wand ragt sie heraus), mit der Hand abschlagen, Rechtsklick zeigt Infos. Größe auch als Länge × Höhe (`4x2`). Bedrock-Spieler sehen ein wehendes Modell aus dem Resource Pack | `/flag`, Rechtsklick mit Flaggen-Item | `flags.json`, `config.json` (`flags`) |
 | 🪧 Farbige Schilder | Beim Beschriften `&`-Codes (`&c`, `&l`, `&#ff8800` …) und MiniMessage-Style-Tags (`<red>`, `<gradient:…>`), auch gemischt; Farben bleiben beim erneuten Bearbeiten erhalten. `/sign` für ganze Zeilen, Verläufe über alle Zeilen, Formatierung entfernen und Schilder kopieren | Schild beschriften, `/sign` | `cyberente.sign.color` |
 | 🪑 Auf Treppen sitzen | Auf eine Treppe mit einem Schild daneben setzen (nicht auf umgedrehte Treppen) | Rechtsklick auf Treppe | – |
@@ -19,6 +21,7 @@
 | 🚫 Cheat-Sperre | Blockiert Spielmodus-Wechsel (außer Survival), Gamerule-Änderungen und Teleports per Befehl für alle; Standard aus, kollidiert mit Creative-Welten und `/gm` | automatisch, wenn eingeschaltet | `features.cheatBlock` |
 | 📦 DropChest | Items in Kisten werfen | Item auf Kiste werfen | – |
 | 🌱 Replanter | Automatisches Nachpflanzen | Ernten | – |
+| 🎚️ Schalter | Funktionen im laufenden Betrieb an- und ausschalten, ohne Neustart | `/cyberente features` | `features` |
 | 📊 Spieler-Statistik | Spielzeit, zuletzt gesehen und Tode werden in der Datenbank erfasst und angezeigt; Bestenlisten und Werte anderer für OPs; Inventare und Endertruhen ansehen und bearbeiten für OPs, auch offline, mit Protokoll | `/seen`, `/playtime`, `/death`, `/info`, `/invsee` | – |
 | 🖼️ Bilder im Chat | Zeigt ein Bild aus dem Internet im Chat | `/ci` | – |
 | 🎮 Spielmodus | Spielmodus für sich oder andere ändern (nur OPs) | `/gm <modus> [spieler]` | – |

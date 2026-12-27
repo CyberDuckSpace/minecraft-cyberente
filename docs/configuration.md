@@ -28,7 +28,7 @@ Start gelesen, Änderungen brauchen einen Neustart.** Werte außerhalb ihres Ber
 ```json
 {
   "configVersion": 1,
-  "features": { "cheatBlock": false, "deathMessages": true },
+  "features": { "chat": true, "homes": true, …, "cheatBlock": false },
   "flags": {
     "maxPerChunk": 8, "maxDisplays": 128, "updatePeriod": 4,
     "maxDesignSize": 64, "maxLength": 8.0, "maxHeight": 6.0
@@ -47,8 +47,7 @@ Start gelesen, Änderungen brauchen einen Neustart.** Werte außerhalb ihres Ber
 | Schlüssel | Standard | Bereich | Bedeutung |
 |---|---|---|---|
 | `configVersion` | `1` | – | Aufbau der Datei, nicht von Hand ändern |
-| `features.cheatBlock` | `false` | – | Cheat-Sperre: verhindert für alle Spieler Spielmodus-Wechsel außer zu Survival, Gamerule-Änderungen und Teleports per Befehl. Kollidiert mit Creative-Welten und mit `/gm`, daher nur bei Bedarf einschalten |
-| `features.deathMessages` | `true` | – | Todesnachrichten unter der Vanilla-Meldung |
+| `features.<funktion>` | `true`, nur `cheatBlock` `false` | – | Funktion an oder aus, siehe [unten](#funktionen-schalten) |
 | `flags.maxPerChunk` | `8` | 1–256 | Höchstens so viele Flaggen pro Chunk; ein Limit pro Spieler gibt es nicht |
 | `flags.maxDisplays` | `128` | 1–1024 | Entwürfe, die mehr Block-Displays brauchen, werden beim Laden übersprungen |
 | `flags.updatePeriod` | `4` | 1–20 | Alle wie viele Ticks die Flaggen-Welle neu berechnet wird; der Client interpoliert dazwischen |
@@ -69,6 +68,47 @@ Start gelesen, Änderungen brauchen einen Neustart.** Werte außerhalb ihres Ber
 | `vanish.itemPickup` | `false` | – | Unsichtbare (`/vanish`) heben Items auf |
 | `vanish.silentContainers` | `true` | – | Unsichtbare öffnen Truhen, Fässer und Shulkerkisten ohne Deckel und Geräusch (Kopie, die jeden Tick mit der Kiste abgeglichen wird; ändern Spieler und Welt denselben Platz, werden gleiche Items verrechnet, sonst wird die Änderung des Spielers rückgängig gemacht – nichts wird verdoppelt oder geht verloren); Kisten mit noch nicht erzeugtem Loot öffnen normal; in die Kopie einer Shulkerkiste passen keine Shulkerkisten |
 | `vanish.glow` | `true` | – | Unsichtbare sehen andere Unsichtbare leuchtend |
+
+### Funktionen schalten
+
+Jede Funktion hat einen Schalter unter `features`. Alles ist an, nur die Cheat-Sperre ist aus. Fehlende Schalter werden
+beim Start mit ihrem Standard ergänzt. Im Spiel geht es mit `/cyberente features enable|disable <funktion>`: sofort, ohne Neustart, und
+gespeichert. Änderungen in der Datei gelten ab dem nächsten Start. Im Befehl schreibt man die Namen klein.
+
+| Funktion | Ausgeschaltet heißt |
+|---|---|
+| `chat` | Chat wie in Minecraft: keine Farben, Pings und Links |
+| `clearChat` | `/clearchat` fehlt |
+| `chatImage` | `/chatimage` fehlt |
+| `joinLeave` | Die Meldungen von Minecraft beim Beitritt und Verlassen |
+| `homes` | `/home` fehlt, gespeicherte Homes bleiben |
+| `spawn` | `/spawn` und `/setspawn` fehlen, laufende Countdowns enden |
+| `tpa` | `/tpa`, `/tpahere`, `/tpaccept` und `/tpdeny` fehlen, offene Anfragen verfallen |
+| `menu` | `/menu` und Menü-Item gehen nicht. Die Quick Actions verschwinden nach dem nächsten Neustart |
+| `afk` | `/afk` fehlt, niemand ist mehr AFK |
+| `stats` | `/playtime`, `/death`, `/seen` und `/info` fehlen, gezählt wird weiter |
+| `ping` | `/ping` fehlt |
+| `trash` | `/trash` fehlt |
+| `flags` | `/flag` fehlt, Flaggen sind nicht zu sehen und nicht zu setzen. Gesetzte bleiben gespeichert und kommen beim Einschalten wieder |
+| `signs` | `/sign` fehlt, neue Schilder bleiben ohne Farben. Farbige bleiben farbig |
+| `sit` | Sitzende stehen auf, Treppen sind nur Treppen |
+| `dropChest` | Geworfene Items fallen auf den Boden |
+| `replant` | Rechtsklick auf reife Pflanzen tut nichts |
+| `recipes` | Eigene Brote und Cola lassen sich nicht herstellen, vorhandene bleiben |
+| `dayNight` | Die Leiste mit der Tageszeit fehlt |
+| `deathSkull` | Items und XP fallen beim Tod wie in Minecraft. Vorhandene Köpfe lassen sich weiter öffnen |
+| `deathLocation` | Der Ort des Todes wird nicht angezeigt |
+| `deathMessages` | Kein Spruch unter der Todesmeldung, `/deathmessages` fehlt |
+| `gameMode` | `/gm` fehlt |
+| `teleport` | `/tp` ist der Befehl von Minecraft |
+| `heal` | `/heal` und `/feed` fehlen |
+| `god` | `/god` fehlt, niemand ist mehr unverwundbar. Beim Einschalten sind es dieselben Spieler wieder |
+| `vanish` | `/vanish` fehlt, alle sind sichtbar. Beim Einschalten sind dieselben Spieler wieder unsichtbar (mit Hinweis) |
+| `invsee` | `/invsee` fehlt, offene Fenster bleiben bis zum Schließen |
+| `cheatBlock` | Standard. **Eingeschaltet** verhindert sie für alle Spieler Spielmodus-Wechsel außer zu Survival, Gamerule-Änderungen und Teleports per Befehl. Kollidiert mit Creative-Welten und mit `/gm` |
+
+Befehle, Hilfe-Themen und Menüknöpfe verschwinden mit ihrer Funktion. Nicht schaltbar sind Hilfe, Updater, Neustart und die Inventare
+der Welt-Gruppen.
 
 **Umzug aus `storage.json`:** Bis 3.7.0 standen die Schalter, die Flaggen-Grenzen und `restart.mode` in
 `storage.json` (`cheatBlockEnabled`, `deathMessagesEnabled`, `flagMaxPerChunk`,
@@ -92,7 +132,8 @@ Welt-Gruppen (Daten, die das Plugin per Befehl selbst schreibt):
 }
 ```
 
-- `worlds` – per `/worlds generate` angelegte Welten, werden beim Start geladen (nicht auf Folia).
+- `worlds` – mit `/worlds generate` (CyberEnte-Space) angelegte Welten. CyberEnte lädt sie beim Start, auch ohne Space oder wenn
+  `/worlds` aus ist (nicht auf Folia).
   Ist der `generator` unbekannt, zum Beispiel weil sein Plugin fehlt, wird die Welt nicht geladen (Fehler im Log).
   - `randomRecipes` (Standard `false`) – Zufallsrezepte in dieser Welt, geschaltet mit `/recipes reshuffle` bzw.
     `disable`. Wirkt nur mit CyberEnte-Space. Die Welt braucht eine eigene Gruppe in `worldGroups`, sonst lassen sich Items mitnehmen (Warnung im Log).

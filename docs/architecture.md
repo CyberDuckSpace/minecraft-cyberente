@@ -32,7 +32,7 @@ CyberEnte (Composition Root, erzeugt alles in onEnable)
  │            server/ Server-Software Paper/Folia nur per Befehl (ADR-034)
  ├─ restart/  ServerRestart (/cyberente restart, Countdown), RestartMode, AutoRestart, CriticalWork (ADR-030)
  ├─ recipes/  BreadRecipe, PotionRecipe
- └─ listeners/*, commands/* (+ commands/stats, commands/worlds, commands/teleport, commands/staff)   Abhängigkeiten per Konstruktor
+ └─ listeners/*, commands/* (+ commands/stats, commands/teleport, commands/staff)   Abhängigkeiten per Konstruktor
 ```
 
 ## Scheduler (`scheduler/`)
@@ -58,7 +58,7 @@ Erkennt Folia einmalig über `io.papermc.paper.threadedregions.RegionizedServer`
 | Methode | Paper | Folia | Genutzt von |
 |---|---|---|---|
 | `isFolia()`, `getName()` | false / "Paper" | true / "Folia" | Log beim Start |
-| `supportsWorldManagement()` | ✔ | ✘ | `WorldLoader`, `WorldsCommand` (generate/remove/delete) |
+| `supportsWorldManagement()` | ✔ | ✘ | `WorldLoader`, `WorldsCommand` in Space (generate/remove/delete) |
 
 > Canvas (Folia-Fork) wird zur Laufzeit erkannt: `ServerPlatform` sucht per Reflection `Server#unloadWorldAsync(World, boolean, callback)`. Ist die Methode da, liefert `supportsWorldManagement()` auch auf Folia `true`, `getName()` = „Canvas“. Entladen läuft über die Strategy `WorldUnloader` (`BukkitWorldUnloader` für Paper, `CanvasWorldUnloader` für Canvas); `ServerPlatform#getWorldUnloader()` liefert die passende. Keine Canvas-Dependency im Build.
 | `supportsScoreboards()` | ✔ | ✘ | `AFKDetector` (AFK-Team/Prefix) |
@@ -86,11 +86,19 @@ StairSittingListener(Plugin, ServerPlatform)     MoveListener(AFKDetector)
 ResourcePackPlayers(BedrockPlayers)              (Listener: wer das Resource Pack geladen hat)
 SignColorListener(Plugin, TaskScheduler)         FlagListener(FlagRegistry, FlagDesigns, FlagItem)
 HomeCommand(Databases, TaskScheduler)            ChatImageCommand(Logger, TaskScheduler)
-WorldsCommand(Logger, WorldsConfig, WorldTypes, ServerPlatform, TaskScheduler, FlagRegistry)
-  → WorldManagement (tp, generate, remove, delete, forcedelete) + WorldGroups (list, groups, group)
 AFKCommand(AFKDetector)
 SignCommand(SignColorListener)                   FlagCommand(FlagRegistry, FlagDesigns, FlagItem, TaskScheduler)
 ```
+
+## Schalter (`switches/`, `features/`)
+
+- **`Feature`** zählt die Funktionen von CyberEnte auf, **`Switches`** kennt ihren Zustand (`isOn`, `when`, `onChange`) und
+  speichert über `SwitchStore` (`PluginConfig`). Space nutzt dieselben Klassen mit eigenem `Feature`.
+- **Befehle** stecken in `SwitchedCommand`: Sie bleiben registriert, sind ausgeschaltet aber für niemanden da.
+- **Listener ohne Zustand** werden an- und abgemeldet (`CyberEnteServices#listenWhile`), Aufgaben gestartet und beendet
+  (`runWhile`). Alle anderen fragen den Schalter selbst und räumen über `onChange` auf.
+- **Rezepte** bleiben registriert, nur das Ergebnis fehlt (`SwitchedRecipe`, ADR-052).
+- `CommandSetup` erzeugt die Befehle mit Menü und Hilfe, `CyberEnteServices` den Rest.
 
 ## Datenbank
 

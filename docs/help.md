@@ -2,8 +2,9 @@
 
 Im Spiel zeigt **`/cyberente help`** (kurz `/ce`) nur das, worauf du Zugriff hast: alle Befehle, die du benutzen darfst – ein Klick
 auf einen Befehl schreibt ihn in den Chat, der Hover zeigt die Benutzung. OPs sehen dort auch
-`/cyberente update`, `/cyberente update server` und `/cyberente restart`. Darunter stehen die
-Themen dieser Seite zum Anklicken – Themen wie Flaggen, Schilder oder Auto nur mit der passenden
+`/cyberente update`, `/cyberente update server`, `/cyberente restart` und `/cyberente features`. Ist eine Funktion ausgeschaltet, fehlen
+ihre Befehle, Themen und Zeilen. Darunter stehen die
+Themen dieser Seite zum Anklicken – Themen wie Flaggen oder Schilder nur mit der passenden
 Berechtigung. Die Themen heißen englisch wie die Befehle, die deutschen
 Namen (z. B. `flaggen`) gehen auch. Bedrock-Spieler (Geyser) bekommen die Hilfe als Formular:
 Knöpfe für die Befehlsliste und jedes Thema, ohne Klicks im Chat. Die Texte nennen deshalb
@@ -43,12 +44,6 @@ Aktionen statt Java-Tasten (Schleichen statt Shift, „Rechtsklick bzw. Benutzen
 - Schau eine Truhe an (bis 10 Blöcke entfernt) und wirf ein Item weg – es landet direkt in der Truhe.
 - Was nicht mehr hineinpasst, fällt auf den Boden.
 
-## 🌍 Welten – `/cyberente help worlds` (oder `welten`)
-
-- Welten können eine Gruppe mit eigenem Inventar bilden. Wechselst du in eine andere Gruppe,
-  bekommst du das Inventar dieser Gruppe.
-- OPs verwalten Welten mit `/worlds`.
-
 ## 💀 Tod – `/cyberente help death` (oder `tod`)
 
 - Wenn du stirbst, erscheint ein Spielerkopf mit deinen Items und deiner XP.
@@ -75,10 +70,12 @@ Aktionen statt Java-Tasten (Schleichen statt Shift, „Rechtsklick bzw. Benutzen
 - `/tp <spieler>`, `/tp <spieler> <ziel>`, `/tp [spieler] <x> <y> <z> [welt]` – auch in andere Welten; mit `@p`, `~`
   oder `^` gilt der Vanilla-Befehl.
 - `/setspawn` setzt den Spawn der Welt, in der du stehst.
-- `/heal`, `/feed` und `/god` (kein Schaden, kein Hunger) gehen für dich oder einen Spieler.
+- `/heal` und `/feed` gehen für dich oder einen Spieler.
+- `/god` (kein Schaden, kein Hunger) geht für dich oder einen Spieler und bleibt nach Rejoin und Neustart an, bis du es
+  ausschaltest.
 - `/vanish` macht dich für alle unsichtbar, die nicht selbst unsichtbar sind, auch in der Tab-Liste und ohne
-  Join-Meldung. Unsichtbare sehen sich leuchtend, Truhen öffnen leise, Druckplatten und Mobs reagieren nicht.
-- `/god` und `/vanish` bleiben nach Rejoin und Neustart an, bis du sie ausschaltest.
+  Join-Meldung. Unsichtbare sehen sich leuchtend, Truhen öffnen leise, Druckplatten und Mobs reagieren nicht. Es bleibt
+  nach Rejoin und Neustart an, bis du es ausschaltest.
 
 ## 🔄 Updates und Neustart (nur OPs) – `/cyberente help update` (oder `updates`)
 

@@ -886,3 +886,20 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
 - **Konsequenzen:** Der Umstieg braucht zwei Neustarts. Wer dazwischen spielt, landet aus einer eigenen Welt am Spawn, sein
   Inventar stimmt nach dem zweiten Start wieder. Space 0.2.0 schaltet sich mit älterem CyberEnte ab.
 - **Status:** umgesetzt, auf Paper 26.2 mit MariaDB und einem simulierten Spieler getestet, noch nicht veröffentlicht
+
+## ADR-057: Alle Funktionen von CyberEnte schaltbar, `/worlds` in Space
+
+- **Kontext (User, 2026-12-27):** Jede Funktion von CyberEnte soll sich per Datei und per Befehl schalten lassen. `/worlds`
+  gehört zu Space, bestehende Server behalten es, neu installiert ist es aus.
+- **Entscheidung:** Schalter unter `features` in `config.json` und `/cyberente features`. Alles ist an, die Cheat-Sperre
+  bleibt aus. Space hat dazu den Schalter `worlds`.
+- **Umsetzung:**
+  - Das Paket `switches` ist aus Space verallgemeinert und liegt in CyberEnte, Space nutzt es mit.
+  - Welten lädt weiter CyberEnte beim Start. Ohne Space oder mit ausgeschaltetem `/worlds` bleibt jede Welt erreichbar.
+  - Geänderte Texte von `/worlds` kopiert `MovedTexts` einmal in die `messages.json` von Space, bevor CyberEnte sie aus
+    seiner eigenen entfernt.
+  - `/tp` ersetzt den Befehl von Minecraft. Ausgeschaltet reicht es alles an `minecraft:tp` weiter, damit Befehlsblöcke gehen.
+  - Statistik und die Wahl von `/god` und `/vanish` bleiben gespeichert, solange ihre Funktion aus ist.
+- **Konsequenzen:** Space braucht dieses CyberEnte. Ein Server, der Space erst jetzt bekommt, muss `/worlds` einmal mit
+  `/space enable worlds` einschalten. `/w` gehört wie bisher zu `/worlds`, zum Flüstern gehen `/msg` und `/tell`.
+- **Status:** umgesetzt, auf Paper 26.2 mit MariaDB und simulierten Spielern getestet, noch nicht veröffentlicht

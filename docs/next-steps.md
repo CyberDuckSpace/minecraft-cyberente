@@ -26,6 +26,12 @@ hintereinander, Items mit Verzauberung, Shulker, Rüstung und Nebenhand, Datenba
 Freigabe, harter Absturz. Offen: Item am Cursor, Tod und Respawn in einer anderen Gruppe, Creative-Welt bei
 Ausfall, fehlende Welt beim Join, Folia und echte Clients.
 
+## Zu prüfen: Schalter (ADR-057)
+
+Geprüft auf Paper 26.2 mit MariaDB und simulierten Spielern: jede Funktion aus und an, Aufräumen bei `/vanish`, `/god`, Sitzen,
+Flaggen, AFK, Tag/Nacht und `/tpa`, Neustart, Umstieg mit eigener Welt und geänderten Texten. Offen: echte Clients (Java und
+Bedrock), Folia, Quick Actions nach dem Neustart, Schild-Farben beim Umschalten.
+
 ## Zu prüfen: `/invsee` (ADR-051)
 
 Geprüft auf Paper 26.2 mit MariaDB und simulierten Spielern: Nehmen, Ablegen, Teilen, Shift-Klick, gleichzeitige

@@ -43,7 +43,7 @@ Status: **geplant**, Umsetzung läuft in den Schritten unten.
 ## Schritte
 
 1. Core: Extended umbenennen, Grundlagen umziehen, CyberEnte und Space darauf umstellen, Core und Space nachladen.
-2. Alle Funktionen von CyberEnte schaltbar, `/worlds` nach Space.
+2. Alle Funktionen von CyberEnte schaltbar, `/worlds` nach Space ([ADR-057](../decisions.md)), umgesetzt.
 3. NBTAPI ersetzen.
 4. Geld und Vault, Sternpunkte umrechnen.
 5. Netzwerk: Serverliste, Chat, Spielerliste, `/server`, Menü, NPC.
