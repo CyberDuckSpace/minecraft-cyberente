@@ -55,6 +55,7 @@ import de.datenente.cyberente.root.RootCommand;
 import de.datenente.cyberente.scheduler.TaskScheduler;
 import de.datenente.cyberente.settings.PluginConfig;
 import de.datenente.cyberente.switches.SwitchCommands;
+import de.datenente.cyberente.switches.SwitchLinks;
 import de.datenente.cyberente.switches.SwitchedCommand;
 import de.datenente.cyberente.switches.Switches;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
@@ -138,7 +139,16 @@ final class CommandSetup {
         root.addStart(help);
         root.add(new FeaturesSubcommand(
                 new SwitchCommands<>(
-                        this.features, this.taskScheduler, this.messages, this.plugin.getLogger(), SWITCH_TEXTS),
+                        this.features,
+                        this.taskScheduler,
+                        this.messages,
+                        this.plugin.getLogger(),
+                        SWITCH_TEXTS,
+                        this.services.getSwitchLinks(),
+                        new SwitchLinks.Link(
+                                "cyberente " + FeaturesSubcommand.NAME,
+                                FeaturesSubcommand.PERMISSION,
+                                this.plugin.getName())),
                 this.messages));
         // Brigadier: the client gets the whole command tree (Bedrock via Geyser as choice lists)
         this.plugin

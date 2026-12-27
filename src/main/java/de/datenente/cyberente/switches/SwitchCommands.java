@@ -53,8 +53,8 @@ public final class SwitchCommands<S extends Enum<S> & Switch<S>> {
     /** The line of a feature in the list. */
     private static final String ENTRY = "entry.";
 
-    private static final List<String> KEYS = List.of(
-            "header", ENTRY + "on", ENTRY + "off", "on", "off", "already-on", "already-off", "unknown", "usage");
+    private static final List<String> KEYS =
+            List.of("title", ENTRY + "on", ENTRY + "off", "on", "off", "already-on", "already-off", "unknown", "usage");
 
     /** Only needed if a feature has a parent. */
     private static final List<String> PARENT_KEYS = List.of(ENTRY + "waiting", "needs");
@@ -64,15 +64,29 @@ public final class SwitchCommands<S extends Enum<S> & Switch<S>> {
     private final Messages messages;
     private final Logger logger;
     private final String prefix;
+    private final SwitchLinks links;
+    private final SwitchLinks.Link link;
 
-    /** @param section where the texts are in {@code messages.json}, see {@link #messageKeys} */
+    /**
+     * @param section where the texts are in {@code messages.json}, see {@link #messageKeys}
+     * @param link how the lists of the other plugins point to this one
+     */
     public SwitchCommands(
-            Switches<S> switches, TaskScheduler scheduler, Messages messages, Logger logger, String section) {
+            Switches<S> switches,
+            TaskScheduler scheduler,
+            Messages messages,
+            Logger logger,
+            String section,
+            SwitchLinks links,
+            SwitchLinks.Link link) {
         this.switches = switches;
         this.scheduler = scheduler;
         this.messages = messages;
         this.logger = logger;
         this.prefix = section + ".";
+        this.links = links;
+        this.link = link;
+        links.add(link);
     }
 
     /**
@@ -108,7 +122,7 @@ public final class SwitchCommands<S extends Enum<S> & Switch<S>> {
     }
 
     private void list(CommandSender sender) {
-        send(sender, "header");
+        send(sender, "title");
         for (S feature : this.switches.all()) {
             String key = ENTRY + "off";
             if (this.switches.isOn(feature)) key = ENTRY + "on";
@@ -117,6 +131,7 @@ public final class SwitchCommands<S extends Enum<S> & Switch<S>> {
             sender.sendMessage(Message.text(
                     template, feature.word(), this.messages.text(feature.messageKey()), parentOf(feature)));
         }
+        this.links.others(sender, this.link).ifPresent(sender::sendMessage);
     }
 
     private static <S extends Switch<S>> String parentOf(S feature) {
@@ -130,6 +145,8 @@ public final class SwitchCommands<S extends Enum<S> & Switch<S>> {
             return;
         }
         this.logger.info(sender.getName() + " switched " + feature.id() + (on ? " on" : " off"));
+        // Who clicks through the list keeps it in front of him
+        if (sender instanceof Player) list(sender);
         send(sender, on ? "on" : "off", feature.word());
         if (on && !this.switches.isOn(feature)) send(sender, "needs", feature.word(), parentOf(feature));
         // Commands of a feature appear and disappear with it

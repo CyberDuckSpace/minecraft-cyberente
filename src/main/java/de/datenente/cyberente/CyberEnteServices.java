@@ -54,6 +54,7 @@ import de.datenente.cyberente.special.WorldLoader;
 import de.datenente.cyberente.staff.GodMode;
 import de.datenente.cyberente.staff.SilentContainers;
 import de.datenente.cyberente.staff.Vanish;
+import de.datenente.cyberente.switches.SwitchLinks;
 import de.datenente.cyberente.switches.SwitchedRecipe;
 import de.datenente.cyberente.switches.Switches;
 import de.datenente.cyberente.tablist.TabList;
@@ -112,6 +113,9 @@ public final class CyberEnteServices {
     HelpTopics helpTopics;
     HelpSubcommand help;
 
+    /** The lists of switches of all plugins point to each other. */
+    SwitchLinks switchLinks;
+
     StairSittingListener stairSittingListener;
     DeathSkullListener deathSkullListener;
     SignColorListener signColorListener;
@@ -138,6 +142,7 @@ public final class CyberEnteServices {
         this.features = new Switches<>(Feature.class, this.pluginConfig);
         MovedTexts.toSpace(dataDirectory, logger);
         this.messages = new Messages(CyberEnte.class, logger, dataDirectory, core.getMessages());
+        this.switchLinks = new SwitchLinks(this.messages);
         this.messages.load();
 
         // Features

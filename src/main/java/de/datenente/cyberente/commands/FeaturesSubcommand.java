@@ -37,8 +37,8 @@ import org.bukkit.command.CommandSender;
 /** {@code /cyberente features [enable|disable <feature>]}: lists the {@link Feature}s and switches them. */
 public final class FeaturesSubcommand implements RootPart {
 
-    static final String NAME = "features";
-    static final String PERMISSION = "cyberente.features";
+    public static final String NAME = "features";
+    public static final String PERMISSION = "cyberente.features";
 
     private final SwitchCommands<Feature> switches;
     private final Messages messages;

@@ -73,7 +73,7 @@ public final class HelpMenu {
         }
         ActionButton close =
                 ActionButton.builder(this.messages.text("menu.close")).build();
-        Component title = this.messages.text("help.header");
+        Component title = this.messages.text("help.title");
         this.dialogs.show(player, title, List.of(), List.of(), buttons, MenuDialogs.COLUMNS, close);
     }
 
