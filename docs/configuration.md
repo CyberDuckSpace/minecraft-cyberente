@@ -385,7 +385,8 @@ Ablauf Resource Pack (`/cyberente update install resourcepack`):
   Als **neu** gilt ein Release mit höherer Version **oder** mit gleicher Version und anderer SHA-1 für das
   Java-Zip (Datei im Release neu hochgeladen). Die Liste (`/cyberente update list`) zeigt aktive und veröffentlichte SHA-1.
 - **Bedrock:** `CyberEnte-ResourcePack-Bedrock.mcpack` kommt nach `<geyserFolder>/packs/`,
-  `geyser_mappings.json` nach `<bedrock.geyserFolder>/custom_mappings/` (alte Dateien vorher nach `backup/`).
+  `geyser_mappings.json` (Items) und `geyser_block_mappings.json` (Blöcke) nach
+  `<bedrock.geyserFolder>/custom_mappings/` (alte Dateien vorher nach `backup/`). Fehlt eine davon, wird sie nachgeholt.
   Nur mit `SHA256SUMS.txt` im Release, sonst nur ein Hinweis. Geyser lädt sie nach dem Neustart; die
   installierte Version liest das Plugin aus `manifest.json` im `.mcpack`.
 - `server.properties` bleibt unverändert. Ist dort `resource-pack` gesetzt und `java.enabled` an, warnt
