@@ -26,7 +26,7 @@ Pfade unten sind relativ zu `src/main/java/de/datenente/cyberente/` in CyberEnte
 
 | Plugin | Pakete |
 |---|---|
-| Core | `core` (Start), `platform`, `scheduler`, `hibernate`, `configuration`, `messages`, `menu`, `inventories`, `invsee`, `money`, `network`, `npc`, `updater`, `restart`, `root` (`/cyberente`), `utils` |
+| Core | `core` (Start), `platform`, `scheduler`, `hibernate`, `configuration`, `messages`, `menu`, `settings`, `inventories`, `invsee`, `money`, `network`, `npc`, `updater`, `restart`, `root` (`/cyberente`), `utils` |
 | CyberEnte | `settings`, `switches`, `flags`, `quickmenu`, `chat`, `sitting`, `staff`, `special`, `recipes`, `deathmessages`, `install`, `commands`, `listeners` |
 
 Start: `CyberEnteCore#onEnable` erzeugt die gemeinsamen Dienste. `CyberEnte` prüft, ob Core da ist, und startet dann
@@ -171,9 +171,17 @@ gespeichert.
 
 - `DeathCategory` (Schadenstyp → Kategorie), `DeathMessages` (lädt `death-messages.json`, nie zweimal derselbe Spruch), `listeners/DeathMessageListener`, `commands/DeathMessagesCommand` (Opt-out im PDC des Spielers).
 
-## Schnellmenü (`menu/`)
+## Menüs und Einstellungen (Core `menu/`, `settings/`)
 
-- `QuickMenu` (Hauptmenü und kleine Untermenüs; Homes und Schild in `HomesMenu`, `SignMenu`) baut über `MenuDialogs` bei jedem Öffnen Paper-Dialoge (`Dialog.create`, kein Registry-Eintrag) mit Knöpfen, die nur mit der Permission ihres Befehls erscheinen. Knöpfe sind Server-Callbacks (`DialogAction.customClick`, einmal nutzbar, 10 Minuten gültig); sie führen den Befehl per `performCommand` im Thread des Spielers aus, Eingaben laufen so durch dieselben Prüfungen wie im Chat. Ausnahme Schild: `SignCommand#setLines` setzt alle Zeilen auf einmal.
+- **`MenuDialogs`** ist der eine Baustein für Menüs aller Plugins: einmal beschreiben (Titel, Infos, Knöpfe mit Item), gezeigt wird es, wie
+  der Spieler es will (`MenuStyle`, im PDC des Spielers): Formular, Inventar (`ChestMenu`) oder Chat (`ChatMenu`). Mit Eingabefeldern oder
+  zu vielen Knöpfen bleibt es ein Formular, ebenso Chat auf Bedrock. Die Regeln und ein Beispiel stehen im Javadoc.
+- **`PlayerSettings`** (`core.getPlayerSettings()`) ist `/settings`. Andere Plugins melden Punkte mit `add(new PlayerSetting(…))` an:
+  Name, Item, aktueller Wert, für wen sichtbar und was der Klick macht.
+
+## Schnellmenü (`quickmenu/`)
+
+- `QuickMenu` (Hauptmenü und kleine Untermenüs; Homes und Schild in `HomesMenu`, `SignMenu`) baut über `MenuDialogs` bei jedem Öffnen Menüs (Paper-Dialoge mit `Dialog.create`, kein Registry-Eintrag) mit Knöpfen, die nur mit der Permission ihres Befehls erscheinen. Knöpfe sind Server-Callbacks (`DialogAction.customClick`, einmal nutzbar, 10 Minuten gültig); sie führen den Befehl per `performCommand` im Thread des Spielers aus, Eingaben laufen so durch dieselben Prüfungen wie im Chat. Ausnahme Schild: `SignCommand#setLines` setzt alle Zeilen auf einmal.
 - `QuickActionsDatapack` schreibt ein Datapack mit einem Dialog im Tag `minecraft:quick_actions`; dessen Knopf sendet die Custom-Click-ID `cyberente:menu`, `listeners/QuickMenuListener` öffnet dann das Menü (ADR-023).
 - Bedrock: Geyser übersetzt Dialoge in Formulare, kein Floodgate-Code nötig.
 
