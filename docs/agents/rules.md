@@ -7,6 +7,8 @@ Gilt für dieses Repo und alle Submodule (`other/*`).
 - **Nichts Produktives ohne Freigabe:** keine Installation, kein Neustart, keine Änderung an Live-Configs, Welten
   oder Datenbank. Die Version (`gradle.properties`, im Pack `package.json`) nur auf Wunsch anheben, nur Patch:
   Ein Merge mit neuer Version erstellt automatisch Tag und Release.
+- **Backups der Live-Server:** über die Backup-Funktion im Panel, nicht als Datei im Server-Ordner. Ist das Limit erreicht,
+  das älteste nicht gesperrte Backup löschen und ein neues anlegen.
 - **Ehrlich berichten:** sagen, was gebaut, getestet und nur im Quellcode geändert ist; Tests nie überspringen.
 - **Geheimnisse:** keine Zugangsdaten (`mysql.json`, Tokens), Spielerdaten oder DB-Dumps committen oder ausgeben.
   Die Datenbank nur additiv erweitern.

@@ -62,8 +62,10 @@ Rest in `docs/findings.md` notieren.
 
 - **Beschreibung** auf GitHub, im Plugin und in der README: `CyberEnte <Name> – <Art> für Minecraft: <Inhalt>. Für den
   CyberEnte-Server.`
-  Bei den Addons allgemein, ohne einzelne Inhalte: `CyberEnte Java-Addon – Fabric-Mod für die Java Edition von Minecraft. …`.
-  Was sie können, steht in der README und in `docs/`.
+  Der Inhalt nennt den Zweck, keine einzelnen Funktionen, auch im Banner: Space = `Extra-Funktionen, die nicht in CyberEnte
+  gehören`. Was ein Projekt kann, steht in `docs/`.
+- **Logo:** Überall dieselbe Ente, je Projekt eigene Farbe und eigenes Zeichen (`images/logo.svg`, `images/banner.png`).
+  Das Logo ohne Zeichen liegt im Resource-Pack (`images/cyberente.svg`).
 - **Tag** `minecraft-cyberente` in jedem Repo, dazu die passenden für die Art (`papermc`, `fabric`, `minecraft-bedrock` …).
 - **Schreibweise:** „Addon“, nicht „Add-on“ (Java-Addon, Bedrock-Addon).
 - **README** kurz: Bild, ein Satz, Installation, Links. In allen Repos gleich aufgebaut, Einzelheiten stehen in `docs/`.

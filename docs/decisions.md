@@ -932,3 +932,23 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
 - **Konsequenzen:** Standard aus. Jeder Server braucht einen eigenen Namen und `accepts-transfers=true`.
 - **Status:** umgesetzt, mit zwei Paper-Servern und simulierten Spielern getestet, noch nicht veröffentlicht. Offen: echte
   Clients
+
+## ADR-060: Tabliste und Seitenleiste mit Logo
+
+- **Kontext (User, 2026-12-27):** Die Tabliste zeigt auf jedem Server, wo man ist. Eine Seitenleiste mit Server, Welt,
+  Koordinaten und Geld gibt es nur auf dem Space-Server. Das Logo kommt aus dem Resource Pack, Bedrock-Spieler sehen Text.
+- **Entscheidung:** Tabliste in CyberEnte (Schalter `tabList`), Seitenleiste in Space (Schalter `scoreboard`, `/sidebar`).
+- **Umsetzung:**
+  - Das Logo ist ein Zeichen der Schrift `cyberente:logo`. Ob es erscheint, entscheidet der Client: Der Text ist
+    `cyberente.logo` mit Ersatztext, nur das Pack übersetzt ihn. Ohne Pack oder mit einem alten steht dort Text, nie ein
+    Kästchen. Bedrock-Spieler bekommen gleich Text.
+  - Der Servername ist `network.server` aus `core.json`. Steht dort noch der Standard `server`, erscheint „CyberEnte“.
+  - Gesendet wird nur, was sich geändert hat: Position höchstens zweimal pro Sekunde, Geld alle 5 Sekunden, weil Core
+    Änderungen nicht meldet.
+  - Jeder Spieler hat ein eigenes Scoreboard. Teams des Haupt-Scoreboards werden dorthin kopiert, damit AFK-Zeichen und
+    `/team` weiter gehen. Hat ein anderes Plugin dem Spieler schon eins gegeben oder zeigt das Haupt-Scoreboard etwas an,
+    bleibt die Seitenleiste weg.
+- **Konsequenzen:** In vorhandenen Installationen sind beide an. Hat der Hauptserver Space installiert, muss man dort
+  `/space disable scoreboard` eingeben. Auf Folia gibt es nur die Tabliste.
+- **Status:** umgesetzt, auf Paper 26.2 und 26.3, Folia und mit einem Java-Client geprüft, noch nicht veröffentlicht.
+  Offen: Bedrock-Clients

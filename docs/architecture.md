@@ -58,7 +58,7 @@ Erkennt Folia einmalig über `io.papermc.paper.threadedregions.RegionizedServer`
 | `supportsWorldManagement()` | ✔ | ✘ | `WorldLoader`, `WorldsCommand` in Space (generate/remove/delete) |
 
 > Canvas (Folia-Fork) wird zur Laufzeit erkannt: `ServerPlatform` sucht per Reflection `Server#unloadWorldAsync(World, boolean, callback)`. Ist die Methode da, liefert `supportsWorldManagement()` auch auf Folia `true`, `getName()` = „Canvas“. Entladen läuft über die Strategy `WorldUnloader` (`BukkitWorldUnloader` für Paper, `CanvasWorldUnloader` für Canvas); `ServerPlatform#getWorldUnloader()` liefert die passende. Keine Canvas-Dependency im Build.
-| `supportsScoreboards()` | ✔ | ✘ | `AFKDetector` (AFK-Team/Prefix) |
+| `supportsScoreboards()` | ✔ | ✘ | `AFKDetector` (AFK-Team/Prefix), `Sidebars` in Space |
 | `supportsWorldEntityIteration()` | ✔ | ✘ | `StairSittingListener.clean()` |
 
 ## Dependency Injection
@@ -77,6 +77,7 @@ PlayTime(Logger, TaskScheduler, Databases)       WorldLoader(Logger, ServerPlatf
 ChatListener(TaskScheduler)
 DeathListener(Databases)                         DeathSkullListener(Plugin)
 JoinLeaveListener(Logger, BedrockPlayers, Messages)
+TabList(TaskScheduler, BedrockPlayers, Network, Servername, Messages)
 PlayerSessionListener(Databases, AFKDetector, DayNight)
 StairSittingListener(Plugin, ServerPlatform)     MoveListener(AFKDetector)
 ResourcePackPlayers(BedrockPlayers)              (Listener: wer das Resource Pack geladen hat)

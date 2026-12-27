@@ -18,6 +18,7 @@ Jede Funktion lässt sich einzeln [an- und ausschalten](configuration.md#funktio
 | 🪑 Auf Treppen sitzen | Auf eine Treppe mit einem Schild daneben setzen (nicht auf umgedrehte Treppen) | Rechtsklick auf Treppe | – |
 | 🍞 Rezepte | Eigene Brot- und Trank-Rezepte | Werkbank / Braustand | – |
 | 👋 Join-/Leave-Messages | Nachricht beim Betreten und Verlassen des Servers | automatisch | – |
+| 📋 Tabliste | Über der Spielerliste stehen das Logo und der Name des Servers, darunter die anderen Server im Netzwerk mit ihren Spielern. Das Logo sehen Java-Spieler mit Resource Pack, alle anderen den Schriftzug. Der Name ist `network.server`, ohne ihn steht dort „CyberEnte“ | Tab-Taste | `features.tabList`, [`core.json`](configuration.md#corejson) |
 | 🚫 Cheat-Sperre | Blockiert Spielmodus-Wechsel (außer Survival), Gamerule-Änderungen und Teleports per Befehl für alle; Standard aus, kollidiert mit Creative-Welten und `/gm` | automatisch, wenn eingeschaltet | `features.cheatBlock` |
 | 📦 DropChest | Items in Kisten werfen | Item auf Kiste werfen | – |
 | 🌱 Replanter | Automatisches Nachpflanzen | Ernten | – |

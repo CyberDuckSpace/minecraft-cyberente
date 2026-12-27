@@ -1,6 +1,6 @@
 ![CyberEnte](images/banner.png)
 
-> CyberEnte – Paper-Plugin für Minecraft: Homes, Teleport, Flaggen und weitere Grundfunktionen. Für den CyberEnte-Server.
+> CyberEnte – Paper-Plugin für Minecraft: Grundlage für den Server. Für den CyberEnte-Server.
 
 [![Release](https://img.shields.io/github/v/release/keksgauner/minecraft-cyberente?label=Release&style=for-the-badge)](https://github.com/keksgauner/minecraft-cyberente/releases/latest)
 [![Build](https://img.shields.io/github/actions/workflow/status/keksgauner/minecraft-cyberente/ci.yaml?branch=master&label=Build&style=for-the-badge)](https://github.com/keksgauner/minecraft-cyberente/actions)

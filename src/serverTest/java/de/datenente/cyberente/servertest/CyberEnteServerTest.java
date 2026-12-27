@@ -82,6 +82,9 @@ public final class CyberEnteServerTest extends ServerTestPlugin {
                 () -> isTrue(
                         onServer(() -> getServer().dispatchCommand(getServer().getConsoleSender(), "cyberente help")),
                         "command failed"));
+        check(
+                "the tab list is on in a file that does not know it",
+                () -> isTrue(config().contains(entry(Feature.TAB_LIST, true)), config()));
         for (Feature feature : Feature.values()) {
             check("feature " + feature.id() + " is switched", () -> isSwitched(feature));
         }

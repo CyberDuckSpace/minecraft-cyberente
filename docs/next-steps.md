@@ -14,7 +14,7 @@ Punkte entfernen und den Stand anpassen.
 
 ## Stand
 
-Veröffentlicht: CyberEnte **3.11.0**, Core **3.1.0**, Space **0.2.0**, Resource Pack **3.0.12**, Java-Addon **1.0.1**.
+Veröffentlicht: CyberEnte **3.11.0**, Core **3.1.0**, Space **0.2.0**, Resource Pack **3.0.12**, Java-Addon **1.0.2** (Minecraft 26.3).
 Offene Prüfungen zu Auto, Mond, UFO, Missionen, Hühnern und Zufallsrezepten:
 `docs/next-steps.md` in CyberEnte-Space. Was das Plugin kann, steht in [features.md](features.md), die Entscheidungen in
 [decisions.md](decisions.md).

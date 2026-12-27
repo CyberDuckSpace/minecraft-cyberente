@@ -8,7 +8,7 @@ folia-supported: true
 load: STARTUP
 
 website: https://cyberduckspace.de
-description: 'CyberEnte – Paper-Plugin für Minecraft: Homes, Teleport, Flaggen und weitere Grundfunktionen. Für den CyberEnte-Server.'
+description: 'CyberEnte – Paper-Plugin für Minecraft: Grundlage für den Server. Für den CyberEnte-Server.'
 authors: [CyberEnte, KeksGauner]
 
 dependencies:
