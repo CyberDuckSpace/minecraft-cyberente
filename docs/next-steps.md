@@ -8,15 +8,13 @@ fortgesetzt werden. Pfade relativ zu `src/main/java/de/datenente/cyberente/`.
 Auf die Frage „Was sind die nächsten Punkte?“ gilt diese Liste, in dieser Reihenfolge. Erledigte
 Punkte entfernen und den Stand anpassen.
 
-1. **Umbau in Core, CyberEnte und Space** – Stand und Schritte in [concepts/core.md](concepts/core.md). Alles wird zusammen
-   veröffentlicht.
-2. **CyberEnte-Space** – weitere Missionen: [concepts/space.md](concepts/space.md).
-3. **Flaggen Phase 3** – Wind-Richtung pro Welt, evtl. Rezept für das Flaggen-Item.
-4. Zurückgestellt: InfoWorld, New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
+1. **CyberEnte-Space** – weitere Missionen: [concepts/space.md](concepts/space.md).
+2. **Flaggen Phase 3** – Wind-Richtung pro Welt, evtl. Rezept für das Flaggen-Item.
+3. Zurückgestellt: InfoWorld, New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
 
 ## Stand
 
-Plugin **3.10.10**, CyberEnte-Space **0.1.3** und Resource Pack **3.0.11** sind auf `master` veröffentlicht.
+Veröffentlicht: CyberEnte **3.11.0**, Core **3.1.0**, Space **0.2.0**, Resource Pack **3.0.12**, Java-Addon **1.0.1**.
 Offene Prüfungen zu Auto, Mond, UFO, Missionen, Hühnern und Zufallsrezepten:
 `docs/next-steps.md` in CyberEnte-Space. Was das Plugin kann, steht in [features.md](features.md), die Entscheidungen in
 [decisions.md](decisions.md).

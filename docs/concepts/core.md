@@ -49,7 +49,7 @@ Status: **geplant**, Umsetzung läuft in den Schritten unten.
 5. Netzwerk: Serverliste, Chat, Spielerliste, `/server`, Menü, NPC ([ADR-059](../decisions.md)), umgesetzt.
 6. Autos als Item und neue Modelle im Pack, umgesetzt. Mit der Java-Mod drehen und lenken die Räder.
 7. Testserver und automatische Tests in allen Repos, umgesetzt. Bedrock testet die Spiellogik in einer Simulation, das Pack prüft seine Dateien.
-8. Kurze READMEs und Architektur mit Bild, umgesetzt. Offen: Release-Texte beim Veröffentlichen prüfen.
+8. Kurze READMEs und Architektur mit Bild, umgesetzt. Alles ist veröffentlicht (2026-12-27).
 
 ## Annahmen
 
