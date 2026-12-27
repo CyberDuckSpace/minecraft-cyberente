@@ -40,8 +40,6 @@ import lombok.Setter;
 public class PluginObject {
     // Version of the file layout (PluginConfig#CONFIG_VERSION). Not to be changed by hand
     int configVersion = 0;
-    // Loads CyberEnte-Space if it is missing
-    boolean installSpace = true;
     // Whether a feature (Feature#id) is on
     Map<String, Boolean> features = new LinkedHashMap<>();
     // Flags: limits per chunk and of the designs, wave animation, size of the flag items

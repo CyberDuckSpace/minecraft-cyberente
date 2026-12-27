@@ -25,43 +25,33 @@ package de.datenente.cyberente.commands;
 
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import de.datenente.cyberente.commands.brigadier.Nodes;
-import de.datenente.cyberente.commands.brigadier.TreeCommand;
 import de.datenente.cyberente.commands.help.HelpTopics;
-import de.datenente.cyberente.features.Feature;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.platform.BedrockPlayers;
 import de.datenente.cyberente.quickmenu.HelpMenu;
-import de.datenente.cyberente.restart.ServerRestart;
-import de.datenente.cyberente.switches.SwitchCommands;
-import de.datenente.cyberente.updater.Updater;
-import de.datenente.cyberente.updater.UpdaterModule;
-import de.datenente.cyberente.updater.server.ServerCommands;
+import de.datenente.cyberente.root.RootCommand;
+import de.datenente.cyberente.root.RootPart;
 import de.datenente.cyberente.utils.Message;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.Locale;
 import java.util.Optional;
 import java.util.stream.Stream;
 import net.kyori.adventure.text.Component;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.Nullable;
 
 /**
  * {@code /cyberente [help|hilfe] [topic]}: lists the plugin commands and help topics the sender may use, or
  * shows a short guide for a feature without a command of its own ({@link HelpTopics}).
  *
- * <p>{@code /cyberente update ...} (overview of its subcommands: {@code /cyberente update [help]}),
- * {@code /cyberente restart [seconds|cancel]} and {@code /cyberente features [enable|disable <feature>]} are handled by
- * {@link UpdateSubcommand}, {@link RestartSubcommand} and {@link FeaturesSubcommand};
- * the command list shows them as {@link #SUBCOMMANDS}.
- *
  * <p>Bedrock players get the help as dialogs ({@link HelpMenu}): the chat help relies on click and
  * hover events, which Bedrock does not have.
  */
-public class CyberEnteCommand extends Command implements TreeCommand {
+public final class HelpSubcommand implements RootPart {
 
     static final List<String> HELP = List.of("help", "hilfe");
     /** Tokens in messages.json for fixed names inside click arguments (placeholders do not work there). */
@@ -70,36 +60,6 @@ public class CyberEnteCommand extends Command implements TreeCommand {
     static final String TOPIC_TOKEN = "%topic%";
     static final String LINE_TOKEN = "%line%";
 
-    /**
-     * A subcommand of {@code /cyberente} with its own permission, listed with the plugin commands.
-     *
-     * @param name the words after the slash, e.g. {@code cyberente update}
-     */
-    public record Subcommand(String name, String permission, String descriptionKey, String usageKey) {}
-
-    /** The subcommands for OPs in the command list (chat and Bedrock dialog). */
-    public static final List<Subcommand> SUBCOMMANDS = List.of(
-            new Subcommand(
-                    "cyberente update",
-                    Updater.PERMISSION,
-                    "command.cyberente.update.summary",
-                    "command.cyberente.update.syntax"),
-            new Subcommand(
-                    "cyberente update server",
-                    ServerCommands.PERMISSION,
-                    "command.cyberente.update-server.summary",
-                    "command.cyberente.update-server.syntax"),
-            new Subcommand(
-                    "cyberente restart",
-                    ServerRestart.PERMISSION,
-                    "command.cyberente.restart.description",
-                    "command.cyberente.restart.usage"),
-            new Subcommand(
-                    "cyberente features",
-                    FeaturesSubcommand.PERMISSION,
-                    "command.cyberente.features.description",
-                    "command.cyberente.features.usage"));
-
     /** All plugin commands by name, replaced as a whole by {@link #addCommands}. */
     private volatile List<Command> commands;
 
@@ -107,38 +67,29 @@ public class CyberEnteCommand extends Command implements TreeCommand {
 
     final HelpMenu helpMenu;
     final BedrockPlayers bedrockPlayers;
-    final UpdateSubcommand update;
-    final RestartSubcommand restart;
-    private final FeaturesSubcommand features;
     final Messages messages;
+    private final RootCommand root;
 
-    /**
-     * @param commands the other plugin commands, as registered in {@code CyberEnte#registerCommands}
-     */
-    public CyberEnteCommand(
-            List<Command> commands,
-            HelpTopics topics,
-            HelpMenu helpMenu,
-            BedrockPlayers bedrockPlayers,
-            UpdaterModule updater,
-            ServerRestart restart,
-            SwitchCommands<Feature> switches,
-            Messages messages) {
-        super(
-                "cyberente",
-                messages.raw("command.cyberente.description"),
-                messages.raw("command.cyberente.usage"),
-                List.of("ce"));
-        this.setPermission("cyberente.help");
+    /** @param root also lists the other subcommands */
+    public HelpSubcommand(
+            HelpTopics topics, HelpMenu helpMenu, BedrockPlayers bedrockPlayers, RootCommand root, Messages messages) {
         this.commands = List.of();
-        addCommands(commands);
         this.topics = topics;
         this.helpMenu = helpMenu;
         this.bedrockPlayers = bedrockPlayers;
-        this.update = new UpdateSubcommand(updater, messages, helpMenu, bedrockPlayers);
-        this.restart = new RestartSubcommand(restart, messages);
-        this.features = new FeaturesSubcommand(switches, messages);
+        this.root = root;
         this.messages = messages;
+    }
+
+    @Override
+    public List<String> names() {
+        return HELP;
+    }
+
+    /** It is the list of commands itself. */
+    @Override
+    public List<Entry> entries() {
+        return List.of();
     }
 
     /** Lists the commands of another plugin in the help; that plugin registers them itself. */
@@ -149,46 +100,28 @@ public class CyberEnteCommand extends Command implements TreeCommand {
     }
 
     @Override
-    public boolean execute(
-            @NotNull CommandSender sender, @NotNull String commandLabel, @NotNull String @NotNull [] args) {
-        if (!this.testPermission(sender)) return true;
-        String subcommand = args.length >= 1 ? args[0] : HELP.getFirst();
-        if (UpdateSubcommand.NAME.equalsIgnoreCase(subcommand)) {
-            this.update.execute(sender, args);
-            return true;
+    public void execute(CommandSender sender, String[] args) {
+        if (args.length > 2) {
+            this.messages.send(sender, "common.usage", this.root.getUsage());
+            return;
         }
-        if (RestartSubcommand.NAME.equalsIgnoreCase(subcommand)) {
-            this.restart.execute(sender, args);
-            return true;
-        }
-        if (FeaturesSubcommand.NAME.equalsIgnoreCase(subcommand)) {
-            this.features.execute(sender, args);
-            return true;
-        }
-        String topicName = args.length == 2 ? args[1] : null;
         Player bedrockPlayer = sender instanceof Player player && this.bedrockPlayers.isBedrock(player) ? player : null;
-        if (args.length <= 1 && isHelp(subcommand)) {
-            if (bedrockPlayer != null) {
-                this.helpMenu.open(bedrockPlayer, this.commands);
-            } else {
-                sendOverview(sender);
-            }
-        } else if (topicName != null && isHelp(subcommand)) {
-            Optional<HelpTopics.Topic> topic = this.topics
-                    .find(topicName)
-                    .filter(t -> this.topics.isShown(t) && t.visibleFor(sender::hasPermission));
-            if (topic.isPresent() && bedrockPlayer != null) {
-                this.helpMenu.topic(bedrockPlayer, topic.get(), this.commands);
-            } else if (topic.isPresent()) {
-                sendTopic(sender, topic.get());
-            } else {
-                this.messages.send(sender, "help.unknown-topic", topicName);
-                sender.sendMessage(topicList(sender));
-            }
+        if (args.length == 2) topic(sender, args[1], bedrockPlayer);
+        else if (bedrockPlayer != null) this.helpMenu.open(bedrockPlayer, this.commands);
+        else sendOverview(sender);
+    }
+
+    private void topic(CommandSender sender, String name, @Nullable Player bedrockPlayer) {
+        Optional<HelpTopics.Topic> topic =
+                this.topics.find(name).filter(t -> this.topics.isShown(t) && t.visibleFor(sender::hasPermission));
+        if (topic.isEmpty()) {
+            this.messages.send(sender, "help.unknown-topic", name);
+            sender.sendMessage(topicList(sender));
+        } else if (bedrockPlayer != null) {
+            this.helpMenu.topic(bedrockPlayer, topic.get(), this.commands);
         } else {
-            this.messages.send(sender, "common.usage", this.getUsage());
+            sendTopic(sender, topic.get());
         }
-        return true;
     }
 
     void sendOverview(CommandSender sender) {
@@ -199,15 +132,15 @@ public class CyberEnteCommand extends Command implements TreeCommand {
             String template = this.messages.raw("help.command").replace(COMMAND_TOKEN, command.getName());
             sender.sendMessage(Message.text(template, command.getDescription(), hover(command)));
         }
-        for (Subcommand subcommand : SUBCOMMANDS) {
-            if (!sender.hasPermission(subcommand.permission())) continue;
+        for (Entry entry : this.root.entries()) {
+            if (!sender.hasPermission(entry.permission())) continue;
             // Fixed words, so they may go into the raw click argument
-            String template = this.messages.raw("help.command").replace(COMMAND_TOKEN, subcommand.name());
+            String template = this.messages.raw("help.command").replace(COMMAND_TOKEN, entry.name());
             Component hover = this.messages
-                    .text("help.hover.usage", this.messages.raw(subcommand.usageKey()))
+                    .text("help.hover.usage", entry.usage())
                     .appendNewline()
                     .append(this.messages.text("help.hover.click"));
-            sender.sendMessage(Message.text(template, this.messages.raw(subcommand.descriptionKey()), hover));
+            sender.sendMessage(Message.text(template, entry.description(), hover));
         }
         sender.sendMessage(topicList(sender));
     }
@@ -242,12 +175,9 @@ public class CyberEnteCommand extends Command implements TreeCommand {
         return line;
     }
 
-    static boolean isHelp(String argument) {
-        return HELP.contains(argument.toLowerCase(Locale.ROOT));
-    }
-
     @Override
-    public void arguments(LiteralArgumentBuilder<CommandSourceStack> root, Nodes nodes) {
+    public List<LiteralArgumentBuilder<CommandSourceStack>> nodes(Nodes nodes) {
+        List<LiteralArgumentBuilder<CommandSourceStack>> all = new ArrayList<>();
         for (String help : HELP) {
             LiteralArgumentBuilder<CommandSourceStack> literal = nodes.literal(help);
             for (HelpTopics.Topic topic : this.topics.all()) {
@@ -257,10 +187,8 @@ public class CyberEnteCommand extends Command implements TreeCommand {
                                     this.topics.isShown(topic) && topic.visibleFor(source.getSender()::hasPermission)));
                 }
             }
-            root.then(literal);
+            all.add(literal);
         }
-        root.then(this.update.node(nodes));
-        root.then(this.restart.node(nodes));
-        root.then(this.features.node(nodes));
+        return all;
     }
 }

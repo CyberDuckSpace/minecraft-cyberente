@@ -94,23 +94,8 @@ permissions:
   cyberente.menu:
     description: Erlaubt /menu (/m) - Schnellmenü mit Knöpfen für die wichtigsten Befehle (auch über die Quick Actions).
     default: true
-  cyberente.help:
-    description: Erlaubt /cyberente help (/ce) - Befehle und Anleitungen zu den Funktionen anzeigen.
-    default: true
-  cyberente.update:
-    description: Erlaubt /cyberente update - Updates für die CyberEnte-Plugins, weitere Plugins aus updater.json und das Resource Pack prüfen und installieren; Update- und Neustart-Hinweise beim Join.
-    default: op
-  cyberente.update.manage:
-    description: Erlaubt /cyberente update enable|disable|notify|autoupdate|installmissing|prereleases|majorupdates|autorestart - Updater und die Schalter seiner Einträge ändern (wird in updater.json gespeichert).
-    default: op
-  cyberente.update.server:
-    description: Erlaubt /cyberente update server - Server-Software (Paper/Folia) prüfen und per Befehl auf einen neuen Build oder eine neue Minecraft-Version aktualisieren (aktiv nach dem Neustart); /cyberente update info server. Braucht auch cyberente.update.
-    default: op
   cyberente.features:
     description: Erlaubt /cyberente features - Funktionen des Plugins an- und ausschalten.
-    default: op
-  cyberente.restart:
-    description: Erlaubt /cyberente restart - Server-Neustart mit Countdown starten oder abbrechen.
     default: op
   cyberente.spawn:
     description: Erlaubt /spawn - zum Spawn der Hauptwelt teleportieren (nach dem Countdown teleport.spawnWarmupSeconds).

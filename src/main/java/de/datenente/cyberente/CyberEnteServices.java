@@ -108,7 +108,7 @@ public final class CyberEnteServices {
     Messages messages;
     QuickMenu quickMenu;
     HelpTopics helpTopics;
-    CyberEnteCommand cyberEnteCommand;
+    HelpSubcommand help;
 
     StairSittingListener stairSittingListener;
     DeathSkullListener deathSkullListener;
@@ -134,8 +134,8 @@ public final class CyberEnteServices {
         this.pluginConfig = new PluginConfig(logger, dataDirectory);
         this.core.startInventories();
         this.features = new Switches<>(Feature.class, this.pluginConfig);
-        MovedTexts.toSpace(dataDirectory, this.pluginConfig.isInstallSpace(), logger);
-        this.messages = new Messages(CyberEnte.class, logger, dataDirectory);
+        MovedTexts.toSpace(dataDirectory, logger);
+        this.messages = new Messages(CyberEnte.class, logger, dataDirectory, core.getMessages());
         this.messages.load();
 
         // Features
@@ -185,7 +185,7 @@ public final class CyberEnteServices {
         CommandSetup.Result commands = new CommandSetup(this.plugin, this).register();
         this.quickMenu = commands.quickMenu();
         this.helpTopics = commands.helpTopics();
-        this.cyberEnteCommand = commands.cyberEnteCommand();
+        this.help = commands.help();
 
         connectCore(commands);
 
@@ -204,9 +204,17 @@ public final class CyberEnteServices {
 
     /** What the core shows and asks: its commands and topics in the help, the servers in the menu, AFK and vanish. */
     private void connectCore(CommandSetup.Result commands) {
-        commands.cyberEnteCommand().addCommands(this.core.getCommands());
-        commands.helpTopics().showWhile("money", () -> this.core.getMoney().isPresent());
-        commands.helpTopics().showWhile("server", this.core.getNetwork()::isEnabled);
+        commands.help().addCommands(this.core.getCommands());
+        HelpTopics topics = commands.helpTopics();
+        topics.add(CyberEnteCore.class, this.plugin.getLogger());
+        topics.showWhile("money", () -> this.core.getMoney().isPresent());
+        topics.feature(
+                "bank",
+                () -> this.core
+                        .getMoney()
+                        .filter(money -> money.getSettings().bank())
+                        .isPresent());
+        topics.showWhile("server", this.core.getNetwork()::isEnabled);
         commands.quickMenu().addButton(this.core.getNetwork().menuButton());
         BooleanSupplier afk = this.features.when(Feature.AFK);
         this.core
@@ -293,13 +301,13 @@ public final class CyberEnteServices {
     void registerListeners() {
         // Base: player data, updater
         listen(new PlayerSessionListener(this.core.getDatabases(), this.afkDetector, this.dayNight));
-        listen(new UpdateNotifyListener(this.core.getUpdaterModule()));
-        listen(new ResourcePackListener(this.core.getUpdaterModule()));
 
         listenWhile(Feature.CHAT, new ChatListener(this.taskScheduler, this.messages));
         listenWhile(
                 Feature.JOIN_LEAVE,
                 new JoinLeaveListener(this.plugin.getLogger(), this.core.getBedrockPlayers(), this.messages));
+        listenWhile(
+                Feature.WELCOME, new WelcomeListener(this.taskScheduler, this.core.getBedrockPlayers(), this.messages));
         listenWhile(Feature.TAB_LIST, this.tabList);
         listenWhile(
                 Feature.DEATH_MESSAGES,

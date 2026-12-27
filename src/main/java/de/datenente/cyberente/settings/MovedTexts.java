@@ -50,11 +50,9 @@ public final class MovedTexts {
      * Call before the texts of CyberEnte are loaded.
      *
      * @param dataDirectory the folder of CyberEnte
-     * @param installsSpace whether Space is on its way, if it is not there yet
      */
-    public static void toSpace(Path dataDirectory, boolean installsSpace, Logger logger) {
+    public static void toSpace(Path dataDirectory, Logger logger) {
         Path folder = dataDirectory.resolveSibling(SPACE_FOLDER);
-        if (!installsSpace && Files.notExists(folder)) return;
         Path target = folder.resolve(FILE_NAME);
         JsonObject texts = JsonFiles.file(target, logger).orElseGet(JsonObject::new);
         // Broken: the admin has to repair it

@@ -32,7 +32,7 @@ import net.kyori.adventure.text.JoinConfiguration;
 /** The texts above and below the names in the tab list. */
 final class TabListTexts {
 
-    /** What {@code core.json} says until the admin gives the server a name. */
+    /** What the {@code config.json} of the core says until the admin gives the server a name. */
     private static final String NO_NAME = "server";
 
     private final Messages messages;

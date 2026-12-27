@@ -27,6 +27,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import de.datenente.cyberente.commands.SignCommand;
+import de.datenente.cyberente.root.RootCommand;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -44,6 +45,8 @@ class QuickMenuTest {
         permissions.add(QuickMenu.PERMISSION);
         for (QuickMenu.Entry entry : QuickMenu.Entry.values()) permissions.add(entry.permission());
         for (QuickMenu.Stat stat : QuickMenu.STATS) permissions.add(stat.permission());
+        // Of the core
+        permissions.remove(RootCommand.PERMISSION);
         for (String permission : permissions) {
             assertTrue(pluginYml.contains("  " + permission + ":"), () -> "Fehlt in paper-plugin.yml: " + permission);
         }

@@ -23,10 +23,12 @@
  */
 package de.datenente.cyberente.quickmenu;
 
-import de.datenente.cyberente.commands.CyberEnteCommand;
 import de.datenente.cyberente.commands.help.HelpTopics;
 import de.datenente.cyberente.menu.MenuDialogs;
+import de.datenente.cyberente.menu.TextPage;
 import de.datenente.cyberente.messages.Messages;
+import de.datenente.cyberente.root.RootCommand;
+import de.datenente.cyberente.root.RootPart;
 import de.datenente.cyberente.utils.Message;
 import io.papermc.paper.registry.data.dialog.ActionButton;
 import io.papermc.paper.registry.data.dialog.DialogBase;
@@ -48,21 +50,13 @@ import org.bukkit.entity.Player;
  */
 public final class HelpMenu {
 
-    /** Width of the help text in pixels. */
-    static final int TEXT_WIDTH = 300;
-
-    /**
-     * A button of {@link #commandPage}.
-     *
-     * @param command the command without the slash, run as the player
-     */
-    public record CommandButton(Component label, String command) {}
-
     final MenuDialogs dialogs;
     final Messages messages;
     private final HelpTopics topics;
+    private final RootCommand root;
 
-    public HelpMenu(MenuDialogs dialogs, Messages messages, HelpTopics topics) {
+    public HelpMenu(MenuDialogs dialogs, Messages messages, HelpTopics topics, RootCommand root) {
+        this.root = root;
         this.topics = topics;
         this.dialogs = dialogs;
         this.messages = messages;
@@ -99,36 +93,11 @@ public final class HelpMenu {
             if (!command.testPermissionSilent(player)) continue;
             lines.add(this.messages.text("help.dialog.command", command.getName(), command.getDescription()));
         }
-        for (CyberEnteCommand.Subcommand subcommand : CyberEnteCommand.SUBCOMMANDS) {
-            if (!player.hasPermission(subcommand.permission())) continue;
-            lines.add(this.messages.text(
-                    "help.dialog.command", subcommand.name(), this.messages.raw(subcommand.descriptionKey())));
+        for (RootPart.Entry entry : this.root.entries()) {
+            if (!player.hasPermission(entry.permission())) continue;
+            lines.add(this.messages.text("help.dialog.command", entry.name(), entry.description()));
         }
         page(player, this.messages.text("help.dialog.commands"), lines, commands);
-    }
-
-    /**
-     * A text page with buttons that run commands as the player, e.g. {@code /cyberente update info} with its switches;
-     * without buttons only a close button. The commands check their permissions themselves.
-     *
-     * @param commands the buttons
-     */
-    public void commandPage(Player player, Component title, List<Component> lines, List<CommandButton> commands) {
-        List<DialogBody> body =
-                List.of(DialogBody.plainMessage(Component.join(JoinConfiguration.newlines(), lines), TEXT_WIDTH));
-        ActionButton close =
-                ActionButton.builder(this.messages.text("menu.close")).build();
-        if (commands.isEmpty()) {
-            DialogBase base = DialogBase.builder(title).body(body).build();
-            this.dialogs.showDialog(player, base, DialogType.notice(close));
-            return;
-        }
-        List<ActionButton> buttons = new ArrayList<>();
-        for (CommandButton command : commands) {
-            buttons.add(
-                    this.dialogs.button(command.label(), (clicker, view) -> clicker.performCommand(command.command())));
-        }
-        this.dialogs.show(player, title, body, List.of(), buttons, 1, close);
     }
 
     /** A text page with a single back button (on Bedrock a form with one button). */
@@ -137,7 +106,7 @@ public final class HelpMenu {
         ActionButton back =
                 this.dialogs.button(this.messages.text("menu.back"), (clicker, view) -> open(clicker, commands));
         DialogBase base = DialogBase.builder(title)
-                .body(List.of(DialogBody.plainMessage(text, TEXT_WIDTH)))
+                .body(List.of(DialogBody.plainMessage(text, TextPage.TEXT_WIDTH)))
                 .build();
         this.dialogs.showDialog(player, base, DialogType.notice(back));
     }
