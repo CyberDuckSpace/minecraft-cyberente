@@ -10,6 +10,7 @@ Status: **in Arbeit** (User, 2026-12-27). Was entschieden ist, steht ohne Zusatz
 | Missionen | Space | Typen mit Level, freischalten, eigener Leiter je Planet, Tagesauftrag |
 | Raumschiffe | Space, Pack | Erkunder, Rettungsschiff, Frachter, Kampfschiff |
 | Shop | Space, Pack | `/shop` und NPC: Schiffe und Sachen für Missionen |
+| Spawn und Lobby | CyberEnte, Space | Auf dem Space-Server ist die Lobby die Heimat, `/spawn` kennt nur gesetzte Spawns |
 | Party | Core, danach Space | Gemeinsam den Server wechseln und dieselbe Mission machen |
 
 Danach: Verdania mit eigenem Leiter, dann Flugzeuge.
@@ -93,6 +94,16 @@ Hinweis darauf. `/vehicle color` gilt auch für sie. Spieler, Dorfbewohner und g
 - **Für andere Plugins:** `core.getParties()`: Party eines Spielers, Rollen, Einstellungen, Meldungen bei Beitritt und Austritt, und ein
   Haken, mit dem ein Plugin vor dem Beitritt eine Warnung zeigt.
 
+## Spawn und Lobby
+
+- **Heimat:** Jeder Server hat eine Welt, in die man ohne eigenes Ziel kommt. Das ist die Hauptwelt; mit eingeschalteter Lobby von Space die
+  Lobby.
+- **`/spawn`** kennt nur die Heimat und Welten, in denen jemand `/setspawn` benutzt hat. Andere Welten gibt es dort nicht, auch nicht in den
+  Vorschlägen. Ohne Angabe: Spawn der eigenen Welt, wenn einer gesetzt ist, sonst die Heimat.
+- **Ist die Lobby die Heimat, kommen Spieler nicht mehr in die Hauptwelt:** Erster Beitritt, Beitritt mit letzter Position in der Hauptwelt
+  und Tod ohne Bett führen in die Lobby. „Erde“ fehlt in der Reiseauswahl der Raumschiffe. Admins kommen mit `/worlds tp` weiter hin.
+- Wer auf Mond oder Mars den Server verlässt, ist beim nächsten Mal wieder dort. Schalter `lobby_home` (Vorschlag).
+
 ## Umsetzung mit mehreren Agenten
 
 Jeder Agent hat einen eigenen Ordner (`git worktree`) und Branch. Ein Agent ändert nur seine Pakete; gemeinsame Dateien (`messages.json`,
@@ -105,6 +116,7 @@ Jeder Agent hat einen eigenen Ordner (`git worktree`) und Branch. Ein Agent änd
 | 1 | Raumschiffe | Space `feat/ships`, Pack `work/ships` | Space `vehicles/`; Pack: Schiffe |
 | 1 | Missionen | Space `feat/missions-3` | Space `missions/` |
 | 1 | Shop und NPCs | Space `feat/shop`, Pack `work/npcs` | Space `shop/`, `npc/`; Pack: Skins |
+| 1 | Spawn und Lobby | CyberEnte `feat/spawns`, Space `feat/lobby-home` | CyberEnte `commands/teleport/`; Space `lobby/` |
 | 2 | Zusammenführen | – | NPC-Aussehen bei den Leitern, gemeinsame Mission in der Party, Boxen und Gefangene |
 
 **Schnittstellen zwischen den Teilen**
