@@ -5,7 +5,7 @@ Jede Funktion lässt sich einzeln [an- und ausschalten](configuration.md#funktio
 | Funktion | Beschreibung | Befehl / Auslöser | Konfiguration |
 |---|---|---|---|
 | ❓ Hilfe | Liste aller Befehle, die der Spieler benutzen darf, und kurze Anleitungen zu Flaggen, Schildern, Sitzen, DropChest, Tod und Chat; dieselben Texte in [help.md](help.md). Bedrock-Spieler bekommen die Hilfe als Formular (Dialog) | `/cyberente help [thema]` bzw. `/ce` | – |
-| 🧭 Schnellmenü | Dialog mit Knöpfen für die wichtigsten Befehle, auf Wunsch als Kiste (`/menu style`), für Java und Bedrock gleich (Geyser zeigt ihn als Formular); Untermenüs für Autofarbe, Homes, Schild (alle Zeilen auf einmal, Farbverlauf), Flaggen (Design, Größe, Anzahl), Statistiken, Spielmodus und Welten. Jeder sieht nur, was er benutzen darf. Zusätzlich in den Quick Actions über ein Datapack, das das Plugin in die Hauptwelt schreibt, und per Rechtsklick oder Linksklick in die Luft mit dem Menü-Item (leuchtende Uhr aus `/menu item`) | `/menu` bzw. `/m`, `/menu item`, Quick Actions | Datapack `cyberente-menu` |
+| 🧭 Schnellmenü | Dialog mit Knöpfen für die wichtigsten Befehle, auf Wunsch als Kiste (`/menu style`), für Java und Bedrock gleich (Geyser zeigt ihn als Formular); Untermenüs für Fahrzeuge, Homes, Schild (alle Zeilen auf einmal, Farbverlauf), Flaggen (Design, Größe, Anzahl), Statistiken, Spielmodus und Welten. Jeder sieht nur, was er benutzen darf. Zusätzlich in den Quick Actions über ein Datapack, das das Plugin in die Hauptwelt schreibt, und per Rechtsklick oder Linksklick in die Luft mit dem Menü-Item (leuchtende Uhr aus `/menu item`) | `/menu` bzw. `/m`, `/menu item`, Quick Actions | Datapack `cyberente-menu` |
 | 😵 Todesnachrichten | Beim Tod erscheint unter der normalen Meldung ein frecher Spruch passend zur Ursache (Sturz, Lava, Mob, Spieler, Weltraum …); eigene Sprüche in `death-messages.json`, pro Spieler abschaltbar | Tod, `/deathmessages` | `features.deathMessages`, `death-messages.json` |
 | 🏠 Homes | Eigene Homes setzen, auflisten, löschen und dorthin teleportieren; gespeichert in der Datenbank | `/home` | – |
 | 💀 Death-Skull | Beim Tod erscheint ein Spielerkopf, der Items und XP aufbewahrt; Rechtsklick öffnet ihn, geschützt vor Abbau und Explosionen | Tod eines Spielers | – |
@@ -53,4 +53,4 @@ Befehle und Berechtigungen: [commands.md](commands.md) · Konfiguration: [config
 
 <img src="images/recipes/cola_potion.svg" alt="Rezept: cola potion" width="420">
 
-UFO, Laser und Autos: [Rezepte in Space](https://github.com/keksgauner/minecraft-cyberente-space/blob/master/docs/features.md#-rezepte).
+UFO, Laser, Raumanzug, Autos und Boote: [Rezepte in Space](https://github.com/keksgauner/minecraft-cyberente-space#-rezepte).

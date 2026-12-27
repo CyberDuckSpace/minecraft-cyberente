@@ -5,11 +5,14 @@ Shape and ingredients come from the Java code, so a picture is never wrong. All 
 from Minecraft. Run it after a recipe has changed: python3 scripts/recipe_images.py
 """
 
+import json
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SPACE = ROOT / "other/minecraft-cyberente-space"
+JAVA_ADDON = ROOT / "other/minecraft-cyberente-java-addon"
+BEDROCK_ADDON = ROOT / "other/minecraft-cyberente-bedrock-addon"
 JAVA = "src/main/java/de/datenente/cyberente"
 
 SLOT = 56
@@ -19,10 +22,12 @@ PAD = 16
 LINE = 20
 
 NAMES = {
-    "GLASS": "Glas", "IRON_BLOCK": "Eisenblock", "ENDER_PEARL": "Enderperle", "DIAMOND": "Diamant (einzeln)",
+    "GLASS": "Glas", "IRON_BLOCK": "Eisenblock", "ENDER_PEARL": "Enderperle", "DIAMOND": "Diamant",
     "REDSTONE_BLOCK": "Redstoneblock", "AMETHYST_SHARD": "Amethystscherbe", "IRON_INGOT": "Eisenbarren",
     "LEATHER": "Leder", "SUGAR": "Zucker", "POTION": "Wasserflasche", "BREAD": "Brot", "APPLE": "Apfel",
-    "halfBread": "half bread", "quarterBread": "quarter bread", "X": "Zutat je Modell",
+    "halfBread": "half bread", "quarterBread": "quarter bread", 
+    "GOLD_INGOT": "Goldbarren", "COPPER_INGOT": "Kupferbarren", "QUARTZ": "Quarz", "CHEST": "Truhe",
+    "IRON_SWORD": "Eisenschwert", "BARREL": "Fass", "OAK_BOAT": "Eichenboot",
     "WHITE_WOOL": "Weiße Wolle", "crystal": "Mondkristall", "armor": "Netherit-Teil", "extra": "Zutat je Teil",
 }
 
@@ -53,6 +58,17 @@ ICONS = {
                '<path d="M18 20H30L24 42Z" fill="#6fece2"/>',
     "AMETHYST_SHARD": '<path d="M30 5 38 16 22 43 11 34Z" fill="#8e5fd6"/><path d="M30 5 22 43 11 34Z" fill="#c9a5ff"/>',
     "IRON_INGOT": ingot("#f1f1f1", "#a8a8a8"),
+    "GOLD_INGOT": ingot("#ffe45e", "#c98a12"),
+    "COPPER_INGOT": ingot("#f0936b", "#a4492c"),
+    "QUARTZ": '<path d="M12 22 24 8 38 18 34 38 18 41Z" fill="#f3ece6"/><path d="M12 22 24 8 22 40 18 41Z" fill="#d3c4ba"/>',
+    "CHEST": '<rect x="6" y="11" width="36" height="28" fill="#a8702c"/><path d="M6 11H42V39H6ZM6 22H42" fill="none" '
+             'stroke="#4a2f12" stroke-width="3"/><rect x="21" y="18" width="6" height="9" fill="#d7dde2"/>',
+    "BARREL": '<path d="M11 6H37L41 24 37 42H11L7 24Z" fill="#8a5f34"/><path d="M9 14H39M9 34H39" stroke="#4b4f55" '
+              'stroke-width="4"/><path d="M19 6 17 42M29 6 31 42" stroke="#5f3f1f" stroke-width="2"/>',
+    "IRON_SWORD": '<path d="M42 4V12L20 34 14 28 36 6Z" fill="#dfe5ea"/><path d="M10 24 24 38 20 41 7 28Z" fill="#7b858e"/>'
+                  '<path d="M12 33 15 36 8 43 5 40Z" fill="#7a4f26"/>',
+    "OAK_BOAT": '<path d="M4 20H44L37 37H11Z" fill="#a57a42"/><path d="M4 20H44L42 26H6Z" fill="#c79a5b"/>'
+                '<path d="M30 6 18 34" stroke="#6b4a24" stroke-width="3"/>',
     "LEATHER": '<path d="M10 8 20 12H28L38 8 42 18 36 24 40 38 28 41H20L8 38 12 24 6 18Z" fill="#b0592c"/>',
     "SUGAR": '<path d="M6 36 16 22 24 13 33 23 42 36Z" fill="#fff"/><path d="M6 36H42L33 30H16Z" fill="#cfd8dd"/>',
     "POTION": '<path d="M20 8H28V18L38 32A9 9 0 0 1 31 42H17A9 9 0 0 1 10 32L20 18Z" fill="#cfe6ee"/>'
@@ -63,7 +79,6 @@ ICONS = {
     "BREAD": bread(38),
     "halfBread": bread(26),
     "quarterBread": bread(16),
-    "X": '<text x="24" y="35" font-size="32" font-weight="bold" fill="#ffd45e" text-anchor="middle">X</text>',
     "WHITE_WOOL": block("#ffffff", "#dfe3e6", "#c6ccd1"),
     "crystal": '<path d="M24 4 34 16 30 42H18L14 16Z" fill="#7fd8ff"/><path d="M24 4 24 42H18L14 16Z" fill="#c9f1ff"/>',
     "armor": '<path d="M10 10H18L24 14 30 10H38L44 20 37 24V42H11V24L4 20Z" fill="#4a4046"/><path d="M11 24H37V28H11Z" '
@@ -80,6 +95,8 @@ ICONS = {
                   'fill="#c3ccd4"/><path d="M34 13 44 3" stroke="#ff4a5c" stroke-width="4"/>',
     "car": '<path d="M5 28 10 26 16 16H32L39 26 44 28V36H5Z" fill="#e53a35"/><path d="M14 26 18 19H23V26ZM26 19H31L35 '
            '26H26Z" fill="#bfeaff"/><circle cx="14" cy="36" r="5" fill="#22262b"/><circle cx="35" cy="36" r="5" fill="#22262b"/>',
+    "boat": '<path d="M3 26H45L38 39H11Z" fill="#e53a35"/><path d="M3 26H45L43 30H6Z" fill="#fff"/><path d="M20 26 24 15H34'
+            'V26Z" fill="#bfeaff"/><path d="M4 42Q10 38 16 42T28 42 40 42 46 42" fill="none" stroke="#3b8fe0" stroke-width="3"/>',
     "half_bread": bread(26),
     "quarter_bread": bread(16),
     "rett_bread": bread(38, '<rect x="21" y="16" width="6" height="18" fill="#e53a35"/><rect x="15" y="22" width="18" '
@@ -100,7 +117,7 @@ def recipes(file):
         ingredients = {}
         for letter, value in re.findall(r"\.ingredient\(\s*'(.)',\s*([\w.]+(?:\(Material\.\w+)?)", part):
             material = re.search(r"Material\.(\w+)", value)
-            ingredients[letter] = material.group(1) if material else ("X" if "model" in value else value)
+            ingredients[letter] = material.group(1) if material else value
         yield key, rows, ingredients
 
 
@@ -113,11 +130,27 @@ def suit(file):
     return rows, {letter: meaning.get(value, "crystal") for letter, value in values.items()}
 
 
+def vehicles():
+    """Cars and boats: one shape each, the letter X is the ingredient of the model."""
+    text = (SPACE / f"{JAVA}/space/vehicles/CarItem.java").read_text(encoding="utf-8")
+    names = json.loads((SPACE / "src/main/resources/storage/messages.json").read_text(encoding="utf-8"))
+    models = json.loads((SPACE / "src/main/resources/storage/vehicle-models.json").read_text(encoding="utf-8"))
+    for model, data in models.items():
+        kind = data.get("kind", "car")
+        method = text[text.index(f"CustomShapedRecipe {kind}Recipe()"):].split(";")[0]
+        rows = re.findall(r'"([^"]{3})"', re.search(r"\.shape\(([^)]*)\)", method).group(1))
+        ingredients = dict(re.findall(r"\.ingredient\('(.)', Material\.(\w+)\)", method))
+        name = names[f"vehicle.model.name.{model}"]
+        yield model, kind, "Klassisches Auto" if model == "classic" else name, rows, {**ingredients, "X": data["ingredient"].upper()}
+
+
 def picture(key, title, rows, ingredients):
     used = [ingredients[letter] for letter in dict.fromkeys("".join(rows)) if letter != " "]
+    # Two letters may stand for the same thing
+    used = list(dict.fromkeys(used))
     grid = 3 * STEP - GAP
     width = PAD * 2 + grid + 60 + SLOT + 250
-    height = PAD * 2 + 26 + grid
+    height = PAD * 2 + 26 + max(grid, len(used) * 34 - 8)
     top = PAD + 26
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" '
            f'font-family="sans-serif" role="img" aria-label="Rezept: {title}">',
@@ -149,7 +182,6 @@ def picture(key, title, rows, ingredients):
 PICTURES = [
     (SPACE, f"{JAVA}/space/vehicles/UfoItem.java", {"ufo": "UFO"}),
     (SPACE, f"{JAVA}/space/moon/laser/LaserItem.java", {"moon_laser": "Abwehr-Laser"}),
-    (SPACE, f"{JAVA}/space/vehicles/CarItem.java", {"car": "Auto"}),
     (ROOT, f"{JAVA}/recipes/BreadRecipe.java", {
         "half_bread": "half bread", "quarter_bread": "quarter bread", "rett_bread": "rett bread",
         "drill_bread": "drill", "bire_bread": "bire bread"}),
@@ -166,3 +198,15 @@ for project, source, titles in PICTURES:
 path = SPACE / "docs/images/recipes/suit.svg"
 path.write_text(picture("suit", "Raumanzug", *suit(SPACE / f"{JAVA}/space/suit/SuitItems.java")), encoding="utf-8")
 print(path.relative_to(ROOT))
+
+# The mods have the same recipes. Java has no boats, Bedrock neither
+TARGETS = ((SPACE, "docs/images/recipes", ("car", "boat")), (JAVA_ADDON, "images/recipes", ("car",)),
+           (BEDROCK_ADDON, "images/recipes", ("car",)))
+for model, kind, title, rows, ingredients in vehicles():
+    for project, folder, kinds in TARGETS:
+        if kind not in kinds:
+            continue
+        path = project / folder / f"vehicle_{model}.svg"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(picture(kind, title, rows, ingredients), encoding="utf-8")
+        print(path.relative_to(ROOT))

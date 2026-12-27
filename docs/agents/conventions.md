@@ -45,7 +45,9 @@ Rest in `docs/findings.md` notieren.
   `args[x]` zuerst einer benannten Variable zuweisen. Hauptbefehle englisch, Aliase dürfen deutsch sein.
 - **Texte** in `src/main/resources/storage/messages.json` (MiniMessage), im Code
   `this.messages.send(spieler, "bereich.name", werte…)` (ADR-022). Spielereingaben nur als Platzhalter `{0}`.
-- **Rezeptbilder:** nach einem geänderten Rezept `python3 scripts/recipe_images.py` ausführen.
+- **Rezepte immer mit Bild,** in der README des Projekts. Nach einem neuen oder geänderten Rezept
+  `python3 scripts/recipe_images.py` ausführen, neue Bilder dort einbinden.
+- **Fahrzeuge:** Autos, Boote und alles Weitere heißen für Spieler „Fahrzeug“, Befehl `/vehicle` (`/fahrzeug`).
 - **Hilfe:** neue Themen in `storage/help.json` **und** `docs/help.md`, im Projekt, zu dem die Funktion gehört.
 - **Gemeinsames gehört nach Core:** Datenbank, Coins, ihre Hilfe und Texte, die mehrere
   Plugins benutzen (`common.*`). Nur Daten einer einzelnen Funktion (Flaggen, Missionen)
@@ -72,7 +74,7 @@ Rest in `docs/findings.md` notieren.
   Das Logo ohne Zeichen liegt im Resource-Pack (`images/cyberente.svg`).
 - **Tag** `minecraft-cyberente` in jedem Repo, dazu die passenden für die Art (`papermc`, `fabric`, `minecraft-bedrock` …).
 - **Schreibweise:** „Addon“, nicht „Add-on“ (Java-Addon, Bedrock-Addon).
-- **README** kurz: Bild, ein Satz, Installation, Links. In allen Repos gleich aufgebaut, Einzelheiten stehen in `docs/`.
+- **README** kurz: Bild, ein Satz, Installation, Rezepte, Links. In allen Repos gleich aufgebaut, Einzelheiten stehen in `docs/`.
 - **Architektur:** Wie die Plugins, Mods und das Pack zusammenhängen, steht mit Bildern in
   [architecture.md](../architecture.md). Die Mods sind optional: Java und Bedrock spielen über das Plugin zusammen.
 - **Testserver und Tests:** Jedes Repo hat einen Befehl für einen Testserver und automatische Tests, auch in der CI.

@@ -18,6 +18,17 @@ Java- und Bedrock-Spieler spielen zusammen auf einem Server. Die Mods sind optio
    alle aktuell.
 3. Trage deine MariaDB-Datenbank in `plugins/CyberEnte-Core/mysql.json` ein und starte neu.
 
+## 🔨 Rezepte
+
+<img src="docs/images/recipes/half_bread.svg" alt="Rezept: half bread" width="400">
+<img src="docs/images/recipes/quarter_bread.svg" alt="Rezept: quarter bread" width="400">
+<img src="docs/images/recipes/rett_bread.svg" alt="Rezept: rett bread" width="400">
+<img src="docs/images/recipes/drill_bread.svg" alt="Rezept: drill" width="400">
+<img src="docs/images/recipes/bire_bread.svg" alt="Rezept: bire bread" width="400">
+<img src="docs/images/recipes/cola_potion.svg" alt="Rezept: cola potion" width="400">
+
+UFO, Laser, Raumanzug, Autos und Boote: [Rezepte in Space](https://github.com/keksgauner/minecraft-cyberente-space#-rezepte)
+
 ## 📚 Mehr
 
 [Funktionen](docs/features.md) · [Befehle](docs/commands.md) · [Konfiguration](docs/configuration.md) ·
