@@ -21,6 +21,8 @@ Konstanten statt Magic Numbers, sprechende Namen. Pakete nach Fachbereich (`inve
 | Fremd-Plugins über Reflection oder interne Klassen | ihre offizielle API, `compileOnly`, optional im Deskriptor |
 | toter Code, Over-Engineering | löschen, KISS/YAGNI |
 
+**Vor jedem Merge** die Änderungen gegen diese Tabelle prüfen (User, 2026-12-28), auch die von Subagenten.
+
 Gefundene Anti-Patterns kurz nennen (Muster, Fundstelle, Vorschlag); nur Sicherheitsfehler nebenbei beheben, den
 Rest in `docs/findings.md` notieren.
 
