@@ -23,14 +23,22 @@
  */
 package de.datenente.cyberente.switches;
 
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
 import java.util.function.BooleanSupplier;
 import java.util.function.Predicate;
+import org.bukkit.Keyed;
+import org.bukkit.NamespacedKey;
+import org.bukkit.Server;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.CrafterCraftEvent;
 import org.bukkit.event.inventory.CraftItemEvent;
 import org.bukkit.event.inventory.PrepareItemCraftEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.inventory.Recipe;
 import org.jspecify.annotations.Nullable;
 
@@ -42,11 +50,35 @@ public final class SwitchedRecipe implements Listener {
 
     private final Predicate<Recipe> recipe;
     private final BooleanSupplier enabled;
+    private volatile @Nullable List<NamespacedKey> keys;
 
     /** @param recipe whether it is the recipe of this item */
     public SwitchedRecipe(Predicate<Recipe> recipe, BooleanSupplier enabled) {
         this.recipe = recipe;
         this.enabled = enabled;
+    }
+
+    /** The recipe book shows how it is made; vanilla would only do that after the first time. */
+    @EventHandler
+    public void onJoin(PlayerJoinEvent event) {
+        Player player = event.getPlayer();
+        List<NamespacedKey> known = keys(player.getServer());
+        if (this.enabled.getAsBoolean()) player.discoverRecipes(known);
+        else player.undiscoverRecipes(known);
+    }
+
+    /** Looked up at the first join: all recipes are registered by then. */
+    private List<NamespacedKey> keys(Server server) {
+        List<NamespacedKey> found = this.keys;
+        if (found == null) {
+            found = new ArrayList<>();
+            for (Iterator<Recipe> all = server.recipeIterator(); all.hasNext(); ) {
+                Recipe each = all.next();
+                if (each instanceof Keyed keyed && this.recipe.test(each)) found.add(keyed.getKey());
+            }
+            this.keys = found;
+        }
+        return found;
     }
 
     boolean isBlocked(@Nullable Recipe used) {

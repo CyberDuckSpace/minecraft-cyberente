@@ -59,6 +59,7 @@ import de.datenente.cyberente.switches.Switches;
 import de.datenente.cyberente.tablist.TabList;
 import java.nio.file.Path;
 import java.time.Instant;
+import java.util.function.BiConsumer;
 import java.util.function.BooleanSupplier;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -68,6 +69,7 @@ import org.bukkit.Keyed;
 import org.bukkit.NamespacedKey;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
+import org.bukkit.inventory.ItemStack;
 
 /**
  * Composition root: creates all services in {@link #start()} and hands them to listeners, commands and features via
@@ -190,8 +192,10 @@ public final class CyberEnteServices {
         connectCore(commands);
 
         // Special Features
-        BreadRecipe.register(this.plugin, this.messages);
-        PotionRecipe.register(this.plugin, this.messages);
+        BiConsumer<String, ItemStack> items =
+                (id, item) -> this.core.getExtraItems().add(id, this.features.when(Feature.RECIPES), () -> item);
+        BreadRecipe.register(this.plugin, this.messages, items);
+        PotionRecipe.register(this.plugin, this.messages, items);
         this.playTime.startPlayTimeTask();
         runWhile(Feature.AFK, this.afkDetector::startAFKCheckTask, this.afkDetector::removeAll);
         runWhile(Feature.DAY_NIGHT, this.dayNight::startDayNightCycleTask, this.dayNight::removeAll);
