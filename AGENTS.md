@@ -11,8 +11,7 @@ Gilt für alle KI-Agenten. Lesen:
 Bei Bedarf: [docs/folia.md](docs/folia.md), [docs/architecture.md](docs/architecture.md),
 [docs/decisions.md](docs/decisions.md). Das [Archiv](archive/README.md) nur bei Bedarf.
 
-Die Submodule `other/minecraft-cyberente-extended`, `other/minecraft-cyberente-resource-pack` und
-`other/minecraft-cyberente-space` haben je eine kurze `AGENTS.md`, die hierher verweist und nur ihre Besonderheiten
-nennt.
+Die Submodule unter `other/` (Extended, Space, Resource Pack, Java-Add-on, Bedrock-Add-on) haben je eine kurze
+`AGENTS.md`, die hierher verweist und nur ihre Besonderheiten nennt.
 
 Antworten an den User auf Deutsch; Code, Kommentare und Logs auf Englisch.
