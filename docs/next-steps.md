@@ -15,9 +15,14 @@ Punkte entfernen und den Stand anpassen.
    anderen mit.
    Es gibt einen Leiter und Co-Leiter mit mehr Rechten: befördern, zurückstufen, Leitung übergeben, dazu Einstellungen für die Party.
    Vorgeschlagene Befehle: `/party invite|accept|deny|leave|kick|promote|demote|transfer|list|chat|follow|settings`.
-2. **CyberEnte-Space** – weitere Missionen und Welten: [concepts/space.md](concepts/space.md).
-3. **Flaggen Phase 3** – Wind-Richtung pro Welt, evtl. Rezept für das Flaggen-Item.
-4. Zurückgestellt: InfoWorld, New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
+2. **Missionen (Space, User, 2026-12-27):**
+   - Jeder Planet hat eigene, neue Missionen; angeboten wird, was zu dem Planeten gehört, auf dem man ist.
+   - Man arbeitet sich hoch: Abgeschlossene Missionen schalten bessere frei, zum Beispiel dreimal Kühe retten.
+   - Nach einer abgeschlossenen Mission 5 Minuten Pause, bevor man sie wieder machen kann.
+   - Auf jedem Planeten steht ein anderer Missionsleiter mit eigenen Missionen und passendem Skin, kein Standard-Skin.
+3. **CyberEnte-Space** – weitere Planeten und Schiffe: [concepts/space.md](concepts/space.md).
+4. **Flaggen Phase 3** – Wind-Richtung pro Welt, evtl. Rezept für das Flaggen-Item.
+5. Zurückgestellt: InfoWorld, New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
 
 ## Stand
 
