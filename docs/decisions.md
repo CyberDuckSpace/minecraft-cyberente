@@ -886,3 +886,12 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
 - **Konsequenzen:** Der Umstieg braucht zwei Neustarts. Wer dazwischen spielt, landet aus einer eigenen Welt am Spawn, sein
   Inventar stimmt nach dem zweiten Start wieder. Space 0.2.0 schaltet sich mit älterem CyberEnte ab.
 - **Status:** umgesetzt, auf Paper 26.2 mit MariaDB und einem simulierten Spieler getestet, noch nicht veröffentlicht
+
+## ADR-056: Items ohne NBTAPI speichern
+
+- **Entscheidung (User, 2026-12-27):** Inventare und Totenköpfe speichern Items mit der Item-Serialisierung von Paper.
+- **Umsetzung:** Neuer Text beginnt mit `paper:`. Älterer Text wird weiter gelesen: `OldItems` zerlegt ihn in einzelne Items
+  und gibt sie an Paper. Ein Servertest prüft das mit Daten, die NBTAPI geschrieben hat.
+- **Konsequenzen:** NBTAPI ist nicht mehr nötig. Zurück auf eine Version vor 3.11.0 geht nur mit einem Backup der Datenbank,
+  weil sie das neue Format nicht kennt.
+- **Status:** umgesetzt, noch nicht veröffentlicht
