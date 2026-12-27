@@ -7,3 +7,9 @@
 [submodule "other/minecraft-cyberente-space"]
 	path = other/minecraft-cyberente-space
 	url = https://github.com/keksgauner/minecraft-cyberente-space
+[submodule "other/minecraft-cyberente-java-addon"]
+	path = other/minecraft-cyberente-java-addon
+	url = https://github.com/keksgauner/minecraft-cyberente-java-addon
+[submodule "other/minecraft-cyberente-bedrock-addon"]
+	path = other/minecraft-cyberente-bedrock-addon
+	url = https://github.com/keksgauner/minecraft-cyberente-bedrock-addon
