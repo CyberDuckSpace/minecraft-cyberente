@@ -32,6 +32,7 @@ import de.datenente.cyberente.flags.FlagItem;
 import de.datenente.cyberente.hibernate.database.HomeDatabase;
 import de.datenente.cyberente.menu.MenuButton;
 import de.datenente.cyberente.menu.MenuDialogs;
+import de.datenente.cyberente.menu.MenuStyle;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.root.RootCommand;
 import de.datenente.cyberente.switches.Switches;
@@ -44,6 +45,7 @@ import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.Nullable;
 
@@ -69,15 +71,16 @@ public final class QuickMenu {
     // region Entries
     /** The buttons of the main menu, each only with the permission of its command and while its feature is on. */
     public enum Entry {
-        HOMES("menu.homes", "cyberente.home", Feature.HOMES),
-        AFK("menu.afk", "cyberente.afk", Feature.AFK),
-        TRASH("menu.trash", "cyberente.trash", Feature.TRASH),
-        DEATH_MESSAGES("menu.deathmessages", "cyberente.deathmessages", Feature.DEATH_MESSAGES),
-        STATS("menu.stats", "cyberente.playtime", Feature.STATS),
-        SIGN("menu.sign", "cyberente.sign.color", Feature.SIGNS),
-        FLAG("menu.flag", "cyberente.flag", Feature.FLAGS),
-        HELP("menu.help", RootCommand.PERMISSION, null),
-        GAME_MODE("menu.gamemode", "cyberente.gamemode", Feature.GAME_MODE);
+        HOMES("menu.homes", "cyberente.home", Feature.HOMES, Material.RED_BED),
+        AFK("menu.afk", "cyberente.afk", Feature.AFK, Material.CLOCK),
+        TRASH("menu.trash", "cyberente.trash", Feature.TRASH, Material.LAVA_BUCKET),
+        DEATH_MESSAGES(
+                "menu.deathmessages", "cyberente.deathmessages", Feature.DEATH_MESSAGES, Material.SKELETON_SKULL),
+        STATS("menu.stats", "cyberente.playtime", Feature.STATS, Material.WRITABLE_BOOK),
+        SIGN("menu.sign", "cyberente.sign.color", Feature.SIGNS, Material.OAK_SIGN),
+        FLAG("menu.flag", "cyberente.flag", Feature.FLAGS, Material.WHITE_BANNER),
+        HELP("menu.help", RootCommand.PERMISSION, null, Material.KNOWLEDGE_BOOK),
+        GAME_MODE("menu.gamemode", "cyberente.gamemode", Feature.GAME_MODE, Material.COMMAND_BLOCK);
 
         final String key;
         final String permission;
@@ -85,7 +88,11 @@ public final class QuickMenu {
         /** The button is there while this feature is on; null for always. */
         final @Nullable Feature feature;
 
-        Entry(String key, String permission, @Nullable Feature feature) {
+        /** Its item for players who see menus as chest. */
+        final Material icon;
+
+        Entry(String key, String permission, @Nullable Feature feature, Material icon) {
+            this.icon = icon;
             this.key = key;
             this.permission = permission;
             this.feature = feature;
@@ -150,21 +157,36 @@ public final class QuickMenu {
         List<ActionButton> buttons = new ArrayList<>();
         for (Entry entry : Entry.values()) {
             if (!isShown(entry) || !player.hasPermission(entry.permission)) continue;
-            buttons.add(this.dialogs.button(this.messages.text(entry.key), (clicker, view) -> select(clicker, entry)));
+            buttons.add(this.dialogs.button(
+                    this.messages.text(entry.key), entry.icon, (clicker, view) -> select(clicker, entry)));
         }
         for (MenuButton button : this.added) {
             if (!button.shown().getAsBoolean() || !player.hasPermission(button.permission())) continue;
             buttons.add(this.dialogs.button(
-                    button.label(), (clicker, view) -> button.onClick().accept(clicker)));
+                    button.label(),
+                    button.icon(),
+                    (clicker, view) -> button.onClick().accept(clicker)));
         }
         if (buttons.isEmpty()) {
             this.messages.send(player, "menu.empty");
             return;
         }
+        MenuStyle other = MenuStyle.of(player).other();
+        buttons.add(this.dialogs.button(
+                this.messages.text(other == MenuStyle.CHEST ? "menu.style.to-chest" : "menu.style.to-dialog"),
+                Material.CHEST,
+                (clicker, view) -> setStyle(clicker, other)));
         ActionButton close =
                 ActionButton.builder(this.messages.text("menu.close")).build();
         this.dialogs.show(
                 player, this.messages.text("menu.title"), List.of(), List.of(), buttons, MenuDialogs.COLUMNS, close);
+    }
+
+    /** Saves how the player wants to see menus and shows it. On the player's thread. */
+    public void setStyle(Player player, MenuStyle style) {
+        style.save(player);
+        this.messages.send(player, style == MenuStyle.CHEST ? "menu.style.set-chest" : "menu.style.set-dialog");
+        open(player);
     }
 
     boolean isShown(Entry entry) {

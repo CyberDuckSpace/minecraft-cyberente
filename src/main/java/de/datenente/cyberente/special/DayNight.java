@@ -26,12 +26,21 @@ package de.datenente.cyberente.special;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.scheduler.TaskHandle;
 import de.datenente.cyberente.scheduler.TaskScheduler;
+import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.Objects;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.Function;
 import net.kyori.adventure.bossbar.BossBar;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * BossBar with the time of the main world: the in-game clock and how long until night (or day).
@@ -41,6 +50,8 @@ import org.bukkit.entity.Player;
  * ☀ 14:30 Uhr · Nacht in 4:12
  * ☾ 21:15 Uhr · Tag in 3:05
  * </pre>
+ *
+ * <p>Other plugins can show their own bar at some places, e.g. on the moon ({@link #addSky}).
  */
 public class DayNight {
 
@@ -57,6 +68,13 @@ public class DayNight {
     static final long UPDATE_TICKS = TICKS_PER_SECOND;
 
     volatile BossBar bossBar;
+
+    /** Own bars of other plugins for a place, or null. */
+    private final List<Function<Location, @Nullable BossBar>> skies = new CopyOnWriteArrayList<>();
+
+    /** The bar each player sees. */
+    private final Map<UUID, BossBar> shown = new ConcurrentHashMap<>();
+
     TaskHandle cycleTask;
 
     final TaskScheduler scheduler;
@@ -68,12 +86,16 @@ public class DayNight {
         this.messages = messages;
     }
 
+    /** @param sky the bar to show at a place instead of the time, or null; asked on the player's thread */
+    public void addSky(Function<Location, @Nullable BossBar> sky) {
+        this.skies.add(sky);
+    }
+
     public void startDayNightCycleTask() {
         if (this.bossBar != null) return;
 
         BossBar bar = BossBar.bossBar(Component.empty(), 1f, BossBar.Color.YELLOW, BossBar.Overlay.PROGRESS);
         this.bossBar = bar;
-        Bukkit.getOnlinePlayers().forEach(player -> player.showBossBar(bar));
 
         this.cycleTask = this.scheduler.runGlobalTimer(this::update, 1L, UPDATE_TICKS);
     }
@@ -94,6 +116,7 @@ public class DayNight {
         bar.name(this.messages.text(day ? "daynight.day" : "daynight.night", clock(time), countdown(remainingTicks)));
         bar.progress(Math.clamp((float) remainingTicks / NIGHT_START, 0f, 1f));
         bar.color(day ? BossBar.Color.YELLOW : BossBar.Color.PURPLE);
+        Bukkit.getOnlinePlayers().forEach(this::addPlayer);
     }
 
     /** In-game clock for a world time: 0 → {@code 06:00}, 18000 → {@code 00:00}. */
@@ -117,18 +140,34 @@ public class DayNight {
         }
         BossBar bar = this.bossBar;
         if (bar != null) {
-            Bukkit.getOnlinePlayers().forEach(player -> player.hideBossBar(bar));
             this.bossBar = null;
+            Bukkit.getOnlinePlayers().forEach(this::removePlayer);
         }
     }
 
+    /** Shows the player the bar of the place where they are. */
     public void addPlayer(Player player) {
-        BossBar bar = this.bossBar;
-        if (bar != null) player.showBossBar(bar);
+        this.scheduler.runOn(player, () -> show(player), null);
+    }
+
+    private void show(Player player) {
+        BossBar time = this.bossBar;
+        // Switched off in the meantime
+        if (time == null) return;
+        Location place = player.getLocation();
+        BossBar wanted = this.skies.stream()
+                .map(sky -> sky.apply(place))
+                .filter(Objects::nonNull)
+                .findFirst()
+                .orElse(time);
+        BossBar before = this.shown.put(player.getUniqueId(), wanted);
+        if (before == wanted) return;
+        if (before != null) player.hideBossBar(before);
+        player.showBossBar(wanted);
     }
 
     public void removePlayer(Player player) {
-        BossBar bar = this.bossBar;
+        BossBar bar = this.shown.remove(player.getUniqueId());
         if (bar != null) player.hideBossBar(bar);
     }
 }
