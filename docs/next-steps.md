@@ -14,8 +14,8 @@ Punkte entfernen und den Stand anpassen.
 
 ## Stand
 
-Plugin **3.10.9**, CyberEnte-Space **0.1.2** und Resource Pack **3.0.10** sind auf `master` veröffentlicht.
-Offene Prüfungen zu Auto, Mond, UFO, Hühnern und Zufallsrezepten:
+Plugin **3.10.10**, CyberEnte-Space **0.1.3** und Resource Pack **3.0.11** sind auf `master` veröffentlicht.
+Offene Prüfungen zu Auto, Mond, UFO, Missionen, Hühnern und Zufallsrezepten:
 `docs/next-steps.md` in CyberEnte-Space. Was das Plugin kann, steht in [features.md](features.md), die Entscheidungen in
 [decisions.md](decisions.md).
 

@@ -1,6 +1,6 @@
 # Konzept: CyberEnte-Space
 
-Status: **in Arbeit**. Auto, UFO, Mond, Mars (ADR-052), Hühner und Zufallsrezepte (ADR-053) sind im Submodul
+Status: **in Arbeit**. Auto, UFO, Mond, Mars (ADR-052), Hühner, Zufallsrezepte (ADR-053) und die erste Mission (ADR-054) sind im Submodul
 `other/minecraft-cyberente-space` und nicht mehr in CyberEnte (ab 3.10.9).
 Pfade relativ zu `src/main/java/de/datenente/cyberente/`.
 
@@ -57,14 +57,14 @@ Anschlüsse in CyberEnte, zu nutzen im `onEnable` von Space über `JavaPlugin.ge
 4. Umzug: ~~Auto, Mond, Mars, UFO~~ (Space 0.1.1, CyberEnte 3.10.8), ~~Hühner, Zufallsrezepte~~ (Space 0.1.2, CyberEnte
    3.10.9), dann der Rest aus der Aufteilung, zuletzt `/worlds`.
    In CyberEnte erst entfernen, wenn Space es kann.
-5. Missionen: zuerst Erz sammeln auf dem Mond, dann Tiere retten und Gefangene befreien.
+5. Missionen: ~~zuerst Erz sammeln auf dem Mond~~ (Space 0.1.3), dann Tiere retten und Gefangene befreien.
 6. Weitere Schiffe und Planeten, je einer pro Schritt.
 7. Serverwechsel per UFO.
 
 ## Ideen für Inhalte (nicht bestätigt)
 
 - **Ablauf:** Mission an der Station annehmen, Schiff wählen, landen, Auftrag erfüllen, abgeben, Belohnung.
-- **Planeten:** Mond (Mondkristall, Kühe schützen), Mars (Marserz, Gefangene befreien), Saturn (Forscher retten),
+- **Planeten:** Mond (Kühe schützen), Mars (Marserz, Gefangene befreien), Saturn (Forscher retten),
   Verdania (letzte Tiere einer Art retten).
 - **Schiffe:** Erkunder (1 Platz, schnell), UFO (4 Plätze), Rettungsschiff (6 Plätze, Boxen für Tiere und Gefangene),
   Frachter (2 Plätze, Laderaum).
