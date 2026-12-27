@@ -73,6 +73,6 @@ final class TabListTexts {
         if (server.more() == 0) {
             return this.messages.text("tablist.other-names", server.name(), server.players(), names);
         }
-        return this.messages.text("tablist.other-more", server.name(), server.players(), names, server.more());
+        return this.messages.text("tablist.other-cut", server.name(), server.players(), names, server.more());
     }
 }

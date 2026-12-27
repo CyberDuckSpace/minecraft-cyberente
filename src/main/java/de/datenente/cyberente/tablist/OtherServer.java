@@ -24,6 +24,7 @@
 package de.datenente.cyberente.tablist;
 
 import de.datenente.cyberente.network.NetworkServer;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -35,7 +36,10 @@ import java.util.List;
 record OtherServer(String name, int players, List<String> names) {
 
     /** More names only make the tab list wider. */
-    static final int MAX_NAMES = 8;
+    static final int MAX_NAMES = 6;
+
+    /** Letters of all names together, for long names. */
+    static final int MAX_LETTERS = 48;
 
     /** The servers that are online, without this one, in the given order. */
     static List<OtherServer> of(List<NetworkServer> servers, String here) {
@@ -46,11 +50,16 @@ record OtherServer(String name, int players, List<String> names) {
     }
 
     private static OtherServer of(NetworkServer server) {
-        List<String> names = server.players().values().stream()
+        List<String> names = new ArrayList<>();
+        int letters = 0;
+        for (String name : server.players().values().stream()
                 .sorted(String.CASE_INSENSITIVE_ORDER)
-                .limit(MAX_NAMES)
-                .toList();
-        return new OtherServer(server.name(), server.onlinePlayers(), names);
+                .toList()) {
+            letters += name.length();
+            if (names.size() == MAX_NAMES || letters > MAX_LETTERS) break;
+            names.add(name);
+        }
+        return new OtherServer(server.name(), server.onlinePlayers(), List.copyOf(names));
     }
 
     /** How many players are not named, 0 if the server names nobody. */

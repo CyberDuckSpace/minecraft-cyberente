@@ -351,7 +351,7 @@
   ],
   "tablist.logo": "<lang_or:cyberente.logo:'%2$s':'<white><shadow:#00000000><font:cyberente:logo>\uE000</font></shadow></white><newline><newline><newline>':'{0}'></lang_or>",
   "tablist.other": "<gray>{0} ({1})</gray>",
-  "tablist.other-more": "<gray>{0} ({1}): <white>{2}</white> +{3}</gray>",
+  "tablist.other-cut": "<gray>{0} ({1}): <white>{2}</white> und {3} weitere</gray>",
   "tablist.other-names": "<gray>{0} ({1}): <white>{2}</white></gray>",
   "tablist.others": "<newline><aqua>Andere Server</aqua>",
   "tablist.title": "<gradient:#ffcf33:#35d6ff><bold>CyberEnte</bold></gradient>",
