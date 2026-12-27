@@ -58,6 +58,13 @@ Rest in `docs/findings.md` notieren.
 - Testserver: `./gradlew runServer` (Paper) bzw. `runFolia`, nur auf Wunsch starten.
 - Läuft Gradle lokal nicht, ist die CI der Maßstab; PRs über die `gh`-CLI.
 
+## Repos
+
+- **Beschreibung** auf GitHub, im Plugin und in der README: `CyberEnte <Name> – <Art> für Minecraft: <Inhalt>. Für den
+  CyberEnte-Server.`
+- **Tag** `minecraft-cyberente` in jedem Repo, dazu die passenden für die Art (`papermc`, `fabric`, `minecraft-bedrock` …).
+- **README** mit Bild, Doku und Releases in allen Repos gleich aufgebaut.
+
 ## Doku mitpflegen
 
 `commands.md`, `features.md`, `configuration.md`, Konzept-Status, `TODO.md`, `findings.md` (nur Offenes); bei
