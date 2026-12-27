@@ -26,6 +26,7 @@ package de.datenente.cyberente.recipes;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.utils.CustomItem;
 import de.datenente.cyberente.utils.CustomShapedRecipe;
+import java.util.function.BiConsumer;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
@@ -33,7 +34,7 @@ import org.bukkit.plugin.Plugin;
 
 public class BreadRecipe {
 
-    public static void register(Plugin plugin, Messages messages) {
+    public static void register(Plugin plugin, Messages messages, BiConsumer<String, ItemStack> items) {
         ItemStack halfBread = createItem(messages.text("item.half-bread"), "cyberente:half_bread", 1);
         CustomShapedRecipe.of()
                 .key("half_bread")
@@ -50,11 +51,12 @@ public class BreadRecipe {
                 .result(quarterBread)
                 .register(plugin);
 
+        ItemStack rettBread = createItem(messages.text("item.rett-bread"), "cyberente:rett_bread", 3);
         CustomShapedRecipe.of()
                 .key("rett_bread")
                 .shape("   ", " Q ", "   ")
                 .ingredient('Q', quarterBread)
-                .result(createItem(messages.text("item.rett-bread"), "cyberente:rett_bread", 3))
+                .result(rettBread)
                 .register(plugin);
 
         ItemStack drillBread = createItem(messages.text("item.drill-bread"), "cyberente:drill_bread", 4);
@@ -74,6 +76,12 @@ public class BreadRecipe {
                 .ingredient('B', Material.BREAD)
                 .result(bireBread)
                 .register(plugin);
+
+        items.accept("half_bread", halfBread);
+        items.accept("quarter_bread", quarterBread);
+        items.accept("rett_bread", rettBread);
+        items.accept("drill_bread", drillBread);
+        items.accept("bire_bread", bireBread);
     }
 
     static ItemStack createItem(Component name, String itemModel, int customModelData) {

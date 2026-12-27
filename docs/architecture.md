@@ -6,8 +6,8 @@
 
 | Teil | Aufgabe | Braucht | Repo |
 |---|---|---|---|
-| **CyberEnte** | Basis-Befehle, lädt Core und Space nach | Core | dieses |
-| **Core** | Datenbank, Inventare, Geld, Menüs, Texte, Updater, Server verbinden | – | `other/minecraft-cyberente-core` |
+| **CyberEnte** | Basis-Befehle | Core | dieses |
+| **Core** | Datenbank, Inventare, Geld, Menüs, Texte, Updater, Server verbinden; lädt CyberEnte und Space | – | `other/minecraft-cyberente-core` |
 | **Space** | Planeten, Autos, Missionen, `/worlds` | Core, CyberEnte | `other/minecraft-cyberente-space` |
 | **Resource-Pack** | Modelle, Texturen, Sounds für Java und Bedrock | – | `other/minecraft-cyberente-resource-pack` |
 | **Java-Addon** | Fabric-Mod, optional | – | `other/minecraft-cyberente-java-addon` |
@@ -16,9 +16,9 @@
 - **Java und Bedrock zusammen:** Bedrock-Spieler kommen über Geyser auf denselben Paper-Server. Die Mods sind dafür nicht
   nötig.
 - **Ohne Pack** zeigen die Plugins einfache Blöcke, mit Pack die Modelle.
-- **Core kennt die anderen nicht,** CyberEnte und Space holen sich die Dienste über Getter von `CyberEnteCore`.
-- **Dateien** von Core und CyberEnte liegen in `plugins/CyberEnte/`, die von Space in `plugins/CyberEnte-Space/`.
-- **Zwei Datenbanken:** Homes, Flaggen und Inventare gehören einem Server, Geld und Chat teilen sich alle.
+- **Core baut nicht auf den anderen auf,** CyberEnte und Space holen sich die Dienste über Getter von `CyberEnteCore`.
+- **Dateien:** jedes Plugin hat seinen Ordner: `plugins/CyberEnte-Core/`, `plugins/CyberEnte/`, `plugins/CyberEnte-Space/`.
+- **Zwei Datenbanken:** Homes, Flaggen und Inventare gehören einem Server, Geld (oder die Bank) und Chat teilen sich alle.
 
 Pfade unten sind relativ zu `src/main/java/de/datenente/cyberente/` in CyberEnte oder Core.
 
@@ -26,7 +26,7 @@ Pfade unten sind relativ zu `src/main/java/de/datenente/cyberente/` in CyberEnte
 
 | Plugin | Pakete |
 |---|---|
-| Core | `core` (Start), `platform`, `scheduler`, `hibernate`, `configuration`, `messages`, `menu`, `inventories`, `invsee`, `money`, `network`, `updater`, `restart`, `utils` |
+| Core | `core` (Start), `platform`, `scheduler`, `hibernate`, `configuration`, `messages`, `menu`, `inventories`, `invsee`, `money`, `network`, `npc`, `updater`, `restart`, `root` (`/cyberente`), `utils` |
 | CyberEnte | `settings`, `switches`, `flags`, `quickmenu`, `chat`, `sitting`, `staff`, `special`, `recipes`, `deathmessages`, `install`, `commands`, `listeners` |
 
 Start: `CyberEnteCore#onEnable` erzeugt die gemeinsamen Dienste. `CyberEnte` prüft, ob Core da ist, und startet dann
@@ -158,7 +158,7 @@ gespeichert.
 
 - Registriert über Paper-Brigadier im Lifecycle-Event `COMMANDS` (`commands/brigadier/BrigadierCommands`, ADR-021). Die Befehlsklassen sind weiter `org.bukkit.command.Command` mit `execute`; `Nodes` baut die Knoten, jeder ruft `execute` mit den getippten Wörtern auf.
 - Feste Werte (Farben, Modi, Designs, Unterbefehle) beschreibt ein Befehl als `TreeCommand` – Java zeigt sie beim Tippen, Bedrock (Geyser) als Auswahlliste. Freitext (`Nodes#rest`) holt Vorschläge aus `tabComplete`; Befehle ohne eigenen Baum bekommen nur Freitext.
-- Berechtigungen stehen im Baum (`requires`); `/cyberente help` (`CyberEnteCommand`, Themen aus `help.json` über `help/HelpTopics`) listet ebenfalls nur, worauf der Spieler Zugriff hat.
+- Berechtigungen stehen im Baum (`requires`); `/cyberente help` (`HelpSubcommand`, Themen aus `help.json` über `help/HelpTopics`) listet ebenfalls nur, worauf der Spieler Zugriff hat.
 
 ## Spieler-Befehle (`commands/stats/`)
 
@@ -184,7 +184,7 @@ gespeichert.
 - **Ziele** (`UpdateTarget`): `PluginTarget` (Jar in Paper-Update-Ordner unter dem Namen der laufenden Jar, braucht SHA-256/SHA-512) und `pack/ResourcePackTarget` (Java: Zip einmal laden, SHA-1 prüfen, im `ActivePackStore` merken; Bedrock: `.mcpack` und Mappings in Geysers Ordner, nur mit SHA-256). Verdrahtet in `UpdaterModule` (liest `updater.json`, `updater-lock.json`, `updater.secrets`, lässt `UpdaterFactory` `ResourcePackSender`, `Updater` und `ServerCommands` bauen; `CyberEnte` legt nur das Modul an und ruft `start`/`stop`; Listener und `/cyberente update` sprechen mit dem Modul, weil es `Updater` und `ResourcePackSender` nach einer Änderung per Befehl neu baut, ADR-030) über `UpdateTargets` (eigene Plugins über GitHub, Fremd-Plugins aus `updater.json`, nicht installierte übersprungen, außer mit `installMissing`: dann `MissingPluginTarget` – neueste Version direkt nach `plugins/`, nicht, solange eine andere Jar dort den Plugin-Namen trägt, ADR-031).
 - **Quellen** (Strategy `UpdateSource`): `GitHubSource` (Releases, `ReleaseParser`, Vorabversionen nach `PreReleases` (Arten aus dem Tag-Suffix), SHA-256 aus `SHA256SUMS.txt`, SHA-1 aus der Beschreibung; mit Token Dateien über die Asset-API), `ModrinthSource` (`ModrinthParser`, Filter Loader/MC-Version/`version_type`, SHA-512), `UrlSource` (direkter Jar-Link, Version aus `plugin.yml`, Prüfsumme aus `checksum`/`checksumUrl`, ETag im Speicher, ADR-028), `GeyserMcSource` (GeyserMC-Download-API, SHA-256 gegen die laufende Jar), `ManualSource` (nur Link). `PluginEntry` prüft die Einträge aus `updater.json` und baut die Quelle.
 - **Auswahl:** `UpdateCandidates.select` (gleiche Hauptversion installierbar, höhere nur melden – mit `Installed#majorUpdates` (Schalter `majorUpdates`, Standard an) auch höhere installierbar, unlesbare installierte Version nur melden); `Version` liest streng (eigene Plugins, SemVer) oder locker (Fremd-Plugins: führende Zahlen + Build-Nummer).
-- **`FileInstaller`** (ohne Bukkit-API): Download in temporäre Datei neben dem Ziel, alle erwarteten Hashes prüfen (`Checksums`), Backup nach `plugins/CyberEnte/backup/` (`UpdateFiles`), atomares Verschieben; nach `stop()` wird nichts mehr verschoben.
+- **`FileInstaller`** (ohne Bukkit-API): Download in temporäre Datei neben dem Ziel, alle erwarteten Hashes prüfen (`Checksums`), Backup nach `plugins/CyberEnte-Core/backup/` (`UpdateFiles`), atomares Verschieben; nach `stop()` wird nichts mehr verschoben.
 - **`Backups`** (ohne Bukkit-API, ADR-033): Backup-Ordner – `cleanUp(frist, jetzt)` löscht Kopien älter als `backupRetentionDays`, außer der jüngsten je Datei (`group`: Name bis zur Version + Endung), `summary(dateien)` für `info`; die Zeit kommt als Parameter (Tests mit fester Zeit).
 - **`/cyberente update info`** (ADR-033): `UpdaterConfig#entrySettings` (über `configuration/EntrySettingsReader`) liest einen Eintrag als `EntrySettings` (Schalter mit `Toggle` = Unterbefehl, Quelle), `UpdaterModule#info` ergänzt asynchron (`EntryInfoReader`) Prüfstand (`Updater#status`), Backups (`UpdateTarget#backupFiles`) und letzte Prüfung zu `EntryInfo`; `EntryInfoView` baut die Zeilen (Klick auf einen Schalter führt den Schalter-Befehl aus) bzw. die Knöpfe für das Bedrock-Formular (`menu/HelpMenu#commandPage`).
 - **Server-Software** (`updater/server/`, ADR-034), nur per Befehl: `ServerPlatform` (Paper/Folia, Minecraft-Version,

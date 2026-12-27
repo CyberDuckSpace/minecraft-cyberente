@@ -26,6 +26,7 @@ package de.datenente.cyberente.recipes;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.utils.CustomItem;
 import de.datenente.cyberente.utils.CustomShapedRecipe;
+import java.util.function.BiConsumer;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
@@ -36,7 +37,7 @@ import org.bukkit.potion.PotionType;
 
 public class PotionRecipe {
 
-    public static void register(Plugin plugin, Messages messages) {
+    public static void register(Plugin plugin, Messages messages, BiConsumer<String, ItemStack> items) {
         ItemStack colaPotion = createItem(messages.text("item.cola-potion"), "cyberente:cola_potion", 1);
         CustomShapedRecipe.of()
                 .key("cola_potion")
@@ -49,6 +50,8 @@ public class PotionRecipe {
                                 .asItemStack())
                 .result(colaPotion)
                 .register(plugin);
+
+        items.accept("cola_potion", colaPotion);
     }
 
     static ItemStack createItem(Component name, String itemModel, int customModelData) {

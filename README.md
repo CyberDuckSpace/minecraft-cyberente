@@ -12,12 +12,11 @@ Java- und Bedrock-Spieler spielen zusammen auf einem Server. Die Mods sind optio
 
 ## 📥 Installation
 
-1. Lege [`CyberEnte-paper.jar`](https://github.com/keksgauner/minecraft-cyberente/releases/latest) in den `plugins`-Ordner
-   deines Paper-Servers (Minecraft 26.2, Java 25).
-2. Starte den Server zweimal. Beim ersten Start lädt CyberEnte die Plugins
-   [Core](https://github.com/keksgauner/minecraft-cyberente-core) und
-   [Space](https://github.com/keksgauner/minecraft-cyberente-space) nach.
-3. Trage deine MariaDB-Datenbank in `plugins/CyberEnte/mysql.json` ein und starte neu.
+1. Lege nur [`CyberEnte-Core-paper.jar`](https://github.com/keksgauner/minecraft-cyberente-core/releases/latest) in den
+   `plugins`-Ordner deines Paper-Servers (Minecraft 26.2, Java 25).
+2. Starte den Server. Core lädt CyberEnte und [Space](https://github.com/keksgauner/minecraft-cyberente-space) herunter und hält
+   alle aktuell.
+3. Trage deine MariaDB-Datenbank in `plugins/CyberEnte-Core/mysql.json` ein und starte neu.
 
 ## 📚 Mehr
 

@@ -55,7 +55,7 @@ public final class TabList implements Listener {
     private @Nullable TaskHandle check;
     private volatile List<OtherServer> others = List.of();
 
-    /** @param server name of this server, see {@code network.server} in {@code core.json} */
+    /** @param server name of this server, see {@code network.server} in the {@code config.json} of the core */
     public TabList(
             TaskScheduler scheduler, BedrockPlayers bedrockPlayers, Network network, String server, Messages messages) {
         this.scheduler = scheduler;

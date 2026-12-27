@@ -27,27 +27,43 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import de.datenente.cyberente.commands.brigadier.Nodes;
 import de.datenente.cyberente.features.Feature;
 import de.datenente.cyberente.messages.Messages;
+import de.datenente.cyberente.root.RootPart;
 import de.datenente.cyberente.switches.SwitchCommands;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.util.Arrays;
+import java.util.List;
 import org.bukkit.command.CommandSender;
 
 /** {@code /cyberente features [enable|disable <feature>]}: lists the {@link Feature}s and switches them. */
-final class FeaturesSubcommand {
+public final class FeaturesSubcommand implements RootPart {
 
-    static final String NAME = "features";
-    static final String PERMISSION = "cyberente.features";
+    public static final String NAME = "features";
+    public static final String PERMISSION = "cyberente.features";
 
     private final SwitchCommands<Feature> switches;
     private final Messages messages;
 
-    FeaturesSubcommand(SwitchCommands<Feature> switches, Messages messages) {
+    public FeaturesSubcommand(SwitchCommands<Feature> switches, Messages messages) {
         this.switches = switches;
         this.messages = messages;
     }
 
-    /** @param args all arguments of {@code /cyberente}, the first is {@link #NAME} */
-    void execute(CommandSender sender, String[] args) {
+    @Override
+    public List<String> names() {
+        return List.of(NAME);
+    }
+
+    @Override
+    public List<Entry> entries() {
+        return List.of(new Entry(
+                "cyberente features",
+                PERMISSION,
+                this.messages.raw("command.cyberente.features.description"),
+                this.messages.raw("command.cyberente.features.usage")));
+    }
+
+    @Override
+    public void execute(CommandSender sender, String[] args) {
         if (!sender.hasPermission(PERMISSION)) {
             this.messages.send(sender, "common.no-permission");
             return;
@@ -55,9 +71,10 @@ final class FeaturesSubcommand {
         this.switches.execute(sender, Arrays.asList(args).subList(1, args.length));
     }
 
-    LiteralArgumentBuilder<CommandSourceStack> node(Nodes nodes) {
+    @Override
+    public List<LiteralArgumentBuilder<CommandSourceStack>> nodes(Nodes nodes) {
         LiteralArgumentBuilder<CommandSourceStack> node = nodes.literal(NAME, PERMISSION);
         this.switches.arguments(node, nodes);
-        return node;
+        return List.of(node);
     }
 }

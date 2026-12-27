@@ -39,8 +39,6 @@ public final class CyberEnte extends JavaPlugin {
 
     private static final String CORE = "CyberEnte-Core";
     private static final String CORE_REPOSITORY = "keksgauner/minecraft-cyberente-core";
-    private static final String SPACE = "CyberEnte-Space";
-    private static final String SPACE_REPOSITORY = "keksgauner/minecraft-cyberente-space";
 
     private @Nullable CyberEnteServices services;
 
@@ -53,7 +51,6 @@ public final class CyberEnte extends JavaPlugin {
         }
         this.services = new CyberEnteServices(this, getPlugin(CyberEnteCore.class));
         this.services.start();
-        if (this.services.getPluginConfig().isInstallSpace()) install(SPACE, SPACE_REPOSITORY);
     }
 
     @Override

@@ -54,11 +54,13 @@ import de.datenente.cyberente.special.WorldLoader;
 import de.datenente.cyberente.staff.GodMode;
 import de.datenente.cyberente.staff.SilentContainers;
 import de.datenente.cyberente.staff.Vanish;
+import de.datenente.cyberente.switches.SwitchLinks;
 import de.datenente.cyberente.switches.SwitchedRecipe;
 import de.datenente.cyberente.switches.Switches;
 import de.datenente.cyberente.tablist.TabList;
 import java.nio.file.Path;
 import java.time.Instant;
+import java.util.function.BiConsumer;
 import java.util.function.BooleanSupplier;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -68,6 +70,7 @@ import org.bukkit.Keyed;
 import org.bukkit.NamespacedKey;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
+import org.bukkit.inventory.ItemStack;
 
 /**
  * Composition root: creates all services in {@link #start()} and hands them to listeners, commands and features via
@@ -108,7 +111,10 @@ public final class CyberEnteServices {
     Messages messages;
     QuickMenu quickMenu;
     HelpTopics helpTopics;
-    CyberEnteCommand cyberEnteCommand;
+    HelpSubcommand help;
+
+    /** The lists of switches of all plugins point to each other. */
+    SwitchLinks switchLinks;
 
     StairSittingListener stairSittingListener;
     DeathSkullListener deathSkullListener;
@@ -134,8 +140,9 @@ public final class CyberEnteServices {
         this.pluginConfig = new PluginConfig(logger, dataDirectory);
         this.core.startInventories();
         this.features = new Switches<>(Feature.class, this.pluginConfig);
-        MovedTexts.toSpace(dataDirectory, this.pluginConfig.isInstallSpace(), logger);
-        this.messages = new Messages(CyberEnte.class, logger, dataDirectory);
+        MovedTexts.toSpace(dataDirectory, logger);
+        this.messages = new Messages(CyberEnte.class, logger, dataDirectory, core.getMessages());
+        this.switchLinks = new SwitchLinks(this.messages);
         this.messages.load();
 
         // Features
@@ -185,13 +192,15 @@ public final class CyberEnteServices {
         CommandSetup.Result commands = new CommandSetup(this.plugin, this).register();
         this.quickMenu = commands.quickMenu();
         this.helpTopics = commands.helpTopics();
-        this.cyberEnteCommand = commands.cyberEnteCommand();
+        this.help = commands.help();
 
         connectCore(commands);
 
         // Special Features
-        BreadRecipe.register(this.plugin, this.messages);
-        PotionRecipe.register(this.plugin, this.messages);
+        BiConsumer<String, ItemStack> items =
+                (id, item) -> this.core.getExtraItems().add(id, this.features.when(Feature.RECIPES), () -> item);
+        BreadRecipe.register(this.plugin, this.messages, items);
+        PotionRecipe.register(this.plugin, this.messages, items);
         this.playTime.startPlayTimeTask();
         runWhile(Feature.AFK, this.afkDetector::startAFKCheckTask, this.afkDetector::removeAll);
         runWhile(Feature.DAY_NIGHT, this.dayNight::startDayNightCycleTask, this.dayNight::removeAll);
@@ -204,9 +213,17 @@ public final class CyberEnteServices {
 
     /** What the core shows and asks: its commands and topics in the help, the servers in the menu, AFK and vanish. */
     private void connectCore(CommandSetup.Result commands) {
-        commands.cyberEnteCommand().addCommands(this.core.getCommands());
-        commands.helpTopics().showWhile("money", () -> this.core.getMoney().isPresent());
-        commands.helpTopics().showWhile("server", this.core.getNetwork()::isEnabled);
+        commands.help().addCommands(this.core.getCommands());
+        HelpTopics topics = commands.helpTopics();
+        topics.add(CyberEnteCore.class, this.plugin.getLogger());
+        topics.showWhile("money", () -> this.core.getMoney().isPresent());
+        topics.feature(
+                "bank",
+                () -> this.core
+                        .getMoney()
+                        .filter(money -> money.getSettings().bank())
+                        .isPresent());
+        topics.showWhile("server", this.core.getNetwork()::isEnabled);
         commands.quickMenu().addButton(this.core.getNetwork().menuButton());
         BooleanSupplier afk = this.features.when(Feature.AFK);
         this.core
@@ -293,13 +310,13 @@ public final class CyberEnteServices {
     void registerListeners() {
         // Base: player data, updater
         listen(new PlayerSessionListener(this.core.getDatabases(), this.afkDetector, this.dayNight));
-        listen(new UpdateNotifyListener(this.core.getUpdaterModule()));
-        listen(new ResourcePackListener(this.core.getUpdaterModule()));
 
         listenWhile(Feature.CHAT, new ChatListener(this.taskScheduler, this.messages));
         listenWhile(
                 Feature.JOIN_LEAVE,
                 new JoinLeaveListener(this.plugin.getLogger(), this.core.getBedrockPlayers(), this.messages));
+        listenWhile(
+                Feature.WELCOME, new WelcomeListener(this.taskScheduler, this.core.getBedrockPlayers(), this.messages));
         listenWhile(Feature.TAB_LIST, this.tabList);
         listenWhile(
                 Feature.DEATH_MESSAGES,

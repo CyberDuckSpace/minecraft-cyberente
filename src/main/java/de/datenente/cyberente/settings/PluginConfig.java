@@ -169,10 +169,6 @@ public class PluginConfig extends BoundedConfig<PluginObject> implements SwitchS
     // endregion
 
     // region Features
-    public boolean isInstallSpace() {
-        return this.getStorage().isInstallSpace();
-    }
-
     @Override
     public boolean isOn(Feature feature) {
         return Boolean.TRUE.equals(this.getStorage().getFeatures().get(feature.id()));

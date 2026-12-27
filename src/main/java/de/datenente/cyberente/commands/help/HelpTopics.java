@@ -89,14 +89,16 @@ public final class HelpTopics {
 
     /** The topics of CyberEnte. */
     public static HelpTopics bundled(Logger logger) {
-        return new HelpTopics(load(HelpTopics.class, logger));
+        List<Topic> topics = load(HelpTopics.class, logger);
+        if (topics.isEmpty()) throw new IllegalStateException(RESOURCE + " is missing or broken in the jar");
+        return new HelpTopics(topics);
     }
 
     /**
      * Adds the topics of another plugin. Call it in its {@code onEnable}: the names go into the command tree, which is
      * built after all plugins are enabled. A topic with a name or alias that is taken is left out (logged).
      *
-     * @param owner a class of that plugin, its jar holds {@code storage/help.json}
+     * @param owner a class of that plugin, its jar holds {@code storage/help.json}; without it nothing is added (logged)
      */
     public synchronized void add(Class<?> owner, Logger logger) {
         for (Topic topic : load(owner, logger)) {
@@ -143,10 +145,10 @@ public final class HelpTopics {
     }
 
     private static List<Topic> load(Class<?> owner, Logger logger) {
-        JsonObject root = JsonFiles.resource(owner, RESOURCE, logger)
-                .orElseThrow(() -> new IllegalStateException(RESOURCE + " is missing or broken in the jar"));
+        Optional<JsonObject> root = JsonFiles.resource(owner, RESOURCE, logger);
+        if (root.isEmpty()) return List.of();
         List<Topic> topics = new ArrayList<>();
-        for (JsonElement element : root.getAsJsonArray("topics")) {
+        for (JsonElement element : root.get().getAsJsonArray("topics")) {
             JsonObject topic = element.getAsJsonObject();
             topics.add(new Topic(
                     topic.get("name").getAsString(),

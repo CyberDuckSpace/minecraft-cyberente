@@ -62,7 +62,7 @@ class MovedTextsTest {
 
     @Test
     void onlyTheTextsOfWorldsMove() throws IOException {
-        MovedTexts.toSpace(this.own, true, LOGGER);
+        MovedTexts.toSpace(this.own, LOGGER);
         assertEquals(
                 Set.of("menu.worlds", "worlds.list", "command.worlds.usage"),
                 written().keySet());
@@ -73,7 +73,7 @@ class MovedTextsTest {
     void textsOfSpaceStay() throws IOException {
         Files.createDirectory(this.space.getParent());
         Files.writeString(this.space, "{\"feature.car\": \"Karre\", \"worlds.list\": \"Neu\"}");
-        MovedTexts.toSpace(this.own, false, LOGGER);
+        MovedTexts.toSpace(this.own, LOGGER);
         assertEquals("Karre", written().get("feature.car").getAsString());
         assertEquals("Neu", written().get("worlds.list").getAsString());
         assertEquals("Planeten", written().get("menu.worlds").getAsString());
@@ -83,13 +83,14 @@ class MovedTextsTest {
     void aBrokenFileOfSpaceIsLeftAlone() throws IOException {
         Files.createDirectory(this.space.getParent());
         Files.writeString(this.space, "{ broken");
-        MovedTexts.toSpace(this.own, true, LOGGER);
+        MovedTexts.toSpace(this.own, LOGGER);
         assertEquals("{ broken", Files.readString(this.space));
     }
 
     @Test
-    void withoutSpaceNothingIsWritten() {
-        MovedTexts.toSpace(this.own, false, LOGGER);
+    void withoutOwnTextsNothingIsWritten() throws IOException {
+        Files.writeString(this.own.resolve(MovedTexts.FILE_NAME), "{\"home.saved\": \"x\"}");
+        MovedTexts.toSpace(this.own, LOGGER);
         assertFalse(Files.exists(this.space));
     }
 }

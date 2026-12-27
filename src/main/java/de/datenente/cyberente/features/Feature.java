@@ -33,6 +33,8 @@ public enum Feature implements Switch<Feature> {
     CLEAR_CHAT("clearChat", "feature.clear-chat"),
     CHAT_IMAGE("chatImage", "feature.chat-image"),
     JOIN_LEAVE("joinLeave", "feature.join-leave"),
+    /** The line on join and the hint about the mod. */
+    WELCOME("welcome", "feature.welcome"),
     /** Texts above and below the names in the tab list. */
     TAB_LIST("tabList", "feature.tab-list"),
     // Players

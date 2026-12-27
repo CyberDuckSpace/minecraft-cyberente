@@ -27,10 +27,14 @@ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.google.gson.JsonParser;
+import de.datenente.cyberente.core.CyberEnteCore;
 import de.datenente.cyberente.features.Feature;
 import de.datenente.cyberente.switches.SwitchCommands;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.net.URI;
 import java.net.URL;
 import java.net.URLClassLoader;
 import java.nio.charset.StandardCharsets;
@@ -90,13 +94,27 @@ class MessagesTest {
         return keys;
     }
 
+    /** The keys in the jar of the core. */
+    static Set<String> coreKeys() throws IOException {
+        URL jar = CyberEnteCore.class.getProtectionDomain().getCodeSource().getLocation();
+        try (InputStream texts =
+                URI.create("jar:" + jar + "!/storage/messages.json").toURL().openStream()) {
+            return JsonParser.parseReader(new InputStreamReader(texts, StandardCharsets.UTF_8))
+                    .getAsJsonObject()
+                    .keySet();
+        }
+    }
+
     @Test
     void everyKeyInCodeExistsAndEveryKeyIsUsed() throws IOException {
         Messages messages = Messages.bundled(LOGGER);
         Set<String> inCode = keysInCode();
+        Set<String> core = coreKeys();
+        List<String> twice = messages.keys().stream().filter(core::contains).toList();
+        assertTrue(twice.isEmpty(), () -> "Stehen schon in Core (entfernen): " + twice);
         List<String> missing = new ArrayList<>();
         for (String key : inCode) {
-            if (!messages.keys().contains(key)) missing.add(key);
+            if (!messages.keys().contains(key) && !core.contains(key)) missing.add(key);
         }
         assertTrue(missing.isEmpty(), () -> "Fehlen in messages.json: " + missing);
         List<String> unused = new ArrayList<>();

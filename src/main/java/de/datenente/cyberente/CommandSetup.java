@@ -51,9 +51,11 @@ import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.quickmenu.HelpMenu;
 import de.datenente.cyberente.quickmenu.MenuItem;
 import de.datenente.cyberente.quickmenu.QuickMenu;
+import de.datenente.cyberente.root.RootCommand;
 import de.datenente.cyberente.scheduler.TaskScheduler;
 import de.datenente.cyberente.settings.PluginConfig;
 import de.datenente.cyberente.switches.SwitchCommands;
+import de.datenente.cyberente.switches.SwitchLinks;
 import de.datenente.cyberente.switches.SwitchedCommand;
 import de.datenente.cyberente.switches.Switches;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
@@ -69,7 +71,7 @@ final class CommandSetup {
     static final String SWITCH_TEXTS = "features";
 
     /** What other plugins add to. */
-    record Result(QuickMenu quickMenu, HelpTopics helpTopics, CyberEnteCommand cyberEnteCommand) {}
+    record Result(QuickMenu quickMenu, HelpTopics helpTopics, HelpSubcommand help) {}
 
     private final CyberEnte plugin;
     private final CyberEnteServices services;
@@ -130,24 +132,30 @@ final class CommandSetup {
         // The help lists all commands above, so it is created last
         HelpTopics topics = HelpTopics.bundled(this.plugin.getLogger());
         for (Feature feature : Feature.values()) topics.feature(feature.id(), this.features.when(feature));
-        HelpMenu helpMenu = new HelpMenu(dialogs, this.messages, topics);
-        CyberEnteCommand cyberEnteCommand = new CyberEnteCommand(
-                commands,
-                topics,
-                helpMenu,
-                this.core.getBedrockPlayers(),
-                this.core.getUpdaterModule(),
-                this.core.getServerRestart(),
+        RootCommand root = this.core.getRootCommand();
+        HelpMenu helpMenu = new HelpMenu(dialogs, this.messages, topics, root);
+        HelpSubcommand help = new HelpSubcommand(topics, helpMenu, this.core.getBedrockPlayers(), root, this.messages);
+        help.addCommands(commands);
+        root.addStart(help);
+        root.add(new FeaturesSubcommand(
                 new SwitchCommands<>(
-                        this.features, this.taskScheduler, this.messages, this.plugin.getLogger(), SWITCH_TEXTS),
-                this.messages);
-        registered.add(cyberEnteCommand);
+                        this.features,
+                        this.taskScheduler,
+                        this.messages,
+                        this.plugin.getLogger(),
+                        SWITCH_TEXTS,
+                        this.services.getSwitchLinks(),
+                        new SwitchLinks.Link(
+                                "cyberente " + FeaturesSubcommand.NAME,
+                                FeaturesSubcommand.PERMISSION,
+                                this.plugin.getName())),
+                this.messages));
         // Brigadier: the client gets the whole command tree (Bedrock via Geyser as choice lists)
         this.plugin
                 .getLifecycleManager()
                 .registerEventHandler(
                         LifecycleEvents.COMMANDS, event -> BrigadierCommands.register(event.registrar(), registered));
-        return new Result(quickMenu, topics, cyberEnteCommand);
+        return new Result(quickMenu, topics, help);
     }
 
     private Command switched(Feature feature, Command command) {

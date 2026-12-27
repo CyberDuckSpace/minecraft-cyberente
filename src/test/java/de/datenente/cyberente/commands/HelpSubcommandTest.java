@@ -21,27 +21,25 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-package de.datenente.cyberente.listeners;
+package de.datenente.cyberente.commands;
 
-import de.datenente.cyberente.updater.Updater;
-import de.datenente.cyberente.updater.UpdaterModule;
-import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
-import org.bukkit.event.player.PlayerJoinEvent;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-/** Tells OPs ({@code cyberente.update}) on join about new versions and a pending restart after an update. */
-public class UpdateNotifyListener implements Listener {
+import java.util.OptionalInt;
+import org.junit.jupiter.api.Test;
 
-    final UpdaterModule updater;
+class HelpSubcommandTest {
 
-    public UpdateNotifyListener(UpdaterModule updater) {
-        this.updater = updater;
+    @Test
+    void aNumberIsAPageAndAWordATopic() {
+        assertEquals(OptionalInt.of(3), HelpSubcommand.page("3"));
+        assertEquals(OptionalInt.empty(), HelpSubcommand.page("ufo"));
     }
 
-    @EventHandler
-    public void onPlayerJoin(PlayerJoinEvent joinEvent) {
-        Player player = joinEvent.getPlayer();
-        if (player.hasPermission(Updater.PERMISSION)) this.updater.notifyJoin(player);
+    @Test
+    void thePagesHoldAllLines() {
+        assertEquals(1, HelpSubcommand.pages(0));
+        assertEquals(1, HelpSubcommand.pages(HelpSubcommand.PAGE_SIZE));
+        assertEquals(2, HelpSubcommand.pages(HelpSubcommand.PAGE_SIZE + 1));
     }
 }

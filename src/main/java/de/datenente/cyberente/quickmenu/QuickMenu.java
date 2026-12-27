@@ -33,6 +33,7 @@ import de.datenente.cyberente.hibernate.database.HomeDatabase;
 import de.datenente.cyberente.menu.MenuButton;
 import de.datenente.cyberente.menu.MenuDialogs;
 import de.datenente.cyberente.messages.Messages;
+import de.datenente.cyberente.root.RootCommand;
 import de.datenente.cyberente.switches.Switches;
 import io.papermc.paper.dialog.DialogResponseView;
 import io.papermc.paper.registry.data.dialog.ActionButton;
@@ -75,7 +76,7 @@ public final class QuickMenu {
         STATS("menu.stats", "cyberente.playtime", Feature.STATS),
         SIGN("menu.sign", "cyberente.sign.color", Feature.SIGNS),
         FLAG("menu.flag", "cyberente.flag", Feature.FLAGS),
-        HELP("menu.help", "cyberente.help", null),
+        HELP("menu.help", RootCommand.PERMISSION, null),
         GAME_MODE("menu.gamemode", "cyberente.gamemode", Feature.GAME_MODE);
 
         final String key;

@@ -15,7 +15,8 @@ Status: **geplant**, Umsetzung läuft in den Schritten unten.
 - **Space neu installiert:** alle Funktionen aus, auch `/worlds`.
 - **Geld:** eine Währung, die **Space Coins**, mit `/money` und `/pay`, über Vault auch für andere Plugins. Die
   Sternpunkte gehen darin auf. Verdienen: Missionen, Startgeld, Spielzeit (ohne AFK) und tägliche Belohnung, einzeln
-  einstellbar.
+  einstellbar. Auf Wunsch hat jeder Server eigenes Geld, die Bank verbindet sie
+  ([ADR-061](../decisions.md)).
 - **Veröffentlichung:** alle Schritte zusammen am Ende, vorher kein Merge mit neuer Version.
 - **Server verbinden:** nur über die Datenbank, ohne Proxy. Gemeinsam sind Geld, Chat, Spielerliste und Serverwechsel
   (`/server <name>`, Menü, NPC; die Server stehen in der Datenbank).

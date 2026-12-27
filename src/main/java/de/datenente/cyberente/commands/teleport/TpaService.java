@@ -106,29 +106,29 @@ public class TpaService implements Listener {
     /** {@code /tpa <target>} or {@code /tpahere <target>}; on the requester's thread. */
     public void request(Player requester, Player target, TpaBook.Direction direction) {
         if (target.equals(requester)) {
-            this.messages.send(requester, "tpa.self");
+            this.messages.send(requester, "teleport.self");
             return;
         }
         long now = System.nanoTime();
         long wait = this.book.cooldownLeft(requester.getUniqueId(), now);
         if (wait > 0) {
             this.messages.send(
-                    requester, "tpa.cooldown", Math.max(1, TimeUnit.NANOSECONDS.toSeconds(wait + 999_999_999L)));
+                    requester, "teleport.cooldown", Math.max(1, TimeUnit.NANOSECONDS.toSeconds(wait + 999_999_999L)));
             return;
         }
         TpaBook.Request request =
                 this.book.add(requester.getUniqueId(), requester.getName(), target.getUniqueId(), direction, now);
         this.messages.send(
                 requester,
-                direction == TpaBook.Direction.HERE ? "tpa.sent-here" : "tpa.sent",
+                direction == TpaBook.Direction.HERE ? "teleport.sent-here" : "teleport.sent",
                 target.getName(),
                 this.settings.timeoutSeconds());
         this.scheduler.runOn(target, () -> ask(target, request), null);
         this.scheduler.runGlobalLater(
                 () -> {
                     if (!this.book.expire(request, System.nanoTime())) return;
-                    tell(request.requester(), "tpa.expired-requester", target.getName());
-                    tell(request.target(), "tpa.expired-target", request.requesterName());
+                    tell(request.requester(), "teleport.expired-requester", target.getName());
+                    tell(request.target(), "teleport.expired-target", request.requesterName());
                 },
                 this.settings.timeoutSeconds() * TICKS_PER_SECOND + 1);
     }
@@ -136,15 +136,15 @@ public class TpaService implements Listener {
     /** Shows the request to the target: buttons in the chat, or a form on Bedrock. On the target's thread. */
     void ask(Player target, TpaBook.Request request) {
         String name = request.requesterName();
-        String key = request.direction() == TpaBook.Direction.HERE ? "tpa.request-here" : "tpa.request";
+        String key = request.direction() == TpaBook.Direction.HERE ? "teleport.request-here" : "teleport.request";
         if (this.bedrockPlayers.isBedrock(target)) {
             ActionButton accept = this.dialogs.button(
-                    this.messages.text("tpa.button.accept"),
+                    this.messages.text("teleport.button.accept"),
                     (clicker, view) -> answer(clicker, name, request.number(), Answer.ACCEPT));
             ActionButton deny = this.dialogs.button(
-                    this.messages.text("tpa.button.deny"),
+                    this.messages.text("teleport.button.deny"),
                     (clicker, view) -> answer(clicker, name, request.number(), Answer.DENY));
-            DialogBase base = DialogBase.builder(this.messages.text("tpa.dialog.title"))
+            DialogBase base = DialogBase.builder(this.messages.text("teleport.dialog.title"))
                     .body(List.of(
                             DialogBody.plainMessage(this.messages.text(key, name, this.settings.timeoutSeconds()))))
                     .build();
@@ -153,10 +153,10 @@ public class TpaService implements Listener {
         }
         target.sendMessage(this.messages.text(key, name, this.settings.timeoutSeconds()));
         Component accept = this.messages
-                .text("tpa.button.accept")
+                .text("teleport.button.accept")
                 .clickEvent(ClickEvent.runCommand("/tpaccept " + name + " " + request.number()));
         Component deny = this.messages
-                .text("tpa.button.deny")
+                .text("teleport.button.deny")
                 .clickEvent(ClickEvent.runCommand("/tpdeny " + name + " " + request.number()));
         target.sendMessage(accept.append(Component.space()).append(deny));
     }
@@ -173,7 +173,7 @@ public class TpaService implements Listener {
         if (requesterName != null) {
             Player requester = Bukkit.getPlayerExact(requesterName);
             if (requester == null) {
-                this.messages.send(target, "tpa.none-from", requesterName);
+                this.messages.send(target, "teleport.none-from", requesterName);
                 return;
             }
             requesterId = requester.getUniqueId();
@@ -184,11 +184,11 @@ public class TpaService implements Listener {
                 : this.book.take(target.getUniqueId(), requesterId, now);
         if (taken.isEmpty()) {
             if (requesterName == null) {
-                this.messages.send(target, "tpa.none");
+                this.messages.send(target, "teleport.none");
             } else if (number > 0 && this.book.has(target.getUniqueId(), requesterId, now)) {
-                this.messages.send(target, "tpa.changed", requesterName);
+                this.messages.send(target, "teleport.changed", requesterName);
             } else {
-                this.messages.send(target, "tpa.none-from", requesterName);
+                this.messages.send(target, "teleport.none-from", requesterName);
             }
             return;
         }
@@ -199,12 +199,12 @@ public class TpaService implements Listener {
             return;
         }
         if (answer == Answer.DENY) {
-            this.messages.send(target, "tpa.denied-target", request.requesterName());
-            tell(request.requester(), "tpa.denied-requester", target.getName());
+            this.messages.send(target, "teleport.denied-target", request.requesterName());
+            tell(request.requester(), "teleport.denied-requester", target.getName());
             return;
         }
-        this.messages.send(target, "tpa.accepted-target", request.requesterName());
-        tell(request.requester(), "tpa.accepted-requester", target.getName());
+        this.messages.send(target, "teleport.accepted-target", request.requesterName());
+        tell(request.requester(), "teleport.accepted-requester", target.getName());
         boolean here = request.direction() == TpaBook.Direction.HERE;
         Player mover = here ? target : requester;
         Player destination = here ? requester : target;
@@ -233,12 +233,13 @@ public class TpaService implements Listener {
                     (clicker, view) -> clicker.performCommand((here ? "tpahere " : "tpa ") + name)));
         }
         if (buttons.isEmpty()) {
-            this.messages.send(requester, "tpa.nobody");
+            this.messages.send(requester, "teleport.nobody");
             return;
         }
         ActionButton close =
                 ActionButton.builder(this.messages.text("menu.close")).build();
-        DialogBase base = DialogBase.builder(this.messages.text(here ? "tpa.pick.title-here" : "tpa.pick.title"))
+        DialogBase base = DialogBase.builder(
+                        this.messages.text(here ? "teleport.pick.title-here" : "teleport.pick.title"))
                 .build();
         this.dialogs.showDialog(
                 requester,
@@ -264,8 +265,10 @@ public class TpaService implements Listener {
                     this.scheduler.runOn(
                             mover,
                             () -> mover.teleportAsync(location, PlayerTeleportEvent.TeleportCause.PLUGIN)
-                                    .thenAccept(success ->
-                                            tell(mover.getUniqueId(), success ? "tpa.teleported" : "tpa.failed", name)),
+                                    .thenAccept(success -> tell(
+                                            mover.getUniqueId(),
+                                            success ? "teleport.teleported" : "teleport.failed",
+                                            name)),
                             null);
                 },
                 () -> tell(mover.getUniqueId(), "common.player-left", destination.getName()));

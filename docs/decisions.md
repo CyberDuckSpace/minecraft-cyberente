@@ -467,8 +467,8 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
   Permission-Plugin (OP = `default: op`), kein ProtocolLib/packetevents.
 - **Entscheidung:**
   - **Spawn:** `/setspawn` setzt den Welt-Spawn der aktuellen Welt (Vanilla-Speicher in der Welt, mit Blickrichtung);
-    `/spawn` führt immer zum Spawn der Hauptwelt (erste Welt). Kein eigener Speicher. Countdown wie bei `/tpa`
-    (`TeleportWarmup`, `teleport.spawnWarmupSeconds`, Standard 3 s), OPs (`cyberente.spawn.nowarmup`) sofort (3.8.1).
+    `/spawn` führt zum Spawn der eigenen oder genannten Welt (User, 2026-12-27). Kein eigener Speicher. Countdown wie bei `/tpa`
+    (`TeleportWarmup`, `teleport.spawnWarmupSeconds`, Standard 3 s), mit `cyberente.spawn.nowarmup` sofort (3.8.1).
   - **`/tp`** ersetzt den Vanilla-`/tp` (nur die Plugin-Formen Name/Koordinaten/Welt, freier Text mit eigener
     Tab-Vervollständigung). Selektoren (`@p`) und `~`/`^` werden an `minecraft:tp` weitergereicht, `/teleport` bleibt
     Vanilla – so geht für OPs nichts verloren, ohne Selektoren selbst auszuwerten (das ginge auf Folia nicht über
@@ -881,7 +881,7 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
 - **Umsetzung:**
   - Core ist im Deskriptor von CyberEnte optional. Fehlt es, lädt `PluginInstaller` es mit Prüfsumme, CyberEnte bleibt bis
     zum Neustart aus. `CyberEnte` darf deshalb kein Feld mit einem Typ aus Core haben, alles steht in `CyberEnteServices`.
-  - Die Dateien bleiben in `plugins/CyberEnte/` und die Schlüssel im Namespace `cyberente`, sonst gingen Inventare verloren.
+  - Die Dateien bleiben in `plugins/CyberEnte/` (seit ADR-062 eigener Ordner) und die Schlüssel im Namespace `cyberente`, sonst gingen Inventare verloren.
   - Core meldet `/invsee` nicht selbst an: Befehle lassen sich nur in `onEnable` des eigenen Plugins registrieren.
 - **Konsequenzen:** Der Umstieg braucht zwei Neustarts. Wer dazwischen spielt, landet aus einer eigenen Welt am Spawn, sein
   Inventar stimmt nach dem zweiten Start wieder. Space 0.2.0 schaltet sich mit älterem CyberEnte ab.
@@ -952,3 +952,25 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
   `/space disable scoreboard` eingeben. Auf Folia gibt es nur die Tabliste.
 - **Status:** umgesetzt, auf Paper 26.2 und 26.3, Folia und mit einem Java-Client geprüft, noch nicht veröffentlicht.
   Offen: Bedrock-Clients
+
+## ADR-061: Eigenes Geld je Server, gemeinsame Bank
+
+- **Entscheidung (User, 2026-12-27):** Die Space Coins sind je Server getrennt, die Bank verbindet sie: einzahlen und
+  abheben mit `/bank` oder bei einem NPC. Das bisherige Geld kommt auf die Bank. Startgeld und tägliche Belohnung zahlt jeder
+  Server selbst.
+- **Umsetzung:** Schalter `money.bank` in der `config.json` von Core, Standard aus. Das gemeinsame Konto (`money_accounts`) wird die Bank,
+  neu ist nur die Tabelle `money_wallets` je Server und Spieler. Es wird nichts umgebucht. Vault, `/pay`, Missionen und Belohnungen
+  nutzen das Geld des Servers. Bank- und Server-NPCs teilen sich den Code (`npc`).
+- **Konsequenzen:** Der Schalter muss auf allen Servern gleich stehen, der Name eines Servers darf sich nicht mehr ändern.
+- **Status:** umgesetzt, mit MariaDB, zwei verbundenen Paper-Servern und simulierten Spielern getestet. Offen: echte Clients
+
+## ADR-062: Nur Core installieren, jedes Plugin mit eigenem Ordner
+
+- **Entscheidung (User, 2026-12-27):** Man installiert nur Core. Core holt und aktualisiert CyberEnte und Space,
+  `/cyberente update` und `/cyberente restart` gehen auch ohne sie. Jedes Plugin hat seine Configs im eigenen Ordner, alte Dateien
+  ziehen von selbst um. Erweiterbares steht als Liste in der Config; Werte des Mondes bleiben Konstanten.
+- **Umsetzung:** `installMissing` gilt auch für CyberEnte und Space, Standard an; ein altes `installSpace: false` bleibt aus.
+  Core registriert `/cyberente` (`root`), CyberEnte ergänzt `help` und `features`. `CoreFolder` verschiebt alles oder nichts und
+  überschreibt nie. Missionen stehen in der `missions.json` von Space, eine fehlerhafte wird übersprungen.
+- **Konsequenzen:** Ist der Updater aus, installiert auch niemand mehr Space. Alle drei Plugins müssen zusammen aktualisiert
+  werden. Zurück zu einer alten Version geht nur, wenn man die Dateien zurücklegt. CyberEnte lädt ein fehlendes Core weiter selbst.
