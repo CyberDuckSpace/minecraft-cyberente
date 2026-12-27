@@ -752,7 +752,7 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
   Server den Weltwechsel nicht (`PlayerChangedWorldEvent`): Die Mond-Schwerkraft greift dort nach einer
   Reise nicht, wie bei jedem anderen Weltwechsel auch (Welt-Inventare: ADR-050). Das Modell kommt mit
   dem Resource Pack 3.0.10.
-- **Status:** akzeptiert
+- **Status:** akzeptiert, Bedienung und Reise ersetzt durch ADR-063
 
 ## ADR-049: CyberEnte-Space als eigenes Plugin auf eigenem Server
 
@@ -974,3 +974,17 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
   überschreibt nie. Missionen stehen in der `missions.json` von Space, eine fehlerhafte wird übersprungen.
 - **Konsequenzen:** Ist der Updater aus, installiert auch niemand mehr Space. Alle drei Plugins müssen zusammen aktualisiert
   werden. Zurück zu einer alten Version geht nur, wenn man die Dateien zurücklegt. CyberEnte lädt ein fehlendes Core weiter selbst.
+
+## ADR-063: UFO wie ein Auto, Raumanzug, Mars als Survival-Welt, Menüs als Kiste
+
+- **Entscheidung (User, 2026-12-27):** Das UFO steht wie ein Auto in der Welt und fliegt per Auswahl zu Erde, Hauptstation (Lobby),
+  Mond und Mars; es landet auf einer gebauten Landestation. Schlagen löst einen Blitz aus, dauerhaftes Schlagen zieht Spieler hoch.
+  Der Raumanzug beruht auf Netherit und baut schneller ab. Der Mars wird Survival. In den Stationen ist normale Schwerkraft, der Mond
+  zeigt Tag- oder Nachtseite. Menüs gibt es als Fenster oder Kiste.
+- **Umsetzung:** UFO und Auto teilen sich `Fleet` und `Vehicle`. `StationAir` kennt die Räume der fertigen Stationen. `DayNight#addSky`
+  lässt andere Plugins die Leiste an einem Ort ersetzen. `MenuDialogs` zeigt ein Menü als Kiste (`MenuStyle`, am Spieler gespeichert),
+  wenn es keine Eingabefelder hat.
+- **Konsequenzen:** Der Raumanzug braucht das Pack 3.0.14, sonst ist er am Körper unsichtbar. Wer auf dem Mars noch Creative hatte,
+  wechselt beim nächsten Betreten zu Survival.
+- **Annahmen, nicht bestätigt:** Rezept des Anzugs, +50 % Tempo, Seitenwechsel alle 1000 Blöcke, Menü-Wahl je Spieler.
+- **Status:** umgesetzt, mit simulierten Spielern auf Paper getestet. Offen: echte Clients

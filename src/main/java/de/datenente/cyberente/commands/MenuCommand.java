@@ -26,6 +26,7 @@ package de.datenente.cyberente.commands;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import de.datenente.cyberente.commands.brigadier.Nodes;
 import de.datenente.cyberente.commands.brigadier.TreeCommand;
+import de.datenente.cyberente.menu.MenuStyle;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.quickmenu.MenuItem;
 import de.datenente.cyberente.quickmenu.QuickMenu;
@@ -43,12 +44,15 @@ public class MenuCommand extends Command implements TreeCommand {
     /** Subcommand that hands out the menu item. */
     static final String ITEM = "item";
 
+    /** Subcommand that switches between dialog and chest. */
+    static final String STYLE = "style";
+
     final QuickMenu quickMenu;
     final MenuItem menuItem;
     final Messages messages;
 
     public MenuCommand(QuickMenu quickMenu, MenuItem menuItem, Messages messages) {
-        super("menu", messages.raw("command.menu.description"), messages.raw("command.menu.usage"), List.of("m"));
+        super("menu", messages.raw("command.menu.description"), messages.raw("command.menu.syntax"), List.of("m"));
         this.setPermission(QuickMenu.PERMISSION);
         this.quickMenu = quickMenu;
         this.menuItem = menuItem;
@@ -73,6 +77,14 @@ public class MenuCommand extends Command implements TreeCommand {
             giveItem(player);
             return true;
         }
+        if (subcommand.equals(STYLE)) {
+            MenuStyle style = args.length == 2 ? MenuStyle.byId(args[1]).orElse(null) : null;
+            if (args.length == 1) style = MenuStyle.of(player).other();
+            if (style != null) {
+                this.quickMenu.setStyle(player, style);
+                return true;
+            }
+        }
         this.messages.send(sender, "common.usage", this.getUsage());
         return true;
     }
@@ -92,6 +104,7 @@ public class MenuCommand extends Command implements TreeCommand {
 
     @Override
     public void arguments(LiteralArgumentBuilder<CommandSourceStack> root, Nodes nodes) {
-        nodes.choices(root, List.of(ITEM), null);
+        root.then(nodes.literal(ITEM));
+        root.then(nodes.choices(nodes.literal(STYLE), MenuStyle.ids(), null));
     }
 }
