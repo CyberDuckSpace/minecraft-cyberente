@@ -56,6 +56,7 @@ import de.datenente.cyberente.staff.SilentContainers;
 import de.datenente.cyberente.staff.Vanish;
 import de.datenente.cyberente.switches.SwitchedRecipe;
 import de.datenente.cyberente.switches.Switches;
+import de.datenente.cyberente.tablist.TabList;
 import java.nio.file.Path;
 import java.time.Instant;
 import java.util.function.BooleanSupplier;
@@ -98,6 +99,7 @@ public final class CyberEnteServices {
     DayNight dayNight;
     PlayTime playTime;
     WorldLoader worldLoader;
+    private TabList tabList;
 
     FlagDesigns flagDesigns;
     FlagItem flagItem;
@@ -148,6 +150,13 @@ public final class CyberEnteServices {
         this.worldLoader = new WorldLoader(
                 logger, this.core.getPlatform(), this.core.getWorldsConfig(), this.core.getWorldTypes());
 
+        this.tabList = new TabList(
+                this.taskScheduler,
+                this.core.getBedrockPlayers(),
+                this.core.getNetwork(),
+                this.core.getCoreConfig().getServerName(),
+                this.messages);
+
         // Flags
         this.flagDesigns = new FlagDesigns(
                 logger,
@@ -186,6 +195,7 @@ public final class CyberEnteServices {
         this.playTime.startPlayTimeTask();
         runWhile(Feature.AFK, this.afkDetector::startAFKCheckTask, this.afkDetector::removeAll);
         runWhile(Feature.DAY_NIGHT, this.dayNight::startDayNightCycleTask, this.dayNight::removeAll);
+        runWhile(Feature.TAB_LIST, this.tabList::start, this.tabList::stop);
 
         this.taskScheduler.runGlobalLater(this.worldLoader::load, WORLD_LOAD_DELAY_TICKS);
         this.taskScheduler.runGlobalLater(this::installQuickActions, WORLD_LOAD_DELAY_TICKS);
@@ -290,6 +300,7 @@ public final class CyberEnteServices {
         listenWhile(
                 Feature.JOIN_LEAVE,
                 new JoinLeaveListener(this.plugin.getLogger(), this.core.getBedrockPlayers(), this.messages));
+        listenWhile(Feature.TAB_LIST, this.tabList);
         listenWhile(
                 Feature.DEATH_MESSAGES,
                 new DeathMessageListener(this.plugin, this.deathMessages, this.core.getWorldsConfig()));

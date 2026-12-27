@@ -33,6 +33,8 @@ public enum Feature implements Switch<Feature> {
     CLEAR_CHAT("clearChat", "feature.clear-chat"),
     CHAT_IMAGE("chatImage", "feature.chat-image"),
     JOIN_LEAVE("joinLeave", "feature.join-leave"),
+    /** Texts above and below the names in the tab list. */
+    TAB_LIST("tabList", "feature.tab-list"),
     // Players
     HOMES("homes", "feature.homes"),
     SPAWN("spawn", "feature.spawn"),
