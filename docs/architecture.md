@@ -146,6 +146,14 @@ gespeichert.
 - **`SlotChange`** entscheidet beim Join: Passt der Slot nicht mehr, kommt ein neues Item auf einen freien Platz, und was
   weggenommen werden sollte, bleibt.
 
+## Spawn und Warps (`places/`, `warps/`)
+
+`places.json` hält je Server den Hauptspawn und die Warps. Andere Plugins hängen sich über `CyberEnteServices` ein:
+
+- `getMainSpawn().homeIn(supplier)`: die Heimatwelt statt der Hauptwelt, gefragt im globalen Thread. Space nennt die Lobby.
+- `getWarps().add(new FixedWarp(id, name, icon, supplier))`: ein fester Warp. Der Ort wird oft und aus jedem Thread gefragt, leer heißt
+  „gerade nicht da“.
+
 ## Flaggen (`flags/`)
 
 - **`FlagDesigns`** lädt `flags.json` (Ressource + Plugin-Ordner), **`FlagGrid`** zerlegt ein Bild in Spalten-Runs, **`WaveAnimation`** berechnet Winkel und Kette (beides reine Logik mit Unit-Tests).

@@ -466,8 +466,9 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
   nur für OPs, `/tpa` für alle mit Bedrock-Unterstützung, 3 s Wartezeit und Abbruch bei Bewegung. Der Server hat kein
   Permission-Plugin (OP = `default: op`), kein ProtocolLib/packetevents.
 - **Entscheidung:**
-  - **Spawn:** `/setspawn` setzt den Welt-Spawn der aktuellen Welt (Vanilla-Speicher in der Welt, mit Blickrichtung);
-    `/spawn` führt zum Spawn der eigenen oder genannten Welt (User, 2026-12-27). Kein eigener Speicher. Countdown wie bei `/tpa`
+  - **Spawn:** Genau einer je Server, ohne Weltnamen (User, 2026-12-27). `/setspawn` verschiebt ihn, auch in eine andere Welt
+    (`places.json` je Server, die Datenbank ist gemeinsam); sonst ist es der Spawn der Heimatwelt, die ein anderes Plugin nennen kann
+    (`MainSpawn#homeIn`). Für andere Orte gibt es Warps (`warps/`). Countdown wie bei `/tpa`
     (`TeleportWarmup`, `teleport.spawnWarmupSeconds`, Standard 3 s), mit `cyberente.spawn.nowarmup` sofort (3.8.1).
   - **`/tp`** ersetzt den Vanilla-`/tp` (nur die Plugin-Formen Name/Koordinaten/Welt, freier Text mit eigener
     Tab-Vervollständigung). Selektoren (`@p`) und `~`/`^` werden an `minecraft:tp` weitergereicht, `/teleport` bleibt
