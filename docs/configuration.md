@@ -90,7 +90,7 @@ gespeichert. Änderungen in der Datei gelten ab dem nächsten Start. Im Befehl s
 | `clearChat` | `/clearchat` fehlt |
 | `chatImage` | `/chatimage` fehlt |
 | `joinLeave` | Die Meldungen von Minecraft beim Beitritt und Verlassen |
-| `welcome` | Die Zeile „CyberEnte“ und der Hinweis auf die Mod beim Beitritt |
+| `welcome` | Die Zeile „CyberEnte“ und der Hinweis auf die Mod oder eine neuere Version davon beim Beitritt |
 | `tabList` | Die Spielerliste (Tab) ist wie in Minecraft. Ausschalten, wenn ein anderes Plugin sie gestaltet |
 | `homes` | `/home` fehlt, gespeicherte Homes bleiben |
 | `spawn` | `/spawn` und `/setspawn` fehlen, laufende Countdowns enden |

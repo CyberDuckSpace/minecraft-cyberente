@@ -55,9 +55,13 @@ import de.datenente.cyberente.staff.GodMode;
 import de.datenente.cyberente.staff.SilentContainers;
 import de.datenente.cyberente.staff.Vanish;
 import de.datenente.cyberente.switches.SwitchLinks;
+import de.datenente.cyberente.switches.SwitchMenu;
 import de.datenente.cyberente.switches.SwitchedRecipe;
 import de.datenente.cyberente.switches.Switches;
 import de.datenente.cyberente.tablist.TabList;
+import de.datenente.cyberente.updater.JavaUpdateHttp;
+import de.datenente.cyberente.welcome.NewestMod;
+import de.datenente.cyberente.welcome.WelcomeListener;
 import java.nio.file.Path;
 import java.time.Instant;
 import java.util.function.BiConsumer;
@@ -142,7 +146,8 @@ public final class CyberEnteServices {
         this.features = new Switches<>(Feature.class, this.pluginConfig);
         MovedTexts.toSpace(dataDirectory, logger);
         this.messages = new Messages(CyberEnte.class, logger, dataDirectory, core.getMessages());
-        this.switchLinks = new SwitchLinks(this.messages);
+        this.switchLinks = new SwitchLinks(
+                this.messages, new SwitchMenu(this.taskScheduler, this.messages, core.getBedrockPlayers()));
         this.messages.load();
 
         // Features
@@ -316,7 +321,12 @@ public final class CyberEnteServices {
                 Feature.JOIN_LEAVE,
                 new JoinLeaveListener(this.plugin.getLogger(), this.core.getBedrockPlayers(), this.messages));
         listenWhile(
-                Feature.WELCOME, new WelcomeListener(this.taskScheduler, this.core.getBedrockPlayers(), this.messages));
+                Feature.WELCOME,
+                new WelcomeListener(
+                        this.taskScheduler,
+                        this.core.getBedrockPlayers(),
+                        this.messages,
+                        new NewestMod(this.plugin.getLogger(), this.taskScheduler, new JavaUpdateHttp())));
         listenWhile(Feature.TAB_LIST, this.tabList);
         listenWhile(
                 Feature.DEATH_MESSAGES,

@@ -45,20 +45,32 @@ public final class SwitchLinks {
 
     private final List<Link> links = new CopyOnWriteArrayList<>();
     private final Messages messages;
+    private final SwitchMenu menu;
 
-    public SwitchLinks(Messages messages) {
+    /** @param menu shows the lists of all plugins to players */
+    public SwitchLinks(Messages messages, SwitchMenu menu) {
         this.messages = messages;
+        this.menu = menu;
+    }
+
+    SwitchMenu menu() {
+        return this.menu;
     }
 
     void add(Link link) {
         this.links.add(link);
     }
 
-    /** The line below a list: buttons for the other lists the sender may open. */
-    Optional<Component> others(CommandSender sender, Link own) {
-        List<Link> others = this.links.stream()
+    /** The other lists the sender may open. */
+    List<Link> allowed(CommandSender sender, Link own) {
+        return this.links.stream()
                 .filter(link -> !link.equals(own) && sender.hasPermission(link.permission()))
                 .toList();
+    }
+
+    /** The line below a list: buttons for the other lists the sender may open. */
+    Optional<Component> others(CommandSender sender, Link own) {
+        List<Link> others = allowed(sender, own);
         if (others.isEmpty()) return Optional.empty();
         Component line = this.messages.text("switches.more");
         // Fixed command names, so they may go into the raw click argument

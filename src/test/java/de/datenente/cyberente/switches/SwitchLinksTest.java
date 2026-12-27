@@ -29,6 +29,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import de.datenente.cyberente.messages.Messages;
+import java.util.List;
 import java.util.logging.Logger;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.command.CommandSender;
@@ -42,7 +43,8 @@ class SwitchLinksTest {
 
     @Test
     void pointsToTheOtherListsTheSenderMayOpen() {
-        SwitchLinks links = new SwitchLinks(Messages.bundled(Logger.getLogger(SwitchLinksTest.class.getName())));
+        SwitchLinks links = new SwitchLinks(
+                Messages.bundled(Logger.getLogger(SwitchLinksTest.class.getName())), mock(SwitchMenu.class));
         links.add(OWN);
         CommandSender admin = mock(CommandSender.class);
         when(admin.hasPermission("cyberente.space")).thenReturn(true);
@@ -53,6 +55,7 @@ class SwitchLinksTest {
                 .serialize(links.others(admin, OWN).orElseThrow());
         assertEquals("Weitere Schalter: [Space]", line);
         assertTrue(links.others(admin, OWN).orElseThrow().toString().contains("/space"));
+        assertEquals(List.of(SPACE), links.allowed(admin, OWN));
         // Not his own list, and none he may not open
         assertTrue(links.others(admin, SPACE).isEmpty());
     }

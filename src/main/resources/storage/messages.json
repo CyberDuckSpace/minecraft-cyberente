@@ -80,7 +80,7 @@
   "common.inventory-load-failed": "<red>Das Inventar konnte nicht geladen werden!</red>",
   "common.player-left": "<red>Der Spieler {0} ist nicht mehr online.</red>",
   "daynight.day": "<gold>\u2600</gold> <yellow>{0} Uhr</yellow> <dark_gray>\u00B7</dark_gray> <gray>Nacht in</gray> <white>{1}</white>",
-  "daynight.night": "<aqua>\u263e</aqua> <light_purple>{0} Uhr</light_purple> <dark_gray>\u00B7</dark_gray> <gray>Tag in</gray> <white>{1}</white>",
+  "daynight.night": "<aqua>\u263E</aqua> <light_purple>{0} Uhr</light_purple> <dark_gray>\u00B7</dark_gray> <gray>Tag in</gray> <white>{1}</white>",
   "death.location": "<gray>Du bist bei <white>X: {0} Y: {1} Z: {2}</white> gestorben.</gray>",
   "death.never": "<yellow>{0}</yellow> <gray>ist noch nie gestorben.</gray>",
   "death.show": "<yellow>{0}</yellow> <gray>ist</gray> <white>{1}-mal</white> <gray>gestorben.</gray>",
@@ -337,6 +337,11 @@
   "stats.own-only": "<red>Du kannst nur deine eigenen Werte sehen.</red>",
   "stats.top-entry": "<gray>{0}.</gray> <yellow>{1}</yellow> <gray>\u2013</gray> <white>{2}</white>",
   "switches.link": "<click:run_command:'/%command%'><hover:show_text:'<gray>Klick: Liste öffnen</gray>'><dark_gray>[</dark_gray><aqua>{0}</aqua><dark_gray>]</dark_gray></hover></click>",
+  "switches.menu.hint": "<gray>Anklicken schaltet um, das Fenster bleibt offen.</gray>",
+  "switches.menu.off": "<red>\u2718 {0}</red>",
+  "switches.menu.on": "<green>\u2714 {0}</green>",
+  "switches.menu.other": "<aqua>{0} \u00BB</aqua>",
+  "switches.menu.waiting": "<gold>\u23F3 {0}</gold>",
   "switches.more": "<gray>Weitere Schalter:</gray>",
   "tablist.header": [
     "",
@@ -395,5 +400,6 @@
   "vanish.on-self": "<green>Unsichtbarkeit an:</green> <gray>Nur andere Unsichtbare sehen dich (leuchtend). Kein Beitritt/Verlassen im Chat, Truhen öffnen leise.</gray>",
   "vanish.reminder": "<gray>Du bist noch unsichtbar (/vanish).</gray>",
   "welcome.line": "<gradient:#00e5ff:#ffd740>\u25AC\u25AC\u25AC\u25AC\u25AC\u25AC\u25AC\u25AC\u25AC\u25AC</gradient> <gradient:#ffd740:#ff9100><bold>CyberEnte</bold></gradient> <gradient:#ffd740:#00e5ff>\u25AC\u25AC\u25AC\u25AC\u25AC\u25AC\u25AC\u25AC\u25AC\u25AC</gradient>",
-  "welcome.mod": "<gradient:#00e5ff:#69f0ae><bold>Tipp</bold></gradient> <dark_gray>\u00BB</dark_gray> <gray>Mit der</gray> <yellow>CyberEnte-Mod</yellow> <gray>für Fabric siehst du zum Beispiel, wie sich die</gray> <aqua>Räder der Autos</aqua> <gray>drehen.</gray> <click:open_url:'https://github.com/keksgauner/minecraft-cyberente-java-addon/releases/latest'><hover:show_text:'<gray>Klick: Download-Seite öffnen</gray>'><green><bold>[Mod holen]</bold></green></hover></click>"
+  "welcome.mod-old": "<gradient:#ffd740:#ff9100><bold>Mod veraltet</bold></gradient> <dark_gray>\u00BB</dark_gray> <gray>Es gibt die</gray> <yellow>CyberEnte-Mod {0}</yellow><gray>.</gray> <click:open_url:'https://github.com/keksgauner/minecraft-cyberente-java-addon/releases/latest'><hover:show_text:'<gray>Klick: Download-Seite öffnen</gray>'><green><bold>[Neue Version holen]</bold></green></hover></click>",
+  "welcome.mod-tip": "<gradient:#00e5ff:#69f0ae><bold>Tipp</bold></gradient> <dark_gray>\u00BB</dark_gray> <gray>Mit der</gray> <yellow>CyberEnte-Mod</yellow> <gray>für Fabric ist es noch schöner:</gray> <aqua>Räder drehen und lenken</aqua><gray>, Autos und Boote neigen sich in Kurven.</gray> <click:open_url:'https://github.com/keksgauner/minecraft-cyberente-java-addon/releases/latest'><hover:show_text:'<gray>Klick: Download-Seite öffnen</gray>'><green><bold>[Mod holen]</bold></green></hover></click>"
 }
