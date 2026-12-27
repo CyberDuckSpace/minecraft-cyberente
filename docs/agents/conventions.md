@@ -30,7 +30,7 @@ Rest in `docs/findings.md` notieren.
   auskommentierter Code) direkt löschen. Toter Code, Tools und Notizen, die vielleicht noch gebraucht werden, kommen
   ins [Archiv](../../archive/README.md). Vorher die Nutzung prüfen, auch in den Submodulen und im Pack.
 - **Configs klein halten:** nur Werte, die ein Betreiber wirklich ändert; neue Schalter mit sicherem Standard.
-  Alles andere als Konstante im Code. Keine Kommentare in den JSON-Vorlagen, die Erklärung steht in
+  Alles andere als Konstante im Code. Jedes Plugin hat seine Dateien im eigenen Ordner, Erweiterbares steht als Liste darin. Keine Kommentare in den JSON-Vorlagen, die Erklärung steht in
   `docs/configuration.md`. Logs nennen Datei und Schlüssel, nie Werte.
 - **Doku und Regeln klein halten:** Die Doku beschreibt den aktuellen Zustand, Geschichte steht in Git. Erledigtes
   entfernen. Jede Regel steht nur einmal: Die Submodule verweisen hierher statt zu kopieren.
@@ -45,7 +45,10 @@ Rest in `docs/findings.md` notieren.
   `args[x]` zuerst einer benannten Variable zuweisen. Hauptbefehle englisch, Aliase dürfen deutsch sein.
 - **Texte** in `src/main/resources/storage/messages.json` (MiniMessage), im Code
   `this.messages.send(spieler, "bereich.name", werte…)` (ADR-022). Spielereingaben nur als Platzhalter `{0}`.
-- **Hilfe:** neue Themen in `storage/help.json` **und** `docs/help.md`.
+- **Hilfe:** neue Themen in `storage/help.json` **und** `docs/help.md`, im Projekt, zu dem die Funktion gehört.
+- **Gemeinsames gehört nach Core:** Datenbank, Coins, ihre Hilfe und Texte, die mehrere
+  Plugins benutzen (`common.*`). Nur Daten einer einzelnen Funktion (Flaggen, Missionen)
+  bleiben bei ihr und nutzen die Verbindung von Core.
 - **JSON** über `utils/configuration/JsonFiles`, keine eigenen Lader.
 - **Sonderzeichen** in Literalen und JSON-Ressourcen als Unicode-Escape (`█`), Umlaute dürfen bleiben.
 - **Adventure** statt Legacy (`§`, `setDisplayName`, `setLore`); Items über `setItemModel(...)`.

@@ -1,6 +1,15 @@
 # ⚙️ Konfiguration
 
-Alle Dateien liegen in `plugins/CyberEnte/` und werden beim ersten Start mit Standardwerten per JSON angelegt.
+Jedes Plugin hat seinen eigenen Ordner. Die Dateien entstehen beim ersten Start mit Standardwerten.
+
+| Ordner | Dateien |
+|---|---|
+| `plugins/CyberEnte-Core/` | [`config.json`](#configjson-von-core), [`mysql.json`](#mysqljson), `worlds.json`, `updater.json`, `updater.secrets`, `messages.json`, `inventory/`, `backup/` |
+| `plugins/CyberEnte/` | [`config.json`](#configjson), `death-messages.json`, `flags.json`, `messages.json` |
+| `plugins/CyberEnte-Space/` | [eigene Seite](https://github.com/keksgauner/minecraft-cyberente-space/blob/master/docs/configuration.md) |
+
+**Umzug:** Bis Core 3.1.0 lagen die Dateien von Core in `plugins/CyberEnte/`, seine `config.json` hieß `core.json` und seine Texte
+`core-messages.json`. Core verschiebt sie beim ersten Start. Wer zu einer älteren Version zurück will, muss sie zurücklegen.
 
 ## `mysql.json`
 
@@ -81,6 +90,7 @@ gespeichert. Änderungen in der Datei gelten ab dem nächsten Start. Im Befehl s
 | `clearChat` | `/clearchat` fehlt |
 | `chatImage` | `/chatimage` fehlt |
 | `joinLeave` | Die Meldungen von Minecraft beim Beitritt und Verlassen |
+| `welcome` | Die Zeile „CyberEnte“ und der Hinweis auf die Mod beim Beitritt |
 | `tabList` | Die Spielerliste (Tab) ist wie in Minecraft. Ausschalten, wenn ein anderes Plugin sie gestaltet |
 | `homes` | `/home` fehlt, gespeicherte Homes bleiben |
 | `spawn` | `/spawn` und `/setspawn` fehlen, laufende Countdowns enden |
@@ -156,11 +166,11 @@ nur, was **`autoUpdate: true`** hat (an jedem Eintrag Standard **an**, wirkt abe
 Vorabversionen nur mit den Arten in **`preReleases`** (Standard `[]` = nur stabile Releases), und neu gestartet wird von selbst nur mit
 **`autoRestart.emptyServer`** bzw. **`autoRestart.countdown`** (beide Standard aus). Werte werden beim Start gelesen,
 kaputte Einträge mit Warnung übersprungen. **Jeder Eintrag zeigt alle Schalter** (`notify`, `autoUpdate`,
-`preReleases`, `majorUpdates`, `requireChecksum`, in `plugins` zusätzlich `installMissing`): fehlende Schlüssel
+`preReleases`, `majorUpdates`, `requireChecksum`, außer bei Core auch `installMissing`): fehlende Schlüssel
 schreibt das Plugin beim Start mit ihrem Standard in die Datei, gesetzte Werte bleiben unverändert.
 
 Der Hauptschalter `enabled`, die Schalter der Einträge `notify`, `autoUpdate`, `preReleases`, `majorUpdates`,
-`installMissing` (nur `plugins`) und `autoRestart.emptyServer`/`countdown` lassen sich auch im Spiel ändern
+`installMissing` und `autoRestart.emptyServer`/`countdown` lassen sich auch im Spiel ändern
 (`/cyberente update enable|disable`, `notify|autoupdate|majorupdates <eintrag|all> on|off`,
 `installmissing <plugin|all> on|off`, `prereleases <eintrag|all> <art,…|none>`, `autorestart empty|countdown on|off`,
 Permission `cyberente.update.manage`): Der Befehl liest die
@@ -180,7 +190,7 @@ bleibt erhalten.
   "cyberente": [
     { "plugin": "CyberEnte", "source": "github", "repo": "keksgauner/minecraft-cyberente",
       "asset": "CyberEnte-paper.jar",
-      "notify": true, "autoUpdate": true, "preReleases": [],
+      "notify": true, "autoUpdate": true, "installMissing": true, "preReleases": [],
       "majorUpdates": true, "requireChecksum": true },
     { "plugin": "CyberEnte-Core", "source": "github", "repo": "keksgauner/minecraft-cyberente-core",
       "asset": "CyberEnte-Core-paper.jar",
@@ -188,7 +198,7 @@ bleibt erhalten.
       "majorUpdates": true, "requireChecksum": true },
     { "plugin": "CyberEnte-Space", "source": "github", "repo": "keksgauner/minecraft-cyberente-space",
       "asset": "CyberEnte-Space-paper.jar",
-      "notify": true, "autoUpdate": true, "preReleases": [],
+      "notify": true, "autoUpdate": true, "installMissing": true, "preReleases": [],
       "majorUpdates": true, "requireChecksum": true }
   ],
   "plugins": [
@@ -246,7 +256,7 @@ wer das nicht will, schaltet `autoUpdate` oder `majorUpdates` am Eintrag (oder m
 Vorabversionen gibt es erst mit Arten in `preReleases`, z. B. `["beta", "rc"]`.
 
 - `configVersion` – Aufbau der Datei, vom Plugin gesetzt, nicht von Hand ändern. Eine ältere Datei wird beim Start
-  auf `12` gebracht. Dabei werden **nur fehlende Schlüssel ergänzt** (mit dem Standard oben) und umbenannte
+  auf `14` gebracht. Dabei werden **nur fehlende Schlüssel ergänzt** (mit dem Standard oben) und umbenannte
   Schlüssel übertragen, **gesetzte Werte bleiben unverändert**: aus Version `2` (`autoRestart` mit `enabled` +
   `when`) wird `when: empty` zu `emptyServer: true`, `when: countdown` zu `emptyServer` **und** `countdown: true`,
   ausgeschaltet bleibt aus; aus Version `3` wird `enabled` an den Einträgen und am Resource Pack zu `notify`.
@@ -257,9 +267,9 @@ Vorabversionen gibt es erst mit Arten in `preReleases`, z. B. `["beta", "rc"]`.
   gesetzt); wer sie fehlend installieren lassen will, schaltet sie mit `/cyberente update installmissing` wieder an.
   Das Log nennt die Umstellung. Von `9` auf `10` kommt nur `backupRetentionDays` mit `7` dazu, von `10` auf `11` nur der Abschnitt `server`
   mit `preReleases: []` (nur stabile Server-Builds), von `11` auf `12` der Eintrag CyberEnte-Space in `cyberente`.
-  Einträge in `cyberente` werden nur aktualisiert, wenn das Plugin da ist, und nie fehlend installiert.
+  `14` ergänzt `installMissing: true` bei CyberEnte und Space (ein altes `installSpace: false` bleibt aus).
 
-- `enabled` – der ganze Updater (Standard `false`): Prüfungen, Installationen und das Resource Pack (auch das
+- `enabled` – der ganze Updater (bei einer Neuinstallation `true`): Prüfungen, Installationen und das Resource Pack (auch das
   Senden des Java-Packs beim Join). Aus = `/cyberente update check` und `install` melden nur, dass er aus ist (mit dem Hinweis auf `/cyberente update enable`).
 - `notify` – wer die Hinweise bekommt. `true` (Standard): OPs (`cyberente.update`) beim Join (neue Versionen,
   Neustart-Hinweis) und online nach automatischen Installationen, dazu die Konsole. `false`: nur die Konsole.
@@ -273,7 +283,7 @@ Vorabversionen gibt es erst mit Arten in `preReleases`, z. B. `["beta", "rc"]`.
   `updater-lock.json`) beim Start weniger als das Intervall zurück, wird nicht sofort geprüft, sondern erst,
   wenn das Intervall seit der letzten Prüfung um ist – häufige Neustarts kosten so keine Anfragen. Bis dahin
   gibt es keine Join-Hinweise; `/cyberente update check` prüft jederzeit sofort. Spätere Prüfungen melden nur Versionen, die sich seit der letzten Prüfung geändert haben.
-- `backupRetentionDays` – Tage, die Kopien in `plugins/CyberEnte/backup/` bleiben (Standard `7`; `0` = nie löschen,
+- `backupRetentionDays` – Tage, die Kopien in `plugins/CyberEnte-Core/backup/` bleiben (Standard `7`; `0` = nie löschen,
   negativ = Standard mit Warnung). Beim Plugin-Start (auch mit ausgeschaltetem Updater) und nach jeder Prüfung
   löscht der Updater ältere Kopien (Zeit der letzten Änderung der Datei), nie während einer Installation; **die
   jüngste Kopie jeder Datei bleibt immer**, auch wenn sie älter ist. Zu einer Datei gehören die Kopien mit gleichem
@@ -322,11 +332,11 @@ Vorabversionen gibt es erst mit Arten in `preReleases`, z. B. `["beta", "rc"]`.
     älteren Datei (bis `configVersion` 6) wird der alte Vorlagen-Wert `300` zu `180`, jeder andere Wert bleibt.
   - Nie während kritischer Vorgänge: Am Ende des Countdowns wartet der Neustart, solange eine Installation des
     Updaters oder eine Welt-Aktion (`/worlds generate`, `remove`, `delete`) läuft (Ansage „Der Neustart wartet …“).
-  - Wie der Server endet, bestimmt `restart.mode` in [`core.json`](#corejson) (wie bei `/cyberente restart`).
+  - Wie der Server endet, bestimmt `restart.mode` in der [`config.json` von Core](#configjson-von-core) (wie bei `/cyberente restart`).
   - `/cyberente restart cancel` bricht einen automatischen Countdown oder das Warten auf einen leeren Server ab;
     der nächste Versuch kommt nach der nächsten automatischen Prüfung.
-- `cyberente` – CyberEnte, Core und Space, Felder wie bei `plugins` (Standard: GitHub-Releases). Versionen werden streng verglichen (SemVer). Ein gelöschter Eintrag oder `notify: false` wird nicht
-  aktualisiert. Version 13 macht aus dem Eintrag für Extended den für Core, seine Schalter bleiben.
+- `cyberente` – CyberEnte, Core und Space, Felder wie bei `plugins` (Standard: GitHub-Releases). Versionen werden streng verglichen (SemVer). Fehlen CyberEnte oder Space, installiert der Updater sie (`installMissing`). Ein gelöschter Eintrag oder
+  `notify: false` wird weder installiert noch aktualisiert. Version 13 macht aus dem Eintrag für Extended den für Core, seine Schalter bleiben.
 - `plugins` – weitere Plugins; nicht installierte werden übersprungen, außer mit `installMissing: true`. Versionen
   werden locker verglichen (führende Zahlen + Build-Nummer). Felder:
   - `plugin` – exakter Plugin-Name (wie in `/plugins`).
@@ -410,7 +420,7 @@ in `preReleases`. Eine neue Hauptversion wird installiert (Standard `majorUpdate
 nur einen Hinweis. Die Jar wird in `plugins/update/` (Ordner aus `bukkit.yml`, `settings.update-folder`)
 unter dem Namen der laufenden Jar abgelegt, erst nachdem ihre Prüfsumme passt (mit `requireChecksum: false` auch
 ohne); Paper tauscht sie beim
-nächsten Start aus. Die alte Jar wird vorher nach `plugins/CyberEnte/backup/<name>-<version>.jar`
+nächsten Start aus. Die alte Jar wird vorher nach `plugins/CyberEnte-Core/backup/<name>-<version>.jar`
 kopiert – zurück geht es, indem man diese Datei wieder in `plugins/` legt (aufgeräumt nach `backupRetentionDays`,
 die jüngste Kopie bleibt). Der Server startet nur mit
 `autoRestart.emptyServer`/`countdown` von selbst neu; OPs bekommen bis zum Neustart bei jedem Join einen Hinweis.
@@ -452,7 +462,7 @@ automatischer Neustart (ADR-034).
 - **Installation:** Die laufende Jar ist die, mit der der Server gestartet wurde (Paperclip-Launcher, z. B.
   `java -jar server.jar`): gefunden über die Klasse `io.papermc.paperclip.Main` bzw. den Klassenpfad, nur wenn ihr
   Manifest Paperclip nennt. Der Build wird neben ihr als `<name>.new` geladen und gegen die SHA-256 geprüft, die alte
-  Jar nach `plugins/CyberEnte/backup/<paper|folia>-<version>-<build>.jar` kopiert (aufgeräumt nach
+  Jar nach `plugins/CyberEnte-Core/backup/<paper|folia>-<version>-<build>.jar` kopiert (aufgeräumt nach
   `backupRetentionDays`, die jüngste bleibt) und die neue **unter demselben Namen** atomar umbenannt – das
   Startskript bleibt gleich. Die laufende JVM arbeitet mit der alten Datei weiter; die neue wirkt nach dem nächsten
   Neustart (OPs bekommen bis dahin beim Join einen Hinweis; `/cyberente restart` startet neu). Paperclip entpackt
@@ -576,10 +586,7 @@ von Hand zu ändern bewirkt nichts.
   Log). Solange er offline ist, kann man `groupName` auf die richtige Gruppe ändern, wenn es dort noch keine Zeile gibt.
 - **Sicherungen:** Datenbank, Spielerdateien der Hauptwelt und `inventory/` immer zusammen sichern und zurückspielen.
 
-## `core.json`
-
-Einstellungen von CyberEnte-Core. Die Datei liegt mit allen anderen in `plugins/CyberEnte/`. Beim ersten Start übernimmt
-Core den Block `restart` aus der `config.json`.
+## `config.json` von Core
 
 | Schlüssel | Standard | Werte | Wirkung |
 |---|---|---|---|
@@ -620,8 +627,8 @@ Nutzung der Befehle. Nur Log-Ausgaben stehen im Code.
 }
 ```
 
-- Die Texte von Updater, Inventaren und `/invsee` stehen in `core-messages.json`. Geänderte Texte übernimmt Core beim
-  ersten Start.
+- Die Texte von Core (Geld, Bank, Netzwerk, Updater, Inventare) und solche, die mehrere Plugins benutzen (`common.*`),
+  stehen in der `messages.json` von Core.
 - Beim Start wird die mitgelieferte Datei gelesen und mit `plugins/CyberEnte/messages.json`
   überschrieben. Fehlende Schlüssel schreibt das Plugin dort hinein (neue Texte nach einem Update
   erscheinen so zum Anpassen); unbekannte Schlüssel werden ignoriert (Log-Warnung). Ist die Datei
