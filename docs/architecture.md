@@ -1,39 +1,36 @@
 # Architektur
 
-Stand: Version 3.2.0. Pfade relativ zu `src/main/java/de/datenente/cyberente/`.
+![So hängen Plugins, Mods, Pack und Datenbank zusammen](images/architecture.svg)
 
-## Überblick
+## Wie alles zusammenhängt
 
-```
-CyberEnte (Composition Root, erzeugt alles in onEnable)
- ├─ platform/ServerPlatform           Paper/Folia-Erkennung, Capability-Checks
- ├─ scheduler/TaskScheduler           Strategy-Interface für alle Tasks
- │    └─ PaperFoliaTaskScheduler      eine Implementierung für beide Plattformen
- ├─ MySQLConfig, PluginConfig, WorldsConfig  JSON-Configs (mysql.json, config.json,
- │                                            worlds.json; Grenzwerte über BoundedConfig)
- ├─ UpdaterConfig, UpdaterState      updater.json (Fremd-Plugins, Resource Pack; Auswertung UpdaterReader,
- │                                            Umstellung UpdaterMigration), updater-lock.json (aktives Pack)
- ├─ SecretsConfig                   updater.secrets (Geheimnisse mit Schlüssel, nur wenn der Updater an ist)
- ├─ messages/Messages                 alle Spielertexte aus messages.json (Jar + Plugin-Ordner)
- ├─ hibernate/Databases               HibernateConnection + eigener DB-Executor + Watchdog
- │    ├─ PlayerDatabase               async Repository (SQLPlayer) + Bestenlisten
- │    ├─ HomeDatabase                 async Repository (SQLHome) + Home-Namen-Cache
- │    ├─ FlagDatabase                 async Repository (SQLFlag)
- │    ├─ InventoryEditDatabase        Kopien und Änderungen für /invsee (SQLInventoryCopy, SQLInventoryEdit), blockierend
- │    └─ GroupInventoryDatabase       Inventare der Welt-Gruppen (SQLGroupInventory), blockierend
- ├─ special/  AFKDetector, DayNight, PlayTime, WorldLoader
- ├─ staff/    GodMode, Vanish, SilentContainers (/god, /vanish)
- ├─ flags/    FlagDesigns, FlagItem, FlagRegistry (+ FlagIndex, FlagSpawner, Modell, Welle, Bedrock-Modell)
- ├─ inventories/ GroupInventories (eigenes Inventar je Welt-Gruppe, ADR-050), InventoryAccess (ADR-051)
- ├─ invsee/      InvseeCommand, InvseeWindow (Items anderer Spieler, ADR-051)
- ├─ deathmessages/ DeathMessages, DeathCategory
- ├─ menu/     QuickMenu mit HomesMenu, SignMenu (Dialoge für /menu über MenuDialogs), QuickActionsDatapack
- ├─ updater/  Updater, Ziele (PluginTarget, pack/ResourcePackTarget), Quellen (GitHub, Modrinth), FileInstaller (ADR-025/026),
- │            server/ Server-Software Paper/Folia nur per Befehl (ADR-034)
- ├─ restart/  ServerRestart (/cyberente restart, Countdown), RestartMode, AutoRestart, CriticalWork (ADR-030)
- ├─ recipes/  BreadRecipe, PotionRecipe
- └─ listeners/*, commands/* (+ commands/stats, commands/worlds, commands/teleport, commands/staff)   Abhängigkeiten per Konstruktor
-```
+| Teil | Aufgabe | Braucht | Repo |
+|---|---|---|---|
+| **CyberEnte** | Basis-Befehle, lädt Core und Space nach | Core | dieses |
+| **Core** | Datenbank, Inventare, Geld, Menüs, Texte, Updater, Server verbinden | – | `other/minecraft-cyberente-extended` |
+| **Space** | Planeten, Autos, Missionen, `/worlds` | Core, CyberEnte | `other/minecraft-cyberente-space` |
+| **Resource-Pack** | Modelle, Texturen, Sounds für Java und Bedrock | – | `other/minecraft-cyberente-resource-pack` |
+| **Java-Add-on** | Fabric-Mod, optional | – | `other/minecraft-cyberente-java-addon` |
+| **Bedrock-Add-on** | Add-on für eigene Bedrock-Welten, optional | – | `other/minecraft-cyberente-bedrock-addon` |
+
+- **Java und Bedrock zusammen:** Bedrock-Spieler kommen über Geyser auf denselben Paper-Server. Die Mods sind dafür nicht
+  nötig.
+- **Ohne Pack** zeigen die Plugins einfache Blöcke, mit Pack die Modelle.
+- **Core kennt die anderen nicht,** CyberEnte und Space holen sich die Dienste über Getter von `CyberEnteCore`.
+- **Dateien** von Core und CyberEnte liegen in `plugins/CyberEnte/`, die von Space in `plugins/CyberEnte-Space/`.
+- **Zwei Datenbanken:** Homes, Flaggen und Inventare gehören einem Server, Geld und Chat teilen sich alle.
+
+Pfade unten sind relativ zu `src/main/java/de/datenente/cyberente/` in CyberEnte oder Core.
+
+## Pakete
+
+| Plugin | Pakete |
+|---|---|
+| Core | `core` (Start), `platform`, `scheduler`, `hibernate`, `configuration`, `messages`, `menu`, `inventories`, `invsee`, `updater`, `restart`, `utils` |
+| CyberEnte | `settings`, `flags`, `quickmenu`, `chat`, `sitting`, `staff`, `special`, `recipes`, `deathmessages`, `install`, `commands`, `listeners` |
+
+Start: `CyberEnteCore#onEnable` erzeugt die gemeinsamen Dienste. `CyberEnte` prüft, ob Core da ist, und startet dann
+`CyberEnteServices`. Beide erzeugen alles an einer Stelle und reichen es per Konstruktor weiter.
 
 ## Scheduler (`scheduler/`)
 
@@ -66,9 +63,8 @@ Erkennt Folia einmalig über `io.papermc.paper.threadedregions.RegionizedServer`
 
 ## Dependency Injection
 
-- **Anschlüsse für andere Plugins** (CyberEnte-Space) liegen als Getter an `CyberEnte`, Liste im
-  [Konzept](concepts/space.md).
-- `CyberEnte` ist die einzige Stelle, die Objekte erzeugt, und reicht sie per Konstruktor weiter. `CyberEnte.getInstance()` und die Lazy-Singletons (`Task`, `AFKDetector`, `DayNight`, `Databases`, `MySQLConfig`, `WorldsConfig`) gibt es nicht mehr.
+- **Anschlüsse für andere Plugins** (CyberEnte-Space) liegen als Getter an `CyberEnteCore` und `CyberEnteServices`.
+- `CyberEnteCore` und `CyberEnteServices` sind die einzigen Stellen, die Objekte erzeugen, und reichen sie per Konstruktor weiter. `CyberEnte.getInstance()` und die Lazy-Singletons (`Task`, `AFKDetector`, `DayNight`, `Databases`, `MySQLConfig`, `WorldsConfig`) gibt es nicht mehr.
 - `Base64Inventory` ist entfernt; Inventare laufen über `utils/serialization/NbtInventory`.
 - Statische Helfer, die das Plugin brauchen, bekommen es als Parameter (`FileConfig.getDeathSkull(plugin, …)`, `BreadRecipe.register(plugin)` …). Sitz-Schweine werden über ihre UUID in einem `ConcurrentHashMap`-Set erkannt (keine `FixedMetadataValue`s mehr).
 

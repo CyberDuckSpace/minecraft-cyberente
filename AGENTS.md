@@ -11,7 +11,15 @@ Gilt für alle KI-Agenten. Lesen:
 Bei Bedarf: [docs/folia.md](docs/folia.md), [docs/architecture.md](docs/architecture.md),
 [docs/decisions.md](docs/decisions.md). Das [Archiv](archive/README.md) nur bei Bedarf.
 
-Die Submodule unter `other/` (Extended, Space, Resource Pack, Java-Add-on, Bedrock-Add-on) haben je eine kurze
-`AGENTS.md`, die hierher verweist und nur ihre Besonderheiten nennt.
+## Wie alles zusammenhängt
+
+- **CyberEnte** (dieses Repo): Basis-Befehle. Lädt Core und Space nach.
+- **Core** (`other/minecraft-cyberente-extended`): alles Gemeinsame, Datenbank bis Updater. Kennt die anderen nicht.
+- **Space** (`other/minecraft-cyberente-space`): Planeten, Autos, Missionen, `/worlds`. Nutzt Core und CyberEnte.
+- **Resource-Pack, Java-Add-on, Bedrock-Add-on** (`other/…`): Die Mods sind optional, Java und Bedrock spielen über das
+  Plugin zusammen.
+
+Bild und Einzelheiten: [docs/architecture.md](docs/architecture.md). Jedes Submodul hat eine kurze `AGENTS.md`, die hierher
+verweist und nur seine Besonderheiten nennt.
 
 Antworten an den User auf Deutsch; Code, Kommentare und Logs auf Englisch.

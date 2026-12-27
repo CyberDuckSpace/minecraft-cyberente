@@ -18,10 +18,6 @@ dependencies:
       load: BEFORE
       required: false
       join-classpath: true
-    NBTAPI:
-      load: BEFORE
-      required: false
-      join-classpath: true
     floodgate:
       load: BEFORE
       required: false
