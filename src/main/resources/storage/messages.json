@@ -275,7 +275,7 @@
   ],
   "menu.item.name": "<gold>Menü</gold>",
   "menu.item.received": "<green>Du hast das Menü-Item bekommen. Rechtsklick oder Linksklick in die Luft damit öffnet das Schnellmenü.</green>",
-  "menu.quick.body": "Das Schnellmenü mit Auto, Homes, Schildern, Flaggen und mehr.",
+  "menu.quick.about": "Das Schnellmenü mit Fahrzeugen, Homes, Schildern, Flaggen und mehr.",
   "menu.quick.description": "CyberEnte: Schnellmenü in den Quick Actions",
   "menu.quick.open": "Menü öffnen",
   "menu.quick.title": "CyberEnte",
