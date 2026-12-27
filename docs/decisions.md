@@ -672,7 +672,7 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
     keine. Clients zeichnen auf Kühen keine Ausrüstung: Der Helm ist ein mitreitendes Glas-Display (`CowHelmet`), für
     Bedrock ein Rüstungsständer mit `cyberente:cow_helmet` aus dem Pack (ab 3.0.8).
   - Das Raumauto (`rover`) fährt überall, in Weltraumwelten mit `modelSpaceSpeedKmh` (Standard 100 km/h).
-- **Konsequenzen:** Mond und Mars gehören in getrennte Welt-Gruppen. Die Station ist nicht geschützt.
+- **Konsequenzen:** Mond und Mars gehören in getrennte Welt-Gruppen. Die Station ist nicht geschützt (seit ADR-066 doch).
 - **Status:** akzeptiert
 
 ## ADR-045: Zufallsrezepte-Welt mit fester Vertauschung
@@ -1009,4 +1009,19 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
   die `LOBBY`-Welt; `/return` geht an die gespeicherte Position, notfalls auf den Boden darunter. Server ohne Lobby lassen ihn, wo er war.
 - **Annahmen, nicht bestätigt:** Aussehen der NPCs (Vanilla-Skin, Lederrüstung in der Farbe des Servers), Gruß höchstens alle fünf
   Minuten, der Name `/return` (`/zurueck`).
+- **Status:** umgesetzt, mit simulierten Spielern geprüft. Offen: echte Clients
+
+## ADR-066: Luft in Räumen, geschützte Zonen, UFO-Strahl mit Modus
+
+- **Entscheidung (User, 2026-12-27):** Räume auf Mond und Mars haben Luft, durch ein Loch entweicht sie mit Partikeln, geschlossen kommt sie
+  zurück; das gilt auch für selbst gebaute Räume. Stationen sind geschützt, Admins schalten das Bauen mit `/build` ein. Von der
+  Landebahn führt ein Gang in die Mondbasis. Beim UFO macht Linksklick einen Blitz mit Schaden, Rechtsklick zieht Spieler hinein oder
+  hält Tiere in der Schwebe. Missionen zeigen Ziel und Abgabe.
+- **Umsetzung:** `AirScan` sucht den Raum um den Spieler ab, statt Räume zu speichern. Geschützt sind nur die Blöcke der Baupläne, nicht das
+  Gelände darum. `BuildMode` gilt für Stationen und Lobby. Der Pilot hat im UFO ein unsichtbares `Interaction`-Entity vor sich, sonst schickt
+  Java bei einem Rechtsklick mit leerer Hand nichts.
+- **Konsequenzen:** Die Permission `cyberente.lobby.build` heißt jetzt `cyberente.build`. Der Gang entsteht auch in vorhandenen Welten, wenn
+  auf dem Weg nichts von Spielern steht.
+- **Annahmen, nicht bestätigt:** Ein Raum braucht eine Tür, sonst hätte jede Höhle Luft; die Luft reicht nach einem Loch 10 Sekunden; die offene
+  Garage hat keine; der Blitz nimmt drei Herzen; Meteoroiden machen keine Löcher in die Station.
 - **Status:** umgesetzt, mit simulierten Spielern geprüft. Offen: echte Clients
