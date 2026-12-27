@@ -46,6 +46,7 @@ import de.datenente.cyberente.features.Feature;
 import de.datenente.cyberente.flags.FlagItem;
 import de.datenente.cyberente.hibernate.database.PlayerDatabase;
 import de.datenente.cyberente.listeners.*;
+import de.datenente.cyberente.menu.MenuButton;
 import de.datenente.cyberente.menu.MenuDialogs;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.quickmenu.HelpMenu;
@@ -53,6 +54,7 @@ import de.datenente.cyberente.quickmenu.MenuItem;
 import de.datenente.cyberente.quickmenu.QuickMenu;
 import de.datenente.cyberente.root.RootCommand;
 import de.datenente.cyberente.scheduler.TaskScheduler;
+import de.datenente.cyberente.settings.PlayerSettings;
 import de.datenente.cyberente.settings.PluginConfig;
 import de.datenente.cyberente.switches.SwitchCommands;
 import de.datenente.cyberente.switches.SwitchLinks;
@@ -62,6 +64,7 @@ import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
+import org.bukkit.Material;
 import org.bukkit.command.Command;
 
 /** Creates all commands with what belongs to them (menu, help) and registers them; part of {@link CyberEnteServices}. */
@@ -120,6 +123,7 @@ final class CommandSetup {
 
         MenuDialogs dialogs = new MenuDialogs(this.taskScheduler, this.messages);
         QuickMenu quickMenu = quickMenu(dialogs, signCommand);
+        quickMenu.addButton(settingsButton(quickMenu));
         commands.add(menuCommand(quickMenu));
         commands.addAll(teleportCommands(dialogs));
 
@@ -220,12 +224,22 @@ final class CommandSetup {
                 this.features);
     }
 
+    private MenuButton settingsButton(QuickMenu quickMenu) {
+        return new MenuButton(
+                this.messages.text("menu.settings"),
+                PlayerSettings.PERMISSION,
+                () -> true,
+                Material.COMPARATOR,
+                player -> this.core.getPlayerSettings().open(player, quickMenu::open));
+    }
+
     private Command menuCommand(QuickMenu quickMenu) {
         MenuItem menuItem = new MenuItem(this.plugin, this.messages);
         this.services.listen(
                 new QuickMenuListener(this.taskScheduler, quickMenu, menuItem, this.features.when(Feature.MENU)));
         this.features.onChange(Feature.MENU, on -> this.services.installQuickActions());
-        return switched(Feature.MENU, new MenuCommand(quickMenu, menuItem, this.messages));
+        return switched(
+                Feature.MENU, new MenuCommand(quickMenu, menuItem, this.core.getPlayerSettings(), this.messages));
     }
 
     /** {@code /spawn}, {@code /setspawn} and the requests between players. */

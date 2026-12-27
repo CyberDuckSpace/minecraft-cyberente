@@ -32,7 +32,6 @@ import de.datenente.cyberente.flags.FlagItem;
 import de.datenente.cyberente.hibernate.database.HomeDatabase;
 import de.datenente.cyberente.menu.MenuButton;
 import de.datenente.cyberente.menu.MenuDialogs;
-import de.datenente.cyberente.menu.MenuStyle;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.root.RootCommand;
 import de.datenente.cyberente.switches.Switches;
@@ -50,7 +49,7 @@ import org.bukkit.entity.Player;
 import org.jspecify.annotations.Nullable;
 
 /**
- * The quick menu ({@code /menu}): dialogs with buttons for the most used commands, for Java and
+ * The quick menu ({@code /menu}): menus with buttons for the most used commands, for Java and
  * Bedrock players alike (Geyser shows dialogs as forms).
  *
  * <p>Dialogs are built on every open, so every player only sees buttons for commands they may use.
@@ -142,7 +141,7 @@ public final class QuickMenu {
         this.sign = new SignMenu(dialogs, messages, signCommand, this::open);
     }
 
-    /** Adds a button of another plugin to the main menu. */
+    /** Adds a button to the main menu, mostly of another plugin. */
     public void addButton(MenuButton button) {
         this.added.add(button);
     }
@@ -171,22 +170,10 @@ public final class QuickMenu {
             this.messages.send(player, "menu.empty");
             return;
         }
-        MenuStyle other = MenuStyle.of(player).other();
-        buttons.add(this.dialogs.button(
-                this.messages.text(other == MenuStyle.CHEST ? "menu.style.to-chest" : "menu.style.to-dialog"),
-                Material.CHEST,
-                (clicker, view) -> setStyle(clicker, other)));
         ActionButton close =
                 ActionButton.builder(this.messages.text("menu.close")).build();
         this.dialogs.show(
                 player, this.messages.text("menu.title"), List.of(), List.of(), buttons, MenuDialogs.COLUMNS, close);
-    }
-
-    /** Saves how the player wants to see menus and shows it. On the player's thread. */
-    public void setStyle(Player player, MenuStyle style) {
-        style.save(player);
-        this.messages.send(player, style == MenuStyle.CHEST ? "menu.style.set-chest" : "menu.style.set-dialog");
-        open(player);
     }
 
     boolean isShown(Entry entry) {

@@ -30,6 +30,7 @@ import de.datenente.cyberente.menu.MenuStyle;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.quickmenu.MenuItem;
 import de.datenente.cyberente.quickmenu.QuickMenu;
+import de.datenente.cyberente.settings.PlayerSettings;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.util.List;
 import java.util.Locale;
@@ -38,24 +39,30 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
-/** {@code /menu}: opens the quick menu (a dialog, a form on Bedrock); {@code /menu item} hands out the menu item. */
+/** {@code /menu}: opens the quick menu; {@code /menu item} hands out the menu item. */
 public class MenuCommand extends Command implements TreeCommand {
 
     /** Subcommand that hands out the menu item. */
     static final String ITEM = "item";
 
-    /** Subcommand that switches between dialog and chest. */
+    /** Subcommand that changes how the player sees menus, like {@code /settings menu}. */
     static final String STYLE = "style";
 
     final QuickMenu quickMenu;
     final MenuItem menuItem;
+    private final PlayerSettings settings;
     final Messages messages;
 
-    public MenuCommand(QuickMenu quickMenu, MenuItem menuItem, Messages messages) {
-        super("menu", messages.raw("command.menu.description"), messages.raw("command.menu.syntax"), List.of("m"));
+    public MenuCommand(QuickMenu quickMenu, MenuItem menuItem, PlayerSettings settings, Messages messages) {
+        super(
+                "menu",
+                messages.raw("command.menu.description"),
+                messages.raw("command.menu.syntax-styles"),
+                List.of("m"));
         this.setPermission(QuickMenu.PERMISSION);
         this.quickMenu = quickMenu;
         this.menuItem = menuItem;
+        this.settings = settings;
         this.messages = messages;
     }
 
@@ -79,9 +86,9 @@ public class MenuCommand extends Command implements TreeCommand {
         }
         if (subcommand.equals(STYLE)) {
             MenuStyle style = args.length == 2 ? MenuStyle.byId(args[1]).orElse(null) : null;
-            if (args.length == 1) style = MenuStyle.of(player).other();
+            if (args.length == 1) style = MenuStyle.of(player).next(player);
             if (style != null) {
-                this.quickMenu.setStyle(player, style);
+                if (this.settings.setMenuStyle(player, style)) this.quickMenu.open(player);
                 return true;
             }
         }
