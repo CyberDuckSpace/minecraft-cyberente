@@ -109,6 +109,20 @@ Hinweis darauf. `/vehicle color` gilt auch für sie. Spieler, Dorfbewohner und g
   Alternative zum Raumschiff.
 - Warps gehören zu CyberEnte (Schalter `warps`), standardmäßig aus. Auf dem Space-Server werden sie eingeschaltet, auf dem CyberEnte-Server nicht.
 
+## Reihenfolge
+
+Ein Schritt nach dem anderen (User, 2026-12-27). Jeder wird zusammengeführt, getestet, veröffentlicht und auf beiden Servern installiert, bevor
+der nächste drankommt.
+
+| Schritt | Inhalt | Stand |
+|---|---|---|
+| 1 | `/settings`, Hauptspawn, Warps, Lobby statt Hauptwelt | in Arbeit |
+| 2 | Raumschiffe, Shop, Skins der NPCs | in Arbeit |
+| 3 | Missionen mit Typen, Leveln, Tagesauftrag und eigenen Leitern | in Arbeit |
+| 4 | Party, danach die gemeinsame Mission | in Arbeit |
+| 5 | Verdania mit eigenem Leiter | offen |
+| 6 | Flugzeuge | offen |
+
 ## Umsetzung mit mehreren Agenten
 
 Jeder Agent hat einen eigenen Ordner (`git worktree`) und Branch. Ein Agent ändert nur seine Pakete; gemeinsame Dateien (`messages.json`,
@@ -131,4 +145,4 @@ Jeder Agent hat einen eigenen Ordner (`git worktree`) und Branch. Ein Agent änd
 - Schiffe sind `ExtraItems` von Core unter der id aus der Tabelle. Der Shop kennt nur die id.
 - Das Missionsziel hängt an `Assignment`, damit eine Party später dasselbe bekommt.
 
-Danach: alle Tests (Unit, Servertest auf 26.3, 26.2 und Folia, simulierte Spieler), PRs, Releases und die beiden Live-Server.
+Vor jeder Veröffentlichung: alle Tests (Unit, Servertest auf 26.3, 26.2 und Folia, simulierte Spieler), PRs, Releases und die beiden Live-Server.
