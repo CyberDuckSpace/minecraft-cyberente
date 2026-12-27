@@ -14,6 +14,8 @@ Punkte entfernen und den Stand anpassen.
    - **UFO-Strahl:** Linksklick blitzt und macht Schaden. Rechtsklick wechselt den Strahl: ins Schiff ziehen, schweben lassen (zum Beispiel
      Kühe), aus.
    - **Mond:** ein Gang vom Landeplatz in die Mondbasis.
+   - **Geschützte Zone:** In der Mondbasis bauen Spieler nichts ab. Eigene Räume baut man daneben an.
+     Admins schalten mit `/build` das Bauen in geschützten Zonen (auch in der Lobby) an und aus.
 2. **CyberEnte-Space** – weitere Missionen und Welten: [concepts/space.md](concepts/space.md).
 3. **Flaggen Phase 3** – Wind-Richtung pro Welt, evtl. Rezept für das Flaggen-Item.
 4. Zurückgestellt: InfoWorld, New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
