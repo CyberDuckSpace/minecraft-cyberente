@@ -1,3 +1,5 @@
+import java.time.Duration
+
 plugins {
     id "java"
     id "xyz.jpenilla.run-paper" version "3.1.0"
@@ -97,8 +99,9 @@ tasks.withType(xyz.jpenilla.runpaper.task.RunServer).configureEach {
     minecraftVersion(serverVersion)
     // Accepts the Minecraft EULA (https://aka.ms/MinecraftEULA) for the local test server
     jvmArgs("-Dcom.mojang.eula.agree=true")
+    if (localCore) pluginJars.from(core)
     downloadPlugins {
-        github("keksgauner", "minecraft-cyberente-core", "v${coreVersion}", "CyberEnte-Core-paper.jar")
+        if (!localCore) github("keksgauner", "minecraft-cyberente-core", "v${coreVersion}", "CyberEnte-Core-paper.jar")
         modrinth("nbtapi", nbtApiVersion)
     }
 }
@@ -106,6 +109,60 @@ tasks.withType(xyz.jpenilla.runpaper.task.RunServer).configureEach {
 tasks.named("runFolia") {
     runDirectory.set(layout.projectDirectory.dir("run-folia"))
 }
+
+// region Server test
+// ./gradlew serverTest: starts a new Paper server with the plugin, runs the checks of src/serverTest on it and stops it.
+// -PtestDatabase=127.0.0.1:3306 also checks the database; it has to be an empty one, user root, password "servertest".
+sourceSets {
+    serverTest {
+        compileClasspath += sourceSets.main.output.classesDirs + sourceSets.main.compileClasspath
+    }
+}
+
+def serverTestJar = tasks.register("serverTestJar", Jar) {
+    archiveFileName = "ServerTest.jar"
+    destinationDirectory = layout.buildDirectory.dir("server-test")
+    from sourceSets.serverTest.output
+}
+
+tasks.register("serverTest", xyz.jpenilla.runpaper.task.RunServer) {
+    group = "verification"
+    description = "Checks the plugin on a real server."
+    def folder = layout.buildDirectory.dir("server-test/run").get().asFile
+    def database = providers.gradleProperty("testDatabase").orNull
+    runDirectory.set(folder)
+    pluginJars.from(tasks.named("shadowJar").flatMap {
+        it.archiveFile
+    }, serverTestJar.flatMap {
+        it.archiveFile
+    })
+    timeout = Duration.ofMinutes(4)
+    doFirst {
+        // A new server each time, on a free port
+        folder.deleteDir()
+        def data = new File(folder, "plugins/CyberEnte")
+        data.mkdirs()
+        new File(folder, "server.properties").text = "server-port=0\nonline-mode=false\nlevel-type=flat\n"
+        new File(data, "config.json").text = '{"configVersion": 1, "installSpace": false}'
+        new File(data, "updater.json").text = '{"enabled": false}'
+        if (database != null) {
+            def (host, port) = database.split(":")
+            new File(data, "mysql.json").text = groovy.json.JsonOutput.toJson(
+                    [host: host, port: port as int, username: "root", password: "servertest", database: "cyberente"])
+        }
+    }
+    systemProperty("servertest.database", database != null)
+    doLast {
+        def result = new File(folder, "server-test.txt")
+        if (!result.exists()) throw new GradleException("The server stopped before the checks were done")
+        def lines = result.readLines()
+        lines.each { logger.lifecycle(it) }
+        if (lines.any {
+                    it.startsWith("FAIL")
+                    }) throw new GradleException("Server test failed")
+    }
+}
+// endregion
 
 tasks {
     build {

@@ -63,7 +63,10 @@ Rest in `docs/findings.md` notieren.
 - **Beschreibung** auf GitHub, im Plugin und in der README: `CyberEnte <Name> – <Art> für Minecraft: <Inhalt>. Für den
   CyberEnte-Server.`
 - **Tag** `minecraft-cyberente` in jedem Repo, dazu die passenden für die Art (`papermc`, `fabric`, `minecraft-bedrock` …).
-- **README** mit Bild, Doku und Releases in allen Repos gleich aufgebaut.
+- **README** kurz: Bild, ein Satz, Installation, Links. In allen Repos gleich aufgebaut, Einzelheiten stehen in `docs/`.
+- **Architektur:** Wie die Plugins, Mods und das Pack zusammenhängen, steht mit Bildern in
+  [architecture.md](../architecture.md). Die Mods sind optional: Java und Bedrock spielen über das Plugin zusammen.
+- **Testserver und Tests:** Jedes Repo hat einen Befehl für einen Testserver und automatische Tests, auch in der CI.
 
 ## Doku mitpflegen
 

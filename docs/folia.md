@@ -95,6 +95,6 @@ Im Plugin abstrahiert durch `scheduler/TaskScheduler` (siehe [architecture.md](a
 
 `build.gradle` nutzt `xyz.jpenilla.run-paper`: `./gradlew runServer` startet Paper (Ordner `run/`),
 `./gradlew runFolia` Folia (Ordner `run-folia/`), beide mit Minecraft 26.2 und den Pflicht-Plugins
-CyberEnte-Extended (GitHub-Release `extendedTag`) und NBTAPI (Modrinth, `nbtApiVersion`); die EULA wird per
+CyberEnte-Core (GitHub-Release `coreVersion`) und NBTAPI (Modrinth, `nbtApiVersion`); die EULA wird per
 `-Dcom.mojang.eula.agree=true` akzeptiert. Beide starten (14.12.2026 geprüft: CyberEnte meldet `Server-Type: Folia`,
 keine Fehler, sauberes Stoppen); ohne MariaDB bleiben die Datenbank-Funktionen aus.

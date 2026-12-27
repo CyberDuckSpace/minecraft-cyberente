@@ -871,3 +871,18 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
 - **Konsequenzen:** Kristalle gibt es nur in Mond-Chunks, die nach dem Update entstehen. Ein Pilzstiel, der rundum von
   Pilzstielen umgeben war, sieht mit dem Pack überall wie das Erz aus, gibt aber nur auf dem Mond Kristalle.
 - **Status:** akzeptiert, auf Paper 26.2 mit MariaDB und einem simulierten Spieler getestet
+
+## ADR-055: CyberEnte-Core statt Extended, drei Plugins
+
+- **Kontext (User, 2026-12-27):** Core soll alles Gemeinsame enthalten, CyberEnte die Basis-Befehle, Space den Rest. CyberEnte
+  installiert die beiden anderen selbst, neu installiert ist in Space alles aus.
+- **Entscheidung:** Aus Extended wird CyberEnte-Core mit Datenbank, Inventaren, Menüs, Texten und Updater. Aufteilung und
+  offene Schritte stehen im [Konzept](concepts/core.md).
+- **Umsetzung:**
+  - Core ist im Deskriptor von CyberEnte optional. Fehlt es, lädt `PluginInstaller` es mit Prüfsumme, CyberEnte bleibt bis
+    zum Neustart aus. `CyberEnte` darf deshalb kein Feld mit einem Typ aus Core haben, alles steht in `CyberEnteServices`.
+  - Die Dateien bleiben in `plugins/CyberEnte/` und die Schlüssel im Namespace `cyberente`, sonst gingen Inventare verloren.
+  - Core meldet `/invsee` nicht selbst an: Befehle lassen sich nur in `onEnable` des eigenen Plugins registrieren.
+- **Konsequenzen:** Der Umstieg braucht zwei Neustarts. Wer dazwischen spielt, landet aus einer eigenen Welt am Spawn, sein
+  Inventar stimmt nach dem zweiten Start wieder. Space 0.2.0 schaltet sich mit älterem CyberEnte ab.
+- **Status:** umgesetzt, auf Paper 26.2 mit MariaDB und einem simulierten Spieler getestet, noch nicht veröffentlicht

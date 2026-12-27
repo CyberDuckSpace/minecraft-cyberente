@@ -13,11 +13,15 @@ Status: **geplant**, Umsetzung läuft in den Schritten unten.
 - **Installation:** CyberEnte lädt Core und Space, wenn sie fehlen. Der Updater ist dann an, der automatische Neustart
   aus.
 - **Space neu installiert:** alle Funktionen aus, auch `/worlds`.
-- **Geld:** eine Währung mit `/money` und `/pay`, über Vault auch für andere Plugins. Die Sternpunkte gehen darin auf.
+- **Geld:** eine Währung, die **Space Coins**, mit `/money` und `/pay`, über Vault auch für andere Plugins. Die
+  Sternpunkte gehen darin auf. Verdienen: Missionen, Startgeld, Spielzeit (ohne AFK) und tägliche Belohnung, einzeln
+  einstellbar.
+- **Veröffentlichung:** alle Schritte zusammen am Ende, vorher kein Merge mit neuer Version.
 - **Server verbinden:** nur über die Datenbank, ohne Proxy. Gemeinsam sind Geld, Chat, Spielerliste und Serverwechsel
   (`/server <name>`, Menü, NPC; die Server stehen in der Datenbank).
-- **Autos:** als Item holen, hinstellen, wieder abbauen. Die besseren Modelle der Add-ons auch im Plugin; wer Mod oder
-  Add-on hat, bekommt zusätzliche Verbesserungen.
+- **Autos:** als Item holen, hinstellen, wieder abbauen. Ein hingestelltes Auto ist markiert und bleibt stehen, auch nach
+  einem Neustart. Alle sehen dasselbe Auto, je nach Ausstattung: ohne Pack aus Blöcken, mit Pack das Modell der Add-ons
+  (das Pack darf dafür größer werden), mit Mod oder Add-on noch schöner.
 - **Repos:** Beschreibung und Tag einheitlich ([Konventionen](../agents/conventions.md#repos)), überall Doku und Bild,
   Releases gleich aufgebaut.
 
@@ -44,8 +48,9 @@ Status: **geplant**, Umsetzung läuft in den Schritten unten.
 4. Geld und Vault, Sternpunkte umrechnen.
 5. Netzwerk: Serverliste, Chat, Spielerliste, `/server`, Menü, NPC.
 6. Autos als Item, neue Modelle im Pack, Erkennung von Mod und Add-on.
-7. Bilder, Doku und Release-Texte angleichen.
+7. Testserver und automatische Tests in allen Repos.
+8. Kurze READMEs, Architektur mit Bildern, Release-Texte angleichen.
 
-## Offen
+## Annahmen
 
-- Kurs der Sternpunkte und Name der Währung.
+- Sternpunkte werden 1 zu 1 zu Space Coins, der Name ist einstellbar.

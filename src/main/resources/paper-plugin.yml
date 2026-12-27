@@ -13,7 +13,7 @@ authors: [CyberEnte, KeksGauner]
 
 dependencies:
   server:
-    # Not required: without it the plugin still starts and downloads it (CoreInstaller)
+    # Not required: without it the plugin still starts and downloads it (PluginInstaller)
     CyberEnte-Core:
       load: BEFORE
       required: false
@@ -108,7 +108,7 @@ permissions:
     description: Erlaubt /cyberente help (/ce) - Befehle und Anleitungen zu den Funktionen anzeigen.
     default: true
   cyberente.update:
-    description: Erlaubt /cyberente update - Updates für CyberEnte, Extended, weitere Plugins aus updater.json und das Resource Pack prüfen und installieren; Update- und Neustart-Hinweise beim Join.
+    description: Erlaubt /cyberente update - Updates für die CyberEnte-Plugins, weitere Plugins aus updater.json und das Resource Pack prüfen und installieren; Update- und Neustart-Hinweise beim Join.
     default: op
   cyberente.update.manage:
     description: Erlaubt /cyberente update enable|disable|notify|autoupdate|installmissing|prereleases|majorupdates|autorestart - Updater und die Schalter seiner Einträge ändern (wird in updater.json gespeichert).
