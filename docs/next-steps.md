@@ -1,6 +1,6 @@
 # Weitermachen – Stand und nächste Schritte
 
-Stand: 2026-12-26. Diese Datei ist die Übergabe: Mit Verweis auf sie kann die Arbeit direkt
+Stand: 2026-12-27. Diese Datei ist die Übergabe: Mit Verweis auf sie kann die Arbeit direkt
 fortgesetzt werden. Pfade relativ zu `src/main/java/de/datenente/cyberente/`.
 
 ## Nächste Punkte
@@ -8,9 +8,11 @@ fortgesetzt werden. Pfade relativ zu `src/main/java/de/datenente/cyberente/`.
 Auf die Frage „Was sind die nächsten Punkte?“ gilt diese Liste, in dieser Reihenfolge. Erledigte
 Punkte entfernen und den Stand anpassen.
 
-1. **CyberEnte-Space** – Aufteilung und Reihenfolge in [concepts/space.md](concepts/space.md).
-2. **Flaggen Phase 3** – Wind-Richtung pro Welt, evtl. Rezept für das Flaggen-Item.
-3. Zurückgestellt: InfoWorld, New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
+1. **Umbau in Core, CyberEnte und Space** – Stand und Schritte in [concepts/core.md](concepts/core.md). Alles wird zusammen
+   veröffentlicht.
+2. **CyberEnte-Space** – weitere Missionen: [concepts/space.md](concepts/space.md).
+3. **Flaggen Phase 3** – Wind-Richtung pro Welt, evtl. Rezept für das Flaggen-Item.
+4. Zurückgestellt: InfoWorld, New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
 
 ## Stand
 
@@ -25,6 +27,12 @@ Geprüft auf Paper 26.2 mit MariaDB und einem simulierten Spieler: Import der al
 hintereinander, Items mit Verzauberung, Shulker, Rüstung und Nebenhand, Datenbank-Ausfall mit Sperre und
 Freigabe, harter Absturz. Offen: Item am Cursor, Tod und Respawn in einer anderen Gruppe, Creative-Welt bei
 Ausfall, fehlende Welt beim Join, Folia und echte Clients.
+
+## Zu prüfen: Schalter (ADR-057)
+
+Geprüft auf Paper 26.2 mit MariaDB und simulierten Spielern: jede Funktion aus und an, Aufräumen bei `/vanish`, `/god`, Sitzen,
+Flaggen, AFK, Tag/Nacht und `/tpa`, Neustart, Umstieg mit eigener Welt und geänderten Texten. Offen: echte Clients (Java und
+Bedrock), Folia, Quick Actions nach dem Neustart, Schild-Farben beim Umschalten.
 
 ## Zu prüfen: `/invsee` (ADR-051)
 
@@ -55,9 +63,9 @@ Regeln und Konventionen stehen in [agents/rules.md](agents/rules.md) und
   Knopf ebenfalls aus) und Auswahl/Bestätigung ohne Eingaben bauen.
 - **Bukkit feuert Rechtsklicks in die Luft als bereits abgebrochen** (`PlayerInteractEvent`):
   kein `ignoreCancelled`, sondern `useItemInHand()` prüfen.
-- **Paper-Plugin + Hibernate aus Extended:** Hibernate findet die Entities nur, wenn es den
+- **Paper-Plugin + Hibernate aus Core:** Hibernate findet die Entities nur, wenn es den
   Classloader des Plugins bekommt (`HibernateConnection`, ADR-024). Gleiches gilt für jede
-  Bibliothek aus Extended, die Plugin-Klassen per Name lädt.
+  Bibliothek aus Core, die Plugin-Klassen per Name lädt.
 - **Weltordner seit Paper 26.1:** Welten liegen nicht mehr als eigene Ordner im Server-Ordner,
   sondern unter `<hauptwelt>/dimensions/<namespace>/<schlüssel>/` – ohne eigene `level.dat`.
   Pfade immer über die API holen (`World#getWorldPath`, `Server#getLevelDirectory`), nicht aus

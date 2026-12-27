@@ -23,7 +23,6 @@
  */
 package de.datenente.cyberente.flags;
 
-import de.datenente.cyberente.hibernate.database.FlagDatabase;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.scheduler.TaskScheduler;
 import java.time.Duration;
@@ -132,6 +131,14 @@ public final class FlagRegistry {
         return this.loaded;
     }
     // endregion
+
+    /**
+     * Shows or hides the models of all flags; the flags themselves stay. Shown unless told otherwise. Call before
+     * {@link #load} or on the global region.
+     */
+    public void setShown(boolean shown) {
+        this.spawner.setShown(shown);
+    }
 
     // region Queries
     public Optional<FlagData> atMast(Block block) {

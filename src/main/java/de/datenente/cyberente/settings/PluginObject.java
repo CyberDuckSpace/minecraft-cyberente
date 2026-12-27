@@ -1,0 +1,160 @@
+/*
+ * MIT License
+ *
+ * Copyright (c) 2025 - 2026 KeksGauner, CyberEnte
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+package de.datenente.cyberente.settings;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+import lombok.Getter;
+import lombok.Setter;
+
+/**
+ * {@code plugins/CyberEnte/config.json}: values a server admin may change (limits, times, switches). Gson keeps the
+ * defaults below for keys missing in the file; the file is saved once on start, so new keys show up. The defaults are
+ * the values the plugin had built in before (3.7.0). Read on start, changes need a restart; {@code /cyberente features}
+ * changes the switches while the server runs. Limits are checked in
+ * {@code PluginConfig}.
+ */
+@Getter
+@Setter
+public class PluginObject {
+    // Version of the file layout (PluginConfig#CONFIG_VERSION). Not to be changed by hand
+    int configVersion = 0;
+    // Loads CyberEnte-Space if it is missing
+    boolean installSpace = true;
+    // Whether a feature (Feature#id) is on
+    Map<String, Boolean> features = new LinkedHashMap<>();
+    // Flags: limits per chunk and of the designs, wave animation, size of the flag items
+    Flags flags = new Flags();
+    // /home
+    Homes homes = new Homes();
+    // AFK detection
+    Afk afk = new Afk();
+    // /chatimage (/ci)
+    ChatImage chatImage = new ChatImage();
+    // /sign
+    Sign sign = new Sign();
+    // Throwing items into a chest
+    DropChest dropChest = new DropChest();
+    // /playtime top, /death top
+    Stats stats = new Stats();
+    // /tpa, /tpahere
+    Teleport teleport = new Teleport();
+    // /vanish
+    Vanish vanish = new Vanish();
+
+    /** {@code "flags"}. */
+    @Getter
+    @Setter
+    public static class Flags {
+        // At most this many flags per chunk (no limit per player)
+        int maxPerChunk = 8;
+        // Designs needing more block displays are skipped when loading
+        int maxDisplays = 128;
+        // Ticks between two steps of the wave animation; the client interpolates in between
+        int updatePeriod = 4;
+        // Largest width and height of a design in flags.json, in pixels
+        int maxDesignSize = 64;
+        // Largest length of a flag item in blocks (/flag item <design> <length> or <length>x<height>)
+        double maxLength = 8.0;
+        // Largest height of a stretched flag item in blocks (<length>x<height>)
+        double maxHeight = 6.0;
+    }
+
+    /** {@code "homes"}. */
+    @Getter
+    @Setter
+    public static class Homes {
+        // Homes per player
+        int maxHomes = 3;
+    }
+
+    /** {@code "afk"}. */
+    @Getter
+    @Setter
+    public static class Afk {
+        // Seconds without moving until a player is AFK
+        int timeoutSeconds = 300;
+    }
+
+    /** {@code "chatImage"}. */
+    @Getter
+    @Setter
+    public static class ChatImage {
+        // Waiting time between two images of a player (permission cyberente.chatimage.bypasscooldown skips it)
+        int cooldownSeconds = 30;
+        // Largest picture in the chat, in characters and lines
+        int maxWidth = 60;
+        int maxHeight = 40;
+    }
+
+    /** {@code "sign"}. */
+    @Getter
+    @Setter
+    public static class Sign {
+        // How far away (blocks) the sign for /sign may be
+        int range = 5;
+    }
+
+    /** {@code "dropChest"}. */
+    @Getter
+    @Setter
+    public static class DropChest {
+        // How far away (blocks) a chest may be to throw items into it
+        int range = 10;
+    }
+
+    /** {@code "stats"}. */
+    @Getter
+    @Setter
+    public static class Stats {
+        // Entries of the leaderboards (/playtime top, /death top)
+        int topLimit = 10;
+    }
+
+    /** {@code "teleport"}. */
+    @Getter
+    @Setter
+    public static class Teleport {
+        // A /tpa request expires after this many seconds
+        int tpaTimeoutSeconds = 60;
+        // Waiting time between two requests of a player
+        int tpaCooldownSeconds = 10;
+        // Countdown before the teleport after accepting; moving to another block cancels it. 0 = at once
+        int tpaWarmupSeconds = 3;
+        // Countdown before /spawn; moving to another block cancels it. 0 = at once, OPs never wait
+        int spawnWarmupSeconds = 3;
+    }
+
+    /** {@code "vanish"}. */
+    @Getter
+    @Setter
+    public static class Vanish {
+        // Vanished players pick up items
+        boolean itemPickup = false;
+        // Vanished players open chests, barrels and shulker boxes without animation and sound
+        boolean silentContainers = true;
+        // Vanished players see other vanished players glowing
+        boolean glow = true;
+    }
+}

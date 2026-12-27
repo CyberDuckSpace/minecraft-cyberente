@@ -27,6 +27,8 @@ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import de.datenente.cyberente.features.Feature;
+import de.datenente.cyberente.switches.SwitchCommands;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
@@ -83,6 +85,8 @@ class MessagesTest {
                 }
             }
         }
+        // Put together in SwitchCommands
+        keys.addAll(SwitchCommands.messageKeys("features", List.of(Feature.values())));
         return keys;
     }
 

@@ -1,0 +1,16 @@
+name: ServerTest
+version: '1'
+main: de.datenente.cyberente.servertest.CyberEnteServerTest
+api-version: '26.2'
+folia-supported: true
+
+dependencies:
+  server:
+    CyberEnte-Core:
+      load: BEFORE
+      required: true
+      join-classpath: true
+    CyberEnte:
+      load: BEFORE
+      required: true
+      join-classpath: true

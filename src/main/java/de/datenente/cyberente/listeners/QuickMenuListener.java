@@ -23,11 +23,12 @@
  */
 package de.datenente.cyberente.listeners;
 
-import de.datenente.cyberente.menu.MenuItem;
-import de.datenente.cyberente.menu.QuickMenu;
+import de.datenente.cyberente.quickmenu.MenuItem;
+import de.datenente.cyberente.quickmenu.QuickMenu;
 import de.datenente.cyberente.scheduler.TaskScheduler;
 import io.papermc.paper.connection.PlayerGameConnection;
 import io.papermc.paper.event.player.PlayerCustomClickEvent;
+import java.util.function.BooleanSupplier;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
@@ -48,7 +49,11 @@ public class QuickMenuListener implements Listener {
     final QuickMenu quickMenu;
     final MenuItem menuItem;
 
-    public QuickMenuListener(TaskScheduler scheduler, QuickMenu quickMenu, MenuItem menuItem) {
+    /** While the feature is off the menu item is an ordinary item. */
+    private final BooleanSupplier enabled;
+
+    public QuickMenuListener(TaskScheduler scheduler, QuickMenu quickMenu, MenuItem menuItem, BooleanSupplier enabled) {
+        this.enabled = enabled;
         this.scheduler = scheduler;
         this.quickMenu = quickMenu;
         this.menuItem = menuItem;
@@ -77,7 +82,7 @@ public class QuickMenuListener implements Listener {
         Action action = event.getAction();
         if (!action.isRightClick() && action != Action.LEFT_CLICK_AIR) return;
         if (event.useItemInHand() == Event.Result.DENY) return;
-        if (!this.menuItem.isMenuItem(event.getItem())) return;
+        if (!this.enabled.getAsBoolean() || !this.menuItem.isMenuItem(event.getItem())) return;
         Player player = event.getPlayer();
         // One menu for both hands: the off hand only counts if the main hand holds no menu item
         boolean offHand = event.getHand() == EquipmentSlot.OFF_HAND;

@@ -30,6 +30,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
+import java.util.function.BooleanSupplier;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -43,28 +44,31 @@ import org.jetbrains.annotations.Nullable;
 /**
  * {@code /tp} for OPs, across worlds and Folia regions ({@code teleportAsync}), see {@link TeleportArguments}. Replaces
  * the vanilla {@code /tp}; selectors and relative coordinates go to {@code minecraft:tp}, so nothing of vanilla is
- * lost ({@code /teleport} stays vanilla). The cause is {@code COMMAND}, so the cheat block applies as before.
+ * lost ({@code /teleport} stays vanilla). While the feature is off everything goes there. The cause is {@code COMMAND}, so the cheat block applies as before.
  */
 public class TeleportCommand extends Command {
 
-    static final String VANILLA = "minecraft:tp ";
+    static final String VANILLA = "minecraft:tp";
 
     final TaskScheduler scheduler;
     final Messages messages;
 
-    public TeleportCommand(TaskScheduler scheduler, Messages messages) {
+    private final BooleanSupplier enabled;
+
+    public TeleportCommand(TaskScheduler scheduler, Messages messages, BooleanSupplier enabled) {
         super("tp", messages.raw("command.tp.description"), messages.raw("command.tp.usage"), List.of());
         this.setPermission("cyberente.tp");
         this.scheduler = scheduler;
         this.messages = messages;
+        this.enabled = enabled;
     }
 
     @Override
     public boolean execute(
             @NotNull CommandSender sender, @NotNull String commandLabel, @NotNull String @NotNull [] args) {
         if (!this.testPermission(sender)) return true;
-        if (args.length > 0 && TeleportArguments.vanilla(args)) {
-            Bukkit.dispatchCommand(sender, VANILLA + String.join(" ", args));
+        if (!this.enabled.getAsBoolean() || args.length > 0 && TeleportArguments.vanilla(args)) {
+            Bukkit.dispatchCommand(sender, (VANILLA + " " + String.join(" ", args)).strip());
             return true;
         }
         Optional<TeleportArguments> parsed = TeleportArguments.parse(args);

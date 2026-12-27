@@ -89,7 +89,8 @@ public final class FlagDesigns {
     // region Loading and queries
     public void load() {
         Map<String, FlagDesign> loaded = new LinkedHashMap<>();
-        JsonFiles.resource(FILE_NAME, this.logger).ifPresent(json -> read(json, "bundled " + FILE_NAME, loaded));
+        JsonFiles.resource(FlagDesigns.class, FILE_NAME, this.logger)
+                .ifPresent(json -> read(json, "bundled " + FILE_NAME, loaded));
 
         Set<String> bundledIds = new HashSet<>(loaded.keySet());
         Map<String, FlagDesign> custom = new LinkedHashMap<>();

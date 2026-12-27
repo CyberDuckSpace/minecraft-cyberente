@@ -52,7 +52,7 @@ Jeder sieht nur Knöpfe für Befehle, die er benutzen darf (wie `/cyberente help
   - **Flagge:** Auswahl Design (Dropdown aller Designs), Größe (`klein`/`mittel`/`gross`) und
     Anzahl → `/flag item …`; Knöpfe `remove` und `list`.
   - **Statistiken:** `/playtime`, `/death`, `/seen`, `/info` für sich selbst.
-  - **OP:** Spielmodus (4 Knöpfe) → `/gm <modus>`; Welten (Liste) → `/worlds tp <welt>`.
+  - **OP:** Spielmodus (4 Knöpfe) → `/gm <modus>`; Welten (Liste, aus Space) → `/worlds tp <welt>`.
   - `/ci` bleibt im Chat.
 - Eingaben aus Dialogen laufen über denselben Befehl wie im Chat, also durch dieselbe
   Prüfung (keine MiniMessage-Injection, Längen, Permissions).

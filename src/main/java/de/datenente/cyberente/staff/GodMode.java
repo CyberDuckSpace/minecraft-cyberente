@@ -23,6 +23,7 @@
  */
 package de.datenente.cyberente.staff;
 
+import java.util.function.BooleanSupplier;
 import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -42,12 +43,17 @@ public class GodMode implements Listener {
 
     final NamespacedKey key;
 
-    public GodMode(Plugin plugin) {
+    /** While the feature is off nobody is a god; the saved state counts again afterwards. */
+    private final BooleanSupplier enabled;
+
+    public GodMode(Plugin plugin, BooleanSupplier enabled) {
+        this.enabled = enabled;
         this.key = new NamespacedKey(plugin, "god_mode");
     }
 
     public boolean isGod(Player player) {
-        return Boolean.TRUE.equals(player.getPersistentDataContainer().get(this.key, PersistentDataType.BOOLEAN));
+        return this.enabled.getAsBoolean()
+                && Boolean.TRUE.equals(player.getPersistentDataContainer().get(this.key, PersistentDataType.BOOLEAN));
     }
 
     /** Switches god mode; returns the new state. On the player's thread. */

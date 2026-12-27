@@ -23,9 +23,9 @@
  */
 package de.datenente.cyberente.commands;
 
+import de.datenente.cyberente.chat.ChatImage;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.scheduler.TaskScheduler;
-import de.datenente.cyberente.utils.ChatImage;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.util.List;

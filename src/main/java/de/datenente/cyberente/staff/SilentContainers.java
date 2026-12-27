@@ -128,6 +128,11 @@ public final class SilentContainers implements Listener {
         this.views.remove(view);
     }
 
+    /** Closes the copy the player looks at, if any. On the player's thread. */
+    void close(Player player) {
+        if (player.getOpenInventory().getTopInventory().getHolder() instanceof View) player.closeInventory();
+    }
+
     /** Plugin disable (Paper only): closes the copies after a last sync. */
     public void closeAll() {
         for (View view : List.copyOf(this.views)) {

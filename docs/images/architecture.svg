@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" font-family="DejaVu Sans, Verdana, sans-serif" role="img" aria-label="So hängen Plugins, Mods, Pack und Datenbank zusammen">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8ea4bd"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M10 0L0 5L10 10z" fill="#8ea4bd"/></marker></defs>
+<rect width="1200" height="800" rx="16" fill="#0b1626"/>
+<rect x="40" y="40" width="330" height="100" rx="10" fill="#13243a" stroke="#5fd38a" stroke-width="2.5"/>
+<text x="205.0" y="72" font-size="19" font-weight="bold" fill="#5fd38a" text-anchor="middle">Spieler: Java Edition</text>
+<text x="205.0" y="97" font-size="14.5" fill="#d5e0ec" text-anchor="middle">mit oder ohne Mod</text>
+<text x="205.0" y="118" font-size="14.5" fill="#d5e0ec" text-anchor="middle">(Java-Addon ist optional)</text>
+<rect x="830" y="40" width="330" height="100" rx="10" fill="#13243a" stroke="#ff9d42" stroke-width="2.5"/>
+<text x="995.0" y="72" font-size="19" font-weight="bold" fill="#ff9d42" text-anchor="middle">Spieler: Bedrock Edition</text>
+<text x="995.0" y="97" font-size="14.5" fill="#d5e0ec" text-anchor="middle">Handy, Konsole, Windows</text>
+<text x="995.0" y="118" font-size="14.5" fill="#d5e0ec" text-anchor="middle">über Geyser, ohne Addon</text>
+<rect x="455" y="40" width="290" height="100" rx="10" fill="#13243a" stroke="#ff6fa5" stroke-width="2.5"/>
+<text x="600.0" y="72" font-size="19" font-weight="bold" fill="#ff6fa5" text-anchor="middle">Resource-Pack</text>
+<text x="600.0" y="97" font-size="14.5" fill="#d5e0ec" text-anchor="middle">Modelle, Texturen, Sounds</text>
+<text x="600.0" y="118" font-size="14.5" fill="#d5e0ec" text-anchor="middle">für beide Editionen</text>
+<path d="M455 90H380" fill="none" stroke="#8ea4bd" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M745 90H820" fill="none" stroke="#8ea4bd" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="40" y="230" width="740" height="350" rx="14" fill="#0f1d30" stroke="#3a516d" stroke-width="2"/>
+<text x="62" y="262" font-size="17" font-weight="bold" fill="#fff">Dein Server (Paper)</text>
+<rect x="75" y="285" width="320" height="105" rx="10" fill="#13243a" stroke="#ffc20e" stroke-width="2.5"/>
+<text x="235.0" y="317" font-size="19" font-weight="bold" fill="#ffc20e" text-anchor="middle">CyberEnte</text>
+<text x="235.0" y="342" font-size="14.5" fill="#d5e0ec" text-anchor="middle">/home, /tpa, /gm, Flaggen, Menü</text>
+<text x="235.0" y="363" font-size="14.5" fill="#d5e0ec" text-anchor="middle">jede Funktion schaltbar</text>
+<rect x="425" y="285" width="320" height="105" rx="10" fill="#13243a" stroke="#a98bff" stroke-width="2.5"/>
+<text x="585.0" y="317" font-size="19" font-weight="bold" fill="#a98bff" text-anchor="middle">CyberEnte Space</text>
+<text x="585.0" y="342" font-size="14.5" fill="#d5e0ec" text-anchor="middle">Planeten, Autos, Missionen, /worlds</text>
+<text x="585.0" y="363" font-size="14.5" fill="#d5e0ec" text-anchor="middle">neu installiert ist alles aus</text>
+<rect x="75" y="455" width="670" height="100" rx="10" fill="#13243a" stroke="#19c8f5" stroke-width="2.5"/>
+<text x="410.0" y="487" font-size="19" font-weight="bold" fill="#19c8f5" text-anchor="middle">CyberEnte Core</text>
+<text x="410.0" y="512" font-size="14.5" fill="#d5e0ec" text-anchor="middle">Datenbank · Inventare · Geld · Menüs · Texte</text>
+<text x="410.0" y="533" font-size="14.5" fill="#d5e0ec" text-anchor="middle">Server verbinden · Updater</text>
+<path d="M235 390V448" fill="none" stroke="#8ea4bd" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="245" y="427" font-size="13.5" fill="#8ea4bd" text-anchor="start">baut auf</text>
+<path d="M585 390V448" fill="none" stroke="#8ea4bd" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="595" y="427" font-size="13.5" fill="#8ea4bd" text-anchor="start">baut auf</text>
+<path d="M425 338H402" fill="none" stroke="#8ea4bd" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M205 140V223" fill="none" stroke="#8ea4bd" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="215" y="188" font-size="13.5" fill="#8ea4bd" text-anchor="start">spielt mit</text>
+<path d="M995 140V190H640V223" fill="none" stroke="#8ea4bd" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="818" y="181" font-size="13.5" fill="#8ea4bd" text-anchor="middle">spielt auf demselben Server</text>
+<rect x="850" y="285" width="310" height="105" rx="10" fill="#13243a" stroke="#8ea4bd" stroke-width="2.5"/>
+<text x="1005.0" y="317" font-size="19" font-weight="bold" fill="#8ea4bd" text-anchor="middle">Weitere Server</text>
+<text x="1005.0" y="342" font-size="14.5" fill="#d5e0ec" text-anchor="middle">gleiche Plugins</text>
+<text x="1005.0" y="363" font-size="14.5" fill="#d5e0ec" text-anchor="middle">eigene Welten und Inventare</text>
+<path d="M787 338H843" fill="none" stroke="#8ea4bd" stroke-width="2.2" marker-end="url(#a)" marker-start="url(#b)"/>
+<text x="815" y="322" font-size="13.5" fill="#8ea4bd" text-anchor="middle">/server</text>
+<rect x="75" y="670" width="670" height="95" rx="10" fill="#13243a" stroke="#d5e0ec" stroke-width="2.5"/>
+<text x="410.0" y="702" font-size="19" font-weight="bold" fill="#d5e0ec" text-anchor="middle">MariaDB</text>
+<text x="410.0" y="727" font-size="14.5" fill="#d5e0ec" text-anchor="middle">je Server: Homes, Flaggen, Inventare</text>
+<text x="410.0" y="748" font-size="14.5" fill="#d5e0ec" text-anchor="middle">gemeinsam: Geld, Chat, Spielerliste</text>
+<path d="M410 555V663" fill="none" stroke="#8ea4bd" stroke-width="2.2" marker-end="url(#a)" marker-start="url(#b)"/>
+<text x="420" y="630" font-size="13.5" fill="#8ea4bd" text-anchor="start">speichert</text>
+<path d="M1160 338H1182V717H752" fill="none" stroke="#8ea4bd" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="990" y="706" font-size="13.5" fill="#8ea4bd" text-anchor="end">nutzt dieselbe Datenbank</text>
+<rect x="850" y="455" width="310" height="95" rx="10" fill="#13243a" stroke="#8ea4bd" stroke-width="2.5"/>
+<text x="1005.0" y="487" font-size="19" font-weight="bold" fill="#8ea4bd" text-anchor="middle">GitHub Releases</text>
+<text x="1005.0" y="512" font-size="14.5" fill="#d5e0ec" text-anchor="middle">Updates mit Prüfsumme</text>
+<text x="1005.0" y="533" font-size="14.5" fill="#d5e0ec" text-anchor="middle">für Plugins und Pack</text>
+<path d="M850 503H752" fill="none" stroke="#8ea4bd" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="815" y="494" font-size="13.5" fill="#8ea4bd" text-anchor="middle">Updater</text>
+</svg>

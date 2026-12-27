@@ -871,3 +871,64 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
 - **Konsequenzen:** Kristalle gibt es nur in Mond-Chunks, die nach dem Update entstehen. Ein Pilzstiel, der rundum von
   Pilzstielen umgeben war, sieht mit dem Pack überall wie das Erz aus, gibt aber nur auf dem Mond Kristalle.
 - **Status:** akzeptiert, auf Paper 26.2 mit MariaDB und einem simulierten Spieler getestet
+
+## ADR-055: CyberEnte-Core statt Extended, drei Plugins
+
+- **Kontext (User, 2026-12-27):** Core soll alles Gemeinsame enthalten, CyberEnte die Basis-Befehle, Space den Rest. CyberEnte
+  installiert die beiden anderen selbst, neu installiert ist in Space alles aus.
+- **Entscheidung:** Aus Extended wird CyberEnte-Core mit Datenbank, Inventaren, Menüs, Texten und Updater. Aufteilung und
+  offene Schritte stehen im [Konzept](concepts/core.md).
+- **Umsetzung:**
+  - Core ist im Deskriptor von CyberEnte optional. Fehlt es, lädt `PluginInstaller` es mit Prüfsumme, CyberEnte bleibt bis
+    zum Neustart aus. `CyberEnte` darf deshalb kein Feld mit einem Typ aus Core haben, alles steht in `CyberEnteServices`.
+  - Die Dateien bleiben in `plugins/CyberEnte/` und die Schlüssel im Namespace `cyberente`, sonst gingen Inventare verloren.
+  - Core meldet `/invsee` nicht selbst an: Befehle lassen sich nur in `onEnable` des eigenen Plugins registrieren.
+- **Konsequenzen:** Der Umstieg braucht zwei Neustarts. Wer dazwischen spielt, landet aus einer eigenen Welt am Spawn, sein
+  Inventar stimmt nach dem zweiten Start wieder. Space 0.2.0 schaltet sich mit älterem CyberEnte ab.
+- **Status:** umgesetzt, auf Paper 26.2 mit MariaDB und einem simulierten Spieler getestet, noch nicht veröffentlicht
+
+## ADR-056: Items ohne NBTAPI speichern
+
+- **Entscheidung (User, 2026-12-27):** Inventare und Totenköpfe speichern Items mit der Item-Serialisierung von Paper.
+- **Umsetzung:** Neuer Text beginnt mit `paper:`. Älterer Text wird weiter gelesen: `OldItems` zerlegt ihn in einzelne Items
+  und gibt sie an Paper. Ein Servertest prüft das mit Daten, die NBTAPI geschrieben hat.
+- **Konsequenzen:** NBTAPI ist nicht mehr nötig. Zurück auf eine Version vor 3.11.0 geht nur mit einem Backup der Datenbank,
+  weil sie das neue Format nicht kennt.
+- **Status:** umgesetzt, noch nicht veröffentlicht
+
+## ADR-057: Alle Funktionen von CyberEnte schaltbar, `/worlds` in Space
+
+- **Kontext (User, 2026-12-27):** Jede Funktion von CyberEnte soll sich per Datei und per Befehl schalten lassen. `/worlds`
+  gehört zu Space, bestehende Server behalten es, neu installiert ist es aus.
+- **Entscheidung:** Schalter unter `features` in `config.json` und `/cyberente features`. Alles ist an, die Cheat-Sperre
+  bleibt aus. Space hat dazu den Schalter `worlds`.
+- **Umsetzung:**
+  - Das Paket `switches` ist aus Space verallgemeinert und liegt in CyberEnte, Space nutzt es mit.
+  - Welten lädt weiter CyberEnte beim Start. Ohne Space oder mit ausgeschaltetem `/worlds` bleibt jede Welt erreichbar.
+  - Geänderte Texte von `/worlds` kopiert `MovedTexts` einmal in die `messages.json` von Space, bevor CyberEnte sie aus
+    seiner eigenen entfernt.
+  - `/tp` ersetzt den Befehl von Minecraft. Ausgeschaltet reicht es alles an `minecraft:tp` weiter, damit Befehlsblöcke gehen.
+  - Statistik und die Wahl von `/god` und `/vanish` bleiben gespeichert, solange ihre Funktion aus ist.
+- **Konsequenzen:** Space braucht dieses CyberEnte. Ein Server, der Space erst jetzt bekommt, muss `/worlds` einmal mit
+  `/space enable worlds` einschalten. `/w` gehört wie bisher zu `/worlds`, zum Flüstern gehen `/msg` und `/tell`.
+- **Status:** umgesetzt, auf Paper 26.2 mit MariaDB und simulierten Spielern getestet, noch nicht veröffentlicht
+
+## ADR-058: Space Coins in Core
+
+- **Entscheidung (User, 2026-12-27):** Eine Währung für alle Server, verdient durch Missionen, Startgeld, Spielzeit und
+  tägliche Belohnung. Andere Plugins nutzen sie über Vault.
+- **Umsetzung:** Tabellen `money_accounts` und `money_log` in der gemeinsamen Datenbank. Jede Buchung ist eine Transaktion mit
+  eindeutigem Schlüssel, die Datenbank prüft den Kontostand. Space merkt sich je Spieler, welche Punkte ausgezahlt sind, und
+  wiederholt eine offene Auszahlung mit demselben Schlüssel.
+- **Konsequenzen:** Vault bucht blockierend, höchstens etwa 2 Sekunden. Einzelheiten: `docs/money.md` in Core.
+- **Status:** umgesetzt, auf Paper und Folia mit MariaDB getestet, noch nicht veröffentlicht
+
+## ADR-059: Server nur über die Datenbank verbinden
+
+- **Entscheidung (User, 2026-12-27):** Server tauschen sich nur über eine gemeinsame Datenbank aus: Chat, Spielerliste,
+  Wechsel mit `/server <name>`, Menü oder Figur. Kein Proxy.
+- **Umsetzung:** Tabellen `network_servers` und `network_messages`, Abfrage alle 0,5 Sekunden. Der Wechsel nutzt die
+  Transfer-Funktion von Minecraft, bei Bedrock die von Geyser.
+- **Konsequenzen:** Standard aus. Jeder Server braucht einen eigenen Namen und `accepts-transfers=true`.
+- **Status:** umgesetzt, mit zwei Paper-Servern und simulierten Spielern getestet, noch nicht veröffentlicht. Offen: echte
+  Clients

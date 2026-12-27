@@ -51,10 +51,15 @@ public final class HelpTopics {
 
     /**
      * One help topic: English lower-case name for the command, German aliases, the permission needed to see
-     * it ({@code null} = everyone), title and the text lines.
+     * it ({@code null} = everyone), the feature it belongs to ({@code null} = always there), title and the text lines.
      */
     public record Topic(
-            String name, List<String> aliases, @Nullable String permission, String title, List<String> lines) {
+            String name,
+            List<String> aliases,
+            @Nullable String permission,
+            @Nullable String feature,
+            String title,
+            List<Line> lines) {
 
         /** Name and aliases, everything {@code /cyberente help <topic>} accepts. */
         public List<String> keys() {
@@ -67,7 +72,13 @@ public final class HelpTopics {
         }
     }
 
+    /** A line of a topic and the feature it is about, if the rest of the topic is there without it. */
+    public record Line(String text, @Nullable String feature) {}
+
     private final List<Topic> topics;
+
+    /** Whether a feature named in {@code help.json} is on; without an entry it is. */
+    private final Map<String, BooleanSupplier> features = new ConcurrentHashMap<>();
 
     /** Topics that are not always shown, by name. */
     private final Map<String, BooleanSupplier> conditions = new ConcurrentHashMap<>();
@@ -105,10 +116,30 @@ public final class HelpTopics {
         this.conditions.put(name, shown);
     }
 
-    /** Whether the topic is there at the moment, see {@link #showWhile}. */
+    /** Shows the topics and lines that name this feature in {@code help.json} only while it is on. */
+    public void feature(String feature, BooleanSupplier on) {
+        this.features.put(feature, on);
+    }
+
+    /** Whether the topic is there at the moment, see {@link #showWhile} and {@link #feature}. */
     public boolean isShown(Topic topic) {
         BooleanSupplier shown = this.conditions.get(topic.name());
-        return shown == null || shown.getAsBoolean();
+        return (shown == null || shown.getAsBoolean())
+                && isOn(topic.feature())
+                && !lines(topic).isEmpty();
+    }
+
+    /** The lines of a topic without those of features that are off. */
+    public List<String> lines(Topic topic) {
+        return topic.lines().stream()
+                .filter(line -> isOn(line.feature()))
+                .map(Line::text)
+                .toList();
+    }
+
+    private boolean isOn(@Nullable String feature) {
+        BooleanSupplier on = feature == null ? null : this.features.get(feature);
+        return on == null || on.getAsBoolean();
     }
 
     private static List<Topic> load(Class<?> owner, Logger logger) {
@@ -117,15 +148,33 @@ public final class HelpTopics {
         List<Topic> topics = new ArrayList<>();
         for (JsonElement element : root.getAsJsonArray("topics")) {
             JsonObject topic = element.getAsJsonObject();
-            JsonElement permission = topic.get("permission");
             topics.add(new Topic(
                     topic.get("name").getAsString(),
                     strings(topic, "aliases"),
-                    permission == null || permission.isJsonNull() ? null : permission.getAsString(),
+                    optional(topic, "permission"),
+                    optional(topic, "feature"),
                     topic.get("title").getAsString(),
-                    strings(topic, "lines")));
+                    lines(topic)));
         }
         return List.copyOf(topics);
+    }
+
+    private static @Nullable String optional(JsonObject object, String member) {
+        JsonElement value = object.get(member);
+        return value == null || value.isJsonNull() ? null : value.getAsString();
+    }
+
+    /** Each line is a text, or an object with {@code feature} and {@code text}. */
+    private static List<Line> lines(JsonObject topic) {
+        List<Line> lines = new ArrayList<>();
+        for (JsonElement line : topic.getAsJsonArray("lines")) {
+            if (line instanceof JsonObject object) {
+                lines.add(new Line(object.get("text").getAsString(), optional(object, "feature")));
+            } else {
+                lines.add(new Line(line.getAsString(), null));
+            }
+        }
+        return List.copyOf(lines);
     }
 
     static List<String> strings(JsonObject object, String member) {
