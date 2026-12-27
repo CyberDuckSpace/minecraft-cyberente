@@ -23,8 +23,8 @@
  */
 package de.datenente.cyberente.listeners;
 
-import de.datenente.cyberente.menu.MenuItem;
-import de.datenente.cyberente.menu.QuickMenu;
+import de.datenente.cyberente.quickmenu.MenuItem;
+import de.datenente.cyberente.quickmenu.QuickMenu;
 import de.datenente.cyberente.scheduler.TaskScheduler;
 import io.papermc.paper.connection.PlayerGameConnection;
 import io.papermc.paper.event.player.PlayerCustomClickEvent;

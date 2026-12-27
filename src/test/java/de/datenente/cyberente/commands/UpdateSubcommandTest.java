@@ -37,9 +37,9 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import de.datenente.cyberente.configuration.UpdaterConfig;
-import de.datenente.cyberente.menu.HelpMenu;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.platform.BedrockPlayers;
+import de.datenente.cyberente.quickmenu.HelpMenu;
 import de.datenente.cyberente.restart.ServerRestart;
 import de.datenente.cyberente.updater.EntrySettings;
 import de.datenente.cyberente.updater.PreReleases;

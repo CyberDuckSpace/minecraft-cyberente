@@ -23,7 +23,6 @@
  */
 package de.datenente.cyberente.flags;
 
-import de.datenente.cyberente.hibernate.database.FlagDatabase;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.scheduler.TaskScheduler;
 import java.time.Duration;

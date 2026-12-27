@@ -75,7 +75,7 @@ public final class DeathMessages {
     public void load() {
         Map<String, List<String>> loaded = new HashMap<>();
         Mode loadedMode = Mode.APPEND;
-        Optional<JsonObject> bundled = JsonFiles.resource(FILE_NAME, this.logger);
+        Optional<JsonObject> bundled = JsonFiles.resource(DeathMessages.class, FILE_NAME, this.logger);
         if (bundled.isPresent()) loadedMode = read(bundled.get(), loaded, loadedMode);
         JsonFiles.createIfMissing(this.file, DEFAULT_FILE, this.logger);
         Optional<JsonObject> custom = JsonFiles.file(this.file, this.logger);

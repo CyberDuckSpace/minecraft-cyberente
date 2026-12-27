@@ -25,9 +25,9 @@ package de.datenente.cyberente.commands;
 
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import de.datenente.cyberente.commands.brigadier.Nodes;
-import de.datenente.cyberente.menu.HelpMenu;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.platform.BedrockPlayers;
+import de.datenente.cyberente.quickmenu.HelpMenu;
 import de.datenente.cyberente.restart.ServerRestart;
 import de.datenente.cyberente.updater.EntryInfo;
 import de.datenente.cyberente.updater.EntryInfoView;
