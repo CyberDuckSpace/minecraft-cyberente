@@ -70,8 +70,8 @@ Hauptstation, jeder Planet hat eine gebaute Landestation und ein eigenes Erz. Mi
 
 | Welt | Besonderheit | Missionen |
 |---|---|---|
-| Mond (da) | wenig Schwerkraft | Mondkristalle (da); Mondkühe vor Meteoroiden zur Station führen; Datenspeicher aus der Sonde bergen |
-| Mars (da) | Schluchten | Marserz; Gefangene aus einem bewachten Lager befreien und wegbringen |
+| Mond (da) | wenig Schwerkraft | Mondkristalle, Mondkühe vor Meteoroiden zur Station führen, Datenspeicher aus der Sonde bergen (alle da) |
+| Mars (da) | Schluchten | Marserz (da); Gefangene aus einem bewachten Lager befreien und wegbringen |
 | Verdania | leuchtender Dschungel | Letzte Tiere einer Art vor Wilderern retten |
 | Saturn | schwebende Eisringe | Verschüttete Forscher finden, bevor die Luft ausgeht |
 | Aquaria | fast nur Wasser | Taucher retten, Riff aufbauen |
@@ -90,7 +90,7 @@ Zuerst: Mondkühe, Gefangene, Erze, Sonde und zwei weitere (Vorschlag: Tiere auf
 **Schritte (Vorschlag, je eine Version):**
 
 1. ~~UFO, Raumanzug, Landestationen, Menüs, Mars auf Survival~~ (Space 0.2.4)
-2. Marserz, Mondkühe und Sonde
+2. ~~Marserz, Mondkühe und Sonde~~ (Space 0.2.5)
 3. Rettungsschiff und Gefangene auf dem Mars; Gerettete erscheinen in der Lobby (Vorschlag)
 4. Verdania und Erkunder
 5. Saturn und Frachter
