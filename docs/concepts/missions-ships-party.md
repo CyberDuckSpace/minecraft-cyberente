@@ -51,6 +51,20 @@ vorhandene Dateien dazu wie bisher.
 Neue Aufgabenarten: `repair` (Bauwerk am Ziel anklicken und Material abgeben), `defeat` (Gegner am Ziel besiegen), `rescue_people`
 (Gefangene folgen dem Spieler zum Schiff oder zur Station), `transport` (Paket zu einem anderen Leiter), `signal`.
 
+## Gravitationslaser und schwere Fracht
+
+Wunsch vom 2026-12-28: Schwere Objekte bewegt man mit einem Laser, nicht mit dem Körper, und bringt sie von A nach B. Einzelheiten sind Vorschläge.
+
+- **Laser:** Rechtsklick packt das Objekt, auf das man zielt, noch einmal lässt es los. Es schwebt vor dem Spieler und folgt dem Blick, das Mausrad
+  beim Schleichen ändert den Abstand. Ein Strahl zeigt, wer es hält.
+- **Schwere Objekte** (Container, Triebwerk, Satellit) lassen sich nicht aufheben, schieben oder ins Inventar nehmen. Sie gehen nicht durch Wände. Der
+  Laser greift nur sie, keine Blöcke, Spieler oder fremde Fracht.
+- **Aufgabe `haul`:** bei A abholen, bei B auf die markierte Fläche stellen, Belohnung beim Leiter. Weite Wege gehen im Frachter: Objekt an den
+  Laderaum halten, am Ziel wieder herausziehen.
+- **Eigene Missionen:** Objekt, Orte und Belohnung stehen in `missions.json`, Typ Transport.
+- Den Laser leiht der Leiter für die Mission aus, einen eigenen gibt es im Shop. In der Party tragen mehrere große Objekte gemeinsam.
+- **Offen:** Wer legt solche Aufträge an: nur Admins oder auch Spieler untereinander?
+
 ## Raumschiffe
 
 Gebaut wie das UFO (`Fleet`, `Vehicle`), gleiche Steuerung und gleiche Reiseauswahl. Sie bleiben in der Welt stehen und werden als Item
@@ -116,12 +130,13 @@ der nächste drankommt.
 
 | Schritt | Inhalt | Stand |
 |---|---|---|
-| 1 | `/settings`, Hauptspawn, Warps, Lobby statt Hauptwelt | in Arbeit |
+| 1 | `/settings` (Core 3.1.5 veröffentlicht), Hauptspawn, Warps, Lobby statt Hauptwelt | in Arbeit |
 | 2 | Raumschiffe, Shop, Skins der NPCs | in Arbeit |
 | 3 | Missionen mit Typen, Leveln, Tagesauftrag und eigenen Leitern | in Arbeit |
 | 4 | Party, danach die gemeinsame Mission | in Arbeit |
-| 5 | Verdania mit eigenem Leiter | offen |
-| 6 | Flugzeuge | offen |
+| 5 | Gravitationslaser und schwere Fracht | offen |
+| 6 | Verdania mit eigenem Leiter | offen |
+| 7 | Flugzeuge | offen |
 
 ## Umsetzung mit mehreren Agenten
 
