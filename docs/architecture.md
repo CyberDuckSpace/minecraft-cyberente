@@ -8,7 +8,7 @@
 |---|---|---|---|
 | **CyberEnte** | Basis-Befehle | Core | dieses |
 | **Core** | Datenbank, Inventare, Geld, Menüs, Texte, Updater, Server verbinden; lädt CyberEnte und Space | – | `other/minecraft-cyberente-core` |
-| **Space** | Planeten, Autos, Missionen, `/worlds` | Core, CyberEnte | `other/minecraft-cyberente-space` |
+| **Space** | Planeten, Autos und Boote, Missionen, `/worlds` | Core, CyberEnte | `other/minecraft-cyberente-space` |
 | **Resource-Pack** | Modelle, Texturen, Sounds für Java und Bedrock | – | `other/minecraft-cyberente-resource-pack` |
 | **Java-Addon** | Fabric-Mod, optional | – | `other/minecraft-cyberente-java-addon` |
 | **Bedrock-Addon** | Addon für eigene Bedrock-Welten, optional | – | `other/minecraft-cyberente-bedrock-addon` |

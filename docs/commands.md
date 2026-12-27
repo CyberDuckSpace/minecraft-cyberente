@@ -61,7 +61,7 @@ Auf dem Server gibt es **kein Permission-Plugin** – `default: op` bedeutet dah
 | `/chatimage <url> [breite höhe]` | `/ci` | Zeigt ein Bild aus dem Internet im Chat (nur http(s), max. 60×40); 30 s Cooldown (beides in `config.json`, `chatImage`) | `cyberente.chatimage` | OP |
 | `/clearchat` | `/cc` | Leert den Chat für alle Spieler | `cyberente.clearchat` | OP |
 | `/money`, `/pay`, `/bank` | `/geld`, `/coins`, `/bezahlen` | Geld und Bank, aus Core: [Geld](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/money.md#befehle) | `cyberente.money`, `cyberente.pay` | alle |
-| `/server [name\|list]` | – | Server ansehen und wechseln, aus Core, nur mit verbundenen Servern: [Server verbinden](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/network.md#befehle) | `cyberente.server` | alle |
+| `/server [name\|list]` | – | Server ansehen und wechseln, aus Core, nur mit verbundenen Servern: [Server verbinden](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/network.md#befehle) | `cyberente.server` | OP |
 
 ## Weitere Berechtigungen
 

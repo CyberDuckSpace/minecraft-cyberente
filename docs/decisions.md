@@ -988,3 +988,15 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
   wechselt beim nächsten Betreten zu Survival.
 - **Annahmen, nicht bestätigt:** Rezept des Anzugs, +50 % Tempo, Seitenwechsel alle 1000 Blöcke, Menü-Wahl je Spieler.
 - **Status:** umgesetzt, mit simulierten Spielern auf Paper getestet. Offen: echte Clients
+
+## ADR-064: Fahrzeuge statt Autos, Boote
+
+- **Entscheidung (User, 2026-12-27):** Es gibt verschiedene Fahrzeuge, auch Boote. Der Befehl heißt `/vehicle`, deutsch `/fahrzeug`;
+  `/auto` und `/car` gibt es nicht mehr. `/server` benutzen nur OPs.
+- **Umsetzung:** Boote sind Modelle mit `"kind": "boat"` in `vehicle-models.json`, damit gelten Farben, Hupen, Sitze und Pack-Modelle ohne
+  eigenen Code. `BoatFloat` hält sie an der Oberfläche. Der Schalter `car` in der `config.json` von Space wird zu `vehicle`.
+- **Konsequenzen:** Technische Namen bleiben (`cyberente:car_…`, `car_model` am Marker, Klassen `Car*`), sonst wären stehende Autos und
+  Items weg und die Java-Mod würde sie nicht erkennen.
+- **Annahmen, nicht bestätigt:** drei Boote (Rennboot, Motorboot, Fischerboot), ihr Tempo und Rezept; NPCs für den Serverwechsel
+  funktionieren weiter für alle.
+- **Status:** umgesetzt, auf einem Testserver geprüft. Offen: Fahren mit echten Clients
