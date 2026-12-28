@@ -70,7 +70,7 @@ Auf dem Server gibt es **kein Permission-Plugin** – `default: op` bedeutet dah
 | `/gm <modus> [spieler]` | – | Spielmodus ändern: `survival`, `creative`, `adventure`, `spectator` (auch `0`–`3`, `s`, `c`, `a`, `sp`); ohne Spieler der eigene | `cyberente.gamemode` | OP |
 | `/chatimage <url> [breite höhe]` | `/ci` | Zeigt ein Bild aus dem Internet im Chat (nur http(s), max. 60×40); 30 s Cooldown (beides in `config.json`, `chatImage`) | `cyberente.chatimage` | OP |
 | `/clearchat` | `/cc` | Leert den Chat für alle Spieler | `cyberente.clearchat` | OP |
-| `/money`, `/pay`, `/bank` | `/coins` | Geld und Bank, aus Core: [Geld](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/money.md#befehle) | `cyberente.money`, `cyberente.pay` | alle |
+| `/coins`, `/pay`, `/bank` | `/money` | Geld und Bank, aus Core: [Geld](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/money.md#befehle) | `cyberente.money`, `cyberente.pay` | alle |
 | `/server [name\|list]` | – | Server ansehen und wechseln, aus Core, nur mit verbundenen Servern: [Server verbinden](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/network.md#befehle) | `cyberente.server` | OP |
 | `/party`, `/pc` | `/p` | Zusammen spielen, auch über mehrere Server, aus Core: [Party](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/party.md) | `cyberente.party` | alle |
 | `/npc` | – | Figuren, die beim Klick etwas tun, aus Core: [NPCs](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/npc.md). CyberEnte ergänzt `/npc create warp <name>`: führt zu einem Warp, mit Countdown und der Permission von `/warp` | `cyberente.npc` | OP |

@@ -274,6 +274,8 @@ Entschieden (User, 2026-12-28):
 
 - **Ein Item mit Wert:** Man hebt einen beliebigen Betrag ab und bekommt ein Item, zum Beispiel „250 Space Coins“. Rechtsklick zahlt es ein.
 - **Nur einmal einlösbar:** Jedes hat eine eigene Nummer in der Datenbank, Kopien sind wertlos. Deshalb nicht stapelbar.
+- **Befehl `/coins`** (User, 2026-12-28): `/coins pay` für Spieler, `/coins admin add|set|remove` für Admins. Große Beträge stehen kurz da, 100.000 als
+  `100k`.
 - **Woher:** selbst abheben, als Beute in den kaputten Basen, als Belohnung für Missionen. Nicht von Monstern.
 
 ## Flugzeuge
@@ -350,7 +352,8 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig. Das große Release
 | Flaggen nach Space | in `master`, noch ohne Release |
 | Lichtkegel, Bremslichter und Auspuff für Bedrock auf dem Server (Nr. 3) | in `master`, noch ohne Release |
 | NPC für den Shop, gemeinsame Mission in der Party, Meldung bei `/give` | in Arbeit |
-| Nr. 1, 2, 4, 6 und 7 der Liste unten | in Arbeit |
+| Space Coins als Item, `/coins` mit Admin-Befehlen und kurzen Beträgen (Nr. 1, Core und Pack) | gebaut, Core als Vorabversion 4.0.0-beta.1 |
+| Nr. 2, 4, 6 und 7 der Liste unten | in Arbeit |
 
 **Geplant**
 
