@@ -13,7 +13,7 @@ Status: **in Arbeit** (User, 2026-12-27). Was entschieden ist, steht ohne Zusatz
 | Spawn, Warps, Lobby | CyberEnte, Space | Ein Hauptspawn, `/warp` zu den wichtigen Orten, Lobby statt Hauptwelt auf dem Space-Server |
 | Party | Core, danach Space | Gemeinsam den Server wechseln und dieselbe Mission machen |
 
-Danach: Verdania mit eigenem Leiter, dann Flugzeuge.
+Danach: Verdania mit eigenem Leiter, dann Flugzeuge, Rennstrecken und ganz am Ende Wachen an den Basen.
 
 ## Einstellungen und Menüs
 
@@ -262,12 +262,29 @@ Entschieden (User, 2026-12-28):
 - **Stationslager:** Jede Station und Basis hat für jeden Spieler ein eigenes Lager mit Fächern zu je 54 Plätzen. Das erste ist frei, weitere
   kosten Space Coins. In der Datenbank, für Bedrock und Java gleich.
 - **Zugriff:** In den Basen stehen Kisten für das Lager dort. Die Endertruhe in einer Basis öffnet die Lager aller Stationen. Das gilt in allen
-  Welten mit Basen, nicht in `world`.
+  Welten mit Basen, nicht in `world`. Beides steht nur in geschützten Basen, in kaputten liegt nur Beute (User, 2026-12-28).
 - **Abholauftrag:** Spieler stellen eine **Verladekiste** an ihren Abbauort. Ein anderer holt die Ware mit dem Frachter ab und bringt sie zur
   Station, dort landet sie im Lager des Auftraggebers. Der Lohn wird vorher hinterlegt.
 - **Auktionshaus:** `/auction` und ein NPC, nur Festpreise, keine Gebote. Verkauftes und Abgelaufenes landet im Lager.
 
 Das Stationslager ersetzt das früher geplante Space-Lager, das überall denselben Inhalt hatte (User, 2026-12-28).
+
+## Flugzeuge
+
+Entschieden (User, 2026-12-28):
+
+- **Mehrere Modelle** wie bei den Raumschiffen: ein schnelles, eins mit mehreren Sitzen, eins für Fracht und Missionen, ein Kampfflugzeug.
+- **Steuerung umstellbar:** In `/settings` wählt jeder Spieler zwischen Start und Landung mit Anlauf oder einfach wie beim UFO. Das gilt für die Fahrzeuge,
+  die beides können. Das UFO fliegt immer wie bisher.
+- **Waffen** treffen alle, nur keine Spieler in geschützten Zonen. Blöcke bleiben ganz (Annahme).
+
+## Wachen an den Basen
+
+Idee für ganz am Ende (User, 2026-12-28): Wachen mit Laserwaffen halten Zombies und andere Monster vom Tor der Basen fern.
+
+## `/give`
+
+Nach dem Geben kommt eine Meldung im CyberEnte-Stil mit Name, Anzahl und Empfänger (User, 2026-12-28).
 
 ## Fahrzeuge ohne Baumodus abbauen
 
@@ -288,18 +305,19 @@ Stufe steht, hängt nicht voneinander ab und geht mit mehreren Agenten gleichzei
 | Stufe | Inhalt | Braucht | Stand |
 |---|---|---|---|
 | 1 | Party, Missionen mit Leveln, Raumschiffe, Shop, Hauptstation, Warps, `/back`, `/npc`, `/give`, geschützte Zonen | – | veröffentlicht, auf den Servern noch aus |
-| 2a | Mod: Schiffe, Autos, Bewegung | – | in Arbeit |
-| 2b | Lufterzeuger und Luftleitungen, auch in den Stationen | – | in Arbeit |
-| 2c | Stationslager: Fächer, Kisten, Endertruhe | – | offen |
-| 2d | NPC für den Shop, Flaggen nach Space, gemeinsame Mission in der Party | 1 | offen |
+| 2a | Mod: Schiffe, Autos, Bewegung; Lichter und Feuer auch für Bedrock (Addon und Pack) | – | Mod in `master`, Bedrock in Arbeit |
+| 2b | Lufterzeuger und Luftleitungen, auch in den Stationen | – | PR offen |
+| 2c | Stationslager: Fächer, Kisten, Endertruhe | – | in Arbeit |
+| 2d | NPC für den Shop, Flaggen nach Space, gemeinsame Mission in der Party, Meldung bei `/give` | 1 | Flaggen in Arbeit |
 | 3a | Größere Hauptbasen, Nebenbasen, kaputte Basen; Mond und Mars dafür nur einmal neu erstellen | 2b, 2c | offen |
 | 3b | Auktionshaus und Abholaufträge | 2c, Frachter | offen |
 | 3c | Raumanzug mit Modulen, Anzugbank in der Station; dazu Anzug und Items in der Mod | 2b | offen |
 | 4a | `earth`, `nether`, `end` mit eigener Basis | 3a | offen |
 | 4b | Gravitationslaser und schwere Fracht | 2c, Frachter | offen |
 | 5 | Verdania mit eigenem Leiter | 3a | offen |
-| 6 | Flugzeuge | – | offen, Einzelheiten fehlen |
-| 7 | Rennstrecken, Wind für Flaggen | – | vorgemerkt, Fragen in [race-track.md](race-track.md) |
+| 6 | [Flugzeuge](#flugzeuge) | – | offen |
+| 7 | [Rennstrecken](race-track.md), Wind für Flaggen | Party | offen |
+| 8 | [Wachen an den Basen](#wachen-an-den-basen) | 3a | Idee für ganz am Ende |
 
 Der Kreativ-Reiter der Mod ist seit 1.0.6 da und noch am echten Server zu prüfen.
 
