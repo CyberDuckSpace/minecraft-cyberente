@@ -448,7 +448,8 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig.
 | Space Coins als Item, `/coins` mit Admin-Befehlen und kurzen Beträgen (Nr. 1, Core und Pack) | in `master`, Core als Vorabversion 4.0.0-beta.2 |
 | Mod-Reiter „CyberEnte-Server“: Ente als Symbol, Raumanzug mit richtiger Textur | in `master`, noch ohne Release; mit echtem Client am Server zu prüfen |
 | `/gm 1 @a` (Nr. 8) | gebaut, auf dem Branch `docs/plan` |
-| Nr. 4 bis 7 und 10 der Liste unten | in Arbeit |
+| Verlauf der Space Coins, `/coins history` (Nr. 10) | in `master` von Core, noch ohne Release |
+| Nr. 4 bis 7, 11, 14, 16 und 18 der Liste unten | in Arbeit |
 
 **Geplant**
 
