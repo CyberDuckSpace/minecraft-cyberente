@@ -9,7 +9,8 @@ Auf die Frage „Was sind die nächsten Punkte?“ gilt diese Liste, in dieser R
 Punkte entfernen und den Stand anpassen.
 
 1. **Der Plan in Stufen** (User, 2026-12-28), in Arbeit: [concepts/missions-ships-party.md](concepts/missions-ships-party.md#reihenfolge),
-   bis Verdania und Flugzeuge. Am Ende testen, dann auf die Server laden, vorher Backup im Panel.
+   bis Verdania und Flugzeuge. In Etappen testen, mergen, veröffentlichen (nur Patch) und auf beide Server laden, vorher Backup im Panel. Nur für diesen
+   Plan darf der Agent selbst mergen und Releases erstellen (User, 2026-12-28).
 2. Weitere Planeten nach Verdania: [concepts/space.md](concepts/space.md).
 3. **Rennstrecken**, die sich nach Auswahl selbst bauen (vorgemerkt): [concepts/race-track.md](concepts/race-track.md).
 4. **Flaggen Phase 3** – Wind-Richtung pro Welt, evtl. Rezept für das Flaggen-Item.
@@ -41,7 +42,7 @@ Alles ist fertig gebaut und getestet, es fehlt nur das Mergen, in dieser Reihenf
 | Pack | `work/ships` | Raumschiffe und Skins (`work/npcs` ist enthalten) |
 
 Der Pack-Branch ändert auch das Modell des UFOs: erst zusammen mit dem Release von Space auf `master`. Nach dem Release der Party kommen die Namen in die
-Texte von CyberEnte, dazu die Schalter `names`, `blindness` und `npc` für die Zeilen der Hilfe (`topics.feature`). Der User mergt ohne neue Version (2026-12-28).
+Texte von CyberEnte, dazu die Schalter `names`, `blindness` und `npc` für die Zeilen der Hilfe (`topics.feature`).
 
 Getestet sind Build, Servertests auf Paper 26.2, 26.3 und Folia und Spieltests mit simulierten Spielern, nicht mit echten Clients. Die Spieltests
 liegen nur lokal unter `~/.cache/cyberente-agents/probe-*`.
@@ -57,7 +58,7 @@ Nach dem Release von Core: `/npc` und das neue `/give` in `docs/commands.md`, `d
 
 - Space-Server: `recipes` in `vehicle.json` auf `true`, damit Spieler Fahrzeuge craften können (User, 2026-12-28: später). Vorher Freigabe holen.
 - Space-Server: Welten neu erstellen, wenn sich an ihnen etwas geändert hat (User, 2026-12-28), zusammen mit dem Release, das die Änderung bringt. Gemeint sind
-  Mond, Mars und Lobby, nie `world` (Annahme). Vorher Backup im Panel und dem User sagen, welche Welt es trifft: Bauten und Kisten darin gehen verloren.
+  Mond, Mars und Lobby, nie `world` (Annahme). Vorher Backup im Panel, danach ohne weitere Rückfrage (User, 2026-12-28) und dem User berichten: Bauten und Kisten darin gehen verloren.
   Die offenen PRs brauchen es nicht: Gelände und Stationen sind gleich, die Lobby baut sich in bestehenden Welten selbst um (`LobbyFrames`, `LobbyBay`).
   Nötig wird es wohl mit Lufterzeuger, größerer Hauptbasis und kleinen Basen.
 
