@@ -287,11 +287,11 @@ Stufe steht, hängt nicht voneinander ab und geht mit mehreren Agenten gleichzei
 
 | Stufe | Inhalt | Braucht | Stand |
 |---|---|---|---|
-| 1 | Party, Missionen mit Leveln, Raumschiffe, Shop, Hauptstation, Warps, `/back`, `/npc`, `/give`, geschützte Zonen | – | fertig, nicht veröffentlicht |
+| 1 | Party, Missionen mit Leveln, Raumschiffe, Shop, Hauptstation, Warps, `/back`, `/npc`, `/give`, geschützte Zonen | – | veröffentlicht, auf den Servern noch aus |
 | 2a | Mod: Schiffe, Autos, Bewegung | – | in Arbeit |
 | 2b | Lufterzeuger und Luftleitungen, auch in den Stationen | – | in Arbeit |
 | 2c | Stationslager: Fächer, Kisten, Endertruhe | – | offen |
-| 2d | NPCs für Warps und Shop, Zeilen der Hilfe, Flaggen nach Space, gemeinsame Mission in der Party | Release von 1 | offen |
+| 2d | NPC für den Shop, Flaggen nach Space, gemeinsame Mission in der Party | 1 | offen |
 | 3a | Größere Hauptbasen, Nebenbasen, kaputte Basen; Mond und Mars dafür nur einmal neu erstellen | 2b, 2c | offen |
 | 3b | Auktionshaus und Abholaufträge | 2c, Frachter | offen |
 | 3c | Raumanzug mit Modulen, Anzugbank in der Station; dazu Anzug und Items in der Mod | 2b | offen |

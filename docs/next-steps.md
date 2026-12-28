@@ -18,48 +18,31 @@ Punkte entfernen und den Stand anpassen.
 
 ## Stand
 
-Veröffentlicht: CyberEnte **3.11.5**, Core **3.1.6**, Space **0.2.9**, Resource Pack **3.0.16**, Java-Addon **1.0.6**, Bedrock-Addon **0.1.6** (Minecraft 26.3).
+Veröffentlicht: CyberEnte **3.11.6**, Core **3.1.7**, Space **0.2.10**, Resource Pack **3.0.17**, Java-Addon **1.0.6**, Bedrock-Addon **0.1.6** (Minecraft 26.3).
 Offene Prüfungen zu Fahrzeugen, Mond, UFO, Missionen, Hühnern und Zufallsrezepten:
 `docs/next-steps.md` in CyberEnte-Space. Was das Plugin kann, steht in [features.md](features.md), die Entscheidungen in
 [decisions.md](decisions.md).
 
 ## Übergabe (2026-12-28)
 
-Alles ist fertig gebaut und getestet, es fehlt nur das Mergen, in dieser Reihenfolge (je Repo enthält jeder Branch die davor). Wünsche: [Plan](concepts/missions-ships-party.md).
+Stufe 1 des [Plans](concepts/missions-ships-party.md#reihenfolge) ist veröffentlicht und auf beiden Servern installiert. Getestet mit Servertests auf Paper
+26.2, 26.3 und Folia, einem Update von den alten Versionen und simulierten Spielern, nicht mit echten Clients. Die Spieltests liegen nur lokal unter
+`~/.cache/cyberente-agents/probe-*`.
 
-| Repo | Branch | Inhalt |
-|---|---|---|
-| Core | `feat/one-pool` (#15) | Ein Verbindungspool (ADR-068) |
-| Core | `feat/party` (#16) | Party, Namen, kurz blind beim Reisen |
-| Core | `feat/npc` (#17) | `/npc` statt `/server npc` und `/bank npc` |
-| Core | `feat/give` (#18) | `/give` für alle Items, richtige Befehle nicht mehr rot |
-| Space | `feat/lobby-home` (#16) | Hauptstation, Krankenstation, feste Warps |
-| Space | `feat/missions-3` (#17) | Level, Missionsleiter, mehrere Missionen |
-| Space | `feat/ships` (#18) | Raumschiffe |
-| Space | `feat/shop` (#19) | Shop mit Nova, Warps je Welt |
-| Space | `feat/zone-border` (#20) | Geschützte Zonen 30 Blöcke weit und fest, sichtbare Grenze |
-| CyberEnte | `docs/answered-questions` (#96) | `/back`, Antworten des Users |
-| Pack | `work/ships` | Raumschiffe und Skins (`work/npcs` ist enthalten) |
+Die neuen Funktionen sind auf den Servern noch **aus** und kommen erst bei Bedarf an (User, 2026-12-28): `party`, `names`, `blindness`, `npc`
+(`/cyberente enable <funktion>`, dann Neustart), auf dem Space-Server `ships`, `shop`, `lobby_home`, `world_warps`, `zone_border` (`/space enable <funktion>`).
 
-Der Pack-Branch ändert auch das Modell des UFOs: erst zusammen mit dem Release von Space auf `master`. Nach dem Release der Party kommen die Namen in die
-Texte von CyberEnte, dazu die Schalter `names`, `blindness` und `npc` für die Zeilen der Hilfe (`topics.feature`).
+In Arbeit: Java-Mod (`feat/ships`), Lufterzeuger (Space `feat/air`). Offen aus Stufe 2: NPC-Art `shop` (Space, statt `/shop npc`), Flaggen nach Space,
+gemeinsame Mission in der Party, Stationslager.
 
-Getestet sind Build, Servertests auf Paper 26.2, 26.3 und Folia und Spieltests mit simulierten Spielern, nicht mit echten Clients. Die Spieltests
-liegen nur lokal unter `~/.cache/cyberente-agents/probe-*`.
-
-Nach dem Release von Core: `/npc` und das neue `/give` in `docs/commands.md`, `docs/folia.md` und `docs/configuration.md` eintragen, ADR-067 anpassen
-(`/give` gibt auch besondere Items, `/item` bleibt), die Arten `warp` (CyberEnte) und `shop` (Space, statt `/shop npc`) anmelden, Flaggen nach Space.
-
-**`send-namespaced: false`** in `spigot.yml` hält Wörter mit Doppelpunkt von den Clients fern: `/item cyberente:ufo` wird rot, geht aber. Behoben in
-`feat/give` (`Nodes.acceptOwnIds`). Neue Befehle mit solchen Wörtern brauchen das auch. Bis dahin hilft `send-namespaced: true`. Offen für den User: was an
-`/give` „ein bisschen anders“ aussehen soll.
+**`send-namespaced: false`** in `spigot.yml` hält Wörter mit Doppelpunkt von den Clients fern, richtige Befehle würden rot. Neue Befehle mit solchen Wörtern
+brauchen `Nodes.acceptOwnIds` (Core). Offen für den User: was an `/give` „ein bisschen anders“ aussehen soll.
 
 ## Später auf dem Live-Server umstellen
 
 - Space-Server: `recipes` in `vehicle.json` auf `true`, damit Spieler Fahrzeuge craften können (User, 2026-12-28: später). Vorher Freigabe holen.
 - Space-Server: Welten neu erstellen, wenn sich an ihnen etwas geändert hat (User, 2026-12-28), zusammen mit dem Release, das die Änderung bringt. Gemeint sind
   Mond, Mars und Lobby, nie `world` (Annahme). Vorher Backup im Panel, danach ohne weitere Rückfrage (User, 2026-12-28) und dem User berichten: Bauten und Kisten darin gehen verloren.
-  Die offenen PRs brauchen es nicht: Gelände und Stationen sind gleich, die Lobby baut sich in bestehenden Welten selbst um (`LobbyFrames`, `LobbyBay`).
   Nötig wird es wohl mit Lufterzeuger, größerer Hauptbasis und kleinen Basen.
 
 ## Zu prüfen: `/back`, kurz blind beim Reisen, Warps je Welt
