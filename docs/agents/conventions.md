@@ -79,6 +79,7 @@ Java geht zurzeit vor, Bedrock immer mitdenken: Alles muss dort bedienbar bleibe
 
 - `./gradlew build` führt `spotlessApply` und die JUnit-Tests aus, danach den Diff prüfen. Reine Logik bekommt Tests
   unter `src/test/java`.
+- Mehrere fertige Änderungen zusammenführen und gemeinsam auf den Testservern prüfen, statt jede kleine einzeln (User, 2026-12-28).
 - Testserver: `./gradlew runServer` (Paper) bzw. `runFolia`, nur auf Wunsch starten.
 - Läuft Gradle lokal nicht, ist die CI der Maßstab; PRs über die `gh`-CLI.
 
