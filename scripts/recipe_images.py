@@ -85,6 +85,9 @@ ICONS = {
              'stroke="#4a2f12" stroke-width="3"/><rect x="21" y="18" width="6" height="9" fill="#d7dde2"/>',
     "BARREL": '<path d="M11 6H37L41 24 37 42H11L7 24Z" fill="#8a5f34"/><path d="M9 14H39M9 34H39" stroke="#4b4f55" '
               'stroke-width="4"/><path d="M19 6 17 42M29 6 31 42" stroke="#5f3f1f" stroke-width="2"/>',
+    "loading_crate": '<path d="M11 6H37L41 24 37 42H11L7 24Z" fill="#8a5f34"/><path d="M9 14H39M9 34H39" stroke="#d7dde2" '
+                     'stroke-width="4"/><rect x="16" y="17" width="16" height="14" fill="#f4f4f0"/>'
+                     '<path d="M19 21H29M19 25H26" stroke="#c98a12" stroke-width="2"/>',
     "IRON_SWORD": '<path d="M42 4V12L20 34 14 28 36 6Z" fill="#dfe5ea"/><path d="M10 24 24 38 20 41 7 28Z" fill="#7b858e"/>'
                   '<path d="M12 33 15 36 8 43 5 40Z" fill="#7a4f26"/>',
     "OAK_BOAT": '<path d="M4 20H44L37 37H11Z" fill="#a57a42"/><path d="M4 20H44L42 26H6Z" fill="#c79a5b"/>'
@@ -209,6 +212,7 @@ def picture(key, title, rows, ingredients):
 PICTURES = [
     (SPACE, f"{JAVA}/space/vehicles/ShipRecipes.java", {"ufo": "UFO"}),
     (SPACE, f"{JAVA}/space/moon/laser/LaserItem.java", {"moon_laser": "Abwehr-Laser"}),
+    (SPACE, f"{JAVA}/space/freight/CrateItem.java", {"loading_crate": "Verladekiste"}),
     (SPACE, f"{JAVA}/space/moon/air/AirItems.java", {"air_generator": "Lufterzeuger", "air_duct": "Luftleitung (8 Stück)"}),
     (SPACE, f"{JAVA}/space/combat/RocketItem.java", {"ship_rocket": "Rakete (4 Stück)"}),
     (ROOT, f"{JAVA}/recipes/BreadRecipe.java", {

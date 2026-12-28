@@ -17,7 +17,7 @@ Punkte entfernen und den Stand anpassen.
 
 ## Stand
 
-Veröffentlicht: CyberEnte **3.11.6**, Core **3.1.7**, Space **0.2.10**, Resource Pack **3.0.17**, Java-Addon **1.0.6**, Bedrock-Addon **0.1.6** (Minecraft 26.3).
+Veröffentlicht: CyberEnte **4.0.0**, Core **4.0.0**, Space **1.0.0**, Resource Pack **4.0.0**, Java-Addon **2.0.0**, Bedrock-Addon **2.0.0** (Minecraft 26.3).
 Offene Prüfungen zu Fahrzeugen, Mond, UFO, Missionen, Hühnern und Zufallsrezepten:
 `docs/next-steps.md` in CyberEnte-Space. Was das Plugin kann, steht in [features.md](features.md), die Entscheidungen in
 [decisions.md](decisions.md).
@@ -38,9 +38,9 @@ sonst wird die neue Hauptversion nur gemeldet. Vor diesem Release darf auf jedem
 Auf dem Space-Server darf der Agent jederzeit aktualisieren, neu starten und Welten neu erstellen, auch wenn Spieler online sind; auf dem CyberEnte-Server nur,
 wenn niemand online ist (User, 2026-12-28). `world` bleibt immer unberührt.
 
-Fertig, noch ohne Release, alles in `master`: Java-Mod, Lichter für Bedrock (Addon und Pack), Lufterzeuger, Flaggen mit Wind, Stationslager, gemeinsame
-Mission in der Party und Shop-NPC (Space), Space Coins als Item und `/coins` (Core, als Vorabversion 4.0.0-beta.2, und Pack). Space verlangt dieses Core;
-CyberEnte und Space bauen gegen die Vorabversion, im großen Release gegen 4.0.0. In Arbeit: Gravitationslaser (Space `feat/gravity-laser`, Pack `work/gravity`), Anzugmodule (Space `feat/suit-modules`, Pack `work/suit`), Basen (Space `feat/bases`), Auktionshaus und Abholaufträge (Space `feat/auction`). Danach geht es vom Kleinen zum Großen weiter, siehe Plan.
+Alles bis zur Pause ist gebaut und kommt in diesem Release. Danach geht es mit Nr. 23 erst weiter, wenn der User es sagt. Offen daraus: Coin-Item als
+Bonus für die letzte Stufe einer Mission (`coins.give` mit Schlüssel). In Space vorhandene `shop.json` um Gravitationslaser, Raketen und Laser Gun
+ergänzen, siehe Konfiguration von Space.
 
 **`send-namespaced: false`** in `spigot.yml` hält Wörter mit Doppelpunkt von den Clients fern, richtige Befehle würden rot. Neue Befehle mit solchen Wörtern
 brauchen `Nodes.acceptOwnIds` (Core).
