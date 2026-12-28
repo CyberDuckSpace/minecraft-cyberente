@@ -125,7 +125,7 @@ public final class CyberEnteServerTest extends ServerTestPlugin {
             eventually(() -> config().contains(entry(feature, on)), "not saved: " + answer);
             for (String command : commands) {
                 isTrue(isUsable(command) == on, "/" + command + " with the feature " + (on ? "on" : "off"));
-                String help = answer("cyberente help");
+                String help = answer("help cyberente");
                 boolean listed =
                         Pattern.compile("/" + command + "\\b").matcher(help).find();
                 isTrue(listed == on, "/" + command + " in the help with the feature " + (on ? "on" : "off"));
