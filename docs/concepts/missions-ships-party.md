@@ -441,11 +441,15 @@ CyberEnte, Core und Space, ohne sie einzeln umzubauen.
 
 | Schritt | Was | Aufwand |
 |---|---|---|
-| 1 | **Core:** Art `mod`. Ohne eigene Wahl ist sie Standard, wenn die Mod sie kann, sonst das Formular. Eine eigene Wahl bleibt. Fehlt die Mod später, kommt das Formular | klein |
+| 1 | **Core:** gemeinsame Menü-API und Art `mod`. Ohne eigene Wahl ist sie Standard, wenn die Mod sie kann, sonst das Formular. Eine eigene Wahl bleibt. Fehlt die Mod später, kommt das Formular | mittel |
 | 2 | **Verbindung zur Mod:** Die Mod meldet beim Beitritt, dass sie Menüs kann. Der Server schickt Titel, Text, Knöpfe, Symbole und Eingabefelder, die Mod nur zurück, welcher Knopf geklickt wurde. Der Server prüft jeden Klick wie beim Chat (nur einmal, nur dieses Menü) | mittel |
 | 3 | **Java-Mod:** Fenster im CyberEnte-Stil mit Symbolen, Seiten zum Blättern, Eingabefeldern, Zurück und Tastatur | mittel bis groß |
 | 4 | **Bedrock:** Formulare über das Pack anders gestalten (JSON-UI, erkannt am Titel). Zuerst nur ein Versuch: ob das über Geyser auf allen Geräten hält, ist offen. Klappt es nicht, bleibt das Formular | mittel, unsicher |
 | 5 | Tests: alte Mod mit neuem Server und umgekehrt, Umstellen, Mod entfernt, falsche Klicks | mittel |
+
+**Eine gemeinsame API (User, 2026-12-28):** Ein Menü wird in Core einmal beschrieben (Titel, Text, Knöpfe mit Symbol, Eingabefelder, Zurück, Aktion) und je Spieler
+als Mod-Fenster, Formular, Inventar oder Chat gezeigt. CyberEnte, Core, Space, das Bordmenü (Nr. 23) und andere Plugins benutzen nur diese API, keins baut eigene
+Fenster. Sie entsteht aus `MenuDialogs` und `MenuEntry` und gehört zu Schritt 1.
 
 Reihenfolge: 1 bis 3 für Java, dann 5, Bedrock zuletzt. Das Bordmenü (Nr. 23) nutzt dieselben Menüs, darum vor Nr. 23 entscheiden, was zuerst kommt.
 
