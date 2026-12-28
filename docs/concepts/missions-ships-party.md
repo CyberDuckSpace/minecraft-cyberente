@@ -307,6 +307,18 @@ Wunsch für ganz am Ende (User, 2026-12-28), über den Missionsbefehl und nur f�
 - **Bei anderen Spielern:** Mission geben, abbrechen oder abschließen, dazu Level, Freischaltungen und Pausen ändern (Umfang ist ein Vorschlag).
 - Jede Änderung steht mit dem Namen des Admins im Log.
 
+## Landeplätze, Startbahn und `/bases`
+
+**Wunsch** (User, 2026-12-28), ganz am Ende der Liste:
+
+- **Fahrzeuge in geschützten Basen** lassen sich nur auf Landeplätzen hinstellen, und die sind sichtbar markiert.
+- **Startbahn** an den Basen, für die [Flugzeuge](#flugzeuge).
+- **`/bases`** zeigt die Koordinaten der offiziellen Basen. **`/bases <base>`** gibt einen Kompass, der dorthin zeigt; ist man in der Nähe,
+  verschwindet er.
+
+Vor dem Bauen klären: Zählen Autos und Boote auch zu den Fahrzeugen, die nur auf Landeplätze dürfen? Eine Startbahn an schon gebauten Basen braucht
+wohl eine neue Welt.
+
 ## `/give`
 
 Nach dem Geben kommt eine Meldung im CyberEnte-Stil mit Name, Anzahl und Empfänger (User, 2026-12-28).
@@ -359,6 +371,8 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig. Das große Release
 | 12 | [Wachen an den Basen](#wachen-an-den-basen) | mittel | Space | 7, bewusst ganz am Ende |
 | 13 | [Gemeinsame Whitelist](#gemeinsame-whitelist) in der Datenbank | mittel | Core | – |
 | 14 | [Missionen für Admins](#missionen-für-admins) | klein | Space | – |
+| 15 | [Landeplätze und Startbahn an den Basen](#landeplätze-startbahn-und-bases) | mittel | Space | 7; Startbahn für 8 |
+| 16 | [`/bases`](#landeplätze-startbahn-und-bases) mit Koordinaten und Kompass | klein | Space | 7 |
 
 Nach dem großen Release ist jede Nummer ein eigenes Update: bauen, testen, veröffentlichen, Backup, installieren.
 
