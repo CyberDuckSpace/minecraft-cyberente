@@ -268,6 +268,14 @@ Entschieden (User, 2026-12-28):
 
 Das Stationslager ersetzt das früher geplante Space-Lager, das überall denselben Inhalt hatte (User, 2026-12-28).
 
+## Space Coins als Item
+
+Entschieden (User, 2026-12-28):
+
+- **Ein Item mit Wert:** Man hebt einen beliebigen Betrag ab und bekommt ein Item, zum Beispiel „250 Space Coins“. Rechtsklick zahlt es ein.
+- **Nur einmal einlösbar:** Jedes hat eine eigene Nummer in der Datenbank, Kopien sind wertlos. Deshalb nicht stapelbar.
+- **Woher:** selbst abheben, als Beute in den kaputten Basen, als Belohnung für Missionen. Nicht von Monstern.
+
 ## Flugzeuge
 
 Entschieden (User, 2026-12-28):
@@ -298,25 +306,39 @@ den Reiter „CyberEnte-Server“ im Kreativinventar. Offen: mit einem echten Cl
 
 ## Reihenfolge
 
-Geordnet danach, was worauf aufbaut (Auftrag des Users, 2026-12-28: alles umsetzen, am Ende testen, dann auf die Server laden). Was in derselben
-Stufe steht, hängt nicht voneinander ab und geht mit mehreren Agenten gleichzeitig.
+Vom Kleinen zum Großen (User, 2026-12-28), aber nie vor dem, was gebraucht wird. Alles umsetzen, am Ende testen, dann auf die Server laden. Was nicht
+voneinander abhängt, geht mit mehreren Agenten gleichzeitig. Das große Release kommt erst mit den Basen (User, 2026-12-28).
 
-| Stufe | Inhalt | Braucht | Stand |
-|---|---|---|---|
-| 1 | Party, Missionen mit Leveln, Raumschiffe, Shop, Hauptstation, Warps, `/back`, `/npc`, `/give`, geschützte Zonen | – | veröffentlicht, auf den Servern noch aus |
-| 2a | Mod: Schiffe, Autos, Bewegung; Lichter und Feuer auch für Bedrock (Addon und Pack) | – | in `master`, noch ohne Release |
-| 2b | Lufterzeuger und Luftleitungen, auch in den Stationen | – | in `master`, noch ohne Release |
-| 2c | Stationslager: Fächer, Kisten, Endertruhe | – | in Arbeit |
-| 2d | NPC für den Shop, Flaggen nach Space (gebaut), gemeinsame Mission in der Party, Meldung bei `/give` | 1 | in Arbeit |
-| 3a | Größere Hauptbasen, Nebenbasen, kaputte Basen; Mond und Mars dafür nur einmal neu erstellen | 2b, 2c | offen |
-| 3b | Auktionshaus und Abholaufträge | 2c, Frachter | offen |
-| 3c | Raumanzug mit Modulen, Anzugbank in der Station; dazu Anzug und Items in der Mod | 2b | offen |
-| 4a | `earth`, `nether`, `end` mit eigener Basis | 3a | offen |
-| 4b | Gravitationslaser und schwere Fracht | 2c, Frachter | offen |
-| 5 | Verdania mit eigenem Leiter | 3a | offen |
-| 6 | [Flugzeuge](#flugzeuge) | – | offen |
-| 7 | [Rennstrecken](race-track.md), Wind für Flaggen | Party | offen |
-| 8 | [Wachen an den Basen](#wachen-an-den-basen) | 3a | Idee für ganz am Ende |
+**Schon gebaut oder in Arbeit**
+
+| Inhalt | Stand |
+|---|---|
+| Party, Missionen mit Leveln, Raumschiffe, Shop, Hauptstation, Warps, `/back`, `/npc`, `/give`, geschützte Zonen | veröffentlicht, auf den Servern noch aus |
+| Mod: Schiffe, Autos, Bewegung; Lichter und Feuer auch für Bedrock (Addon und Pack) | in `master`, noch ohne Release |
+| Lufterzeuger und Luftleitungen, auch in den Stationen | in `master`, noch ohne Release |
+| Stationslager: Fächer, Kisten, Endertruhe | in Arbeit |
+| Flaggen nach Space | gebaut, noch nicht gemergt |
+| NPC für den Shop, gemeinsame Mission in der Party, Meldung bei `/give` | in Arbeit |
+
+**Geplant**
+
+| Nr. | Inhalt | Größe | Wo | Braucht |
+|---|---|---|---|---|
+| 1 | [Space Coins als Item](#space-coins-als-item): abheben, einzahlen, als Belohnung | klein | Core, Pack, dann Space | – |
+| 2 | Wind für Flaggen: Richtung je Welt | klein | Space | Flaggen in Space |
+| 3 | Lichtkegel, Bremslichter und Auspuff für Bedrock auf dem Server | klein | Space, Pack | – |
+| 4 | Gravitationslaser und schwere Fracht | mittel | Space, Pack | Stationslager |
+| 5 | Auktionshaus und Abholaufträge | mittel | Space | Stationslager |
+| 6 | Raumanzug mit Modulen, Anzugbank in der Station; dazu Anzug und Items in der Mod | groß | Space, Pack, Java-Addon | Lufterzeuger |
+| 7 | Größere Hauptbasen, Nebenbasen, kaputte Basen mit Beute; dann Mond und Mars einmal neu erstellen | groß | Space | Lufterzeuger, Stationslager, 1 |
+| | **Großes Release:** Gesamttest, Update-Test, neue Hauptversionen, Backup, Installation | | alle | 1–7 |
+| 8 | [Flugzeuge](#flugzeuge) | groß | Space, Pack, Java-Addon | – |
+| 9 | [Rennstrecken](race-track.md) | sehr groß | Space | Party |
+| 10 | `earth`, `nether`, `end` mit eigener Basis | sehr groß | Space | 7 |
+| 11 | Verdania mit eigenem Leiter | sehr groß | Space, Pack | 7 |
+| 12 | [Wachen an den Basen](#wachen-an-den-basen) | mittel | Space | 7, bewusst ganz am Ende |
+
+Nach dem großen Release ist jede Nummer ein eigenes Update: bauen, testen, veröffentlichen, Backup, installieren.
 
 Der Kreativ-Reiter der Mod ist seit 1.0.6 da und noch am echten Server zu prüfen.
 

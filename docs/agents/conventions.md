@@ -26,6 +26,10 @@ Konstanten statt Magic Numbers, sprechende Namen. Pakete nach Fachbereich (`inve
 Gefundene Anti-Patterns kurz nennen (Muster, Fundstelle, Vorschlag); nur Sicherheitsfehler nebenbei beheben, den
 Rest in `docs/findings.md` notieren.
 
+## Java und Bedrock
+
+Java geht zurzeit vor, Bedrock immer mitdenken: Alles muss dort bedienbar bleiben, das Aussehen darf einfacher sein (User, 2026-12-28).
+
 ## Aufräumen
 
 - **Unnötiges entfernen:** Kleinkram (ungenutzte Imports, Konstanten, Message-Schlüssel, Config-Felder,
