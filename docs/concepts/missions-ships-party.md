@@ -323,9 +323,12 @@ wohl eine neue Welt.
 
 ## Bordmenü für Fahrzeuge
 
-**Wunsch** (User, 2026-12-28): Ein Klick öffnet ein Inventar, mit dem man das Fahrzeug steuert, statt vieler Werkzeuge in der Leiste.
+**Entschieden** (User, 2026-12-28): Jeder wählt in `/settings`, wie er sein Fahrzeug bedient:
 
-Ganz am Ende der Liste, die Einzelheiten werden vorher gemeinsam geplant (User, 2026-12-28). Vorschlag dafür:
+- **Slotleiste**, wie bisher und der Standard: 1 Strahl, 2 Tiere absetzen, 3 Hupe und so weiter, mit Mausrad oder Zahlentaste.
+- **Menü:** Ein Klick öffnet ein Inventar mit allem, was das Fahrzeug kann.
+
+Ganz am Ende der Liste, die Einzelheiten werden vorher gemeinsam geplant (User, 2026-12-28). Vorschlag für das Menü:
 
 - **Im Menü:** Reiseziel, Tiere, Boxen und Laderaum, Licht, Hupe, Farbe, Mitflieger, Einpacken. Es zeigt nur, was das Fahrzeug kann.
 - **Direkt auf den Tasten bleiben** Fliegen, Schießen und der Strahl: Bei offenem Menü kommen keine Bewegungstasten an, das Schiff würde stehen.
@@ -369,7 +372,7 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig. Das große Release
 | Lichtkegel, Bremslichter und Auspuff für Bedrock auf dem Server (Nr. 3) | in `master`, noch ohne Release |
 | NPC für den Shop, gemeinsame Mission in der Party, Meldung bei `/give` | in Arbeit |
 | Space Coins als Item, `/coins` mit Admin-Befehlen und kurzen Beträgen (Nr. 1, Core und Pack) | gebaut, Core als Vorabversion 4.0.0-beta.1 |
-| Nr. 2, 4, 6 und 7 der Liste unten | in Arbeit |
+| Nr. 2 und 4 bis 7 der Liste unten | in Arbeit |
 
 **Geplant**
 
