@@ -8,13 +8,12 @@ fortgesetzt werden. Pfade relativ zu `src/main/java/de/datenente/cyberente/`.
 Auf die Frage „Was sind die nächsten Punkte?“ gilt diese Liste, in dieser Reihenfolge. Erledigte
 Punkte entfernen und den Stand anpassen.
 
-1. **Missionen, Raumschiffe, Shop, Party und Einstellungen** (User, 2026-12-27), in Arbeit:
-   [concepts/missions-ships-party.md](concepts/missions-ships-party.md).
-2. **Verdania** mit eigenem Missionsleiter, danach die weiteren Planeten: [concepts/space.md](concepts/space.md).
-3. **Flugzeuge** als Fahrzeuge.
-4. **Rennstrecken**, die sich nach Auswahl selbst bauen (vorgemerkt): [concepts/race-track.md](concepts/race-track.md).
-5. **Flaggen Phase 3** – Wind-Richtung pro Welt, evtl. Rezept für das Flaggen-Item.
-6. Zurückgestellt: InfoWorld, New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
+1. **Der Plan in Stufen** (User, 2026-12-28), in Arbeit: [concepts/missions-ships-party.md](concepts/missions-ships-party.md#reihenfolge),
+   bis Verdania und Flugzeuge. Am Ende testen, dann auf die Server laden, vorher Backup im Panel.
+2. Weitere Planeten nach Verdania: [concepts/space.md](concepts/space.md).
+3. **Rennstrecken**, die sich nach Auswahl selbst bauen (vorgemerkt): [concepts/race-track.md](concepts/race-track.md).
+4. **Flaggen Phase 3** – Wind-Richtung pro Welt, evtl. Rezept für das Flaggen-Item.
+5. Zurückgestellt: InfoWorld, New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
 
 ## Stand
 
@@ -37,7 +36,7 @@ Alles ist fertig gebaut und getestet, es fehlt nur das Mergen, in dieser Reihenf
 | Space | `feat/missions-3` (#17) | Level, Missionsleiter, mehrere Missionen |
 | Space | `feat/ships` (#18) | Raumschiffe |
 | Space | `feat/shop` (#19) | Shop mit Nova, Warps je Welt |
-| Space | `feat/zone-border` (#20) | Grenze der geschützten Zonen |
+| Space | `feat/zone-border` (#20) | Geschützte Zonen 30 Blöcke weit und fest, sichtbare Grenze |
 | CyberEnte | `docs/answered-questions` (#96) | `/back`, Antworten des Users |
 | Pack | `work/ships` | Raumschiffe und Skins (`work/npcs` ist enthalten) |
 

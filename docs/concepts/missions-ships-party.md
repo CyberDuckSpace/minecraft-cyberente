@@ -282,26 +282,26 @@ den Reiter „CyberEnte-Server“ im Kreativinventar. Offen: mit einem echten Cl
 
 ## Reihenfolge
 
-Ein Schritt nach dem anderen (User, 2026-12-27). Jeder wird zusammengeführt, getestet, veröffentlicht und auf beiden Servern installiert, bevor
-der nächste drankommt.
+Geordnet danach, was worauf aufbaut (Auftrag des Users, 2026-12-28: alles umsetzen, am Ende testen, dann auf die Server laden). Was in derselben
+Stufe steht, hängt nicht voneinander ab und geht mit mehreren Agenten gleichzeitig.
 
-| Schritt | Inhalt | Stand |
-|---|---|---|
-| 1 | `/settings`, `/update`, `/item`, `/give` und `/summon` mit eigenen Dingen, `/help` je Plugin, Hilfe in Gruppen, Hauptspawn, Warps, Lobby statt Hauptwelt, Krankenstation, sicheres `/tpa`, Bilder in Menüs, einheitliche Listen im Chat, Arten von Fahrzeugen, eigene Geschwindigkeit, langsameres Raumauto, Felder in Stationen wachsen nach, Mod mit Kreativ-Reiter | in Arbeit |
-| 1b | Flaggen nach Space umziehen | offen |
-| 2 | Raumschiffe, Shop, Skins der NPCs, UFO-Steuerung, Grenze der Zone, `/npc` | in Arbeit |
-| 3 | Mod: Schiffe, Autos, Bewegung, Items | offen |
-| 4 | Missionen mit Typen, Leveln, Tagesauftrag und eigenen Leitern | in Arbeit |
-| 5 | Party, danach die gemeinsame Mission, Farbe des Namens | in Arbeit |
-| 6 | Lufterzeuger mit Leitungen, größere Hauptbasen, kleine Basen auf Mond und Mars | offen |
-| 7 | Erde, Nether und End als neue Welten mit eigener Basis | offen |
-| 8 | Gravitationslaser und schwere Fracht | offen |
-| 9 | Verdania mit eigenem Leiter | offen |
-| 10 | Flugzeuge | offen |
-| 11 | Stationslager, Auktionshaus, Abholaufträge | offen |
-| 12 | Raumanzug mit Modulen | offen |
-| 13 | Eigene Items über den Kreativ-Tab der Mod | seit 1.0.6 da, am echten Server prüfen |
+| Stufe | Inhalt | Braucht | Stand |
+|---|---|---|---|
+| 1 | Party, Missionen mit Leveln, Raumschiffe, Shop, Hauptstation, Warps, `/back`, `/npc`, `/give`, geschützte Zonen | – | fertig, nicht veröffentlicht |
+| 2a | Mod: Schiffe, Autos, Bewegung | – | in Arbeit |
+| 2b | Lufterzeuger und Luftleitungen, auch in den Stationen | – | in Arbeit |
+| 2c | Stationslager: Fächer, Kisten, Endertruhe | – | offen |
+| 2d | NPCs für Warps und Shop, Zeilen der Hilfe, Flaggen nach Space, gemeinsame Mission in der Party | Release von 1 | offen |
+| 3a | Größere Hauptbasen, Nebenbasen, kaputte Basen; Mond und Mars dafür nur einmal neu erstellen | 2b, 2c | offen |
+| 3b | Auktionshaus und Abholaufträge | 2c, Frachter | offen |
+| 3c | Raumanzug mit Modulen, Anzugbank in der Station; dazu Anzug und Items in der Mod | 2b | offen |
+| 4a | `earth`, `nether`, `end` mit eigener Basis | 3a | offen |
+| 4b | Gravitationslaser und schwere Fracht | 2c, Frachter | offen |
+| 5 | Verdania mit eigenem Leiter | 3a | offen |
+| 6 | Flugzeuge | – | offen, Einzelheiten fehlen |
+| 7 | Rennstrecken, Wind für Flaggen | – | vorgemerkt, Fragen in [race-track.md](race-track.md) |
 
+Der Kreativ-Reiter der Mod ist seit 1.0.6 da und noch am echten Server zu prüfen.
 
 ## Umsetzung mit mehreren Agenten
 
