@@ -450,7 +450,7 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig.
 | Mod-Reiter „CyberEnte-Server“: Ente als Symbol, Raumanzug mit richtiger Textur | in `master`, noch ohne Release; mit echtem Client am Server zu prüfen |
 | `/gm 1 @a` (Nr. 8) | gebaut, auf dem Branch `docs/plan` |
 | Verlauf der Space Coins, `/coins history` (Nr. 10) | in `master` von Core, noch ohne Release |
-| Größere Basen, Nebenbasen, kaputte Basen (Nr. 7) | in `master` von Space, noch ohne Release. Schalter `bases` muss an sein, bevor Mond und Mars neu entstehen |
+| Größere Basen, Nebenbasen, kaputte Basen (Nr. 7) | gebaut, PR 28 in Space offen: Auf manchem Gelände fehlen die Flügel, wird behoben. Schalter `bases` muss an sein, bevor Mond und Mars neu entstehen |
 | Nr. 4 bis 6, 9, 11 bis 14, 16, 18, 19 und 22 der Liste unten | in Arbeit |
 
 **Geplant**
