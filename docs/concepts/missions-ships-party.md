@@ -81,6 +81,23 @@ Wunsch vom 2026-12-28: Schwere Objekte bewegt man mit einem Laser, nicht mit dem
 - Den Laser leiht der Leiter für die Mission aus, einen eigenen gibt es im Shop. In der Party tragen mehrere große Objekte gemeinsam.
 - **Aufträge** (User, 2026-12-28) kommen von NPCs, Admins und Spielern. Gelieferte Fracht landet im [Stationslager](#stationslager-und-auktionshaus).
 
+## Missionen können scheitern
+
+**Wunsch** (User, 2026-12-28). Wann das passiert, ist ein Vorschlag und steht je Mission in `missions.json`:
+
+- **Gründe:** Zeit abgelaufen, Gefangener oder Kuh gestorben, Fracht zerstört, beim Kampf gestorben. Eine Mission ohne Eintrag scheitert nie.
+- **Folge:** Die Stufe beginnt von vorn oder die Mission endet ohne Belohnung und mit kurzer Pause. Level bleiben. Geliehene Items sind weg.
+- **Anzeige:** Restzeit in der Seitenleiste, Titel und Ton beim Scheitern. In der Party gilt es für alle.
+
+## Waffen für Missionen
+
+**Wunsch** (User, 2026-12-28): eine Laser Gun und eine Gravity Gun. Einzelheiten sind Vorschläge:
+
+- **Laser Gun:** Rechtsklick schießt einen Strahl in Blickrichtung, mit Schaden und Abkühlung. Der Leiter leiht sie für Kampfmissionen aus, eine eigene gibt
+  es im Shop. Sie trifft wie der Jäger nichts in geschützten Zonen, Blöcke bleiben ganz. Die Wachen an den Basen benutzen sie später auch.
+- **Gravity Gun:** der [Gravitationslaser](#gravitationslaser-und-schwere-fracht), erweitert: Er packt auch Monster, und Linksklick schleudert weg, was er hält.
+  Spieler packt er nicht.
+
 ## Luft und Basen auf Mond und Mars
 
 Wünsche (User, 2026-12-28), gelten für Mond und Mars gleich:
@@ -441,17 +458,20 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig. Das große Release
 | 12 | Sichtlinien in `/settings`: Jeder schaltet die blaue Linie der geschützten Zone für sich an oder aus (User, 2026-12-28). Die Meldung beim Betreten bleibt (Annahme). Aus der Linie wird in der Nähe eine Wand aus Partikeln, wie bei der Grenze des Abwehr-Lasers, auch weiter oben in der Luft zu erkennen (User, 2026-12-28) | klein | Space | Schalter `zone_border` |
 | 13 | [`/bases`](#landeplätze-startbahn-und-bases) mit Koordinaten und Kompass | klein | Space | 7 |
 | 14 | [Missionen für Admins](#missionen-für-admins) | klein | Space | – |
-| 15 | [Freunde](#freunde): Anfragen, Liste, Nachspringen auf den Server eines Freundes | mittel | Core | – |
-| 16 | [Gemeinsame Whitelist](#gemeinsame-whitelist) in der Datenbank | mittel | Core | – |
-| 17 | [Gemeinsame API für Fahrzeuge](#gemeinsame-api-für-fahrzeuge) | mittel | Space | 4 |
-| 18 | [Raketen für den Jäger](#raketen-für-den-jäger) | mittel | Space, Pack | 4, 17 |
-| 19 | [Landeplätze und Startbahn an den Basen](#landeplätze-startbahn-und-bases) | mittel | Space | 7; Startbahn für 21 |
-| 20 | [Bordmenü für Fahrzeuge](#bordmenü-für-fahrzeuge): Bedienung und Belegung wählbar | groß | Space | 17; Belegung vorher mit dem User planen |
-| 21 | [Flugzeuge](#flugzeuge) | groß | Space, Pack, Java-Addon | 17, 19 |
-| 22 | [Rennstrecken](race-track.md) | sehr groß | Space | Party |
-| 23 | `earth`, `nether`, `end` mit eigener Basis | sehr groß | Space | 7 |
-| 24 | Verdania mit eigenem Leiter | sehr groß | Space, Pack | 7 |
-| 25 | [Wachen an den Basen](#wachen-an-den-basen) | mittel | Space | 7, bewusst ganz am Ende |
+| 15 | [Gravity Gun](#waffen-für-missionen): Gravitationslaser packt und schleudert Monster | klein | Space | 4 |
+| 16 | [Missionen können scheitern](#missionen-können-scheitern) | mittel | Space | – |
+| 17 | [Laser Gun](#waffen-für-missionen) für Kampfmissionen | mittel | Space, Pack | – |
+| 18 | [Freunde](#freunde): Anfragen, Liste, Nachspringen auf den Server eines Freundes | mittel | Core | – |
+| 19 | [Gemeinsame Whitelist](#gemeinsame-whitelist) in der Datenbank | mittel | Core | – |
+| 20 | [Gemeinsame API für Fahrzeuge](#gemeinsame-api-für-fahrzeuge) | mittel | Space | 4 |
+| 21 | [Raketen für den Jäger](#raketen-für-den-jäger) | mittel | Space, Pack | 4, 20 |
+| 22 | [Landeplätze und Startbahn an den Basen](#landeplätze-startbahn-und-bases) | mittel | Space | 7; Startbahn für 24 |
+| 23 | [Bordmenü für Fahrzeuge](#bordmenü-für-fahrzeuge): Bedienung und Belegung wählbar | groß | Space | 20; Belegung vorher mit dem User planen |
+| 24 | [Flugzeuge](#flugzeuge) | groß | Space, Pack, Java-Addon | 20, 22 |
+| 25 | [Rennstrecken](race-track.md) | sehr groß | Space | Party |
+| 26 | `earth`, `nether`, `end` mit eigener Basis | sehr groß | Space | 7 |
+| 27 | Verdania mit eigenem Leiter | sehr groß | Space, Pack | 7 |
+| 28 | [Wachen an den Basen](#wachen-an-den-basen) | mittel | Space | 7, 17, bewusst ganz am Ende |
 
 Ab Nr. 8 neu vom Kleinen zum Großen sortiert (User, 2026-12-28). Die Wachen bleiben am Schluss, wie gewünscht.
 
