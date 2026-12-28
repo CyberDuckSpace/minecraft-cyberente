@@ -5,7 +5,7 @@ Jedes Plugin hat seinen eigenen Ordner. Die Dateien entstehen beim ersten Start 
 | Ordner | Dateien |
 |---|---|
 | `plugins/CyberEnte-Core/` | [`config.json`](#configjson-von-core), [`mysql.json`](#mysqljson), `worlds.json`, `updater.json`, `updater.secrets`, `messages.json`, `inventory/`, `backup/` |
-| `plugins/CyberEnte/` | [`config.json`](#configjson), `death-messages.json`, `flags.json`, `messages.json` |
+| `plugins/CyberEnte/` | [`config.json`](#configjson), [`places.json`](#placesjson), `death-messages.json`, `flags.json`, `messages.json` |
 | `plugins/CyberEnte-Space/` | [eigene Seite](https://github.com/keksgauner/minecraft-cyberente-space/blob/master/docs/configuration.md) |
 
 **Umzug:** Bis Core 3.1.0 lagen die Dateien von Core in `plugins/CyberEnte/`, seine `config.json` hieß `core.json` und seine Texte
@@ -73,14 +73,14 @@ Start gelesen, Änderungen brauchen einen Neustart.** Werte außerhalb ihres Ber
 | `teleport.tpaTimeoutSeconds` | `60` | 10–600 | So lange gilt eine `/tpa`- bzw. `/tpahere`-Anfrage |
 | `teleport.tpaCooldownSeconds` | `10` | 0–600 | Wartezeit zwischen zwei Anfragen eines Spielers |
 | `teleport.tpaWarmupSeconds` | `3` | 0–30 | Countdown nach dem Annehmen; Gehen auf einen anderen Block oder Schaden bricht ab. `0` = sofort |
-| `teleport.spawnWarmupSeconds` | `3` | 0–30 | Countdown vor `/spawn`, Abbruch wie bei `/tpa`. `0` = sofort; mit `cyberente.spawn.nowarmup` immer sofort |
+| `teleport.spawnWarmupSeconds` | `3` | 0–30 | Countdown vor `/spawn` und `/warp`, Abbruch wie bei `/tpa`. `0` = sofort; mit `cyberente.spawn.nowarmup` immer sofort |
 | `vanish.itemPickup` | `false` | – | Unsichtbare (`/vanish`) heben Items auf |
 | `vanish.silentContainers` | `true` | – | Unsichtbare öffnen Truhen, Fässer und Shulkerkisten ohne Deckel und Geräusch (Kopie, die jeden Tick mit der Kiste abgeglichen wird; ändern Spieler und Welt denselben Platz, werden gleiche Items verrechnet, sonst wird die Änderung des Spielers rückgängig gemacht – nichts wird verdoppelt oder geht verloren); Kisten mit noch nicht erzeugtem Loot öffnen normal; in die Kopie einer Shulkerkiste passen keine Shulkerkisten |
 | `vanish.glow` | `true` | – | Unsichtbare sehen andere Unsichtbare leuchtend |
 
 ### Funktionen schalten
 
-Jede Funktion hat einen Schalter unter `features`. Alles ist an, nur die Cheat-Sperre ist aus. Fehlende Schalter werden
+Jede Funktion hat einen Schalter unter `features`. Alles ist an, nur die Cheat-Sperre und die Warps sind aus. Fehlende Schalter werden
 beim Start mit ihrem Standard ergänzt. Im Spiel geht es mit `/cyberente features enable|disable <funktion>`: sofort, ohne Neustart, und
 gespeichert. Änderungen in der Datei gelten ab dem nächsten Start. Im Befehl schreibt man die Namen klein.
 
@@ -94,6 +94,7 @@ gespeichert. Änderungen in der Datei gelten ab dem nächsten Start. Im Befehl s
 | `tabList` | Die Spielerliste (Tab) ist wie in Minecraft. Ausschalten, wenn ein anderes Plugin sie gestaltet |
 | `homes` | `/home` fehlt, gespeicherte Homes bleiben |
 | `spawn` | `/spawn` und `/setspawn` fehlen, laufende Countdowns enden |
+| `warps` | Standard. `/warp`, `/setwarp`, `/delwarp` und der Menüknopf fehlen, laufende Countdowns enden. Gesetzte Warps bleiben gespeichert |
 | `tpa` | `/tpa`, `/tpahere`, `/tpaccept` und `/tpdeny` fehlen, offene Anfragen verfallen |
 | `menu` | `/menu` und Menü-Item gehen nicht. Die Quick Actions verschwinden nach dem nächsten Neustart |
 | `afk` | `/afk` fehlt, niemand ist mehr AFK |
@@ -125,6 +126,23 @@ der Welt-Gruppen.
 `storage.json` (`cheatBlockEnabled`, `deathMessagesEnabled`, `flagMaxPerChunk`,
 `flagMaxDisplays`, `flagUpdatePeriod`, `restart.mode`). Fehlt in `config.json` die `configVersion` (neue Datei), übernimmt
 das Plugin diese Werte beim Start einmal (Meldung im Log); `storage.json` verliert die Schlüssel beim nächsten Speichern (die Datei heißt seit 3.9.1 `worlds.json`).
+
+## `places.json`
+
+Hauptspawn und Warps dieses Servers. Sie stehen in einer Datei und nicht in der Datenbank, weil mehrere Server sich diese teilen.
+Geändert wird sie mit `/setspawn`, `/setwarp` und `/delwarp`; Änderungen von Hand gelten ab dem nächsten Start.
+
+```json
+{
+  "spawn": { "world": "lobby", "x": 0.5, "y": 101.0, "z": 0.5, "yaw": 0.0, "pitch": 0.0 },
+  "warps": {
+    "farm": { "place": { "world": "world", "x": 12.5, "y": 70.0, "z": -3.5, "yaw": 90.0, "pitch": 0.0 }, "icon": "minecraft:wheat" }
+  }
+}
+```
+
+Ohne `spawn`, oder wenn seine Welt nicht geladen ist, gilt der Spawn der Hauptwelt oder der Lobby von Space. Ein Spawn, der bis 3.11.4 mit
+`/setspawn` gesetzt wurde, steht nur in seiner Welt: In der Hauptwelt gilt er weiter, in anderen Welten führt `/spawn` nicht mehr dorthin.
 
 ## `worlds.json`
 

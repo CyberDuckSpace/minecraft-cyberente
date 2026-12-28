@@ -59,7 +59,8 @@ Aktionen statt Java-Tasten (Schleichen statt Shift, „Rechtsklick bzw. Benutzen
 
 ## 🧭 Teleportieren – `/cyberente help teleport` (oder `teleportieren`, `tpa`)
 
-- `/spawn` bringt dich nach kurzem Countdown zum Spawn deiner Welt, `/spawn <welt>` zu dem einer anderen (nicht bewegen).
+- `/spawn` bringt dich aus jeder Welt nach kurzem Countdown zum Spawn des Servers (nicht bewegen).
+- `/warp` zeigt alle Warps, `/warp <name>` bringt dich direkt hin, auch mit Countdown.
 - `/tpa <spieler>` fragt, ob du dich zu ihm teleportieren darfst, `/tpahere <spieler>`, ob er zu dir kommt. Ohne
   Namen wählst du den Spieler aus einer Liste.
 - Wer gefragt wird, klickt **[Annehmen]** oder **[Ablehnen]** (Bedrock: Formular) bzw. schreibt `/tpaccept` oder
@@ -70,7 +71,9 @@ Aktionen statt Java-Tasten (Schleichen statt Shift, „Rechtsklick bzw. Benutzen
 
 - `/tp <spieler>`, `/tp <spieler> <ziel>`, `/tp [spieler] <x> <y> <z> [welt]` – auch in andere Welten; mit `@p`, `~`
   oder `^` gilt der Vanilla-Befehl.
-- `/setspawn` setzt den Spawn der Welt, in der du stehst.
+- `/setspawn` verschiebt den Spawn des Servers an deine Position, auch in eine andere Welt.
+- `/setwarp <name> [item]` legt hier einen Warp an oder verschiebt ihn, das Item ist sein Symbol in Kisten-Menüs.
+  `/delwarp <name>` löscht ihn.
 - `/heal` und `/feed` gehen für dich oder einen Spieler.
 - `/god` (kein Schaden, kein Hunger) geht für dich oder einen Spieler und bleibt nach Rejoin und Neustart an, bis du es
   ausschaltest.

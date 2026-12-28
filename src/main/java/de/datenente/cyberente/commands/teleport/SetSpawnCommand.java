@@ -23,9 +23,14 @@
  */
 package de.datenente.cyberente.commands.teleport;
 
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import de.datenente.cyberente.commands.Replies;
+import de.datenente.cyberente.commands.brigadier.Nodes;
+import de.datenente.cyberente.commands.brigadier.TreeCommand;
 import de.datenente.cyberente.messages.Messages;
+import de.datenente.cyberente.places.MainSpawn;
 import de.datenente.cyberente.scheduler.TaskScheduler;
+import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.util.List;
 import org.bukkit.Location;
 import org.bukkit.command.Command;
@@ -33,24 +38,19 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
-/**
- * {@code /setspawn}: sets the world spawn of the sender's world to the sender's position and view direction (saved by
- * the server in the world). {@code /spawn} leads there from within this world.
- */
-public class SetSpawnCommand extends Command {
+/** {@code /setspawn}: moves the {@link MainSpawn} to the sender's position and view direction, also into another world. */
+public class SetSpawnCommand extends Command implements TreeCommand {
 
-    final TaskScheduler scheduler;
-    final Messages messages;
+    private final TaskScheduler scheduler;
+    private final Messages messages;
+    private final MainSpawn spawn;
 
-    public SetSpawnCommand(TaskScheduler scheduler, Messages messages) {
-        super(
-                "setspawn",
-                messages.raw("command.setspawn.description"),
-                messages.raw("command.setspawn.usage"),
-                List.of());
+    public SetSpawnCommand(TaskScheduler scheduler, Messages messages, MainSpawn spawn) {
+        super("setspawn", messages.raw("command.setspawn.about"), messages.raw("command.setspawn.usage"), List.of());
         this.setPermission("cyberente.setspawn");
         this.scheduler = scheduler;
         this.messages = messages;
+        this.spawn = spawn;
     }
 
     @Override
@@ -64,12 +64,12 @@ public class SetSpawnCommand extends Command {
         Location location = player.getLocation();
         // Folia: the world spawn is world data, change it on the global region
         this.scheduler.runGlobal(() -> {
-            location.getWorld().setSpawnLocation(location);
+            this.spawn.move(location);
             Replies.send(
                     this.scheduler,
                     this.messages,
                     player,
-                    "spawn.saved",
+                    "spawn.moved",
                     location.getWorld().getName(),
                     location.getBlockX(),
                     location.getBlockY(),
@@ -77,4 +77,8 @@ public class SetSpawnCommand extends Command {
         });
         return true;
     }
+
+    /** No arguments. */
+    @Override
+    public void arguments(LiteralArgumentBuilder<CommandSourceStack> root, Nodes nodes) {}
 }
