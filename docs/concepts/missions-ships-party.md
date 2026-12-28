@@ -337,6 +337,14 @@ Ganz am Ende der Liste, die Einzelheiten werden vorher gemeinsam geplant (User, 
 - **Öffnen:** im Schiff mit F (Bedrock: Platz in der Leiste), von außen mit Schleichen und Rechtsklick. Rechtsklick allein steigt weiter ein.
 - Baut auf dem Menü auf, das Schiffe schon mit F öffnen (Reiseziele und Tiere).
 
+## Raketen für den Jäger
+
+**Wunsch** (User, 2026-12-28): Der Jäger schießt Raketen in die Richtung, in die der Pilot schaut, und sie machen Schaden. Bisher trifft sein Laser nur
+feindliche Mobs.
+
+Vorschlag, noch nicht bestätigt: Raketen sind ein zweites Werkzeug neben dem Laser, mit kurzer Nachladezeit. Sie treffen wie die Waffen der
+[Flugzeuge](#flugzeuge) alle außer Spieler in geschützten Zonen, Blöcke bleiben ganz.
+
 ## Leuchtende Kühe
 
 **Wunsch** (User, 2026-12-28): Das Leuchten der gesuchten Kühe in der Rettungsmission sieht nur, wer die Mission hat. Wird vorher gemeinsam geplant; zu
@@ -400,6 +408,7 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig. Das große Release
 | 17 | [Bordmenü für Fahrzeuge](#bordmenü-für-fahrzeuge) | mittel | Space | 4; vorher mit dem User planen |
 | 18 | [Leuchtende Kühe nur für den Spieler](#leuchtende-kühe) | klein | Space | vorher mit dem User planen |
 | 19 | `/gm 1 @a`: Auswahl wie `@a` und `@p` bei `/gm` erlauben, bisher geht nur ein Spielername (User, 2026-12-28). Die Auswahl gibt es schon bei `/give` in Core | klein | CyberEnte, Core | – |
+| 20 | [Raketen für den Jäger](#raketen-für-den-jäger) | mittel | Space, Pack | 4 |
 
 Nach dem großen Release ist jede Nummer ein eigenes Update: bauen, testen, veröffentlichen, Backup, installieren.
 
