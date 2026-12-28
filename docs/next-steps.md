@@ -41,6 +41,10 @@ Danach: `/npc` in Core (Befehle mit Spieler- oder Admin-Rechten), Flaggen nach S
 
 Space 0.2.9 ist nur auf Paper 26.3 im Servertest geprüft, 26.2 und Folia fehlen noch.
 
+## Später auf dem Live-Server umstellen
+
+- Space-Server: `recipes` in `vehicle.json` auf `true`, damit Spieler Fahrzeuge craften können (User, 2026-12-28: später). Vorher Freigabe holen.
+
 ## Datenbank: ein Verbindungspool im Core (beschlossen, offen)
 
 **Befund** (User-Frage, 2026-12-28, im Quellcode gelesen): Core öffnet je Server fünf eigene Pools: Core selbst, Geld, Netzwerk, Flaggen (CyberEnte) und
