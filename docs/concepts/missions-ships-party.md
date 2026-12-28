@@ -251,6 +251,12 @@ Fracht-Missionen kommen nur von NPCs und Admins. Vorschlag, noch nicht bestätig
   Station, dort landet sie im Lager des Auftraggebers. Der Lohn wird vorher hinterlegt.
 - **Auktionshaus:** `/auction` und ein NPC. Festpreis oder Gebote mit Laufzeit; Verkauftes und Abgelaufenes landet im Lager.
 
+## Eigene Items mit der Mod
+
+**Wunsch** (User, 2026-12-28): Auch mit der Java-Mod soll man auf dem Server an die eigenen Items kommen. Seit Java-Addon 1.0.6 zeigt der
+Kreativ-Tab sie auf Servern ohne die Mod nicht mehr, weil der Client sonst abstürzt. Bis dahin geht es mit `/item cyberente:…`. Vorschlag: Der
+Tab bleibt sichtbar, ein Klick fragt beim Plugin an, und das legt das echte Item ins Inventar (nur mit dem Recht für `/item`).
+
 ## Offene Fragen an den User
 
 1. **Fahrzeuge bauen:** Bis der Shop da ist, kommen Spieler an kein neues Fahrzeug. Rezepte auf dem Space-Server einschalten?
@@ -280,6 +286,7 @@ der nächste drankommt.
 | 10 | Flugzeuge | offen |
 | 11 | Space-Lager, Auktionshaus, Abholaufträge | offen, Vorschlag |
 | 12 | Raumanzug mit Modulen | offen, Vorschlag |
+| 13 | Eigene Items über den Kreativ-Tab der Mod | offen |
 
 
 ## Umsetzung mit mehreren Agenten
