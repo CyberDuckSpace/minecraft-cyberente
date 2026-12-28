@@ -992,7 +992,7 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
 
 ## ADR-064: Fahrzeuge statt Autos, Boote
 
-- **Entscheidung (User, 2026-12-27):** Es gibt verschiedene Fahrzeuge, auch Boote. Der Befehl heißt `/vehicle`, deutsch `/fahrzeug`;
+- **Entscheidung (User, 2026-12-27):** Es gibt verschiedene Fahrzeuge, auch Boote. Der Befehl heißt `/vehicle`, ohne deutschen Namen (User, 2026-12-28);
   `/auto` und `/car` gibt es nicht mehr. `/server` benutzen nur OPs.
 - **Umsetzung:** Boote sind Modelle mit `"kind": "boat"` in `vehicle-models.json`, damit gelten Farben, Hupen, Sitze und Pack-Modelle ohne
   eigenen Code. `BoatFloat` hält sie an der Oberfläche. Der Schalter `car` in der `config.json` von Space wird zu `vehicle`.
@@ -1009,7 +1009,7 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
 - **Umsetzung:** Core erkennt die Ankunft an der Transfer-Funktion, bei Bedrock an den Spielerlisten der anderen Server. Space bringt den Spieler in
   die `LOBBY`-Welt; `/return` geht an die gespeicherte Position, notfalls auf den Boden darunter. Server ohne Lobby lassen ihn, wo er war.
 - **Annahmen, nicht bestätigt:** Aussehen der NPCs (Vanilla-Skin, Lederrüstung in der Farbe des Servers), Gruß höchstens alle fünf
-  Minuten, der Name `/return` (`/zurueck`).
+  Minuten, der Name `/return`.
 - **Status:** umgesetzt, mit simulierten Spielern geprüft. Offen: echte Clients
 
 ## ADR-066: Luft in Räumen, geschützte Zonen, UFO-Strahl mit Modus
@@ -1026,3 +1026,16 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
 - **Annahmen, nicht bestätigt:** Ein Raum braucht eine Tür, sonst hätte jede Höhle Luft; die Luft reicht nach einem Loch 10 Sekunden; die offene
   Garage hat keine; der Blitz nimmt drei Herzen; Meteoroiden machen keine Löcher in die Station.
 - **Status:** umgesetzt, mit simulierten Spielern geprüft. Offen: echte Clients
+
+## ADR-067: Ein Aussehen und eine Ordnung für Befehle, Menüs und Texte
+
+- **Entscheidung (User, 2026-12-28):** `/help` ordnet nach Plugins, `/update` ist ein eigener Befehl, besondere Items kommen über `/item`, `/give` und
+  `/summon` kennen auch unsere Dinge. Befehle und Kurzformen sind nur englisch. Knöpfe in Menüs haben Bilder, Listen im Chat sehen
+  überall gleich aus, Nachrichten beginnen nicht mit ihrem Thema. Neue Funktionen sind aus, bis ein Admin sie einschaltet. Fahrzeuge sind
+  nach Art schaltbar und über `/item` mit eigener Geschwindigkeit zu haben.
+- **Umsetzung:** `ChatList`, `MenuIcons` und `ExtraItems.Choice` in Core. Die Bilder sind Sprites von Minecraft (`menu-icons.txt`, erzeugt mit
+  `scripts/menu_icons.py`), Bedrock bekommt Symbole. Alte Standardtexte mit Thema ersetzt Core in den Dateien der Server, eigene bleiben.
+- **Konsequenzen:** Die deutschen Kurzformen (`/geld`, `/hilfe`, `/zurueck` …) gibt es nicht mehr. Das Raumauto fährt langsamer (50 statt
+  100 km/h auf Mond und Mars); selbst eingestellte Werte bleiben.
+- **Annahmen, nicht bestätigt:** eigene Geschwindigkeit von 5 bis 100 km/h; Bedrock-Symbole statt Bildern.
+- **Status:** umgesetzt. Offen: echte Clients

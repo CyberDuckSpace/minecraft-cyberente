@@ -109,7 +109,7 @@ hibernate/database/PlayerDatabase   + topByPlaytime(int), topByDeaths(int), coun
   `/playtime`, `/death`: eigene Werte, `cyberente.stats.others`, async DB, Antwort im Thread
   des Absenders, `top`), `InfoCommand`; dazu `utils/TimeFormat` (mit Tests)
   und `utils/PlayerLookup`.
-- Aliase: `/zuletzt`, `/spielzeit`, `/tode` bzw. `/deaths`.
+- Kurzform: `/deaths`.
 - `/info` auf Folia: TPS der Region des Fragenden, in der Konsole „–“.
 
 ## Testen
