@@ -103,6 +103,11 @@ ICONS = {
            '<circle cx="24" cy="32" r="2" fill="#ffd45e"/><circle cx="38" cy="29" r="2" fill="#ffd45e"/>',
     "moon_laser": '<rect x="12" y="30" width="24" height="12" fill="#6e7780"/><path d="M19 30 30 12 37 16 28 30Z" '
                   'fill="#c3ccd4"/><path d="M34 13 44 3" stroke="#ff4a5c" stroke-width="4"/>',
+    "air_generator": '<rect x="8" y="10" width="32" height="30" rx="3" fill="#5d6670"/><circle cx="24" cy="25" r="11" fill="#2b3138"/>'
+                     '<path d="M24 25V14A6 6 0 0 1 24 25L33 31A6 6 0 0 1 24 25L15 31A6 6 0 0 1 24 25Z" fill="#8fe3f0"/>'
+                     '<circle cx="24" cy="25" r="2" fill="#fff"/><path d="M5 40H43V44H5Z" fill="#c9c9c9"/>',
+    "air_duct": '<rect x="8" y="8" width="32" height="32" rx="2" fill="#4f9c85"/><path d="M13 13H21V21H13ZM27 13H35V21H27ZM13 27H21V35'
+                'H13ZM27 27H35V35H27Z" fill="#1f3d37"/><path d="M8 8H40V11H8Z" fill="#8fd1ba"/>',
     "car": '<path d="M5 28 10 26 16 16H32L39 26 44 28V36H5Z" fill="#e53a35"/><path d="M14 26 18 19H23V26ZM26 19H31L35 '
            '26H26Z" fill="#bfeaff"/><circle cx="14" cy="36" r="5" fill="#22262b"/><circle cx="35" cy="36" r="5" fill="#22262b"/>',
     "boat": '<path d="M3 26H45L38 39H11Z" fill="#e53a35"/><path d="M3 26H45L43 30H6Z" fill="#fff"/><path d="M20 26 24 15H34'
@@ -198,6 +203,7 @@ def picture(key, title, rows, ingredients):
 PICTURES = [
     (SPACE, f"{JAVA}/space/vehicles/UfoItem.java", {"ufo": "UFO"}),
     (SPACE, f"{JAVA}/space/moon/laser/LaserItem.java", {"moon_laser": "Abwehr-Laser"}),
+    (SPACE, f"{JAVA}/space/moon/air/AirItems.java", {"air_generator": "Lufterzeuger", "air_duct": "Luftleitung (8 Stück)"}),
     (ROOT, f"{JAVA}/recipes/BreadRecipe.java", {
         "half_bread": "half bread", "quarter_bread": "quarter bread", "rett_bread": "rett bread",
         "drill_bread": "drill", "bire_bread": "bire bread"}),
