@@ -325,12 +325,17 @@ wohl eine neue Welt.
 
 **Wunsch** (User, 2026-12-28): Ein Klick öffnet ein Inventar, mit dem man das Fahrzeug steuert, statt vieler Werkzeuge in der Leiste.
 
-Vorschlag, noch nicht bestätigt:
+Ganz am Ende der Liste, die Einzelheiten werden vorher gemeinsam geplant (User, 2026-12-28). Vorschlag dafür:
 
 - **Im Menü:** Reiseziel, Tiere, Boxen und Laderaum, Licht, Hupe, Farbe, Mitflieger, Einpacken. Es zeigt nur, was das Fahrzeug kann.
 - **Direkt auf den Tasten bleiben** Fliegen, Schießen und der Strahl: Bei offenem Menü kommen keine Bewegungstasten an, das Schiff würde stehen.
 - **Öffnen:** im Schiff mit F (Bedrock: Platz in der Leiste), von außen mit Schleichen und Rechtsklick. Rechtsklick allein steigt weiter ein.
 - Baut auf dem Menü auf, das Schiffe schon mit F öffnen (Reiseziele und Tiere).
+
+## Leuchtende Kühe
+
+**Wunsch** (User, 2026-12-28): Das Leuchten der gesuchten Kühe in der Rettungsmission sieht nur, wer die Mission hat. Wird vorher gemeinsam geplant; zu
+klären ist, ob die Party es auch sieht.
 
 ## `/give`
 
@@ -387,7 +392,8 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig. Das große Release
 | 14 | [Missionen für Admins](#missionen-für-admins) | klein | Space | – |
 | 15 | [Landeplätze und Startbahn an den Basen](#landeplätze-startbahn-und-bases) | mittel | Space | 7; Startbahn für 8 |
 | 16 | [`/bases`](#landeplätze-startbahn-und-bases) mit Koordinaten und Kompass | klein | Space | 7 |
-| 17 | [Bordmenü für Fahrzeuge](#bordmenü-für-fahrzeuge) | mittel | Space | 4; am besten vor 8 (Vorschlag) |
+| 17 | [Bordmenü für Fahrzeuge](#bordmenü-für-fahrzeuge) | mittel | Space | 4; vorher mit dem User planen |
+| 18 | [Leuchtende Kühe nur für den Spieler](#leuchtende-kühe) | klein | Space | vorher mit dem User planen |
 
 Nach dem großen Release ist jede Nummer ein eigenes Update: bauen, testen, veröffentlichen, Backup, installieren.
 
