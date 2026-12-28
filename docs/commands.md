@@ -67,7 +67,7 @@ Auf dem Server gibt es **kein Permission-Plugin** – `default: op` bedeutet dah
 | `/trash` | – | Öffnet einen Mülleimer | `cyberente.trash` | alle |
 | `/sign <1-4> <text>` | – | Setzt eine Zeile des angeschauten Schilds (`&`-Codes, Style-Tags, ohne Breitenlimit). Weitere: `gradient <farbe1> <farbe2>` (Verlauf über alle Zeilen, Farbname oder `#rrggbb`), `clear` (Formatierung entfernen, Text bleibt), `copy` / `paste` (Text samt Formatierung auf ein anderes Schild übertragen). Bei `/sign <1-4> ` schlägt die Tab-Vervollständigung (Java) den aktuellen Text der Zeile samt Codes vor. Max. 5 Blöcke entfernt, nicht bei gewachsten Schildern | `cyberente.give` | `/cyberente give`: Items der CyberEnte-Plugins geben | OP |
 | `cyberente.sign.color` | alle |
-| `/gm <modus> [spieler]` | – | Spielmodus ändern: `survival`, `creative`, `adventure`, `spectator` (auch `0`–`3`, `s`, `c`, `a`, `sp`); ohne Spieler der eigene | `cyberente.gamemode` | OP |
+| `/gm <modus> [spieler]` | – | Spielmodus ändern: `survival`, `creative`, `adventure`, `spectator` (auch `0`–`3`, `s`, `c`, `a`, `sp`); ohne Spieler der eigene, auch Auswahlen wie `@a` oder `@p` | `cyberente.gamemode` | OP |
 | `/chatimage <url> [breite höhe]` | `/ci` | Zeigt ein Bild aus dem Internet im Chat (nur http(s), max. 60×40); 30 s Cooldown (beides in `config.json`, `chatImage`) | `cyberente.chatimage` | OP |
 | `/clearchat` | `/cc` | Leert den Chat für alle Spieler | `cyberente.clearchat` | OP |
 | `/coins`, `/pay`, `/bank` | `/money` | Geld und Bank, aus Core: [Geld](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/money.md#befehle) | `cyberente.money`, `cyberente.pay` | alle |

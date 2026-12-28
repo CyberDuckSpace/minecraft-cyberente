@@ -108,6 +108,12 @@ public final class CyberEnteServerTest extends ServerTestPlugin {
                 "warps are off on a server that does not know them",
                 () -> isTrue(config().contains(entry(Feature.WARPS, false)), config()));
         check("/help shows our plugins, /minecraft:help is still there", this::helpsByPlugin);
+        check("/gm takes a selector", () -> {
+            // Nobody is online: the command gets the whole selector and says so
+            String everybody = "@a[gamemode=survival, limit=2]";
+            String answer = answer("gm creative " + everybody);
+            isTrue(answer.contains(everybody), answer);
+        });
         check("/spawn takes no world", this::spawnTakesNoWorld);
         check("the main spawn is in the home world and moves", () -> movesSpawn(services.getMainSpawn()));
         check("a fixed warp comes and goes and cannot be deleted", () -> fixedWarp(services.getWarps()));

@@ -148,6 +148,7 @@
   "feed.self": "<green>Du bist satt.</green>",
   "gamemode.changed": "<green>Dein Spielmodus ist jetzt {0}.</green>",
   "gamemode.changed-other": "<green>Spielmodus von {0} ist jetzt {1}.</green>",
+  "gamemode.changed-many": "<green>Spielmodus von {0} Spielern ist jetzt {1}.</green>",
   "gamemode.console": "<red>Von der Konsole: /gm \\<modus> \\<spieler></red>",
   "gamemode.name.adventure": "Abenteuer",
   "gamemode.name.creative": "Kreativ",

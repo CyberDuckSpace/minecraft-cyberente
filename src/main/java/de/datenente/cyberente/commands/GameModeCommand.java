@@ -29,6 +29,7 @@ import de.datenente.cyberente.commands.brigadier.TreeCommand;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.scheduler.TaskScheduler;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 import org.bukkit.Bukkit;
@@ -39,7 +40,7 @@ import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.Nullable;
 
-/** {@code /gm <mode> [player]}: changes the game mode of oneself or another online player. */
+/** {@code /gm <mode> [players]}: changes the game mode of oneself or others, by name or with a selector like {@code @a}. */
 public class GameModeCommand extends Command implements TreeCommand {
 
     /** Everything {@link #parse} understands, as choices for the command tree. */
@@ -61,28 +62,45 @@ public class GameModeCommand extends Command implements TreeCommand {
     public boolean execute(
             @NotNull CommandSender sender, @NotNull String commandLabel, @NotNull String @NotNull [] args) {
         if (!this.testPermission(sender)) return true;
-        String modeName = args.length == 1 || args.length == 2 ? args[0] : null;
-        String targetName = args.length == 2 ? args[1] : null;
-        GameMode mode = modeName == null ? null : parse(modeName);
+        GameMode mode = args.length == 0 ? null : parse(args[0]);
         if (mode == null) {
             this.messages.send(sender, "gamemode.usage", this.getUsage());
             return true;
         }
 
-        Player target;
-        if (targetName != null) {
-            target = Bukkit.getPlayerExact(targetName);
-            if (target == null) {
-                this.messages.send(sender, "common.player-offline", targetName);
+        if (args.length > 1) {
+            // A selector may contain spaces
+            String word = String.join(" ", Arrays.asList(args).subList(1, args.length));
+            List<Player> targets = targets(sender, word);
+            if (targets.isEmpty()) {
+                this.messages.send(sender, "common.player-offline", word);
                 return true;
             }
+            boolean single = targets.size() == 1;
+            for (Player target : targets) change(sender, target, mode, single);
+            if (!single) this.messages.send(sender, "gamemode.changed-many", targets.size(), displayName(mode));
         } else if (sender instanceof Player player) {
-            target = player;
+            change(sender, player, mode, true);
         } else {
             this.messages.send(sender, "gamemode.console");
-            return true;
         }
+        return true;
+    }
 
+    /** A name or a selector like {@code @a}. */
+    private static List<Player> targets(CommandSender sender, String word) {
+        try {
+            return Bukkit.selectEntities(sender, word).stream()
+                    .filter(Player.class::isInstance)
+                    .map(Player.class::cast)
+                    .toList();
+        } catch (IllegalArgumentException malformed) {
+            return List.of();
+        }
+    }
+
+    /** @param answer whether the sender is told about this player */
+    private void change(CommandSender sender, Player target, GameMode mode, boolean answer) {
         String name = displayName(mode);
         // Folia: the game mode belongs to the target's region thread
         this.scheduler.runOn(
@@ -90,12 +108,11 @@ public class GameModeCommand extends Command implements TreeCommand {
                 () -> {
                     target.setGameMode(mode);
                     this.messages.send(target, "gamemode.changed", name);
-                    if (!target.equals(sender)) {
+                    if (answer && !target.equals(sender)) {
                         reply(sender, "gamemode.changed-other", target.getName(), name);
                     }
                 },
                 () -> reply(sender, "common.player-left", target.getName()));
-        return true;
     }
 
     /** Answers the sender in its own thread (a player belongs to its own region on Folia). */
@@ -124,6 +141,6 @@ public class GameModeCommand extends Command implements TreeCommand {
 
     @Override
     public void arguments(LiteralArgumentBuilder<CommandSourceStack> root, Nodes nodes) {
-        nodes.choices(root, INPUTS, nodes.player("spieler"));
+        nodes.choices(root, INPUTS, nodes.players("spieler"));
     }
 }
