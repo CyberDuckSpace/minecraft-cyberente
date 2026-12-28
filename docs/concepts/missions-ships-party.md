@@ -431,6 +431,27 @@ Raumschiffe, die Schutzzonen auf Mond und Mars und ein echter Client.
 **Wunsch** (User, 2026-12-28): Auch mit der Java-Mod soll man auf dem Server an die eigenen Items kommen. Dafür gibt es seit Java-Addon 1.0.6
 den Reiter „CyberEnte-Server“ im Kreativinventar. Offen: mit einem echten Client auf unseren Servern prüfen, danach nachbessern.
 
+## Eigene Menüs in Mod und Addon
+
+Wunsch (User, 2026-12-28): Menüs im eigenen Aussehen. Wer die Mod oder das Addon hat, bekommt sie von selbst, alle anderen das Formular. Umstellen geht weiter
+in `/settings`. Kommt erst nach der Pause.
+
+**Grundlage:** Alle Menüs laufen schon über Core (`MenuDialogs`, `MenuStyle` mit `dialog`, `chest`, `chat`). Eine vierte Art `mod` gilt damit für alle Menüs von
+CyberEnte, Core und Space, ohne sie einzeln umzubauen.
+
+| Schritt | Was | Aufwand |
+|---|---|---|
+| 1 | **Core:** Art `mod`. Ohne eigene Wahl ist sie Standard, wenn die Mod sie kann, sonst das Formular. Eine eigene Wahl bleibt. Fehlt die Mod später, kommt das Formular | klein |
+| 2 | **Verbindung zur Mod:** Die Mod meldet beim Beitritt, dass sie Menüs kann. Der Server schickt Titel, Text, Knöpfe, Symbole und Eingabefelder, die Mod nur zurück, welcher Knopf geklickt wurde. Der Server prüft jeden Klick wie beim Chat (nur einmal, nur dieses Menü) | mittel |
+| 3 | **Java-Mod:** Fenster im CyberEnte-Stil mit Symbolen, Seiten zum Blättern, Eingabefeldern, Zurück und Tastatur | mittel bis groß |
+| 4 | **Bedrock:** Formulare über das Pack anders gestalten (JSON-UI, erkannt am Titel). Zuerst nur ein Versuch: ob das über Geyser auf allen Geräten hält, ist offen. Klappt es nicht, bleibt das Formular | mittel, unsicher |
+| 5 | Tests: alte Mod mit neuem Server und umgekehrt, Umstellen, Mod entfernt, falsche Klicks | mittel |
+
+Reihenfolge: 1 bis 3 für Java, dann 5, Bedrock zuletzt. Das Bordmenü (Nr. 23) nutzt dieselben Menüs, darum vor Nr. 23 entscheiden, was zuerst kommt.
+
+**Vorher mit dem User klären:** Aussehen (Vorschau zeigen), ob auch das Inventar-Menü ein eigenes Aussehen bekommt, und ob auf Bedrock alle mit dem Pack das neue
+Aussehen bekommen.
+
 ## Reihenfolge
 
 Vom Kleinen zum Großen (User, 2026-12-28), aber nie vor dem, was gebraucht wird. Alles umsetzen, am Ende testen, dann auf die Server laden. Was nicht
@@ -496,6 +517,7 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig.
 | 27 | [Wachen an den Basen](#wachen-an-den-basen) | mittel | Space | 7, 17, bewusst spät |
 | 28 | [Rennstrecken](race-track.md) | sehr groß | Space | Party |
 | 29 | Keine Plünderer-Patrouillen und fahrenden Händler auf den eigenen Welten, per Gamerule; `world` bleibt, wie sie ist (User, 2026-12-28) | klein | Core | vorgezogen, vor der Pause |
+| 30 | [Eigene Menüs in Mod und Addon](#eigene-menüs-in-mod-und-addon), Standard für alle, die sie haben | groß | Core, Java-Addon, Pack, Bedrock-Addon | erst nach der Pause; besser vor 23 planen |
 
 Ab Nr. 8 neu vom Kleinen zum Großen sortiert (User, 2026-12-28). Danach kommen die Wachen und ganz zum Schluss die Rennstrecken, wie gewünscht.
 
