@@ -22,6 +22,7 @@ PAD = 16
 LINE = 20
 
 NAMES = {
+    "PAPER": "Papier", "GUNPOWDER": "Schwarzpulver",
     "GLASS": "Glas", "IRON_BLOCK": "Eisenblock", "ENDER_PEARL": "Enderperle", "DIAMOND": "Diamant",
     "REDSTONE_BLOCK": "Redstoneblock", "AMETHYST_SHARD": "Amethystscherbe", "IRON_INGOT": "Eisenbarren",
     "LEATHER": "Leder", "SUGAR": "Zucker", "POTION": "Wasserflasche", "BREAD": "Brot", "APPLE": "Apfel",
@@ -62,6 +63,11 @@ def armor(part, color, trim):
 
 
 ICONS = {
+    "PAPER": '<path d="M8 12 34 6 41 36 15 43Z" fill="#f4f1e6"/><path d="M14 18 32 14M16 25 34 21M17 32 30 29" stroke="#c9c3ae" stroke-width="2"/>',
+    "GUNPOWDER": '<path d="M5 37 13 26 22 20 33 25 43 37Z" fill="#5b5b5b"/><path d="M5 37H43L34 31H15Z" fill="#3a3a3a"/>'
+                 '<circle cx="20" cy="26" r="2" fill="#8d8d8d"/><circle cx="29" cy="29" r="2" fill="#8d8d8d"/>',
+    "ship_rocket": '<path d="M36 5 43 12 40 19 29 8Z" fill="#d6282b"/><path d="M29 8 40 19 22 37 11 26Z" fill="#e6eaee"/>'
+                   '<path d="M14 23 5 27 9 33 17 31ZM25 34 21 43 15 39 17 31Z" fill="#c2181c"/><path d="M11 32 16 37 6 42Z" fill="#ff9a2e"/>',
     "GLASS": '<rect x="7" y="7" width="34" height="34" rx="2" fill="#d8f1f8" fill-opacity=".45" stroke="#eafaff" '
              'stroke-width="3"/><path d="M13 25 25 13M14 33 33 14" stroke="#fff" stroke-width="3"/>',
     "IRON_BLOCK": block("#f4f4f4", "#c9c9c9", "#aeaeae"),
@@ -201,9 +207,10 @@ def picture(key, title, rows, ingredients):
 
 
 PICTURES = [
-    (SPACE, f"{JAVA}/space/vehicles/UfoItem.java", {"ufo": "UFO"}),
+    (SPACE, f"{JAVA}/space/vehicles/ShipRecipes.java", {"ufo": "UFO"}),
     (SPACE, f"{JAVA}/space/moon/laser/LaserItem.java", {"moon_laser": "Abwehr-Laser"}),
     (SPACE, f"{JAVA}/space/moon/air/AirItems.java", {"air_generator": "Lufterzeuger", "air_duct": "Luftleitung (8 Stück)"}),
+    (SPACE, f"{JAVA}/space/combat/RocketItem.java", {"ship_rocket": "Rakete (4 Stück)"}),
     (ROOT, f"{JAVA}/recipes/BreadRecipe.java", {
         "half_bread": "half bread", "quarter_bread": "quarter bread", "rett_bread": "rett bread",
         "drill_bread": "drill", "bire_bread": "bire bread"}),
@@ -214,6 +221,9 @@ for project, source, titles in PICTURES:
     folder = project / "docs/images/recipes"
     folder.mkdir(parents=True, exist_ok=True)
     for key, rows, ingredients in recipes(project / source):
+        # The ships have pictures of their own, not drawn here
+        if key not in titles:
+            continue
         (folder / f"{key}.svg").write_text(picture(key, titles[key], rows, ingredients), encoding="utf-8")
         print(folder.relative_to(ROOT) / f"{key}.svg")
 
