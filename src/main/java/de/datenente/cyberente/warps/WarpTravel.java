@@ -23,30 +23,35 @@
  */
 package de.datenente.cyberente.warps;
 
+import de.datenente.cyberente.back.Teleports;
 import de.datenente.cyberente.commands.teleport.TeleportWarmup;
 import de.datenente.cyberente.messages.Messages;
-import de.datenente.cyberente.places.SafePlace;
-import de.datenente.cyberente.scheduler.TaskScheduler;
+import de.datenente.cyberente.places.Arrival;
 import java.util.Optional;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
-import org.bukkit.event.player.PlayerTeleportEvent.TeleportCause;
 
 /** Brings players to a warp after a countdown, the same as for {@code /spawn}. */
 final class WarpTravel {
 
-    private static final int CHUNK_BITS = 4;
-
-    private final TaskScheduler scheduler;
     private final Messages messages;
     private final Warps warps;
+    private final Teleports teleports;
+    private final Arrival arrival;
     private final TeleportWarmup warmup;
     private final int warmupSeconds;
 
-    WarpTravel(TaskScheduler scheduler, Messages messages, Warps warps, TeleportWarmup warmup, int warmupSeconds) {
-        this.scheduler = scheduler;
+    WarpTravel(
+            Messages messages,
+            Warps warps,
+            Teleports teleports,
+            Arrival arrival,
+            TeleportWarmup warmup,
+            int warmupSeconds) {
         this.messages = messages;
         this.warps = warps;
+        this.teleports = teleports;
+        this.arrival = arrival;
         this.warmup = warmup;
         this.warmupSeconds = warmupSeconds;
     }
@@ -69,18 +74,7 @@ final class WarpTravel {
             this.messages.send(player, "warp.unknown", name);
             return;
         }
-        Location place = warp.place();
-        place.getWorld()
-                .getChunksAtAsync(
-                        place.getBlockX() - SafePlace.REACH >> CHUNK_BITS,
-                        place.getBlockZ() - SafePlace.REACH >> CHUNK_BITS,
-                        place.getBlockX() + SafePlace.REACH >> CHUNK_BITS,
-                        place.getBlockZ() + SafePlace.REACH >> CHUNK_BITS,
-                        true,
-                        () -> this.scheduler.runAt(place, () -> {
-                            Optional<Location> free = SafePlace.near(place);
-                            this.scheduler.runOn(player, () -> arrive(player, warp, free), null);
-                        }));
+        this.arrival.find(player, warp.place(), Arrival.Search.NEAR, free -> arrive(player, warp, free));
     }
 
     private void arrive(Player player, Warp warp, Optional<Location> free) {
@@ -88,9 +82,8 @@ final class WarpTravel {
             this.messages.send(player, "warp.blocked", warp.name());
             return;
         }
-        player.teleportAsync(free.get(), TeleportCause.PLUGIN).thenAccept(moved -> {
-            if (moved)
-                this.scheduler.runOn(player, () -> this.messages.send(player, "warp.arrived", warp.name()), null);
+        this.teleports.start(player, free.get()).thenAccept(moved -> {
+            if (moved) this.arrival.tell(player, "warp.arrived", warp.name());
         });
     }
 }

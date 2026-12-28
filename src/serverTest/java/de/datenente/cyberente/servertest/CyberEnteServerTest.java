@@ -58,6 +58,8 @@ public final class CyberEnteServerTest extends ServerTestPlugin {
             Map.entry(Feature.HOMES, List.of("home")),
             Map.entry(Feature.SPAWN, List.of("spawn", "setspawn")),
             Map.entry(Feature.WARPS, List.of("warp", "setwarp", "delwarp")),
+            Map.entry(Feature.BACK_TELEPORT, List.of("back")),
+            Map.entry(Feature.BACK_DEATH, List.of("back")),
             Map.entry(Feature.TPA, List.of("tpa", "tpahere", "tpaccept", "tpdeny")),
             Map.entry(Feature.MENU, List.of("menu")),
             Map.entry(Feature.AFK, List.of("afk")),

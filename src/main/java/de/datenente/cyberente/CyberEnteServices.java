@@ -26,6 +26,8 @@ package de.datenente.cyberente;
 import de.datenente.cyberente.commands.*;
 import de.datenente.cyberente.commands.help.HelpPlugin;
 import de.datenente.cyberente.commands.help.HelpTopics;
+import de.datenente.cyberente.core.CoreConfig;
+import de.datenente.cyberente.core.CoreFeature;
 import de.datenente.cyberente.core.CyberEnteCore;
 import de.datenente.cyberente.deathmessages.DeathMessages;
 import de.datenente.cyberente.features.Feature;
@@ -278,6 +280,17 @@ public final class CyberEnteServices {
                         .filter(money -> money.getSettings().bank())
                         .isPresent());
         topics.showWhile("server", this.core.getNetwork()::isEnabled);
+        topics.showWhile("party", () -> this.core.getParties().isPresent());
+        // These need a restart, so what counts is how the core has started
+        CoreConfig coreConfig = this.core.getCoreConfig();
+        boolean names = coreConfig.isEnabled(CoreFeature.NAMES);
+        boolean blindness = coreConfig.isEnabled(CoreFeature.BLINDNESS);
+        boolean npc = coreConfig.isEnabled(CoreFeature.NPC);
+        topics.feature("names", () -> names);
+        topics.feature("blindness", () -> blindness);
+        topics.showWhile("npc", () -> npc);
+        BooleanSupplier warps = this.features.when(Feature.WARPS);
+        topics.feature("warpNpc", () -> npc && warps.getAsBoolean());
         commands.quickMenu().addButton(this.core.getNetwork().menuButton());
         BooleanSupplier afk = this.features.when(Feature.AFK);
         this.core

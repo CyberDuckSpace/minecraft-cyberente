@@ -24,6 +24,7 @@
 package de.datenente.cyberente.commands.teleport;
 
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import de.datenente.cyberente.back.Teleports;
 import de.datenente.cyberente.commands.brigadier.Nodes;
 import de.datenente.cyberente.commands.brigadier.TreeCommand;
 import de.datenente.cyberente.messages.Messages;
@@ -35,7 +36,6 @@ import org.bukkit.Location;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
-import org.bukkit.event.player.PlayerTeleportEvent;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -49,16 +49,23 @@ public class SpawnCommand extends Command implements TreeCommand {
     private final TaskScheduler scheduler;
     private final Messages messages;
     private final MainSpawn spawn;
+    private final Teleports teleports;
     private final TeleportWarmup warmup;
     private final int warmupSeconds;
 
     public SpawnCommand(
-            TaskScheduler scheduler, Messages messages, MainSpawn spawn, TeleportWarmup warmup, int warmupSeconds) {
+            TaskScheduler scheduler,
+            Messages messages,
+            MainSpawn spawn,
+            Teleports teleports,
+            TeleportWarmup warmup,
+            int warmupSeconds) {
         super("spawn", messages.raw("command.spawn.about"), messages.raw("command.spawn.usage"), List.of());
         this.setPermission(PERMISSION);
         this.scheduler = scheduler;
         this.messages = messages;
         this.spawn = spawn;
+        this.teleports = teleports;
         this.warmup = warmup;
         this.warmupSeconds = warmupSeconds;
     }
@@ -86,13 +93,11 @@ public class SpawnCommand extends Command implements TreeCommand {
             Location place = this.spawn.location();
             this.scheduler.runOn(
                     player,
-                    () -> player.teleportAsync(place, PlayerTeleportEvent.TeleportCause.PLUGIN)
-                            .thenAccept(success -> {
-                                if (success) {
-                                    this.scheduler.runOn(
-                                            player, () -> this.messages.send(player, "spawn.arrived-main"), null);
-                                }
-                            }),
+                    () -> this.teleports.start(player, place).thenAccept(success -> {
+                        if (success) {
+                            this.scheduler.runOn(player, () -> this.messages.send(player, "spawn.arrived-main"), null);
+                        }
+                    }),
                     null);
         });
     }

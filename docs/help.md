@@ -61,6 +61,8 @@ Aktionen statt Java-Tasten (Schleichen statt Shift, „Rechtsklick bzw. Benutzen
 
 - `/spawn` bringt dich aus jeder Welt nach kurzem Countdown zum Spawn des Servers (nicht bewegen).
 - `/warp` zeigt alle Warps, `/warp <name>` bringt dich direkt hin, auch mit Countdown.
+- `/back` bringt dich zurück an den Ort vor deinem letzten Teleport, auch mit Countdown.
+- Nach einem Tod bringt dich `/back` an den Ort, an dem du gestorben bist, auch mit Countdown.
 - `/tpa <spieler>` fragt, ob du dich zu ihm teleportieren darfst, `/tpahere <spieler>`, ob er zu dir kommt. Ohne
   Namen wählst du den Spieler aus einer Liste.
 - Wer gefragt wird, klickt **[Annehmen]** oder **[Ablehnen]** (Bedrock: Formular) bzw. schreibt `/tpaccept` oder
@@ -74,6 +76,7 @@ Aktionen statt Java-Tasten (Schleichen statt Shift, „Rechtsklick bzw. Benutzen
   oder `^` gilt der Vanilla-Befehl.
 - `/setspawn` verschiebt den Spawn des Servers an deine Position, auch in eine andere Welt.
 - `/setwarp <name> [item]` legt hier einen Warp an oder verschiebt ihn, das Item ist sein Symbol in Kisten-Menüs.
+- `/npc create warp <name>` stellt eine Figur auf, die beim Klick zu diesem Warp führt.
   `/delwarp <name>` löscht ihn.
 - `/heal` und `/feed` gehen für dich oder einen Spieler.
 - `/god` (kein Schaden, kein Hunger) geht für dich oder einen Spieler und bleibt nach Rejoin und Neustart an, bis du es

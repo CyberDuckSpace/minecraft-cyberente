@@ -43,6 +43,10 @@ public enum Feature implements Switch<Feature> {
     /** Off unless switched on: fixed places are not wanted on every server. */
     WARPS("warps", "feature.warps", false),
     TPA("tpa", "feature.tpa"),
+    /** {@code /back} to the place before a teleport. Off unless switched on, like the next one. */
+    BACK_TELEPORT("backTeleport", "feature.back-teleport", false),
+    /** {@code /back} to the place of a death: the way there would be part of the game. */
+    BACK_DEATH("backDeath", "feature.back-death", false),
     MENU("menu", "feature.menu"),
     AFK("afk", "feature.afk"),
     /** The commands; the numbers are always counted. */

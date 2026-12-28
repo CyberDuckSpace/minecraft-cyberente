@@ -53,6 +53,9 @@ public final class SafePlace {
     /** A floor this far below is one: stairs, slabs, or a short fall. */
     private static final double FLOOR_DEPTH = 0.6;
 
+    /** How deep the feet of a swimmer are, the head is in the air. */
+    private static final double SWIMMING_DEPTH = 0.9;
+
     private static final Set<Material> HARMFUL = EnumSet.of(
             Material.LAVA,
             Material.FIRE,
@@ -92,6 +95,21 @@ public final class SafePlace {
                         .takeWhile(below -> below.getBlock().isEmpty())
                         .filter(SafePlace::isSafe)
                         .findFirst());
+    }
+
+    /** The surface of the water at the place or below it, to swim there. */
+    public static Optional<Location> onWater(Location place) {
+        World world = place.getWorld();
+        Location water = place.clone();
+        while (water.getBlockY() > world.getMinHeight() && water.getBlock().isEmpty()) water.subtract(0, 1, 0);
+        if (water.getBlock().getType() != Material.WATER) return Optional.empty();
+        while (water.getBlockY() < world.getMaxHeight() && water.getBlock().getType() == Material.WATER) {
+            water.add(0, 1, 0);
+        }
+        // Under ice or a ship there is no air
+        if (!water.getBlock().isEmpty()) return Optional.empty();
+        water.setY(water.getBlockY() - SWIMMING_DEPTH);
+        return Optional.of(water);
     }
 
     public static boolean isSafe(Location place) {

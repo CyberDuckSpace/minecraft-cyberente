@@ -23,26 +23,37 @@
  */
 package de.datenente.cyberente.warps;
 
+import de.datenente.cyberente.back.Teleports;
 import de.datenente.cyberente.commands.teleport.TeleportWarmup;
 import de.datenente.cyberente.messages.Messages;
-import de.datenente.cyberente.scheduler.TaskScheduler;
+import de.datenente.cyberente.npc.Npcs;
+import de.datenente.cyberente.places.Arrival;
 import java.util.List;
+import java.util.function.BooleanSupplier;
 import org.bukkit.command.Command;
 
-/** Puts the commands of the warps together. */
+/** Puts the commands and the NPC of the warps together. */
 public final class WarpCommands {
 
     private WarpCommands() {}
 
-    /** @param warmupSeconds the countdown of {@code /spawn} */
+    /**
+     * @param warmupSeconds the countdown of {@code /spawn}
+     * @param npcs gets the kind that leads to a warp
+     * @param enabled whether warps are switched on
+     */
     public static List<Command> create(
-            TaskScheduler scheduler,
             Messages messages,
             Warps warps,
             WarpMenu menu,
+            Teleports teleports,
+            Arrival arrival,
             TeleportWarmup warmup,
-            int warmupSeconds) {
-        WarpTravel travel = new WarpTravel(scheduler, messages, warps, warmup, warmupSeconds);
+            int warmupSeconds,
+            Npcs npcs,
+            BooleanSupplier enabled) {
+        WarpTravel travel = new WarpTravel(messages, warps, teleports, arrival, warmup, warmupSeconds);
+        npcs.register(new WarpNpc(messages, warps, travel, enabled));
         return List.of(
                 new WarpCommand(messages, warps, travel, menu),
                 new SetWarpCommand(messages, warps),

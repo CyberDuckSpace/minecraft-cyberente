@@ -154,6 +154,9 @@ gespeichert.
 - `getWarps().add(new FixedWarp(id, name, icon, supplier))`: ein fester Warp. Der Ort wird oft und aus jedem Thread gefragt, leer heißt
   „gerade nicht da“.
 
+Befehle teleportieren Spieler nur über `back/Teleports`: Es merkt sich den Ort davor für `/back`. `places/Arrival` lädt die Chunks und sucht vorher einen
+sicheren Platz.
+
 ## Flaggen (`flags/`)
 
 - **`FlagDesigns`** lädt `flags.json` (Ressource + Plugin-Ordner), **`FlagGrid`** zerlegt ein Bild in Spalten-Runs, **`WaveAnimation`** berechnet Winkel und Kette (beides reine Logik mit Unit-Tests).

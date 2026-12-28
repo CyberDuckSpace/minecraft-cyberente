@@ -90,13 +90,15 @@
     {
       "name": "teleport",
       "group": "travel",
-      "commands": ["spawn", "warp", "home", "tpa", "tpahere", "tpaccept", "tpdeny"],
+      "commands": ["spawn", "warp", "back", "home", "tpa", "tpahere", "tpaccept", "tpdeny"],
       "aliases": ["teleportieren", "tpa"],
       "permission": "cyberente.tpa",
       "title": "Teleportieren",
       "lines": [
         { "feature": "spawn", "text": "<yellow>/spawn</yellow> bringt dich aus jeder Welt nach kurzem Countdown zum Spawn des Servers (nicht bewegen)." },
         { "feature": "warps", "text": "<yellow>/warp</yellow> zeigt alle Warps, <yellow>/warp \\<name></yellow> bringt dich direkt hin, auch mit Countdown." },
+        { "feature": "backTeleport", "text": "<yellow>/back</yellow> bringt dich zurück an den Ort vor deinem letzten Teleport, auch mit Countdown." },
+        { "feature": "backDeath", "text": "Nach einem Tod bringt dich <yellow>/back</yellow> an den Ort, an dem du gestorben bist, auch mit Countdown." },
         { "feature": "tpa", "text": "<yellow>/tpa \\<spieler></yellow> fragt, ob du dich zu ihm teleportieren darfst, <yellow>/tpahere \\<spieler></yellow>, ob er zu dir kommt. Ohne Namen wählst du den Spieler aus einer Liste." },
         { "feature": "tpa", "text": "Wer gefragt wird, klickt <green>[Annehmen]</green> oder <red>[Ablehnen]</red> (Bedrock: Formular) bzw. schreibt <yellow>/tpaccept</yellow> oder <yellow>/tpdeny</yellow>. Die Anfrage gilt eine Minute." },
         { "feature": "tpa", "text": "Nach dem Annehmen läuft ein kurzer Countdown: stehen bleiben \u2013 wer geht oder Schaden nimmt, bricht den Teleport ab. Man landet immer sicher neben dem anderen, fliegt er, auf dem Boden unter ihm." }
@@ -113,6 +115,7 @@
         { "feature": "teleport", "text": "<yellow>/tp \\<spieler></yellow>, <yellow>/tp \\<spieler> \\<ziel></yellow>, <yellow>/tp [spieler] \\<x> \\<y> \\<z> [welt]</yellow> \u2013 auch in andere Welten; mit @p, ~ oder ^ gilt der Vanilla-Befehl." },
         { "feature": "spawn", "text": "<yellow>/setspawn</yellow> verschiebt den Spawn des Servers an deine Position, auch in eine andere Welt." },
         { "feature": "warps", "text": "<yellow>/setwarp \\<name> [item]</yellow> legt hier einen Warp an oder verschiebt ihn, das Item ist sein Symbol in Kisten-Menüs. <yellow>/delwarp \\<name></yellow> löscht ihn." },
+        { "feature": "warpNpc", "text": "<yellow>/npc create warp \\<name></yellow> stellt eine Figur auf, die beim Klick zu diesem Warp führt." },
         { "feature": "heal", "text": "<yellow>/heal</yellow> und <yellow>/feed</yellow> gehen für dich oder einen Spieler." },
         { "feature": "god", "text": "<yellow>/god</yellow> (kein Schaden, kein Hunger) geht für dich oder einen Spieler und bleibt nach Rejoin und Neustart an, bis du es ausschaltest." },
         { "feature": "vanish", "text": "<yellow>/vanish</yellow> macht dich für alle unsichtbar, die nicht selbst unsichtbar sind, auch in der Tab-Liste und ohne Join-Meldung. Unsichtbare sehen sich leuchtend, Truhen öffnen leise, Druckplatten und Mobs reagieren nicht. Es bleibt nach Rejoin und Neustart an, bis du es ausschaltest." }

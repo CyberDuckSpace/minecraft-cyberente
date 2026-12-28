@@ -8,13 +8,13 @@ fortgesetzt werden. Pfade relativ zu `src/main/java/de/datenente/cyberente/`.
 Auf die Frage „Was sind die nächsten Punkte?“ gilt diese Liste, in dieser Reihenfolge. Erledigte
 Punkte entfernen und den Stand anpassen.
 
-1. **Missionen, Raumschiffe, Shop, Party und Einstellungen** (User, 2026-12-27), in Arbeit:
-   [concepts/missions-ships-party.md](concepts/missions-ships-party.md).
-2. **Verdania** mit eigenem Missionsleiter, danach die weiteren Planeten: [concepts/space.md](concepts/space.md).
-3. **Flugzeuge** als Fahrzeuge.
-4. **Rennstrecken**, die sich nach Auswahl selbst bauen (vorgemerkt): [concepts/race-track.md](concepts/race-track.md).
-5. **Flaggen Phase 3** – Wind-Richtung pro Welt, evtl. Rezept für das Flaggen-Item.
-6. Zurückgestellt: InfoWorld, New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
+1. **Der Plan in Stufen** (User, 2026-12-28), in Arbeit: [concepts/missions-ships-party.md](concepts/missions-ships-party.md#reihenfolge),
+   bis Verdania und Flugzeuge. In Etappen testen, mergen, veröffentlichen (nur Patch) und auf beide Server laden, vorher Backup im Panel. Nur für diesen
+   Plan darf der Agent selbst mergen und Releases erstellen (User, 2026-12-28).
+2. Weitere Planeten nach Verdania: [concepts/space.md](concepts/space.md).
+3. **Rennstrecken**, die sich nach Auswahl selbst bauen (vorgemerkt): [concepts/race-track.md](concepts/race-track.md).
+4. **Flaggen Phase 3** – Wind-Richtung pro Welt, evtl. Rezept für das Flaggen-Item.
+5. Zurückgestellt: InfoWorld, New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
 
 ## Stand
 
@@ -25,50 +25,48 @@ Offene Prüfungen zu Fahrzeugen, Mond, UFO, Missionen, Hühnern und Zufallsrezep
 
 ## Übergabe (2026-12-28)
 
-Alles ist committet und auf GitHub. Diese Branches sind noch nicht veröffentlicht. Reihenfolge und Wünsche: [Plan](concepts/missions-ships-party.md).
+Alles ist fertig gebaut und getestet, es fehlt nur das Mergen, in dieser Reihenfolge (je Repo enthält jeder Branch die davor). Wünsche: [Plan](concepts/missions-ships-party.md).
 
-| Repo | Branch | Inhalt | Es fehlt |
-|---|---|---|---|
-| Space | `feat/lobby-home` | Hauptstation, Krankenstation, Landeplätze ohne Rahmen | `master` mergen (5 Konflikte in Texten und Doku), Spiel- und Servertest |
-| Space | `feat/missions-3` | Level, Missionsleiter, mehrere Missionen | letzter Teil `a08ecec`: Build, Spieltest, Servertests; Folia |
-| Space, Pack | `feat/ships`, `work/ships` | Raumschiffe | `c7fcaf9` mit Core 3.1.6 bauen; Fehler im Spieltest: Rettungskabinen lassen fünf statt vier heraus und nehmen Tiere nicht wieder auf; Servertests 26.2, Folia |
-| Space, Pack | `feat/shop`, `work/npcs` | Shop, NPC-Skins | nach den Missionen mergen |
-| Core | `feat/party` | Party, Namen | nach 3.1.6 mergen, `ChatList` nutzen, Servertests; danach Namen in den Texten von CyberEnte |
+| Repo | Branch | Inhalt |
+|---|---|---|
+| Core | `feat/one-pool` (#15) | Ein Verbindungspool (ADR-068) |
+| Core | `feat/party` (#16) | Party, Namen, kurz blind beim Reisen |
+| Core | `feat/npc` (#17) | `/npc` statt `/server npc` und `/bank npc` |
+| Core | `feat/give` (#18) | `/give` für alle Items, richtige Befehle nicht mehr rot |
+| Space | `feat/lobby-home` (#16) | Hauptstation, Krankenstation, feste Warps |
+| Space | `feat/missions-3` (#17) | Level, Missionsleiter, mehrere Missionen |
+| Space | `feat/ships` (#18) | Raumschiffe |
+| Space | `feat/shop` (#19) | Shop mit Nova, Warps je Welt |
+| Space | `feat/zone-border` (#20) | Geschützte Zonen 30 Blöcke weit und fest, sichtbare Grenze |
+| CyberEnte | `docs/answered-questions` (#96) | `/back`, Antworten des Users |
+| Pack | `work/ships` | Raumschiffe und Skins (`work/npcs` ist enthalten) |
 
-Die Spieltests mit simulierten Spielern liegen nur lokal unter `~/.cache/cyberente-agents/probe-*`.
+Der Pack-Branch ändert auch das Modell des UFOs: erst zusammen mit dem Release von Space auf `master`. Nach dem Release der Party kommen die Namen in die
+Texte von CyberEnte, dazu die Schalter `names`, `blindness` und `npc` für die Zeilen der Hilfe (`topics.feature`).
 
-Danach: `/npc` in Core (Befehle mit Spieler- oder Admin-Rechten), Flaggen nach Space, Schutzzone sichtbar machen.
+Getestet sind Build, Servertests auf Paper 26.2, 26.3 und Folia und Spieltests mit simulierten Spielern, nicht mit echten Clients. Die Spieltests
+liegen nur lokal unter `~/.cache/cyberente-agents/probe-*`.
 
-Space 0.2.9 ist nur auf Paper 26.3 im Servertest geprüft, 26.2 und Folia fehlen noch.
+Nach dem Release von Core: `/npc` und das neue `/give` in `docs/commands.md`, `docs/folia.md` und `docs/configuration.md` eintragen, ADR-067 anpassen
+(`/give` gibt auch besondere Items, `/item` bleibt), die Arten `warp` (CyberEnte) und `shop` (Space, statt `/shop npc`) anmelden, Flaggen nach Space.
 
-## Datenbank: ein Verbindungspool im Core (beschlossen, offen)
+**`send-namespaced: false`** in `spigot.yml` hält Wörter mit Doppelpunkt von den Clients fern: `/item cyberente:ufo` wird rot, geht aber. Behoben in
+`feat/give` (`Nodes.acceptOwnIds`). Neue Befehle mit solchen Wörtern brauchen das auch. Bis dahin hilft `send-namespaced: true`. Offen für den User: was an
+`/give` „ein bisschen anders“ aussehen soll.
 
-**Befund** (User-Frage, 2026-12-28, im Quellcode gelesen): Core öffnet je Server fünf eigene Pools: Core selbst, Geld, Netzwerk, Flaggen (CyberEnte) und
-Missionen (Space). Jeder hält mindestens 1 und höchstens 4 Verbindungen, mit der Party wird es ein Pool mehr. Nötig ist nur die eigene
-`SessionFactory` je Plugin, wegen des Classloaders (ADR-053).
+## Später auf dem Live-Server umstellen
 
-**Entschieden** (User, 2026-12-28, ADR-068): ein Pool im Core, jede `SessionFactory` bekommt ihn als fertige `DataSource`. Dazu Threads und Watchdog nur
-einmal. Vor dem Mergen der Party umsetzen.
+- Space-Server: `recipes` in `vehicle.json` auf `true`, damit Spieler Fahrzeuge craften können (User, 2026-12-28: später). Vorher Freigabe holen.
+- Space-Server: Welten neu erstellen, wenn sich an ihnen etwas geändert hat (User, 2026-12-28), zusammen mit dem Release, das die Änderung bringt. Gemeint sind
+  Mond, Mars und Lobby, nie `world` (Annahme). Vorher Backup im Panel, danach ohne weitere Rückfrage (User, 2026-12-28) und dem User berichten: Bauten und Kisten darin gehen verloren.
+  Die offenen PRs brauchen es nicht: Gelände und Stationen sind gleich, die Lobby baut sich in bestehenden Welten selbst um (`LobbyFrames`, `LobbyBay`).
+  Nötig wird es wohl mit Lufterzeuger, größerer Hauptbasis und kleinen Basen.
 
-Beachten: Größe des Pools, kein Schließen durch ein einzelnes Plugin, Ausfall und Wiederverbinden testen. Zu klären: `openShared` erlaubt für Geld und
-Netzwerk eine andere Datenbank (`network.database`), dafür bräuchte es einen zweiten Pool. Auf unseren Servern ist das Feld leer.
+## Zu prüfen: `/back`, kurz blind beim Reisen, Warps je Welt
 
-## Kurz blind beim Reisen (offen)
-
-**Wunsch** (User, 2026-12-28): Beim Wechsel mit dem UFO und beim Teleportieren wird man kurz blind, als Übergang. Gilt auch für die Raumschiffe. Vorschlag:
-eine gemeinsame Stelle in Core für UFO, `/spawn`, `/warp`, `/home` und `/tpa`, etwa eine Sekunde, abschaltbar. Prüfen, dass der Effekt immer wieder endet.
-
-## `/back` (offen)
-
-**Wunsch** (User, 2026-12-28): `/back` bringt zurück an den Ort vor dem letzten Teleport oder an den Ort des Todes. Beides ist getrennt einstellbar. Gehört
-nach CyberEnte. Vorschlag: zwei Schalter und zwei Rechte (Teleport, Tod), zuerst aus, Countdown und sicherer Platz wie bei `/tpa`. Zu klären:
-Verhältnis zu `/return` in Space.
-
-## Warps je Welt (offen)
-
-**Wunsch** (User, 2026-12-28): Auf dem Space-Server entsteht für jede Welt von selbst ein Warp. Das Warp-System bleibt in CyberEnte, Space meldet seine Welten
-dort nur an (`getWarps().add(new FixedWarp(…))`). `feat/lobby-home` macht das schon für Hauptstation und Stationen. Offen: neue Welten aus
-`/worlds`, Warp weg, wenn die Welt gelöscht wird, englische Namen statt `mondstation`.
+Gebaut (User, 2026-12-28) und mit einem simulierten Spieler auf Paper 26.3 geprüft. `/back` und `/return` bleiben getrennt. Die Blindheit (Core,
+`docs/travel.md`) schaltet der Admin für alle und jeder Spieler für sich. Warps je Welt (Space, `world_warps`) gibt es für alle Welten außer der alten
+Hauptwelt mit Nether und End. Offen: echte Clients (Java und Bedrock), wie lange es dunkel sein soll, `/back` auf Folia mit Spielern.
 
 ## Zu prüfen: Inventare in der Datenbank (ADR-050)
 

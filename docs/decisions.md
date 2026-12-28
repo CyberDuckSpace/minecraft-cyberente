@@ -1018,8 +1018,8 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
   zurück; das gilt auch für selbst gebaute Räume. Stationen sind geschützt, Admins schalten das Bauen mit `/build` ein. Von der
   Landebahn führt ein Gang in die Mondbasis. Beim UFO macht Linksklick einen Blitz mit Schaden, Rechtsklick zieht Spieler hinein oder
   hält Tiere in der Schwebe. Missionen zeigen Ziel und Abgabe.
-- **Umsetzung:** `AirScan` sucht den Raum um den Spieler ab, statt Räume zu speichern. Geschützt sind nur die Blöcke der Baupläne, nicht das
-  Gelände darum. `BuildMode` gilt für Stationen und Lobby. Der Pilot hat im UFO ein unsichtbares `Interaction`-Entity vor sich, sonst schickt
+- **Umsetzung:** `AirScan` sucht den Raum um den Spieler ab, statt Räume zu speichern. Geschützt sind die Gebäude mit 30 Blöcken
+  darum, darin ist alles fest (User, 2026-12-28). `BuildMode` gilt für Stationen und Lobby. Der Pilot hat im UFO ein unsichtbares `Interaction`-Entity vor sich, sonst schickt
   Java bei einem Rechtsklick mit leerer Hand nichts.
 - **Konsequenzen:** Die Permission `cyberente.lobby.build` heißt jetzt `cyberente.build`. Der Gang entsteht auch in vorhandenen Welten, wenn
   auf dem Weg nichts von Spielern steht.
@@ -1029,8 +1029,8 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
 
 ## ADR-067: Ein Aussehen und eine Ordnung für Befehle, Menüs und Texte
 
-- **Entscheidung (User, 2026-12-28):** `/help` ordnet nach Plugins, `/update` ist ein eigener Befehl, besondere Items kommen über `/item`, `/give` und
-  `/summon` kennen auch unsere Dinge. Befehle und Kurzformen sind nur englisch. Knöpfe in Menüs haben Bilder, Listen im Chat sehen
+- **Entscheidung (User, 2026-12-28):** `/help` ordnet nach Plugins, `/update` ist ein eigener Befehl, alle eigenen Items kommen über `/give` und
+  `/item`, `/summon` kennt auch unsere Mobs. Befehle und Kurzformen sind nur englisch. Knöpfe in Menüs haben Bilder, Listen im Chat sehen
   überall gleich aus, Nachrichten beginnen nicht mit ihrem Thema. Neue Funktionen sind aus, bis ein Admin sie einschaltet. Fahrzeuge sind
   nach Art schaltbar und über `/item` mit eigener Geschwindigkeit zu haben.
 - **Umsetzung:** `ChatList`, `MenuIcons` und `ExtraItems.Choice` in Core. Die Bilder sind Sprites von Minecraft (`menu-icons.txt`, erzeugt mit
@@ -1045,4 +1045,5 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
 - **Kontext:** Core, Geld, Netzwerk, Flaggen und Missionen öffnen je einen eigenen Pool mit 1 bis 4 Verbindungen (ADR-053).
 - **Entscheidung (User, 2026-12-28):** Es gibt nur einen Pool, und er gehört Core. Alle Plugins nutzen ihn mit, keins öffnet eigene Verbindungen.
 - **Konsequenzen:** Jedes Plugin behält seine `SessionFactory` (eigener Classloader), bekommt aber die `DataSource` von Core. Nur Core schließt den Pool.
-- **Status:** beschlossen, noch nicht umgesetzt
+  Nutzt ein Server für Geld oder Netzwerk eine andere Datenbank (`network.database`), bekommt diese einen zweiten Pool.
+- **Status:** umgesetzt

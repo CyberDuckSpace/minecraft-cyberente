@@ -24,6 +24,7 @@
 package de.datenente.cyberente.commands;
 
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import de.datenente.cyberente.back.Teleports;
 import de.datenente.cyberente.commands.brigadier.Nodes;
 import de.datenente.cyberente.commands.brigadier.TreeCommand;
 import de.datenente.cyberente.hibernate.Databases;
@@ -62,13 +63,16 @@ public class HomeCommand extends Command implements TreeCommand {
     final Databases databases;
     final TaskScheduler scheduler;
     final Messages messages;
+    private final Teleports teleports;
 
-    public HomeCommand(Databases databases, TaskScheduler scheduler, Messages messages, int maxHomes) {
+    public HomeCommand(
+            Databases databases, TaskScheduler scheduler, Messages messages, Teleports teleports, int maxHomes) {
         super("home", messages.raw("command.home.description"), messages.raw("command.home.usage"), List.of());
         this.setPermission("cyberente.home");
         this.databases = databases;
         this.scheduler = scheduler;
         this.messages = messages;
+        this.teleports = teleports;
         this.maxHomes = maxHomes;
     }
 
@@ -149,8 +153,8 @@ public class HomeCommand extends Command implements TreeCommand {
             this.messages.send(player, "home.world-not-loaded", typedName);
             return;
         }
-        player.teleportAsync(
-                new Location(world, home.getX(), home.getY(), home.getZ(), home.getYaw(), home.getPitch()));
+        this.teleports.start(
+                player, new Location(world, home.getX(), home.getY(), home.getZ(), home.getYaw(), home.getPitch()));
         this.messages.send(player, "home.teleport", home.getHomeName());
     }
 
