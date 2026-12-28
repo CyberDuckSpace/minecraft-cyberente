@@ -29,8 +29,7 @@ Danach: Verdania mit eigenem Leiter, dann Flugzeuge.
 - **Fahrzeuge:** Unter `vehicle` sind `cars`, `boats` und `ufo` einzeln schaltbar. Admins geben sie mit
   `/item cyberente:vehicle [modell] [farbe] [hupe] [km/h]`, `/vehicle` (kurz `/vh`) öffnet das Menü.
 - **Wer hat was** (User, 2026-12-28): CyberEnte ist das Grundlegende wie `/tpa`, `/home` und `/spawn`. Alle Extras gehören nach Space: Welten,
-  Missionen, Fahrzeuge, besondere Items. Deshalb ziehen die **Flaggen nach Space** um, mit Code, Hilfe und Schalter. Gesetzte bleiben erhalten,
-  auf dem CyberEnte-Server sind sie weiter an.
+  Missionen, Fahrzeuge, besondere Items. Deshalb gehören auch die **Flaggen** zu Space (ADR-069).
 - Fahrzeuge aus dem Menü holen nur Admins. Spieler craften oder kaufen sie, die Rezepte
   bleiben auch neben dem Shop an (User, 2026-12-28).
 
@@ -291,7 +290,7 @@ Stufe steht, hängt nicht voneinander ab und geht mit mehreren Agenten gleichzei
 | 2a | Mod: Schiffe, Autos, Bewegung | – | in Arbeit |
 | 2b | Lufterzeuger und Luftleitungen, auch in den Stationen | – | in Arbeit |
 | 2c | Stationslager: Fächer, Kisten, Endertruhe | – | offen |
-| 2d | NPC für den Shop, Flaggen nach Space, gemeinsame Mission in der Party | 1 | offen |
+| 2d | NPC für den Shop, Flaggen nach Space (gebaut), gemeinsame Mission in der Party | 1 | offen |
 | 3a | Größere Hauptbasen, Nebenbasen, kaputte Basen; Mond und Mars dafür nur einmal neu erstellen | 2b, 2c | offen |
 | 3b | Auktionshaus und Abholaufträge | 2c, Frachter | offen |
 | 3c | Raumanzug mit Modulen, Anzugbank in der Station; dazu Anzug und Items in der Mod | 2b | offen |

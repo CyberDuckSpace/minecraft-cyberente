@@ -37,7 +37,7 @@ Java-Addon **2.0.0**, Bedrock-Addon **2.0.0**. Sie kommen zusammen mit den grö�
 Flaggen sind im selben Release, damit die Welten nur einmal neu entstehen. Vor dem Installieren `majorUpdates` in `updater.json` auf beiden Servern prüfen,
 sonst wird die neue Hauptversion nur gemeldet.
 
-In Arbeit: Java-Mod (`feat/ships`), Lufterzeuger (Space `feat/air`). Offen aus Stufe 2: NPC-Art `shop` (Space, statt `/shop npc`), Flaggen nach Space,
+In Arbeit: Java-Mod (`feat/ships`), Lufterzeuger (Space `feat/air`). Offen aus Stufe 2: NPC-Art `shop` (Space, statt `/shop npc`),
 gemeinsame Mission in der Party, Stationslager.
 
 **`send-namespaced: false`** in `spigot.yml` hält Wörter mit Doppelpunkt von den Clients fern, richtige Befehle würden rot. Neue Befehle mit solchen Wörtern
@@ -49,6 +49,12 @@ brauchen `Nodes.acceptOwnIds` (Core). Offen für den User: was an `/give` „ein
 - Space-Server: Welten neu erstellen, wenn sich an ihnen etwas geändert hat (User, 2026-12-28), zusammen mit dem Release, das die Änderung bringt. Gemeint sind
   Mond, Mars und Lobby, nie `world` (Annahme). Vorher Backup im Panel, danach ohne weitere Rückfrage (User, 2026-12-28) und dem User berichten: Bauten und Kisten darin gehen verloren.
   Nötig wird es wohl mit Lufterzeuger, größerer Hauptbasis und kleinen Basen.
+
+## Zu prüfen: Flaggen in Space (ADR-069)
+
+Gebaut (User, 2026-12-28): Code, Hilfe und Schalter der Flaggen gehören zu Space, das Schalter, Grenzen und eigene Entwürfe einmal von hier übernimmt. Neues
+CyberEnte und neues Space am besten im selben Neustart installieren, sonst ruhen die Flaggen bis zum nächsten. Prüfstand:
+[next-steps von Space](https://github.com/keksgauner/minecraft-cyberente-space/blob/master/docs/next-steps.md).
 
 ## Zu prüfen: `/back`, kurz blind beim Reisen, Warps je Welt
 

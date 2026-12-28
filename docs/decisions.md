@@ -106,9 +106,10 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
 
 ## ADR-017: Flaggen aus Block-Display-Spalten, Daten in der DB
 
-- **Kontext:** Länderflaggen sollen im Wind wehen, ohne Resource Pack und auf Paper, Folia und Canvas. Details: [concepts/flags.md](concepts/flags.md).
+- **Kontext:** Länderflaggen sollen im Wind wehen, ohne Resource Pack und auf Paper, Folia und Canvas. Details: [concepts/flags.md](https://github.com/keksgauner/minecraft-cyberente-space/blob/master/docs/concepts/flags.md) in Space.
 - **Entscheidung:** Pro Spalte und Farbe ein `BlockDisplay`, die Spalten werden als Kette alle `flagUpdatePeriod` Ticks neu ausgerichtet, der Client interpoliert. Animiert wird nur, wenn ein Spieler die Flagge trackt. Platziert wird mit einem Flaggen-Item (Banner mit PDC-Daten), abgebaut per Linksklick auf unsichtbare `Interaction`-Entities. Entities sind nicht persistent (wie ADR-013); die Flaggen liegen in der Tabelle `flags` und werden bei `ChunkLoadEvent` gespawnt (Folia: `runAt`, Animation per `runOnTimer` am Anker-Display). Bedrock-Spieler sehen einen unsichtbaren Marker-Rüstungsständer an der Mast-Spitze, der das Item `cyberente:flag_<id>` trägt; Geyser zeigt dafür ein wehendes Modell aus dem Resource Pack (ab v2.2.0). Nur für mitgelieferte Entwürfe. Ein Fake-Banner per `sendBlockChange` geht nicht (Geyser-Spigot zeigt es schwarz).
 - **Konsequenzen:** 15–45 Displays pro Flagge (Limit `flagMaxDisplays`, `flagMaxPerChunk`). Ohne DB keine neuen Flaggen. Bedrock-Modell und Abbauen per Hand müssen noch mit Geyser getestet werden. Eigene Entwürfe aus `plugins/CyberEnte/flags.json` sind auf Bedrock nicht zu sehen.
+- **Ergänzung:** Die Flaggen gehören seit ADR-069 zu Space.
 - **Ergänzung:** Flaggen hängen auch oben auf Säulen und seitlich an Wänden (mind. 3 volle Blöcke, `FlagMount` `post`/`pillar`/`wall`), eine Flagge pro Block. Größe auch als Länge × Höhe (`scale`/`scaleY`). Neue DB-Spalten `scaleY` und `mount` sind nullable, damit `hbm2ddl` UPDATE sie an bestehende Tabellen anhängen kann; `null` = alter Stand. Bedrock skaliert gestreckte Flaggen nur gleichmäßig.
 - **Status:** akzeptiert
 
@@ -1047,3 +1048,17 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
 - **Konsequenzen:** Jedes Plugin behält seine `SessionFactory` (eigener Classloader), bekommt aber die `DataSource` von Core. Nur Core schließt den Pool.
   Nutzt ein Server für Geld oder Netzwerk eine andere Datenbank (`network.database`), bekommt diese einen zweiten Pool.
 - **Status:** umgesetzt
+
+## ADR-069: Flaggen in CyberEnte-Space
+
+- **Entscheidung (User, 2026-12-28):** CyberEnte ist nur für Grundlegendes, alle Extras gehören nach Space. Die Flaggen ziehen mit Code, Hilfe und Schalter um.
+  Gesetzte Flaggen bleiben, und wo sie an waren, bleiben sie an.
+- **Umsetzung:**
+  - Tabelle `flags`, Schlüssel der Items, `cyberente:flag`, Rechte und Befehle heißen wie vorher.
+  - Space übernimmt Schalter, Grenzen und `flags.json` einmal aus dem Ordner von CyberEnte. Das Zeichen dafür ist seine `flag-settings.json`: eine eigene
+    Datei, weil ein älteres Space fremde Abschnitte aus seiner `config.json` entfernt. CyberEnte behält die alten Werte, und `MovedTexts` gibt geänderte Texte weiter.
+  - Kennt der Schalter-Enum von CyberEnte `flags` noch (bis 3.11.6), lässt Space ihm die Flaggen und übernimmt erst nach dessen Update.
+  - Space bis 0.2.10 fragt beim Start nach `getFlagRegistry()` und startet sonst nicht. Dafür bleibt in CyberEnte eine leere `FlagRegistry`.
+- **Konsequenzen:** Mit neuem CyberEnte und altem oder ohne Space ruhen die Flaggen, gelöscht wird nichts. Wird in dieser Zeit eine Welt gelöscht, bleiben ihre
+  Einträge in der Tabelle. Die leere `FlagRegistry` kann weg, wenn kein Server mehr Space 0.2.10 hat und Space ein CyberEnte ohne Flaggen verlangt.
+- **Status:** umgesetzt, noch nicht veröffentlicht

@@ -4,26 +4,14 @@ Im Spiel zeigt **`/cyberente help`** (kurz `/ce`) nur das, worauf du Zugriff has
 auf einen Befehl schreibt ihn in den Chat, der Hover zeigt die Benutzung. OPs sehen dort auch
 `/update`, `/update server`, `/cyberente restart` und `/cyberente features`. Ist eine Funktion ausgeschaltet, fehlen
 ihre Befehle, Themen und Zeilen. Darunter stehen die
-Themen dieser Seite zum Anklicken – Themen wie Flaggen oder Schilder nur mit der passenden
+Themen dieser Seite zum Anklicken – Themen wie Schilder nur mit der passenden
 Berechtigung. Die Themen heißen englisch wie die Befehle, die deutschen
-Namen (z. B. `flaggen`) gehen auch. Bedrock-Spieler (Geyser) bekommen die Hilfe als Formular:
+Namen (z. B. `schilder`) gehen auch. Bedrock-Spieler (Geyser) bekommen die Hilfe als Formular:
 Knöpfe für die Befehlsliste und jedes Thema, ohne Klicks im Chat. Die Texte nennen deshalb
 Aktionen statt Java-Tasten (Schleichen statt Shift, „Rechtsklick bzw. Benutzen“). Die Übersicht aller Befehle mit Berechtigungen steht in
 [commands.md](commands.md). Geld, Server wechseln und Updates stehen in der
-[Hilfe von Core](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/help.md).
-
-## 🚩 Flaggen – `/cyberente help flags` (oder `flaggen`)
-
-- Ein Flaggen-Item bekommst du mit `/flag item <design> [größe]`, alle Designs zeigt `/flag designs`.
-- Baue einen Fahnenmast: oben ein Zaun, eine Mauer, ein Eisengitter, eine Kette, ein Endstab oder ein
-  Blitzableiter. Auch die Oberseite einer Säule aus vollen Blöcken oder die Seite einer Wand geht –
-  jeweils mindestens 3 Blöcke hoch.
-- Rechtsklick bzw. Benutzen mit dem Item setzt die Flagge – am Mast auch weiter unten statt an der Spitze
-  (die Flagge hängt ab der Oberkante des angeklickten Blocks). Am Mast und auf der Säule
-  hängt sie rechts, beim **Schleichen** links; an der Wand ragt sie heraus.
-- Mit der Hand abschlagen oder `/flag remove` entfernt die Flagge, das Item bekommst du zurück.
-  Rechtsklick bzw. Benutzen auf die Flagge zeigt Infos.
-- Größe: `klein`, `mittel`, `gross`, die Länge in Blöcken (z. B. `4`) oder Länge × Höhe (z. B. `4x2`).
+[Hilfe von Core](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/help.md), Flaggen, Fahrzeuge und alles
+Weitere in der [Hilfe von Space](https://github.com/keksgauner/minecraft-cyberente-space/blob/master/docs/help.md).
 
 ## 🪧 Farbige Schilder – `/cyberente help signs` (oder `schilder`)
 

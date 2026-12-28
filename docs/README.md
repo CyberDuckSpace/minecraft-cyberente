@@ -28,7 +28,6 @@
 
 | Dokument | Inhalt | Status |
 |---|---|---|
-| [concepts/flags.md](concepts/flags.md) | Wehende Länderflaggen am Fahnenmast | umgesetzt (Phase 3 offen) |
 | [concepts/colored-signs.md](concepts/colored-signs.md) | Farbig auf Schildern schreiben, `/sign` | umgesetzt |
 | [concepts/player-commands.md](concepts/player-commands.md) | `/seen`, `/playtime`, `/death`, `/info`, `/invsee` | umgesetzt |
 | [concepts/death-messages.md](concepts/death-messages.md) | Zufällige Todesnachrichten | umgesetzt |

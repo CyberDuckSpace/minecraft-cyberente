@@ -5,7 +5,7 @@ Jedes Plugin hat seinen eigenen Ordner. Die Dateien entstehen beim ersten Start 
 | Ordner | Dateien |
 |---|---|
 | `plugins/CyberEnte-Core/` | [`config.json`](#configjson-von-core), [`mysql.json`](#mysqljson), `worlds.json`, `updater.json`, `updater.secrets`, `messages.json`, `inventory/`, `backup/` |
-| `plugins/CyberEnte/` | [`config.json`](#configjson), [`places.json`](#placesjson), `death-messages.json`, `flags.json`, `messages.json` |
+| `plugins/CyberEnte/` | [`config.json`](#configjson), [`places.json`](#placesjson), `death-messages.json`, `messages.json` |
 | `plugins/CyberEnte-Space/` | [eigene Seite](https://github.com/keksgauner/minecraft-cyberente-space/blob/master/docs/configuration.md) |
 
 **Umzug:** Bis Core 3.1.0 lagen die Dateien von Core in `plugins/CyberEnte/`, seine `config.json` hieß `core.json` und seine Texte
@@ -38,10 +38,6 @@ Start gelesen, Änderungen brauchen einen Neustart.** Werte außerhalb ihres Ber
 {
   "configVersion": 1,
   "features": { "chat": true, "homes": true, …, "cheatBlock": false },
-  "flags": {
-    "maxPerChunk": 8, "maxDisplays": 128, "updatePeriod": 4,
-    "maxDesignSize": 64, "maxLength": 8.0, "maxHeight": 6.0
-  },
   "homes": { "maxHomes": 3 },
   "afk": { "timeoutSeconds": 300 },
   "chatImage": { "cooldownSeconds": 30, "maxWidth": 60, "maxHeight": 40 },
@@ -57,12 +53,6 @@ Start gelesen, Änderungen brauchen einen Neustart.** Werte außerhalb ihres Ber
 |---|---|---|---|
 | `configVersion` | `1` | – | Aufbau der Datei, nicht von Hand ändern |
 | `features.<funktion>` | `true`, nur `cheatBlock` `false` | – | Funktion an oder aus, siehe [unten](#funktionen-schalten) |
-| `flags.maxPerChunk` | `8` | 1–256 | Höchstens so viele Flaggen pro Chunk; ein Limit pro Spieler gibt es nicht |
-| `flags.maxDisplays` | `128` | 1–1024 | Entwürfe, die mehr Block-Displays brauchen, werden beim Laden übersprungen |
-| `flags.updatePeriod` | `4` | 1–20 | Alle wie viele Ticks die Flaggen-Welle neu berechnet wird; der Client interpoliert dazwischen |
-| `flags.maxDesignSize` | `64` | 8–256 | Größte Breite und Höhe eines Entwurfs in `flags.json` (Pixel) |
-| `flags.maxLength` | `8.0` | 1–32 | Größte Länge eines Flaggen-Items in Blöcken (`/flag item <design> <länge>` bzw. `<länge>x<höhe>`) |
-| `flags.maxHeight` | `6.0` | 0,5–32 | Größte Höhe einer gestreckten Flagge in Blöcken (`<länge>x<höhe>`) |
 | `homes.maxHomes` | `3` | 1–100 | Homes pro Spieler |
 | `afk.timeoutSeconds` | `300` | 30–86400 | Sekunden ohne Bewegung, bis ein Spieler AFK ist |
 | `chatImage.cooldownSeconds` | `30` | 0–3600 | Wartezeit zwischen zwei Bildern eines Spielers (`/ci`); `cyberente.chatimage.bypasscooldown` umgeht sie |
@@ -103,7 +93,6 @@ gespeichert. Änderungen in der Datei gelten ab dem nächsten Start. Im Befehl s
 | `stats` | `/playtime`, `/death`, `/seen` und `/info` fehlen, gezählt wird weiter |
 | `ping` | `/ping` fehlt |
 | `trash` | `/trash` fehlt |
-| `flags` | `/flag` fehlt, Flaggen sind nicht zu sehen und nicht zu setzen. Gesetzte bleiben gespeichert und kommen beim Einschalten wieder |
 | `signs` | `/sign` fehlt, neue Schilder bleiben ohne Farben. Farbige bleiben farbig |
 | `sit` | Sitzende stehen auf, Treppen sind nur Treppen |
 | `dropChest` | Geworfene Items fallen auf den Boden |
@@ -123,6 +112,9 @@ gespeichert. Änderungen in der Datei gelten ab dem nächsten Start. Im Befehl s
 
 Befehle, Hilfe-Themen und Menüknöpfe verschwinden mit ihrer Funktion. Nicht schaltbar sind Hilfe, Updater, Neustart und die Inventare
 der Welt-Gruppen.
+
+**Flaggen:** Schalter, Grenzen und `flags.json` gehören zu [CyberEnte-Space](https://github.com/keksgauner/minecraft-cyberente-space/blob/master/docs/configuration.md#flaggen). Space übernimmt sie einmal von hier; was in
+einer vorhandenen Datei steht (`features.flags`, Abschnitt `flags`), bleibt ohne Wirkung stehen, ebenso `plugins/CyberEnte/flags.json`.
 
 **Umzug aus `storage.json`:** Bis 3.7.0 standen die Schalter, die Flaggen-Grenzen und `restart.mode` in
 `storage.json` (`cheatBlockEnabled`, `deathMessagesEnabled`, `flagMaxPerChunk`,
@@ -554,32 +546,6 @@ Bis 3.2.0 `updater-state.json`; eine alte Datei wird beim Start umbenannt (Log-Z
 letzten Update-Prüfung, ISO-8601 in UTC). Es ist kein Versions-Cache: installierte Versionen kommen von den
 Plugins selbst, die neuesten nur per Anfrage. Löschen = kein Pack, bis es wieder per
 `/update install resourcepack` aktiviert wird, und die nächste Prüfung gleich beim Start.
-
-## `flags.json`
-
-Eigene Flaggen-Entwürfe. Mitgeliefert sind die 27 EU-Staaten (`be`, `bg`, `cy`, `cz`, `de`, `dk`, `ee`, `es`, `fi`, `fr`, `gr`, `hr`, `hu`, `ie`, `it`, `lt`, `lu`, `lv`, `mt`, `nl`, `at`, `pl`, `pt`, `ro`, `se`, `si`, `sk`), dazu `ch` und `regenbogen` (Liste im Spiel: `/flag designs`); Einträge in `plugins/CyberEnte/flags.json` ergänzen sie bzw. ersetzen einen mitgelieferten Entwurf mit derselben ID. Zwei Formen:
-
-```json
-{
-  "fr": {
-    "name": "Frankreich",
-    "stripes": { "direction": "vertical", "colors": ["blue_concrete", "white_concrete", "red_concrete"] },
-    "width": 15, "height": 10,
-    "banner": { "base": "white", "patterns": [["stripe_left", "blue"], ["stripe_right", "red"]] }
-  },
-  "ch": {
-    "name": "Schweiz",
-    "palette": { "R": "red_concrete", "W": "white_concrete" },
-    "rows": ["RRRRRRRRRR", "RRRRWWRRRR", "…"],
-    "banner": { "base": "red", "patterns": [["straight_cross", "white"], ["border", "red"]] }
-  }
-}
-```
-
-- `stripes` (Richtung `horizontal` oder `vertical`) für Streifenflaggen, `palette` + `rows` (eine Zeile pro Pixelreihe, oben zuerst) für alles andere.
-- Farben sind Block-Materialien (Beton, Wolle, Terrakotta …).
-- `banner` ist Pflicht: so sieht das Flaggen-Item aus, und Bedrock-Spieler sehen dieses Banner statt der Flagge. Muster als `[muster, farbe]`, unterste Ebene zuerst.
-- Fehlerhafte Entwürfe werden mit einer Warnung im Log übersprungen. Wird ein Entwurf entfernt, bleiben gesetzte Flaggen in der Datenbank, werden aber nicht mehr angezeigt.
 
 Zusätzlich legt das Plugin Daten-Dateien an (Death-Skulls unter `deathskulls/`, Inventare unter `inventory/`). Diese müssen nicht bearbeitet werden.
 
