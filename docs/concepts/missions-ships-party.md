@@ -477,7 +477,7 @@ Offen: genaue Werte, Preise und Rezepte. Auf Bedrock wirken die Fähigkeiten üb
 Vom Kleinen zum Großen (User, 2026-12-28), aber nie vor dem, was gebraucht wird. Alles umsetzen, am Ende testen, dann auf die Server laden. Was nicht
 voneinander abhängt, geht mit mehreren Agenten gleichzeitig.
 
-**Stand:** Nr. 1 bis 22 und 29 sind veröffentlicht und auf beiden Servern installiert (2026-12-28). Weiter geht es nach der Pause mit Nr. 23, wenn der User es sagt.
+**Stand:** Nr. 1 bis 22 und 29 sind veröffentlicht und auf beiden Servern installiert (2026-12-28). Die Pause ist vorbei, Nr. 23 und Nr. 30 werden mit dem User geplant.
 
 **Geplant**
 

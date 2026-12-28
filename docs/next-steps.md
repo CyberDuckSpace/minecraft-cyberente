@@ -25,20 +25,16 @@ Offene Prüfungen zu Fahrzeugen, Mond, UFO, Missionen, Hühnern und Zufallsrezep
 ## Übergabe (2026-12-28)
 
 Das große Release ist veröffentlicht und auf beiden Servern installiert, der Plan bis Nr. 22 und Nr. 29 ist damit fertig. Auf dem Space-Server ist `bases` an, Mond und
-Mars sind neu erstellt. Die Pause ist vorbei (User, 2026-12-28), nach den Menü-Bildern kommt Nr. 23.
+Mars sind neu erstellt. Die Pause ist vorbei (User, 2026-12-28), als Nächstes wird Nr. 23 mit dem User geplant.
 
-**In Arbeit: eigene Bilder in den Menüs.** Der Code ist fertig und mit Servertests auf 26.3, 26.2 und Folia getestet; Pack 4.1.0, Core 4.1.0 und Space 1.1.0 sind veröffentlicht.
-Es fehlt noch, in dieser Reihenfolge:
-
-1. Neues Backup, falls die vom 2026-12-28 („vor Core 4.1.0“, „vor Space 1.1.0“) zu alt sind, dann auf beide Server.
-2. `shop.json` auf dem Space-Server erst mit Space 1.1.0 anpassen, die alte Version kennt unsere Items nicht als Symbol. Vom User freigegeben: Symbole
-   `ship_scout`, `laser_gun` und `suit_helmet`; dazu Gravitationslaser (150, Missionen), Laser Gun (200) und 8 Raketen (20, beide Kampf).
+Core 4.1.0 und Space 1.1.0 (eigene Bilder in den Menüs) laufen seit 2026-12-28 auf beiden Servern, die `shop.json` auf dem Space-Server ist angepasst.
+Offen: die Bilder mit echten Clients ansehen, Java mit und ohne Pack.
 
 Getestet mit Servertests auf Paper 26.2, 26.3 und Folia, einem Update von den alten Versionen (auch mit neu erstelltem Mond und Mars) und einzeln mit simulierten Spielern,
 nicht mit echten Clients. Die Spieltests liegen nur lokal unter `~/.cache/cyberente-agents/probe-*`.
 
 Alle anderen neuen Funktionen sind auf den Servern noch **aus**, der User schaltet sie selbst ein (User, 2026-12-28): `/cyberente enable <funktion>` und
-`/space enable <funktion>`. In vorhandenen `shop.json` fehlen Gravitationslaser, Raketen und Laser Gun, siehe Konfiguration von Space.
+`/space enable <funktion>`.
 
 Offen aus dem Plan: Coin-Item als Bonus für die letzte Stufe einer Mission (`coins.give` mit Schlüssel). `CyberEnteSpace.java` aufteilen.
 
