@@ -289,6 +289,16 @@ Entschieden (User, 2026-12-28):
 
 Idee für ganz am Ende (User, 2026-12-28): Wachen mit Laserwaffen halten Zombies und andere Monster vom Tor der Basen fern.
 
+## Gemeinsame Whitelist
+
+Wunsch für ganz am Ende (User, 2026-12-28):
+
+- **Auf beiden Servern gleich:** Wer auf einem Server hinzugefügt oder entfernt wird, ist es auch auf dem anderen. Man kann sie auch je Server trennen.
+- **Eigene Whitelist in der Datenbank,** nicht die von Minecraft.
+- **Später über eine Webseite:** Die Daten und die Schnittstelle dafür gleich so anlegen, dass die Webseite sie benutzen kann.
+
+Vor dem Bauen klären: Wer darf hinein, wenn die Datenbank nicht antwortet, und werden die Spieler aus der Whitelist von Minecraft einmal übernommen?
+
 ## `/give`
 
 Nach dem Geben kommt eine Meldung im CyberEnte-Stil mit Name, Anzahl und Empfänger (User, 2026-12-28).
@@ -338,6 +348,7 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig. Das große Release
 | 10 | `earth`, `nether`, `end` mit eigener Basis | sehr groß | Space | 7 |
 | 11 | Verdania mit eigenem Leiter | sehr groß | Space, Pack | 7 |
 | 12 | [Wachen an den Basen](#wachen-an-den-basen) | mittel | Space | 7, bewusst ganz am Ende |
+| 13 | [Gemeinsame Whitelist](#gemeinsame-whitelist) in der Datenbank | mittel | Core | – |
 
 Nach dem großen Release ist jede Nummer ein eigenes Update: bauen, testen, veröffentlichen, Backup, installieren.
 
