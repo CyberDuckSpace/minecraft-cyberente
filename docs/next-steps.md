@@ -41,6 +41,15 @@ Danach: `/npc` in Core (Befehle mit Spieler- oder Admin-Rechten), Flaggen nach S
 
 Space 0.2.9 ist nur auf Paper 26.3 im Servertest geprüft, 26.2 und Folia fehlen noch.
 
+## Datenbank: ein gemeinsamer Verbindungspool (offen)
+
+**Befund** (User-Frage, 2026-12-28, im Quellcode gelesen): Core öffnet je Server fünf eigene Pools: Core selbst, Geld, Netzwerk, Flaggen (CyberEnte) und
+Missionen (Space). Jeder hält mindestens 1 und höchstens 4 Verbindungen, mit der Party wird es ein Pool mehr. Nötig ist nur die eigene
+`SessionFactory` je Plugin, wegen des Classloaders (ADR-053).
+
+**Vorschlag:** Core hält einen Pool je Datenbankname, und jede `SessionFactory` bekommt ihn als fertige `DataSource`. Dazu Threads und Watchdog einmal je Pool.
+Beachten: Größe des gemeinsamen Pools, kein Schließen durch ein einzelnes Plugin, Ausfall und Wiederverbinden testen. Vor dem Mergen der Party.
+
 ## Zu prüfen: Inventare in der Datenbank (ADR-050)
 
 Geprüft auf Paper 26.2 mit MariaDB und einem simulierten Spieler: Import der alten Dateien aus 3.10.4, 200 Wechsel
