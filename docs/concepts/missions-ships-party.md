@@ -233,7 +233,8 @@ kann man alles wieder herausnehmen.
 - **Tagesgrenze** je Spieler, einstellbar (User, 2026-12-28), zum Beispiel 200 Space Coins.
 - Annahmen: Ein Knopf zeigt die Summe und verkauft; wer das Fenster schließt, bekommt alles zurück. Items mit Verzauberung, eigenem Namen oder Inhalt und Sachen aus
   Missionen nimmt Nova nicht an. Ein Ankaufspreis liegt immer unter dem, was Item oder Zutaten im Shop kosten, sonst entsteht Geld aus dem Nichts.
-- Offen: die Preise, vor dem Bau mit dem User.
+- **Preise** (User, 2026-12-29), alle in `shop.json` änderbar: Eisen 1, Gold 2, Smaragd 4, Diamant 8, Mondkristall 5, Marserz 6; je 1 für 4 Kohle, 4 Redstone oder
+  8 Weizen. Grenze 200 am Tag.
 
 ## Party
 
@@ -304,6 +305,16 @@ So bestätigt:
 | Stiefel | Sprungdüsen, weiche Landung, Magnet für Items |
 
 - Stufe und Inhalt stehen im Item. Module lassen sich wieder ausbauen. Der Rucksack ist am Rücken zu sehen.
+
+### Kampfanzug
+
+**Wunsch** (User, 2026-12-29), Einzelheiten noch offen:
+
+- **Aussehen:** ein ganzer Kampfanzug, eher ein älterer, mit sichtbaren Platten. Zuerst ein Beispielbild, dann entscheidet der User. Dazu Farben.
+- **Zwei Wege zum Aufrüsten:** Verzaubern oder Verbessern (zum Beispiel schneller laufen) und Module in den Steckplätzen (Jetpack am Rucksack, weniger oder kein Fallschaden an
+  den Schuhen).
+- **Material zählt:** Bei Leder wirken Module und Verbesserungen schwächer, bei Netherit am stärksten.
+- **Shop:** Anzüge auch in günstigen Varianten.
 
 ## Stationslager und Auktionshaus
 
@@ -397,7 +408,8 @@ wohl eine neue Welt.
 
 ## Bordmenü für Fahrzeuge
 
-**Entschieden** (User, 2026-12-28), gilt für alle Fahrzeuge, auch Autos. Jeder wählt in `/settings`, wie er sein Fahrzeug bedient:
+**Entschieden** (User, 2026-12-28), gilt für alle Fahrzeuge, auch Autos. Jeder wählt in `/settings`, wie er sein Fahrzeug bedient
+([Anzeige je Bereich](#anzeige-je-bereich)):
 
 1. **Slotleiste**, bevorzugt und der Standard: Der gewählte Platz sagt, was Rechts- und Linksklick tun, zum Beispiel 1 Strahl, 2 Tiere absetzen, 3 Hupe.
 2. **Menü-Item:** Ein Item in der Leiste öffnet immer ein Inventar, in dem man die Aktion wählt.
@@ -422,6 +434,18 @@ Bestätigt (User, 2026-12-28):
 - **Von außen öffnen:** Schleichen und Rechtsklick. Rechtsklick allein steigt weiter ein. Einpacken und Laderaum, die heute dort liegen, stehen dann im Menü;
   zweimal schlagen packt weiter ein.
 - Baut auf dem Menü auf, das Schiffe schon mit F öffnen (Reiseziele und Tiere).
+- **Nicht überladen** (User, 2026-12-29): wenige Knöpfe, Seltenes eine Ebene tiefer. Die Actionbar zeigt Tempo, beim Fliegen auch die Höhe (User, 2026-12-29).
+
+### Anzeige je Bereich
+
+**Wunsch** (User, 2026-12-29): In `/settings` wählt man für jeden Bereich, wie er erscheint, zum Beispiel Fahrzeuge mit der Leiste, Reiseziele als Formular. Dazu ein Standard
+für alles, was nicht eigens gesetzt ist.
+
+- Core bekommt **Bereiche** für Menüs. Ein Plugin meldet einen Bereich an (Name, Symbol), der Spieler wählt „Standard“, Formular, Inventar oder Chat. Bereiche mit eigener
+  Art, wie die Leiste der Fahrzeuge, bieten sie zusätzlich an.
+- Vorschlag für die Bereiche: Fahrzeug-Bedienung, Reiseziele, Shop und Handel, Missionen, Party und Freunde, alles andere.
+- Ein Menü wird nur einmal beschrieben (`menu/Menus` in Core), wie es aussieht, entscheidet allein Core. Nach dem Bordmenü stellen alle Projekte ihre alten Menüs darauf um
+  (User, 2026-12-29); `MenuDialogs` fällt danach weg.
 
 **Zuerst eine gemeinsame API** (User, 2026-12-28): Ein Fahrzeug sagt nur, was es kann (Aktion, Name, Icon, Zustand). Wie man sie auslöst, ist davon getrennt und für alle
 Fahrzeuge gleich: Slotleiste, Menü-Item, Formular, Tasten. Erst danach werden Autos, Boote und Schiffe darauf umgebaut.

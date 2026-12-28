@@ -1,6 +1,6 @@
 # Weitermachen – Stand und nächste Schritte
 
-Stand: 2026-12-28. Diese Datei ist die Übergabe: Mit Verweis auf sie kann die Arbeit direkt
+Stand: 2026-12-29. Diese Datei ist die Übergabe: Mit Verweis auf sie kann die Arbeit direkt
 fortgesetzt werden. Pfade relativ zu `src/main/java/de/datenente/cyberente/`.
 
 ## Nächste Punkte
@@ -17,7 +17,7 @@ Punkte entfernen und den Stand anpassen.
 
 ## Stand
 
-Veröffentlicht: CyberEnte **4.0.0**, Core **4.1.0**, Space **1.1.0**, Resource Pack **4.1.1**, Java-Addon **2.0.0**, Bedrock-Addon **2.0.0** (Minecraft 26.3).
+Veröffentlicht: CyberEnte **4.0.0**, Core **4.2.0**, Space **1.2.0**, Resource Pack **4.1.1**, Java-Addon **2.0.0**, Bedrock-Addon **2.0.0** (Minecraft 26.3).
 Offene Prüfungen zu Fahrzeugen, Mond, UFO, Missionen, Hühnern und Zufallsrezepten:
 `docs/next-steps.md` in CyberEnte-Space. Was das Plugin kann, steht in [features.md](features.md), die Entscheidungen in
 [decisions.md](decisions.md).
@@ -53,13 +53,16 @@ brauchen `Nodes.acceptOwnIds` (Core).
 
 ## In Arbeit
 
-- Core 4.2.0 (Menü-API) und Space 1.2.0 (Koordinaten, Kompass, Items nur einmal): fertig und getestet, warten auf den Merge (Core PR 27, Space PR 36).
-- Space 1.3.0 (gemeinsame Bedienung, Bilder in der Leiste): Pull Request auf dem Branch von PR 36. Danach folgen die eigene Belegung je Spieler (`ControlChoice`),
-  die Bedienarten Menü-Item und Formular in `/settings` und das volle Bordmenü für Autos. Mit echten Clients ansehen, vor allem Bedrock.
+**Zwei Etappen** (User, 2026-12-29): erst alles umsetzen, mit Agenten und einem Koordinator, dann prüft ein Agent alles zusammen und behebt Fehler. Danach mergen.
+
+- Fertig, warten auf ihre Servertests und den Merge, vom User freigegeben: Core 4.3.0 (PR 28: Resource Pack zweiter Versuch, Link im Chat), Space 1.3.0 (PR 37: gemeinsame
+  Bedienung), CyberEnte 4.0.1 (PR 102: kurze Hinweise). Core 4.2.0 und Space 1.2.0 sind veröffentlicht, noch nicht auf den Servern.
+- Space `feat/own-controls` (1.4.0, auf PR 37): eigene Belegung je Spieler, gebaut mit Unit-Tests, noch ohne Servertest.
+- Reihenfolge: Anzeige je Bereich in Core → Bordmenü → alle Menüs auf die gemeinsame API → Verkaufen im Shop → Kampfanzug → Mod-Fenster und Geyser-Versuch.
 
 ## Später auf dem Live-Server umstellen
 
-- Space-Server: `recipes` in `vehicle.json` auf `true`, damit Spieler Fahrzeuge craften können (User, 2026-12-28: später). Vorher Freigabe holen.
+- Space-Server: beim nächsten Update `recipes` in `vehicle.json` auf `true`, damit Spieler Fahrzeuge craften können (vom User freigegeben, 2026-12-29).
 - Space-Server: Welten neu erstellen, wenn sich an ihnen etwas geändert hat (User, 2026-12-28), zusammen mit dem Release, das die Änderung bringt. Gemeint sind
   Mond, Mars und Lobby, nie `world` (Annahme). Vorher Backup im Panel, danach ohne weitere Rückfrage (User, 2026-12-28) und dem User berichten: Bauten und Kisten darin gehen verloren.
   Nötig wird es wohl mit Lufterzeuger, größerer Hauptbasis und kleinen Basen.
