@@ -58,7 +58,17 @@ brauchen `Nodes.acceptOwnIds` (Core).
 - Fertig, warten auf ihre Servertests und den Merge, vom User freigegeben: Core 4.3.0 (PR 28: Resource Pack zweiter Versuch, Link im Chat), Space 1.3.0 (PR 37: gemeinsame
   Bedienung), CyberEnte 4.0.1 (PR 102: kurze Hinweise). Core 4.2.0 und Space 1.2.0 sind veröffentlicht, noch nicht auf den Servern.
 - Space `feat/own-controls` (1.4.0, auf PR 37): eigene Belegung je Spieler, gebaut mit Unit-Tests, noch ohne Servertest.
-- Reihenfolge: Anzeige je Bereich in Core → Bordmenü → alle Menüs auf die gemeinsame API → Verkaufen im Shop → Kampfanzug → Mod-Fenster und Geyser-Versuch.
+- **Umfang** (User, 2026-12-29): alles aus dem Plan. Reihenfolge: Anzeige je Bereich → Bordmenü → alle Menüs auf die gemeinsame API → Verkaufen im Shop → Kampfanzug →
+  Mod-Fenster und Geyser-Versuch → Kampf-Sachen → Flugzeuge → Basen in `earth`, `nether`, `end` → Verdania → Wachen → Rennstrecken.
+
+### Testlücken (gelesen am 2026-12-29, für Etappe 2)
+
+1. Core führt seine Unit-Tests bei Pull Requests nicht aus (`ci.yaml`), nur beim Release. Folia läuft in keiner CI.
+2. `DropChestListener` (CyberEnte): Verdacht auf doppelte Items, wenn ein anderes Plugin den Wurf abbricht (Fahrzeug, Inventarsperre, Missions-Items).
+3. Space hat keinen simulierten Spieler im Servertest: Kein Menü wird geöffnet, die Fahrzeugleiste nur mit Mocks geprüft. Grundlage für vieles Weitere.
+4. Nur gegen Ersatz statt MariaDB geprüft: Inventare je Weltgruppe, Stationslager, Belohnung genau einmal, Fahrzeug-Belegung.
+5. Items und Geld zusammen: Rucksack und Module bei Tod und Stopp, Kauf bei Datenbank-Ausfall, Laderaum, `/invsee`-Fenster, Truhen im Vanish, Kopf nach dem Tod.
+6. Ohne Recht abgelehnt: kaum geprüft. Bedrock-Zweige in Space und CyberEnte: gar nicht.
 
 ## Später auf dem Live-Server umstellen
 
