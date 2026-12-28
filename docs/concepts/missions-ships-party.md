@@ -217,13 +217,13 @@ kennt: Paper trennt sonst die Verbindung (gemeldet 2026-12-28, behoben in 1.0.6)
 
 ## Freunde
 
-**Wunsch** (User, 2026-12-28): Freunde wie auf EnderNation, auch mit Nachspringen. So arbeitet es dort:
+**Wunsch** (User, 2026-12-28): Ein Freundesystem, auch mit Nachspringen.
 
 - **Befehle** (`/friend`): `add`, `accept`, `deny`, `cancel`, `remove`, `list`, `requests`, `jump`, `toggle`. Ohne Zusatz ein Menü.
 - **Nachspringen:** `/friend jump <name>` wechselt auf den Server des Freundes, wenn er es erlaubt. Wer unsichtbar ist, gilt als offline.
 - **Meldungen:** Freund online oder offline, neue Anfrage, Anfrage angenommen.
-- **Jeder stellt für sich ein:** Nachspringen, Nachrichten, Anfragen, Online-Status und Meldungen. Hier gehört das in `/settings`.
-- **Speicher:** gemeinsame Datenbank wie bei der Party, gilt auf beiden Servern. Serverwechsel und Einladungen gibt es dort schon.
+- **Jeder stellt für sich ein:** Nachspringen, Nachrichten, Anfragen, Online-Status und Meldungen. Das steht in `/settings`.
+- **Speicher:** gemeinsame Datenbank wie bei der Party, gilt auf beiden Servern. Serverwechsel und Einladungen gibt es für die Party schon.
 
 Zu klären: Führt der Sprung nur auf den Server oder bis zum Freund?
 
@@ -290,6 +290,12 @@ Entschieden (User, 2026-12-28):
   `100k`.
 - **Woher:** selbst abheben, als Beute in den kaputten Basen, als Belohnung für Missionen. Nicht von Monstern.
 - **Missionen:** Der normale Lohn geht wie bisher aufs Konto, nur die letzte Stufe gibt zusätzlich ein Item (User, 2026-12-28).
+
+### Verlauf
+
+**Wunsch** (User, 2026-12-28): `/coins history` zeigt jedem seine Buchungen, die neuesten zuerst und mit Seiten: wann, wie viel dazu oder weg, wofür, mit
+wem und wie viel danach da war. Admins sehen auch den Verlauf anderer (`/coins history <spieler>`). Gespeichert wird das alles schon (`money_log`), es fehlt
+nur die Anzeige.
 
 ## Flugzeuge
 
@@ -431,21 +437,22 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig. Das große Release
 | | **Großes Release:** Gesamttest, Update-Test, neue Hauptversionen, Backup, Installation | | alle | 1–7 |
 | 8 | `/gm 1 @a`: Auswahl wie `@a` und `@p` bei `/gm` erlauben, bisher geht nur ein Spielername (User, 2026-12-28). Die Auswahl gibt es schon bei `/give` in Core | klein | CyberEnte, Core | – |
 | 9 | Zeichen für `/god` und `/vanish` in der Tab-Liste und über dem Namen, für Mitglieder sichtbar (User, 2026-12-28). Zu klären: Wer sind die Mitglieder, und sehen sie Unsichtbare dann auch selbst? Bisher sehen sich nur Unsichtbare untereinander | klein | CyberEnte, Core | – |
-| 10 | [Leuchtende Kühe nur für den Spieler](#leuchtende-kühe) | klein | Space | – |
-| 11 | Sichtlinien in `/settings`: Jeder schaltet die blaue Linie der geschützten Zone für sich an oder aus (User, 2026-12-28). Die Meldung beim Betreten bleibt (Annahme). Aus der Linie wird in der Nähe eine Wand aus Partikeln, wie bei der Grenze des Abwehr-Lasers, auch weiter oben in der Luft zu erkennen (User, 2026-12-28) | klein | Space | Schalter `zone_border` |
-| 12 | [`/bases`](#landeplätze-startbahn-und-bases) mit Koordinaten und Kompass | klein | Space | 7 |
-| 13 | [Missionen für Admins](#missionen-für-admins) | klein | Space | – |
-| 14 | [Freunde](#freunde): Anfragen, Liste, Nachspringen auf den Server eines Freundes | mittel | Core | – |
-| 15 | [Gemeinsame Whitelist](#gemeinsame-whitelist) in der Datenbank | mittel | Core | – |
-| 16 | [Gemeinsame API für Fahrzeuge](#gemeinsame-api-für-fahrzeuge) | mittel | Space | 4 |
-| 17 | [Raketen für den Jäger](#raketen-für-den-jäger) | mittel | Space, Pack | 4, 16 |
-| 18 | [Landeplätze und Startbahn an den Basen](#landeplätze-startbahn-und-bases) | mittel | Space | 7; Startbahn für 20 |
-| 19 | [Bordmenü für Fahrzeuge](#bordmenü-für-fahrzeuge): Bedienung und Belegung wählbar | groß | Space | 16; Belegung vorher mit dem User planen |
-| 20 | [Flugzeuge](#flugzeuge) | groß | Space, Pack, Java-Addon | 16, 18 |
-| 21 | [Rennstrecken](race-track.md) | sehr groß | Space | Party |
-| 22 | `earth`, `nether`, `end` mit eigener Basis | sehr groß | Space | 7 |
-| 23 | Verdania mit eigenem Leiter | sehr groß | Space, Pack | 7 |
-| 24 | [Wachen an den Basen](#wachen-an-den-basen) | mittel | Space | 7, bewusst ganz am Ende |
+| 10 | [Verlauf der Space Coins](#verlauf): `/coins history` | klein | Core | 1 |
+| 11 | [Leuchtende Kühe nur für den Spieler](#leuchtende-kühe) | klein | Space | – |
+| 12 | Sichtlinien in `/settings`: Jeder schaltet die blaue Linie der geschützten Zone für sich an oder aus (User, 2026-12-28). Die Meldung beim Betreten bleibt (Annahme). Aus der Linie wird in der Nähe eine Wand aus Partikeln, wie bei der Grenze des Abwehr-Lasers, auch weiter oben in der Luft zu erkennen (User, 2026-12-28) | klein | Space | Schalter `zone_border` |
+| 13 | [`/bases`](#landeplätze-startbahn-und-bases) mit Koordinaten und Kompass | klein | Space | 7 |
+| 14 | [Missionen für Admins](#missionen-für-admins) | klein | Space | – |
+| 15 | [Freunde](#freunde): Anfragen, Liste, Nachspringen auf den Server eines Freundes | mittel | Core | – |
+| 16 | [Gemeinsame Whitelist](#gemeinsame-whitelist) in der Datenbank | mittel | Core | – |
+| 17 | [Gemeinsame API für Fahrzeuge](#gemeinsame-api-für-fahrzeuge) | mittel | Space | 4 |
+| 18 | [Raketen für den Jäger](#raketen-für-den-jäger) | mittel | Space, Pack | 4, 17 |
+| 19 | [Landeplätze und Startbahn an den Basen](#landeplätze-startbahn-und-bases) | mittel | Space | 7; Startbahn für 21 |
+| 20 | [Bordmenü für Fahrzeuge](#bordmenü-für-fahrzeuge): Bedienung und Belegung wählbar | groß | Space | 17; Belegung vorher mit dem User planen |
+| 21 | [Flugzeuge](#flugzeuge) | groß | Space, Pack, Java-Addon | 17, 19 |
+| 22 | [Rennstrecken](race-track.md) | sehr groß | Space | Party |
+| 23 | `earth`, `nether`, `end` mit eigener Basis | sehr groß | Space | 7 |
+| 24 | Verdania mit eigenem Leiter | sehr groß | Space, Pack | 7 |
+| 25 | [Wachen an den Basen](#wachen-an-den-basen) | mittel | Space | 7, bewusst ganz am Ende |
 
 Ab Nr. 8 neu vom Kleinen zum Großen sortiert (User, 2026-12-28). Die Wachen bleiben am Schluss, wie gewünscht.
 
