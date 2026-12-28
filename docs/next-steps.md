@@ -38,9 +38,9 @@ sonst wird die neue Hauptversion nur gemeldet. Vor diesem Release darf auf jedem
 Auf dem Space-Server darf der Agent jederzeit aktualisieren, neu starten und Welten neu erstellen, auch wenn Spieler online sind; auf dem CyberEnte-Server nur,
 wenn niemand online ist (User, 2026-12-28). `world` bleibt immer unberührt.
 
-Fertig, noch ohne Release, alles in `master`: Java-Mod, Lichter für Bedrock (Addon und Pack), Lufterzeuger, Flaggen und Stationslager (Space). In Arbeit:
-Wind für Flaggen (Space `feat/flag-wind`), Gravitationslaser (Space
-`feat/gravity-laser`, Pack `work/gravity`), Anzugmodule (Space `feat/suit-modules`, Pack `work/suit`), Basen (Space `feat/bases`), Auktionshaus und Abholaufträge (Space `feat/auction`). Danach geht es vom Kleinen zum Großen weiter, siehe Plan.
+Fertig, noch ohne Release, alles in `master`: Java-Mod, Lichter für Bedrock (Addon und Pack), Lufterzeuger, Flaggen mit Wind, Stationslager, gemeinsame
+Mission in der Party und Shop-NPC (Space), Space Coins als Item und `/coins` (Core, als Vorabversion 4.0.0-beta.1, und Pack). Space verlangt dieses Core;
+CyberEnte und Space bauen gegen die Vorabversion, im großen Release gegen 4.0.0. In Arbeit: Gravitationslaser (Space `feat/gravity-laser`, Pack `work/gravity`), Anzugmodule (Space `feat/suit-modules`, Pack `work/suit`), Basen (Space `feat/bases`), Auktionshaus und Abholaufträge (Space `feat/auction`). Danach geht es vom Kleinen zum Großen weiter, siehe Plan.
 
 **`send-namespaced: false`** in `spigot.yml` hält Wörter mit Doppelpunkt von den Clients fern, richtige Befehle würden rot. Neue Befehle mit solchen Wörtern
 brauchen `Nodes.acceptOwnIds` (Core).
