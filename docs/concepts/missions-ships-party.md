@@ -375,6 +375,8 @@ wohl eine neue Welt.
   Slotleiste, Menü, Formular, Bedrock und `/vehicle` entstehen daraus von selbst.
 - **Grundlage ist da:** Raumschiffe haben das schon (`ShipAbility`, `ShipTool`), Autos und Boote haben ihre Tasten fest eingebaut. Die Schnittstelle wird für
   alle Fahrzeuge gleich, das Verhalten ändert sich dabei noch nicht.
+- **Hupe und Farbe bei jedem Fahrzeug** (User, 2026-12-28): einstellbar mit `/vehicle horn` und `/vehicle color`. Das gibt es schon, neue Fahrzeuge
+  bekommen es über die API von selbst.
 - **Danach** nutzen sie Raketen, Bordmenü und Flugzeuge.
 
 ## Bordmenü für Fahrzeuge
