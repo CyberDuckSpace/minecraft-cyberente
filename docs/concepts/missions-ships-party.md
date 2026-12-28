@@ -457,7 +457,7 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig.
 | API für Missionen, Scheitern, Admin-Befehle, leuchtende Kühe (Nr. 11, 14, 16) | in `master` von Space, noch ohne Release; `fail` fehlt in vorhandenen `missions.json` |
 | Raumanzug mit Modulen und Anzugbank (Nr. 6) | fertig getestet; Pack in `master`, Space wartet auf Nr. 7 |
 | Zeichen für `/god` und `/vanish` (Nr. 9) | gebaut und getestet, auf dem Branch `docs/plan` |
-| Gemeinsame Whitelist (Nr. 19) | gebaut und getestet, PR 23 in Core |
+| Gemeinsame Whitelist (Nr. 19) | in `master` von Core, noch ohne Release |
 | Nr. 5, 7, 12, 13, 15, 17 und 20 bis 22 der Liste unten | in Arbeit |
 
 **Geplant**
