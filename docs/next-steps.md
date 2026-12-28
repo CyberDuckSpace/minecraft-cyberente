@@ -58,6 +58,18 @@ Netzwerk eine andere Datenbank (`network.database`), dafür bräuchte es einen z
 **Wunsch** (User, 2026-12-28): Beim Wechsel mit dem UFO und beim Teleportieren wird man kurz blind, als Übergang. Gilt auch für die Raumschiffe. Vorschlag:
 eine gemeinsame Stelle in Core für UFO, `/spawn`, `/warp`, `/home` und `/tpa`, etwa eine Sekunde, abschaltbar. Prüfen, dass der Effekt immer wieder endet.
 
+## `/back` (offen)
+
+**Wunsch** (User, 2026-12-28): `/back` bringt zurück an den Ort vor dem letzten Teleport oder an den Ort des Todes. Beides ist getrennt einstellbar. Gehört
+nach CyberEnte. Vorschlag: zwei Schalter und zwei Rechte (Teleport, Tod), zuerst aus, Countdown und sicherer Platz wie bei `/tpa`. Zu klären:
+Verhältnis zu `/return` in Space.
+
+## Warps je Welt (offen)
+
+**Wunsch** (User, 2026-12-28): Auf dem Space-Server entsteht für jede Welt von selbst ein Warp. Das Warp-System bleibt in CyberEnte, Space meldet seine Welten
+dort nur an (`getWarps().add(new FixedWarp(…))`). `feat/lobby-home` macht das schon für Hauptstation und Stationen. Offen: neue Welten aus
+`/worlds`, Warp weg, wenn die Welt gelöscht wird, englische Namen statt `mondstation`.
+
 ## Zu prüfen: Inventare in der Datenbank (ADR-050)
 
 Geprüft auf Paper 26.2 mit MariaDB und einem simulierten Spieler: Import der alten Dateien aus 3.10.4, 200 Wechsel
