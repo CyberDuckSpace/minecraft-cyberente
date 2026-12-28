@@ -423,6 +423,16 @@ Bestätigt (User, 2026-12-28):
   zweimal schlagen packt weiter ein.
 - Baut auf dem Menü auf, das Schiffe schon mit F öffnen (Reiseziele und Tiere).
 
+**Zuerst eine gemeinsame API** (User, 2026-12-28): Ein Fahrzeug sagt nur, was es kann (Aktion, Name, Icon, Zustand). Wie man sie auslöst, ist davon getrennt und für alle
+Fahrzeuge gleich: Slotleiste, Menü-Item, Formular, Tasten. Erst danach werden Autos, Boote und Schiffe darauf umgebaut.
+
+**Virtuelle Leiste** (User, 2026-12-28):
+
+- Im Fahrzeug liegt über dem Inventar eine Leiste mit Icons, an denen man erkennt, was auf welchem Platz liegt. Java wählt mit dem Mausrad und klickt rechts, Bedrock tippt
+  den Platz an.
+- Nur die Anzeige ändert sich, das echte Inventar bleibt unberührt. Nach dem Aussteigen und auch nach einem Absturz ist es deshalb wie vorher.
+- In der Actionbar steht nur noch das Tempo, nicht mehr die Werkzeuge.
+
 ## Raketen für den Jäger
 
 **Entschieden** (User, 2026-12-28):
@@ -461,6 +471,7 @@ den Reiter „CyberEnte-Server“ im Kreativinventar. Offen: mit einem echten Cl
 - Aussehen, Animationen und Töne kommen aus dem Addon ins Bedrock-Pack, das Verhalten bleibt beim Plugin, dazwischen eine kleine Geyser-Erweiterung.
 - Zuerst ein Versuch mit einem Auto auf dem Space-Server, das jetzige Modell bleibt als Rückfall. Danach Autos, Boote und Schiffe.
 - Was dafür nötig ist, steht in [cars.md von Space](https://github.com/keksgauner/minecraft-cyberente-space/blob/master/docs/concepts/cars.md#bedrock).
+- Rückfall (User, 2026-12-28): Geht die eigene Entity nicht, kommt das Modell aus dem Resource Pack, ohne Pack das einfachste, das darf dann schlicht aussehen.
 - Offen: Sitz, Lenkung und Räder auf einem echten Bedrock-Gerät.
 
 ## Eigene Menüs in Mod und Addon
