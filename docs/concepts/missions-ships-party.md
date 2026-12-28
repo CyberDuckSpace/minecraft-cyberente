@@ -1,0 +1,163 @@
+# Missionen, Raumschiffe, Shop, Party und Einstellungen
+
+Status: **in Arbeit** (User, 2026-12-27). Was entschieden ist, steht ohne Zusatz da. Zahlen und Namen mit „(Vorschlag)“ sind Annahmen.
+
+## Überblick
+
+| Teil | Wo | Kurz |
+|---|---|---|
+| Einstellungen | Core, CyberEnte | `/settings` wählt, wie alle Menüs aussehen: Formular, Inventar oder Chat |
+| Missionen | Space | Typen mit Level, freischalten, eigener Leiter je Planet, Tagesauftrag |
+| Raumschiffe | Space, Pack | Erkunder, Rettungsschiff, Frachter, Kampfschiff |
+| Shop | Space, Pack | `/shop` und NPC: Schiffe und Sachen für Missionen |
+| Spawn, Warps, Lobby | CyberEnte, Space | Ein Hauptspawn, `/warp` zu den wichtigen Orten, Lobby statt Hauptwelt auf dem Space-Server |
+| Party | Core, danach Space | Gemeinsam den Server wechseln und dieselbe Mission machen |
+
+Danach: Verdania mit eigenem Leiter, dann Flugzeuge.
+
+## Einstellungen und Menüs
+
+- Core bekommt `/settings` (`/einstellungen`) (Vorschlag für den Alias). Der erste Punkt ist die Art der Menüs, gespeichert am Spieler
+  (`MenuStyle`): **Formular** (Standard), **Inventar**, **Chat** (Liste zum Anklicken).
+- `MenuDialogs` in Core bleibt der eine Baustein für alle Plugins: Ein Menü wird einmal beschrieben und je nach Einstellung gezeigt.
+  Menüs mit Eingabefeldern bleiben Formulare.
+- Andere Plugins melden eigene Punkte an (`core.getPlayerSettings().add(…)`), zum Beispiel die Seitenleiste von Space.
+- `/menu style` bleibt und macht dasselbe.
+
+## Missionen
+
+**Typen:** Bergbau, Rettung, Bergung, Transport, Kampf. Jeder hat ein eigenes Level von 1 bis 10. Es zählt, wie viele Missionen des Typs
+geschafft sind: Level 2 nach 3, danach nach 7, 12, 18, 25, 33, 42, 52, 63 (Vorschlag). Bisherige Missionen zählen mit.
+
+**Freischalten:** Eine Mission kann ein Level ihres Typs oder eine andere Mission mehrmals verlangen, zum Beispiel dreimal Kühe retten.
+Der Leiter zeigt auch Gesperrtes, mit dem, was fehlt.
+
+**Pause:** 5 Minuten für genau diese Mission, nachdem sie geschafft ist.
+
+**Tagesauftrag:** Jeder Leiter hat einen am Tag, aus den freigeschalteten Missionen, je Spieler gleich bis Mitternacht. Er gibt doppelte
+Space Coins (Vorschlag) und hat keine Pause.
+
+**Level sehen:** beim Leiter und mit `/mission level`.
+
+| Leiter (Name: Vorschlag) | Steht | Missionen (neu fett, Vorschlag) |
+|---|---|---|
+| Luna | Mondstation | Mondkristalle (Bergbau), Mondkühe (Rettung), Sonde (Bergung), **Funkmasten reparieren** (Bergung 2), **Piratenlager räumen** (Kampf, nach 3 × Kühe) |
+| Ares | Marsstation | Marserz (Bergbau), **Rover reparieren** (Bergung), **Gefangene befreien** (Rettung 2), **Wachen besiegen** (Kampf 2) |
+| Orion, interstellar | Hauptstation (Lobby) | **Fracht liefern**: Paket bei einem Leiter holen, zum anderen Planeten bringen (Transport), **Proben von zwei Planeten** (Bergbau 3), **Signale auf Mond und Mars einschalten** (Transport 2) |
+
+Jeder Leiter bietet nur seine Missionen an. Alles steht in `missions.json` (`leader`, `type`, `requires`), neue Missionen kommen in
+vorhandene Dateien dazu wie bisher.
+
+Neue Aufgabenarten: `repair` (Bauwerk am Ziel anklicken und Material abgeben), `defeat` (Gegner am Ziel besiegen), `rescue_people`
+(Gefangene folgen dem Spieler zum Schiff oder zur Station), `transport` (Paket zu einem anderen Leiter), `signal`.
+
+## Gravitationslaser und schwere Fracht
+
+Wunsch vom 2026-12-28: Schwere Objekte bewegt man mit einem Laser, nicht mit dem Körper, und bringt sie von A nach B. Einzelheiten sind Vorschläge.
+
+- **Laser:** Rechtsklick packt das Objekt, auf das man zielt, noch einmal lässt es los. Es schwebt vor dem Spieler und folgt dem Blick, das Mausrad
+  beim Schleichen ändert den Abstand. Ein Strahl zeigt, wer es hält.
+- **Schwere Objekte** (Container, Triebwerk, Satellit) lassen sich nicht aufheben, schieben oder ins Inventar nehmen. Sie gehen nicht durch Wände. Der
+  Laser greift nur sie, keine Blöcke, Spieler oder fremde Fracht.
+- **Aufgabe `haul`:** bei A abholen, bei B auf die markierte Fläche stellen, Belohnung beim Leiter. Weite Wege gehen im Frachter: Objekt an den
+  Laderaum halten, am Ziel wieder herausziehen.
+- **Eigene Missionen:** Objekt, Orte und Belohnung stehen in `missions.json`, Typ Transport.
+- Den Laser leiht der Leiter für die Mission aus, einen eigenen gibt es im Shop. In der Party tragen mehrere große Objekte gemeinsam.
+- **Offen:** Wer legt solche Aufträge an: nur Admins oder auch Spieler untereinander?
+
+## Raumschiffe
+
+Gebaut wie das UFO (`Fleet`, `Vehicle`), gleiche Steuerung und gleiche Reiseauswahl. Sie bleiben in der Welt stehen und werden als Item
+eingepackt. Fahrzeug heißt es für Spieler weiter.
+
+| Schiff | id | Plätze | Tempo (UFO = 100 %) | Besonderes | Preis im Shop |
+|---|---|---|---|---|---|
+| UFO | `ufo` | 4 | 100 % | Blitz, Traktorstrahl | 300 |
+| Erkunder | `ship_scout` | 1 | 180 % | klein und schnell | 400 |
+| Rettungsschiff | `ship_rescue` | 6 | 90 % | vier Boxen: Rechtsklick lädt Tiere und Gerettete darunter ein und aus | 500 |
+| Frachter | `ship_freighter` | 2 | 60 % | Laderaum mit 54 Plätzen, bleibt im Item und im Schiff gespeichert | 600 |
+| Kampfschiff | `ship_fighter` | 2 | 130 % | Laser: Linksklick trifft Gegner vor dem Schiff | 800 |
+
+Werte und Preise sind Vorschläge. Schiffe bekommt man im Shop oder an der Werkbank, nicht kostenlos über `/vehicle`; dort stehen sie mit dem
+Hinweis darauf. `/vehicle color` gilt auch für sie. Spieler, Dorfbewohner und gezähmte Tiere trifft der Laser nicht.
+
+## Shop
+
+- `/shop` (`/laden`, Vorschlag) und NPC **Nova** (Vorschlag). Admins stellen NPCs mit `/shop npc create|remove` auf, wie bei der Bank;
+  in Hauptstation, Mond- und Marsstation steht von selbst einer.
+- Bezahlt wird mit Space Coins (`MoneyService`). Angebot in `shop.json`: Item, Menge, Preis, Gruppe. Items heißen wie bei
+  `/cyberente give` oder wie in Minecraft. Was es gerade nicht gibt, steht nicht da.
+- Gruppen: Raumschiffe, Missionen (Leine, Weizen, Spitzhacke, Abwehr-Laser …), Ausrüstung.
+- Reicht das Geld nicht oder ist das Inventar voll, wird nichts abgebucht.
+
+## Party
+
+- **Rollen:** Leiter, Co-Leiter, Mitglied. Höchstens 8 (Vorschlag). Eine Einladung gilt 60 Sekunden (Vorschlag).
+- **Befehle** (`/party`, `/p`): `invite`, `accept`, `deny`, `leave`, `kick`, `promote`, `demote`, `transfer`, `list`, `chat` (`/pc`),
+  `follow`, `settings`. Ohne Zusatz ein Menü.
+- **Rechte:** Co-Leiter laden ein, werfen Mitglieder hinaus und ändern Einstellungen. Befördern, zurückstufen und die Leitung übergeben
+  kann nur der Leiter.
+- **Einstellungen** (Vorschlag): wer einladen darf, wer Missionen annehmen darf (Standard: alle), ob die Party beim Serverwechsel
+  mitkommt, ob Mitglieder einander verletzen können (Standard: nein).
+- **Serverwechsel:** Nur der Leiter nimmt die anderen mit. `follow` schaltet das für einen selbst aus.
+- **Mission:** Alle haben dieselbe Mission mit demselben Ziel. Beim Beitritt endet die eigene laufende, davor kommt eine Warnung zum
+  Bestätigen. Nimmt jemand eine neue an, endet die laufende für alle, auch erst nach einer Warnung. Beim Annehmen wählt man:
+  gemeinsamer Stand mit geteilter Belohnung oder jeder für sich. Wer geht, verliert die Mission.
+- **Speicher:** gemeinsame Datenbank (`openShared`), eigene Tabellen `party_…`. Geht der Leiter, wird der dienstälteste Co-Leiter Leiter,
+  sonst das dienstälteste Mitglied (Vorschlag).
+- **Für andere Plugins:** `core.getParties()`: Party eines Spielers, Rollen, Einstellungen, Meldungen bei Beitritt und Austritt, und ein
+  Haken, mit dem ein Plugin vor dem Beitritt eine Warnung zeigt.
+
+## Spawn, Warps und Lobby
+
+- **`/spawn`** führt immer zum Hauptspawn des Servers, egal in welcher Welt man ist. Es gibt genau einen, ohne Weltnamen.
+- **`/setspawn`** (OP) verschiebt ihn, auch in eine andere Welt. Ohne eigenen ist es der Spawn der Hauptwelt, mit eingeschalteter Lobby von
+  Space der Spawn der Lobby.
+- **Die Hauptwelt taucht auf dem Space-Server nicht mehr auf:** Erster Beitritt, Beitritt mit letzter Position in der Hauptwelt und Tod ohne
+  Bett führen in die Lobby. „Erde“ fehlt in der Reiseauswahl der Raumschiffe. Admins kommen mit `/worlds tp` weiter hin. Wer auf Mond oder
+  Mars den Server verlässt, ist beim nächsten Mal wieder dort. Schalter `lobby_home` (Vorschlag).
+- **Warps:** `/warp` öffnet das Menü, `/warp <name>` geht direkt hin, mit Countdown wie `/spawn`. `/setwarp <name> [item]` legt einen an oder
+  verschiebt ihn, `/delwarp <name>` löscht ihn (beide OP). Das Item ist das Symbol im Menü, sonst ein Standard-Symbol; im Formular nur, wenn
+  es dort geht.
+- **Feste Warps von Space:** Mondstation, Landeplatz auf dem Mond, Marsstation und Lobby gibt es von selbst, sobald sie stehen. Warps sind die
+  Alternative zum Raumschiff.
+- Warps gehören zu CyberEnte (Schalter `warps`), standardmäßig aus. Auf dem Space-Server werden sie eingeschaltet, auf dem CyberEnte-Server nicht.
+
+## Reihenfolge
+
+Ein Schritt nach dem anderen (User, 2026-12-27). Jeder wird zusammengeführt, getestet, veröffentlicht und auf beiden Servern installiert, bevor
+der nächste drankommt.
+
+| Schritt | Inhalt | Stand |
+|---|---|---|
+| 1 | `/settings` (Core 3.1.5 veröffentlicht), Hauptspawn, Warps, Lobby statt Hauptwelt | in Arbeit |
+| 2 | Raumschiffe, Shop, Skins der NPCs | in Arbeit |
+| 3 | Missionen mit Typen, Leveln, Tagesauftrag und eigenen Leitern | in Arbeit |
+| 4 | Party, danach die gemeinsame Mission | in Arbeit |
+| 5 | Gravitationslaser und schwere Fracht | offen |
+| 6 | Verdania mit eigenem Leiter | offen |
+| 7 | Flugzeuge | offen |
+
+## Umsetzung mit mehreren Agenten
+
+Jeder Agent hat einen eigenen Ordner (`git worktree`) und Branch. Ein Agent ändert nur seine Pakete; gemeinsame Dateien (`messages.json`,
+`help.json`, Hauptklasse, `docs/`) nur dort, wo sein Teil hingehört.
+
+| Runde | Agent | Branch | Eigene Pakete |
+|---|---|---|---|
+| 1 | Einstellungen | Core und CyberEnte `feat/settings` | Core `menu/`, `settings/`; CyberEnte `quickmenu/`, `MenuCommand` |
+| 1 | Party | Core `feat/party` | Core `party/`, Anschluss in `network/` |
+| 1 | Raumschiffe | Space `feat/ships`, Pack `work/ships` | Space `vehicles/`; Pack: Schiffe |
+| 1 | Missionen | Space `feat/missions-3` | Space `missions/` |
+| 1 | Shop und NPCs | Space `feat/shop`, Pack `work/npcs` | Space `shop/`, `npc/`; Pack: Skins |
+| 1 | Spawn, Warps, Lobby | CyberEnte `feat/spawns`, Space `feat/lobby-home` | CyberEnte `commands/teleport/`, `warps/`; Space `lobby/` |
+| 2 | Zusammenführen | – | NPC-Aussehen bei den Leitern, gemeinsame Mission in der Party, Boxen und Gefangene |
+
+**Schnittstellen zwischen den Teilen**
+
+- Skins im Pack: `cyberente:entity/npc/<id>` mit `luna`, `ares`, `orion`, `nova`, `prisoner` (64×64, breites Modell). Space `npc/StationNpc` zeigt sie;
+  wer das Pack nicht hat, sieht eine Vanilla-Figur in farbiger Kleidung.
+- Schiffe sind `ExtraItems` von Core unter der id aus der Tabelle. Der Shop kennt nur die id.
+- Das Missionsziel hängt an `Assignment`, damit eine Party später dasselbe bekommt.
+
+Vor jeder Veröffentlichung: alle Tests (Unit, Servertest auf 26.3, 26.2 und Folia, simulierte Spieler), PRs, Releases und die beiden Live-Server.
