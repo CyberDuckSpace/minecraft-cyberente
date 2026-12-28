@@ -25,7 +25,8 @@ Danach: Flugzeuge, Verdania mit eigenem Leiter, Wachen an den Basen und ganz am 
 - `/menu style` bleibt und macht dasselbe.
 - **Ein Aussehen für alles** (User, 2026-12-28): In Menüs hat jeder Knopf ein Bild (`MenuIcons`), Bedrock bekommt Symbole. Listen im Chat baut
   `ChatList`: Überschrift zwischen Linien, `›` vor Anklickbarem, ◀ ▶ zum Blättern, Aktionen als `[Knopf]` mit Erklärung im Hover.
-- **Neue Funktionen sind aus,** bis ein Admin sie einschaltet (User, 2026-12-28).
+- **Neue Funktionen sind aus,** bis ein Admin sie einschaltet (User, 2026-12-28). Ausnahme: `bases` auf dem Space-Server schaltet der Agent beim großen Update ein,
+  bevor er Mond und Mars neu erstellt; Nebenbasen und Flügel entstehen nur so (User, 2026-12-28).
 - **Fahrzeuge:** Unter `vehicle` sind `cars`, `boats` und `ufo` einzeln schaltbar. Admins geben sie mit
   `/item cyberente:vehicle [modell] [farbe] [hupe] [km/h]`, `/vehicle` (kurz `/vh`) öffnet das Menü.
 - **Wer hat was** (User, 2026-12-28): CyberEnte ist das Grundlegende wie `/tpa`, `/home` und `/spawn`. Alle Extras gehören nach Space: Welten,
