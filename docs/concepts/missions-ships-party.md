@@ -90,7 +90,7 @@ Wünsche (User, 2026-12-28), gelten für Mond und Mars gleich:
   Tür Luft. Ohne Gerät gibt es keine, auch nicht in Räumen, die Spieler schon gebaut haben.
 - **Luftleitung:** ein Block, der Räume von A nach B verbindet, auch an einer Tür vorbei. Er ist selbst dicht.
 - **Größere Hauptbasis** auf beiden Planeten, mit Lufterzeuger und Leitungen in alle Räume.
-- **Kleine Basen** verstreut in der Welt (Strukturen), jede mit eigenem Lufterzeuger.
+- **Kleine Basen** verstreut in der Welt (Strukturen): funktionierende mit eigenem Lufterzeuger und kaputte, siehe unten.
 
 **Grenze der geschützten Zone** (User, 2026-12-28): Man sieht, wo sie aufhört: Meldung beim Betreten und Verlassen, dazu eine blaue Linie am
 Boden in der Nähe. Die Zone reicht 10 Blöcke um jedes Gebäude: Abgraben geht dort nie, Bauen nur
@@ -116,15 +116,16 @@ beides wählbar (User, 2026-12-28). `{player}` ist sein Name (Vorschlag). Dazu `
 `/npc skin <aussehen>`. Plugins melden eigene Arten bei Core an, so kommt „Warp“ aus CyberEnte und „Shop“ aus Space.
 
 Bestätigt (User, 2026-12-28): Die Hauptbasis wächst durch neue Räume an der bestehenden, Blöcke von Spielern bleiben. Kleine Basen
-entstehen nur, wo noch nichts gebaut ist, und haben etwas Beute und Betten. Ihr Lufterzeuger läuft von Anfang an.
+entstehen nur, wo noch nichts gebaut ist, und haben etwas Beute und Betten. In Nebenbasen läuft der Lufterzeuger von Anfang an.
 
-Kleine Basen sind nicht geschützt (User, 2026-12-28), nur die Hauptbasis. Der User hat gebeten, das auf Unbedachtes zu prüfen. Ergebnis:
+**Zwei Arten kleiner Basen** (User, 2026-12-28):
 
-- **Fehlende Luft tötet niemanden,** sie nimmt nur die normale Schwerkraft. Eine ausgeräumte Basis ist also ungemütlich, aber nicht gefährlich.
-- **Lager:** Die Lagerkiste einer kleinen Basis lässt sich mit abbauen. Vorschlag: Die Kiste ist nur ein Zugang, der Inhalt liegt in der Datenbank, fällt
-  nicht heraus und bleibt über die Endertruhe jeder anderen Basis erreichbar.
-- **Abholaufträge** brauchen ein Ziel, das stehen bleibt. Vorschlag: Sie gehen nur zu Hauptbasen.
-- **Beute:** Jede kleine Basis enthält einen Lufterzeuger. Wer ihn nicht umsonst verteilen will, lässt ihn beim Abbauen nur Teile fallen lassen. Offen.
+| Art | Schutz | Wozu |
+|---|---|---|
+| Nebenbasis | geschützt wie die Hauptbasis | funktioniert, hat Luft und Lager, kann Ziel von Missionen sein, mit `/warp` erreichbar |
+| Kaputte Basis | keiner, lässt sich abbauen | zum Plündern, hat vielleicht noch einen Lufterzeuger oder andere Beute |
+
+Lagerkisten und Ziele für Abholaufträge gibt es nur in geschützten Basen (Vorschlag), damit niemand sie abbaut.
 
 ## Erde, Nether und End
 
