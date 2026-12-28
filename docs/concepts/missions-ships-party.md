@@ -253,9 +253,8 @@ Fracht-Missionen kommen nur von NPCs und Admins. Vorschlag, noch nicht bestätig
 
 ## Eigene Items mit der Mod
 
-**Wunsch** (User, 2026-12-28): Auch mit der Java-Mod soll man auf dem Server an die eigenen Items kommen. Seit Java-Addon 1.0.6 zeigt der
-Kreativ-Tab sie auf Servern ohne die Mod nicht mehr, weil der Client sonst abstürzt. Bis dahin geht es mit `/item cyberente:…`. Vorschlag: Der
-Tab bleibt sichtbar, ein Klick fragt beim Plugin an, und das legt das echte Item ins Inventar (nur mit dem Recht für `/item`).
+**Wunsch** (User, 2026-12-28): Auch mit der Java-Mod soll man auf dem Server an die eigenen Items kommen. Dafür gibt es seit Java-Addon 1.0.6
+den Reiter „CyberEnte-Server“ im Kreativinventar. Offen: mit einem echten Client auf unseren Servern prüfen, danach nachbessern.
 
 ## Offene Fragen an den User
 
@@ -286,7 +285,7 @@ der nächste drankommt.
 | 10 | Flugzeuge | offen |
 | 11 | Space-Lager, Auktionshaus, Abholaufträge | offen, Vorschlag |
 | 12 | Raumanzug mit Modulen | offen, Vorschlag |
-| 13 | Eigene Items über den Kreativ-Tab der Mod | offen |
+| 13 | Eigene Items über den Kreativ-Tab der Mod | seit 1.0.6 da, am echten Server prüfen |
 
 
 ## Umsetzung mit mehreren Agenten
