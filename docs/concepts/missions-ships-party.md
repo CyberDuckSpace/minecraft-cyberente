@@ -327,6 +327,8 @@ wohl eine neue Welt.
 
 - **Slotleiste**, wie bisher und der Standard: 1 Strahl, 2 Tiere absetzen, 3 Hupe und so weiter, mit Mausrad oder Zahlentaste.
 - **Menü:** Ein Klick öffnet ein Inventar mit allem, was das Fahrzeug kann.
+- **Essen geht trotzdem:** Mausrad und Zahlentasten wählen im Fahrzeug Werkzeuge statt eigener Items, essen muss man aber können. Vorschlag: ein Platz der
+  Leiste heißt „Essen“, Rechtsklick halten isst dort etwas aus dem Inventar.
 
 Ganz am Ende der Liste, die Einzelheiten werden vorher gemeinsam geplant (User, 2026-12-28). Vorschlag für das Menü:
 
