@@ -432,6 +432,7 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig. Das große Release
 | 19 | `/gm 1 @a`: Auswahl wie `@a` und `@p` bei `/gm` erlauben, bisher geht nur ein Spielername (User, 2026-12-28). Die Auswahl gibt es schon bei `/give` in Core | klein | CyberEnte, Core | – |
 | 20 | [Raketen für den Jäger](#raketen-für-den-jäger) | mittel | Space, Pack | 4 |
 | 21 | Sichtlinien in `/settings`: Jeder schaltet die blaue Linie der geschützten Zone für sich an oder aus (User, 2026-12-28). Die Meldung beim Betreten bleibt (Annahme). Aus der Linie wird in der Nähe eine Wand aus Partikeln, wie bei der Grenze des Abwehr-Lasers, auch weiter oben in der Luft zu erkennen (User, 2026-12-28) | klein | Space | Schalter `zone_border` |
+| 22 | Zeichen für `/god` und `/vanish` in der Tab-Liste und über dem Namen, für Mitglieder sichtbar (User, 2026-12-28). Zu klären: Wer sind die Mitglieder, und sehen sie Unsichtbare dann auch selbst? Bisher sehen sich nur Unsichtbare untereinander | klein | CyberEnte, Core | – |
 
 Nach dem großen Release ist jede Nummer ein eigenes Update: bauen, testen, veröffentlichen, Backup, installieren.
 
