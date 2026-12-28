@@ -495,6 +495,7 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig.
 | 26 | Verdania mit eigenem Leiter | sehr groß | Space, Pack | 7 |
 | 27 | [Wachen an den Basen](#wachen-an-den-basen) | mittel | Space | 7, 17, bewusst spät |
 | 28 | [Rennstrecken](race-track.md) | sehr groß | Space | Party |
+| 29 | Keine Plünderer-Patrouillen und fahrenden Händler auf den eigenen Welten, per Gamerule; `world` bleibt, wie sie ist (User, 2026-12-28) | klein | Space | erst nach der Pause |
 
 Ab Nr. 8 neu vom Kleinen zum Großen sortiert (User, 2026-12-28). Danach kommen die Wachen und ganz zum Schluss die Rennstrecken, wie gewünscht.
 
