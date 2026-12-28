@@ -1045,4 +1045,5 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
 - **Kontext:** Core, Geld, Netzwerk, Flaggen und Missionen öffnen je einen eigenen Pool mit 1 bis 4 Verbindungen (ADR-053).
 - **Entscheidung (User, 2026-12-28):** Es gibt nur einen Pool, und er gehört Core. Alle Plugins nutzen ihn mit, keins öffnet eigene Verbindungen.
 - **Konsequenzen:** Jedes Plugin behält seine `SessionFactory` (eigener Classloader), bekommt aber die `DataSource` von Core. Nur Core schließt den Pool.
-- **Status:** beschlossen, noch nicht umgesetzt
+  Nutzt ein Server für Geld oder Netzwerk eine andere Datenbank (`network.database`), bekommt diese einen zweiten Pool.
+- **Status:** umgesetzt in Core (PR #15), noch nicht veröffentlicht
