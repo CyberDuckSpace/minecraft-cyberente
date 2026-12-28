@@ -28,7 +28,8 @@ NAMES = {
     "halfBread": "half bread", "quarterBread": "quarter bread", 
     "GOLD_INGOT": "Goldbarren", "COPPER_INGOT": "Kupferbarren", "QUARTZ": "Quarz", "CHEST": "Truhe",
     "IRON_SWORD": "Eisenschwert", "BARREL": "Fass", "OAK_BOAT": "Eichenboot",
-    "WHITE_WOOL": "Weiße Wolle", "crystal": "Mondkristall", "armor": "Netherit-Teil", "extra": "Zutat je Teil",
+    "WHITE_WOOL": "Weiße Wolle", "crystal": "Mondkristall", "SLIME_BALL": "Schleimball", "NETHERITE_HELMET": "Netherithelm",
+    "NETHERITE_CHESTPLATE": "Netheritharnisch", "NETHERITE_LEGGINGS": "Netheritbeinschutz", "NETHERITE_BOOTS": "Netheritstiefel",
 }
 
 
@@ -45,6 +46,19 @@ def ingot(light, dark):
 def bread(width, extra=""):
     return (f'<rect x="{24 - width / 2}" y="15" width="{width}" height="20" rx="9" fill="#b9772f"/>'
             f'<rect x="{26 - width / 2}" y="17" width="{width - 4}" height="8" rx="4" fill="#e0a551"/>{extra}')
+
+
+PARTS = {
+    "HELMET": ("M10 38V22A14 12 0 0 1 38 22V38H31V28H17V38Z", "M10 20H38V24H10Z"),
+    "CHESTPLATE": ("M10 10H18L24 14 30 10H38L44 20 37 24V42H11V24L4 20Z", "M11 24H37V28H11Z"),
+    "LEGGINGS": ("M12 8H36V42H27V20H21V42H12Z", "M12 8H36V13H12Z"),
+    "BOOTS": ("M8 14H20V40H4V32H8ZM28 14H40V32H44V40H28Z", "M4 36H20V40H4ZM28 36H44V40H28Z"),
+}
+
+
+def armor(part, color, trim):
+    shape, stripe = PARTS[part]
+    return f'<path d="{shape}" fill="{color}"/><path d="{stripe}" fill="{trim}"/>'
 
 
 ICONS = {
@@ -81,13 +95,9 @@ ICONS = {
     "quarterBread": bread(16),
     "WHITE_WOOL": block("#ffffff", "#dfe3e6", "#c6ccd1"),
     "crystal": '<path d="M24 4 34 16 30 42H18L14 16Z" fill="#7fd8ff"/><path d="M24 4 24 42H18L14 16Z" fill="#c9f1ff"/>',
-    "armor": '<path d="M10 10H18L24 14 30 10H38L44 20 37 24V42H11V24L4 20Z" fill="#4a4046"/><path d="M11 24H37V28H11Z" '
-             'fill="#6d5f66"/>',
-    "extra": '<text x="24" y="35" font-size="32" font-weight="bold" fill="#ffd45e" text-anchor="middle">X</text>',
-    "suit": '<path d="M10 14H18L24 17 30 14H38L44 23 37 27V43H11V27L4 23Z" fill="#f2f5f8"/><path d="M4 21 11 25 9 28 3 '
-            '25ZM44 21 37 25 39 28 45 25Z" fill="#f07c1e"/><rect x="18" y="26" width="12" height="9" fill="#2c313a"/>'
-            '<rect x="21" y="28" width="6" height="5" fill="#3ee0f0"/><circle cx="24" cy="9" r="7" fill="#f6b73c" '
-            'stroke="#f2f5f8" stroke-width="3"/>',
+    "SLIME_BALL": '<circle cx="24" cy="25" r="14" fill="#7cc65c"/><circle cx="20" cy="20" r="4" fill="#b9ec9f"/>',
+    **{f"NETHERITE_{part}": armor(part, "#4a4046", "#6d5f66") for part in PARTS},
+    **{f"suit_{part.lower()}": armor(part, "#f2f5f8", "#f07c1e") for part in PARTS},
     "ufo": '<path d="M14 23A10 11 0 0 1 34 23Z" fill="#a9ecff"/><ellipse cx="24" cy="27" rx="21" ry="8" fill="#b9c2cc"/>'
            '<ellipse cx="24" cy="25" rx="21" ry="6" fill="#e5ebf0"/><circle cx="10" cy="29" r="2" fill="#ffd45e"/>'
            '<circle cx="24" cy="32" r="2" fill="#ffd45e"/><circle cx="38" cy="29" r="2" fill="#ffd45e"/>',
@@ -121,13 +131,19 @@ def recipes(file):
         yield key, rows, ingredients
 
 
-def suit(file):
-    """The parts of the space suit share one shape, made in a loop."""
-    text = file.read_text(encoding="utf-8")
+def suit():
+    """The parts of the space suit: one shape made in a loop, the ingredient on top and the armor differ."""
+    folder = SPACE / f"{JAVA}/space/suit"
+    text = (folder / "SuitItems.java").read_text(encoding="utf-8")
+    names = json.loads((SPACE / "src/main/resources/storage/messages.json").read_text(encoding="utf-8"))
     rows = re.findall(r'"([^"]{3})"', re.search(r"\.shape\(([^)]*)\)", text).group(1))
     values = dict(re.findall(r"\.setIngredient\('(.)', ([^;]*)\);", text))
-    meaning = {"Material.WHITE_WOOL": "WHITE_WOOL", "piece.extra()": "extra", "piece.armor()": "armor"}
-    return rows, {letter: meaning.get(value, "crystal") for letter, value in values.items()}
+    pieces = re.findall(r"(\w+)\(Material\.(\w+), Material\.(\w+), ", (folder / "SuitPiece.java").read_text(encoding="utf-8"))
+    for piece, base, extra in pieces:
+        meaning = {"Material.WHITE_WOOL": "WHITE_WOOL", "piece.extra()": extra, "piece.armor()": base}
+        key = f"suit_{piece.lower()}"
+        title = re.sub(r"<[^>]*>", "", names[f"suit.item.{key}"])
+        yield key, title, rows, {letter: meaning.get(value, "crystal") for letter, value in values.items()}
 
 
 def vehicles():
@@ -195,9 +211,10 @@ for project, source, titles in PICTURES:
         (folder / f"{key}.svg").write_text(picture(key, titles[key], rows, ingredients), encoding="utf-8")
         print(folder.relative_to(ROOT) / f"{key}.svg")
 
-path = SPACE / "docs/images/recipes/suit.svg"
-path.write_text(picture("suit", "Raumanzug", *suit(SPACE / f"{JAVA}/space/suit/SuitItems.java")), encoding="utf-8")
-print(path.relative_to(ROOT))
+for key, title, rows, ingredients in suit():
+    path = SPACE / f"docs/images/recipes/{key}.svg"
+    path.write_text(picture(key, title, rows, ingredients), encoding="utf-8")
+    print(path.relative_to(ROOT))
 
 # The mods have the same recipes. Java has no boats, Bedrock neither
 TARGETS = ((SPACE, "docs/images/recipes", ("car", "boat")), (JAVA_ADDON, "images/recipes", ("car",)),
