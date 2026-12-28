@@ -92,7 +92,7 @@ Wünsche (User, 2026-12-28), gelten für Mond und Mars gleich:
 - **Größere Hauptbasis** auf beiden Planeten, mit Lufterzeuger und Leitungen in alle Räume.
 - **Kleine Basen** verstreut in der Welt (Strukturen): funktionierende mit eigenem Lufterzeuger und kaputte, siehe unten.
 
-**Grenze der geschützten Zone** (User, 2026-12-28): Man sieht, wo sie aufhört: Meldung beim Betreten und Verlassen, dazu eine blaue Linie am
+**Grenze der geschützten Zone** (User, 2026-12-28), gebaut mit dem Schalter `zone_border`: Man sieht, wo sie aufhört: Meldung beim Betreten und Verlassen, dazu eine blaue Linie am
 Boden in der Nähe. Die Zone reicht 10 Blöcke um jedes Gebäude: Abgraben geht dort nie, Bauen nur
 mit dem Schalter `station_building` (`/space`).
 

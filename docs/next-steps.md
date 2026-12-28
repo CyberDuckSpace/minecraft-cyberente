@@ -35,6 +35,7 @@ Alles ist fertig gebaut und getestet, es fehlt nur das Mergen, in dieser Reihenf
 | Space | `feat/missions-3` (#17) | Level, Missionsleiter, mehrere Missionen |
 | Space | `feat/ships` (#18) | Raumschiffe |
 | Space | `feat/shop` (#19) | Shop mit Nova, Warps je Welt |
+| Space | `feat/zone-border` (#20) | Grenze der geschützten Zonen |
 | CyberEnte | `docs/answered-questions` (#96) | `/back`, Antworten des Users |
 | Pack | `work/ships` | Raumschiffe und Skins (`work/npcs` ist enthalten) |
 
