@@ -453,6 +453,16 @@ Raumschiffe, die Schutzzonen auf Mond und Mars und ein echter Client.
 **Wunsch** (User, 2026-12-28): Auch mit der Java-Mod soll man auf dem Server an die eigenen Items kommen. Dafür gibt es seit Java-Addon 1.0.6
 den Reiter „CyberEnte-Server“ im Kreativinventar. Offen: mit einem echten Client auf unseren Servern prüfen, danach nachbessern.
 
+## Addon-Fahrzeuge über Geyser
+
+**Wunsch** (User, 2026-12-28): Bedrock-Spieler sehen auf dem Server die Fahrzeuge des Addons, ohne etwas herunterzuladen. Verhaltenspakete verschickt Geyser
+[nicht](https://geysermc.org/wiki/geyser/packs/), eigene Entities gehen aber über seine [API](https://geysermc.org/wiki/geyser/custom-entities) (ab 2.11.0, experimentell).
+
+- Aussehen, Animationen und Töne kommen aus dem Addon ins Bedrock-Pack, das Verhalten bleibt beim Plugin, dazwischen eine kleine Geyser-Erweiterung.
+- Zuerst ein Versuch mit einem Auto auf dem Space-Server, das jetzige Modell bleibt als Rückfall. Danach Autos, Boote und Schiffe.
+- Was dafür nötig ist, steht in [cars.md von Space](https://github.com/keksgauner/minecraft-cyberente-space/blob/master/docs/concepts/cars.md#bedrock).
+- Offen: Sitz, Lenkung und Räder auf einem echten Bedrock-Gerät.
+
 ## Eigene Menüs in Mod und Addon
 
 Wunsch (User, 2026-12-28): Menüs im eigenen Aussehen. Wer die Mod oder das Addon hat, bekommt sie von selbst, alle anderen das Formular. Umstellen geht weiter
@@ -537,6 +547,7 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig.
 | 28 | [Rennstrecken](race-track.md) | sehr groß | Space | Party |
 | 29 | Keine Plünderer-Patrouillen und fahrenden Händler auf den eigenen Welten, per Gamerule; `world` bleibt, wie sie ist (User, 2026-12-28) | klein | Core | fertig |
 | 30 | [Eigene Menüs in Mod und Addon](#eigene-menüs-in-mod-und-addon), Standard für alle, die sie haben | groß | Core, Java-Addon, Pack, Bedrock-Addon | Schritt 1 vor 23, der Rest danach |
+| 33 | [Addon-Fahrzeuge über Geyser](#addon-fahrzeuge-über-geyser), Versuch mit einem Auto | mittel | Space, Pack, Bedrock-Addon | nach 32, zusammen mit 30 |
 | 31 | [Kampf-Sachen für den Weltraum](#kampf-sachen-für-den-weltraum) | mittel | Space, Pack | erst nach der Pause; Werte vorher mit dem User |
 
 Ab Nr. 8 neu vom Kleinen zum Großen sortiert (User, 2026-12-28). Danach kommen die Wachen und ganz zum Schluss die Rennstrecken, wie gewünscht.
