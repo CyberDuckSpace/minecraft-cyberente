@@ -24,7 +24,7 @@ Offene Prüfungen zu Fahrzeugen, Mond, UFO, Missionen, Hühnern und Zufallsrezep
 
 ## Übergabe (2026-12-28)
 
-Stufe 1 des [Plans](concepts/missions-ships-party.md#reihenfolge) ist veröffentlicht und auf beiden Servern installiert. Getestet mit Servertests auf Paper
+Der erste Teil des [Plans](concepts/missions-ships-party.md#reihenfolge) ist veröffentlicht und auf beiden Servern installiert. Getestet mit Servertests auf Paper
 26.2, 26.3 und Folia, einem Update von den alten Versionen und simulierten Spielern, nicht mit echten Clients. Die Spieltests liegen nur lokal unter
 `~/.cache/cyberente-agents/probe-*`.
 
@@ -38,7 +38,7 @@ sonst wird die neue Hauptversion nur gemeldet. Vor diesem Release darf auf jedem
 
 Fertig, noch ohne Release, alles in `master`: Java-Mod, Lichter für Bedrock (Addon und Pack), Lufterzeuger (Space). In Arbeit: Stationslager (Space
 `feat/storage`), Flaggen nach Space (Space `feat/flags`, CyberEnte `feat/flags-to-space`), gemeinsame Mission in der Party, NPC-Art `shop` und Meldung bei `/give`
-(Core und Space `feat/party-missions`). Danach die Basen (Stufe 3a).
+(Core und Space `feat/party-missions`). Danach geht es vom Kleinen zum Großen weiter, siehe Plan.
 
 **`send-namespaced: false`** in `spigot.yml` hält Wörter mit Doppelpunkt von den Clients fern, richtige Befehle würden rot. Neue Befehle mit solchen Wörtern
 brauchen `Nodes.acceptOwnIds` (Core).
@@ -50,7 +50,7 @@ Nur in gerenderten Vorschauen geprüft, nicht im Spiel. Auf dem Server (Geyser):
 sind in `scripts/generate_car.py` des Packs `east` und `west` vertauscht (`BEDROCK_SIDES`). Im Addon: Helligkeit der Lichtkegel, Bremslichter, Auspuff, Lenkrad.
 
 Lichtkegel, Bremslichter und Auspuff fehlen auf dem Server für Bedrock noch, weil das Modell dort nichts über Fahrer und Dunkelheit weiß. Gewünscht (User,
-2026-12-28), Stufe 2e: Space schickt den Zustand (fährt, bremst, dunkel) am Rüstungsständer mit, das Pack zeigt ihn.
+2026-12-28): Space schickt den Zustand (fährt, bremst, dunkel) am Rüstungsständer mit, das Pack zeigt ihn.
 
 ## Später auf dem Live-Server umstellen
 
