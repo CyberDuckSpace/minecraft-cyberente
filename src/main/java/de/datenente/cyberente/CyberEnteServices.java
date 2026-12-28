@@ -54,6 +54,10 @@ import de.datenente.cyberente.special.WorldLoader;
 import de.datenente.cyberente.staff.GodMode;
 import de.datenente.cyberente.staff.SilentContainers;
 import de.datenente.cyberente.staff.Vanish;
+import de.datenente.cyberente.staff.marks.MarkBoards;
+import de.datenente.cyberente.staff.marks.MarkLines;
+import de.datenente.cyberente.staff.marks.MarkView;
+import de.datenente.cyberente.staff.marks.StaffMarks;
 import de.datenente.cyberente.switches.SwitchLinks;
 import de.datenente.cyberente.switches.SwitchMenu;
 import de.datenente.cyberente.switches.SwitchedRecipe;
@@ -72,6 +76,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import lombok.AccessLevel;
 import lombok.Getter;
+import org.bukkit.Bukkit;
 import org.bukkit.Keyed;
 import org.bukkit.NamespacedKey;
 import org.bukkit.event.HandlerList;
@@ -227,14 +232,19 @@ public final class CyberEnteServices {
                         .isPresent());
         topics.showWhile("server", this.core.getNetwork()::isEnabled);
         topics.showWhile("party", () -> this.core.getParties().isPresent());
+        topics.showWhile("friends", () -> this.core.getFriends().isPresent());
         // These need a restart, so what counts is how the core has started
         CoreConfig coreConfig = this.core.getCoreConfig();
         boolean names = coreConfig.isEnabled(CoreFeature.NAMES);
         boolean blindness = coreConfig.isEnabled(CoreFeature.BLINDNESS);
+        boolean coins = coreConfig.isEnabled(CoreFeature.COINS);
         boolean npc = coreConfig.isEnabled(CoreFeature.NPC);
         topics.feature("names", () -> names);
         topics.feature("blindness", () -> blindness);
+        topics.feature("coins", () -> coins);
         topics.showWhile("npc", () -> npc);
+        boolean whitelist = coreConfig.isEnabled(CoreFeature.WHITELIST);
+        topics.showWhile("whitelist", () -> whitelist);
         BooleanSupplier warps = this.features.when(Feature.WARPS);
         topics.feature("warpNpc", () -> npc && warps.getAsBoolean());
         commands.quickMenu().addButton(this.core.getNetwork().menuButton());
@@ -244,7 +254,28 @@ public final class CyberEnteServices {
                 .use(player ->
                         afk.getAsBoolean() ? this.afkDetector.status(player.getUniqueId()) : AfkState.isIdle(player));
         this.core.getNetwork().hidePlayers(this.vanish::isVanished);
-        this.vanish.onChange(this.core.getNetwork()::refreshPlayers);
+        connectMarks();
+    }
+
+    /** Marks of {@code /god} and {@code /vanish} at the names, and what the other servers see of a vanished player. */
+    private void connectMarks() {
+        StaffMarks marks = new StaffMarks(this.vanish, this.messages);
+        MarkView view;
+        if (this.core.getPlatform().supportsScoreboards()) {
+            MarkBoards boards = new MarkBoards(
+                    this.taskScheduler, this.core.getBedrockPlayers(), this.godMode, marks, Bukkit::getOnlinePlayers);
+            listen(boards);
+            view = boards;
+        } else {
+            view = new MarkLines(
+                    this.taskScheduler, this.godMode, marks, this.tabList, this.messages, Bukkit::getOnlinePlayers);
+        }
+        runWhile(Feature.STAFF_MARKS, view::start, view::stop);
+        this.godMode.onChange(view::refresh);
+        this.vanish.onChange(() -> {
+            this.core.getNetwork().refreshPlayers();
+            view.refresh();
+        });
     }
 
     /** Starts something now if the feature is on, and starts or stops it with the switch. */

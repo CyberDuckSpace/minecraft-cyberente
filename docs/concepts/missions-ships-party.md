@@ -13,7 +13,7 @@ Status: **in Arbeit** (User, 2026-12-27). Was entschieden ist, steht ohne Zusatz
 | Spawn, Warps, Lobby | CyberEnte, Space | Ein Hauptspawn, `/warp` zu den wichtigen Orten, Lobby statt Hauptwelt auf dem Space-Server |
 | Party | Core, danach Space | Gemeinsam den Server wechseln und dieselbe Mission machen |
 
-Danach: Verdania mit eigenem Leiter, dann Flugzeuge, Rennstrecken und ganz am Ende Wachen an den Basen.
+Danach: Flugzeuge, Verdania mit eigenem Leiter, Wachen an den Basen und ganz am Ende Rennstrecken.
 
 ## Einstellungen und Menüs
 
@@ -25,7 +25,8 @@ Danach: Verdania mit eigenem Leiter, dann Flugzeuge, Rennstrecken und ganz am En
 - `/menu style` bleibt und macht dasselbe.
 - **Ein Aussehen für alles** (User, 2026-12-28): In Menüs hat jeder Knopf ein Bild (`MenuIcons`), Bedrock bekommt Symbole. Listen im Chat baut
   `ChatList`: Überschrift zwischen Linien, `›` vor Anklickbarem, ◀ ▶ zum Blättern, Aktionen als `[Knopf]` mit Erklärung im Hover.
-- **Neue Funktionen sind aus,** bis ein Admin sie einschaltet (User, 2026-12-28).
+- **Neue Funktionen sind aus,** bis ein Admin sie einschaltet (User, 2026-12-28). Ausnahme: `bases` auf dem Space-Server schaltet der Agent beim großen Update ein,
+  bevor er Mond und Mars neu erstellt; Nebenbasen und Flügel entstehen nur so (User, 2026-12-28).
 - **Fahrzeuge:** Unter `vehicle` sind `cars`, `boats` und `ufo` einzeln schaltbar. Admins geben sie mit
   `/item cyberente:vehicle [modell] [farbe] [hupe] [km/h]`, `/vehicle` (kurz `/vh`) öffnet das Menü.
 - **Wer hat was** (User, 2026-12-28): CyberEnte ist das Grundlegende wie `/tpa`, `/home` und `/spawn`. Alle Extras gehören nach Space: Welten,
@@ -80,6 +81,32 @@ Wunsch vom 2026-12-28: Schwere Objekte bewegt man mit einem Laser, nicht mit dem
 - **Eigene Missionen:** Objekt, Orte und Belohnung stehen in `missions.json`, Typ Transport.
 - Den Laser leiht der Leiter für die Mission aus, einen eigenen gibt es im Shop. In der Party tragen mehrere große Objekte gemeinsam.
 - **Aufträge** (User, 2026-12-28) kommen von NPCs, Admins und Spielern. Gelieferte Fracht landet im [Stationslager](#stationslager-und-auktionshaus).
+
+## API für Missionen
+
+**Wunsch** (User, 2026-12-28): Missionen gehen auch über eine API, und was sich vereinheitlichen lässt, wird einheitlich.
+
+- Andere Plugins melden eigene Aufgabenarten, Missionen und Leiter an, starten oder beenden Missionen für Spieler und erfahren von Annahme, Fortschritt,
+  Erfolg und Scheitern.
+- Die eingebauten Aufgabenarten benutzen dieselbe Schnittstelle. Befehle für Admins, Scheitern und Aufträge bauen darauf auf.
+
+## Missionen können scheitern
+
+**Wunsch** (User, 2026-12-28). Wann das passiert, ist ein Vorschlag und steht je Mission in `missions.json`:
+
+- **Gründe:** Zeit abgelaufen, Gefangener oder Kuh gestorben, Fracht zerstört, beim Kampf gestorben. Eine Mission ohne Eintrag scheitert nie.
+- **Folge** (User, 2026-12-28): Die Mission ist vorbei, ohne Belohnung und mit kurzer Pause, danach kann man sie neu annehmen. Level bleiben. Geliehene Items sind weg.
+- **Anzeige:** Restzeit in der Seitenleiste, Titel und Ton beim Scheitern. In der Party gilt es für alle.
+
+## Waffen für Missionen
+
+**Wunsch** (User, 2026-12-28): eine Laser Gun und eine Gravity Gun. Einzelheiten sind Vorschläge:
+
+- **Laser Gun:** Rechtsklick schießt einen Strahl in Blickrichtung, mit Schaden und Abkühlung. Der Leiter leiht sie für Kampfmissionen aus, eine eigene gibt
+  es im Shop. Sie trifft Monster und Spieler, aber nichts in geschützten Zonen und niemanden aus der eigenen Party, solange die das nicht anders einstellt (User, 2026-12-28).
+  Blöcke bleiben ganz. Die Wachen an den Basen benutzen sie später auch.
+- **Gravity Gun:** der [Gravitationslaser](#gravitationslaser-und-schwere-fracht), erweitert: Er packt auch Monster, und Linksklick schleudert weg, was er hält.
+  Spieler packt er nicht.
 
 ## Luft und Basen auf Mond und Mars
 
@@ -215,6 +242,16 @@ kennt: Paper trennt sonst die Verbindung (gemeldet 2026-12-28, behoben in 1.0.6)
 - **Name:** In `/settings` wählt jeder Farbe oder Verlauf für den eigenen Namen, auch als MiniMessage. Erlaubt sind nur Farben und
   Schriftstil, der Name selbst bleibt. Wer in einer Party ist, hat in Chat und Tabliste ein Zeichen am Namen (User, 2026-12-28).
 
+## Freunde
+
+**Wunsch** (User, 2026-12-28): Ein Freundesystem, auch mit Nachspringen.
+
+- **Befehle** (`/friend`): `add`, `accept`, `deny`, `cancel`, `remove`, `list`, `requests`, `jump`, `toggle`. Ohne Zusatz ein Menü.
+- **Nachspringen:** `/friend jump <name>` wechselt nur auf den Server des Freundes, wenn er es erlaubt; zum Spieler selbst geht es mit `/tpa` (User, 2026-12-28). Wer unsichtbar ist, gilt als offline.
+- **Meldungen:** Freund online oder offline, neue Anfrage, Anfrage angenommen.
+- **Jeder stellt für sich ein:** Nachspringen, Nachrichten, Anfragen, Online-Status und Meldungen. Das steht in `/settings`.
+- **Speicher:** gemeinsame Datenbank wie bei der Party, gilt auf beiden Servern. Serverwechsel und Einladungen gibt es für die Party schon.
+
 ## Spawn, Warps und Lobby
 
 - **`/spawn`** führt immer zum Hauptspawn des Servers, egal in welcher Welt man ist. Es gibt genau einen, ohne Weltnamen.
@@ -274,7 +311,16 @@ Entschieden (User, 2026-12-28):
 
 - **Ein Item mit Wert:** Man hebt einen beliebigen Betrag ab und bekommt ein Item, zum Beispiel „250 Space Coins“. Rechtsklick zahlt es ein.
 - **Nur einmal einlösbar:** Jedes hat eine eigene Nummer in der Datenbank, Kopien sind wertlos. Deshalb nicht stapelbar.
+- **Befehl `/coins`** (User, 2026-12-28): `/coins pay` für Spieler, `/coins admin add|set|remove` für Admins. Große Beträge stehen kurz da, 100.000 als
+  `100k`.
 - **Woher:** selbst abheben, als Beute in den kaputten Basen, als Belohnung für Missionen. Nicht von Monstern.
+- **Missionen:** Der normale Lohn geht wie bisher aufs Konto, nur die letzte Stufe gibt zusätzlich ein Item (User, 2026-12-28).
+
+### Verlauf
+
+**Wunsch** (User, 2026-12-28): `/coins history` zeigt jedem seine Buchungen, die neuesten zuerst und mit Seiten: wann, wie viel dazu oder weg, wofür, mit
+wem und wie viel danach da war. Admins sehen auch den Verlauf anderer (`/coins history <spieler>`). Gespeichert wird das alles schon (`money_log`), es fehlt
+nur die Anzeige.
 
 ## Flugzeuge
 
@@ -288,6 +334,87 @@ Entschieden (User, 2026-12-28):
 ## Wachen an den Basen
 
 Idee für ganz am Ende (User, 2026-12-28): Wachen mit Laserwaffen halten Zombies und andere Monster vom Tor der Basen fern.
+
+## Gemeinsame Whitelist
+
+Wunsch für ganz am Ende (User, 2026-12-28):
+
+- **Auf beiden Servern gleich:** Wer auf einem Server hinzugefügt oder entfernt wird, ist es auch auf dem anderen. Man kann sie auch je Server trennen.
+- **Eigene Whitelist in der Datenbank,** nicht die von Minecraft.
+- **Später über eine Webseite:** Die Daten und die Schnittstelle dafür gleich so anlegen, dass die Webseite sie benutzen kann.
+
+**Entschieden** (User, 2026-12-28): Antwortet die Datenbank nicht, kommen nur Admins (OPs) hinein. Beim Einschalten werden die Whitelists von Minecraft beider
+Server einmal übernommen.
+
+## Missionen für Admins
+
+Wunsch für ganz am Ende (User, 2026-12-28), über den Missionsbefehl und nur für Admins:
+
+- **Selbst:** jede Mission annehmen und ablehnen, egal ob Level, Freischaltung oder Pause passen.
+- **Bei anderen Spielern:** Mission geben, abbrechen oder abschließen, dazu Level, Freischaltungen und Pausen ändern (Umfang ist ein Vorschlag).
+- Jede Änderung steht mit dem Namen des Admins im Log.
+
+## Landeplätze, Startbahn und `/bases`
+
+**Wunsch** (User, 2026-12-28), ganz am Ende der Liste:
+
+- **Start- und Landeplätze** an den Basen, sichtbar markiert. Fahrzeuge darf man weiter überall hinstellen, ein Verbot gibt es nicht (User, 2026-12-28).
+- **Nie ineinander:** Steht ein Schiff im Weg, weicht das ankommende aus. Beim Reisen mit Schiffen gibt es das schon; es soll für alle Fahrzeuge gelten,
+  auch beim Hinstellen.
+- **Startbahn** an den Basen, für die [Flugzeuge](#flugzeuge).
+- **Abwehr-Laser auf dem Turm** der Mondstation statt am Boden, damit er nach Abwehr aussieht (User, 2026-12-28). Gilt für neu gebaute Stationen.
+- **`/bases`** zeigt die Koordinaten der offiziellen Basen. **`/bases <base>`** gibt einen Kompass, der dorthin zeigt; ist man in der Nähe,
+  verschwindet er.
+
+Eine Startbahn an schon gebauten Basen braucht
+wohl eine neue Welt.
+
+## Gemeinsame API für Fahrzeuge
+
+**Wunsch** (User, 2026-12-28): Alle Fahrzeuge funktionieren gleich, und wo sie verschieden sind, auf dieselbe Art verschieden.
+
+- **Jedes Fahrzeug meldet, was es kann:** eine Liste von Aktionen (Hupe, Strahl, Laser, Raketen, Beißen, Laderaum, Licht …) mit Name, Symbol und Wirkung.
+  Slotleiste, Menü, Formular, Bedrock und `/vehicle` entstehen daraus von selbst.
+- **Grundlage ist da:** Raumschiffe haben das schon (`ShipAbility`, `ShipTool`), Autos und Boote haben ihre Tasten fest eingebaut. Die Schnittstelle wird für
+  alle Fahrzeuge gleich, das Verhalten ändert sich dabei noch nicht.
+- **Hupe und Farbe bei jedem Fahrzeug** (User, 2026-12-28): einstellbar mit `/vehicle horn` und `/vehicle color`. Das gibt es schon, neue Fahrzeuge
+  bekommen es über die API von selbst.
+- **Danach** nutzen sie Raketen, Bordmenü und Flugzeuge.
+
+## Bordmenü für Fahrzeuge
+
+**Entschieden** (User, 2026-12-28), gilt für alle Fahrzeuge, auch Autos. Jeder wählt in `/settings`, wie er sein Fahrzeug bedient:
+
+1. **Slotleiste**, bevorzugt und der Standard: Der gewählte Platz sagt, was Rechts- und Linksklick tun, zum Beispiel 1 Strahl, 2 Tiere absetzen, 3 Hupe.
+2. **Menü-Item:** Ein Item in der Leiste öffnet immer ein Inventar, in dem man die Aktion wählt.
+3. **Formular:** dasselbe als Fenster mit Knöpfen.
+
+- **Belegung selbst wählen:** Welche Aktion auf welchem Platz und welcher Taste liegt, stellt jeder für sich ein. Sie gilt auf allen Servern.
+- **Passt zur Art der Menüs in `/settings`:** Wer dort Inventare gewählt hat, bekommt nur Inventare, wer Formulare gewählt hat, nur Formulare.
+- **Kampfauto:** Beißen hupt nicht mehr. Die Hupe ist eine eigene Aktion (bisher macht die Leertaste beides).
+- **Ein Platz bleibt frei** (User, 2026-12-28): Auf Platz 9 liegt das eigene Item, zum Beispiel Essen, und funktioniert ganz normal.
+
+Ganz am Ende der Liste, die Einzelheiten werden vorher gemeinsam geplant (User, 2026-12-28). Vorschlag für das Menü:
+
+- **Im Menü:** Reiseziel, Tiere, Boxen und Laderaum, Licht, Hupe, Farbe, Mitflieger, Einpacken. Es zeigt nur, was das Fahrzeug kann.
+- **Direkt auf den Tasten bleiben** Fliegen, Schießen und der Strahl: Bei offenem Menü kommen keine Bewegungstasten an, das Schiff würde stehen.
+- **Öffnen:** im Schiff mit F (Bedrock: Platz in der Leiste), von außen mit Schleichen und Rechtsklick. Rechtsklick allein steigt weiter ein.
+- Baut auf dem Menü auf, das Schiffe schon mit F öffnen (Reiseziele und Tiere).
+
+## Raketen für den Jäger
+
+**Entschieden** (User, 2026-12-28):
+
+- Der Jäger schießt Raketen in die Richtung, in die der Pilot schaut, und sie machen Schaden.
+- **Jeder ist angreifbar**, auch Spieler, außer in den geschützten Zonen wie am Spawn. Bisher trifft der Laser nur feindliche Mobs, er gilt dann genauso.
+- **Munition** sind Items aus dem Inventar des Piloten.
+
+Annahmen: Munition ist ein eigenes Item zum Craften und im Shop. Raketen sind ein zweites Werkzeug neben dem Laser, mit kurzer Nachladezeit. Blöcke bleiben ganz. In der Lobby trifft weiter nichts.
+
+## Leuchtende Kühe
+
+**Entschieden** (User, 2026-12-28): Das Leuchten der gesuchten Kühe in der Rettungsmission sieht nur, wer die Mission hat. Macht die Party sie zusammen, sehen
+es alle Mitglieder.
 
 ## `/give`
 
@@ -307,7 +434,7 @@ den Reiter „CyberEnte-Server“ im Kreativinventar. Offen: mit einem echten Cl
 ## Reihenfolge
 
 Vom Kleinen zum Großen (User, 2026-12-28), aber nie vor dem, was gebraucht wird. Alles umsetzen, am Ende testen, dann auf die Server laden. Was nicht
-voneinander abhängt, geht mit mehreren Agenten gleichzeitig. Das große Release kommt erst mit den Basen (User, 2026-12-28).
+voneinander abhängt, geht mit mehreren Agenten gleichzeitig.
 
 **Schon gebaut oder in Arbeit**
 
@@ -316,9 +443,24 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig. Das große Release
 | Party, Missionen mit Leveln, Raumschiffe, Shop, Hauptstation, Warps, `/back`, `/npc`, `/give`, geschützte Zonen | veröffentlicht, auf den Servern noch aus |
 | Mod: Schiffe, Autos, Bewegung; Lichter und Feuer auch für Bedrock (Addon und Pack) | in `master`, noch ohne Release |
 | Lufterzeuger und Luftleitungen, auch in den Stationen | in `master`, noch ohne Release |
-| Stationslager: Fächer, Kisten, Endertruhe | in Arbeit |
-| Flaggen nach Space | in `master`, noch ohne Release |
-| NPC für den Shop, gemeinsame Mission in der Party, Meldung bei `/give` | in Arbeit |
+| Stationslager: Fächer, Kisten, Endertruhe | in `master`, noch ohne Release |
+| Flaggen nach Space, mit Wind (Nr. 2) | in `master`, noch ohne Release |
+| Lichtkegel, Bremslichter und Auspuff für Bedrock auf dem Server (Nr. 3) | in `master`, noch ohne Release |
+| NPC für den Shop, gemeinsame Mission in der Party, Meldung bei `/give` | in `master`, noch ohne Release |
+| Space Coins als Item, `/coins` mit Admin-Befehlen und kurzen Beträgen (Nr. 1, Core und Pack) | in `master`, Core als Vorabversion 4.0.0-beta.2 |
+| Mod-Reiter „CyberEnte-Server“: Ente als Symbol, Raumanzug mit richtiger Textur | in `master`, noch ohne Release; mit echtem Client am Server zu prüfen |
+| `/gm 1 @a` (Nr. 8) | gebaut, auf dem Branch `docs/plan` |
+| Verlauf der Space Coins, `/coins history` (Nr. 10) | in `master` von Core, noch ohne Release |
+| Größere Basen, Nebenbasen, kaputte Basen (Nr. 7) | gebaut, PR 28 in Space offen: Auf manchem Gelände fehlen die Flügel, wird behoben. Schalter `bases` muss an sein, bevor Mond und Mars neu entstehen |
+| Gravitationslaser und schwere Fracht (Nr. 4) | in `master` von Space und Pack, noch ohne Release |
+| Freunde (Nr. 18) | in `master` von Core, noch ohne Release |
+| API für Missionen, Scheitern, Admin-Befehle, leuchtende Kühe (Nr. 11, 14, 16) | in `master` von Space, noch ohne Release; `fail` fehlt in vorhandenen `missions.json` |
+| Raumanzug mit Modulen und Anzugbank (Nr. 6) | fertig getestet; Pack in `master`, Space wartet auf Nr. 7 |
+| Zeichen für `/god` und `/vanish` (Nr. 9) | gebaut und getestet, auf dem Branch `docs/plan` |
+| Gemeinsame Whitelist (Nr. 19) | in `master` von Core, noch ohne Release |
+| Gravity Gun und Laser Gun (Nr. 15, 17) | in `master` von Space und Pack, noch ohne Release, Schalter `guns` |
+| Schnittstelle für alle Fahrzeuge, Raketen für den Jäger (Nr. 20, 21) | in `master` von Space und Pack, noch ohne Release, Schalter `rockets` |
+| Nr. 5, 7, 12, 13 und 22 der Liste unten | gebaut, letzte Tests |
 
 **Geplant**
 
@@ -331,14 +473,34 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig. Das große Release
 | 5 | Auktionshaus und Abholaufträge | mittel | Space | Stationslager |
 | 6 | Raumanzug mit Modulen, Anzugbank in der Station; dazu Anzug und Items in der Mod | groß | Space, Pack, Java-Addon | Lufterzeuger |
 | 7 | Größere Hauptbasen, Nebenbasen, kaputte Basen mit Beute; dann Mond und Mars einmal neu erstellen | groß | Space | Lufterzeuger, Stationslager, 1 |
-| | **Großes Release:** Gesamttest, Update-Test, neue Hauptversionen, Backup, Installation | | alle | 1–7 |
-| 8 | [Flugzeuge](#flugzeuge) | groß | Space, Pack, Java-Addon | – |
-| 9 | [Rennstrecken](race-track.md) | sehr groß | Space | Party |
-| 10 | `earth`, `nether`, `end` mit eigener Basis | sehr groß | Space | 7 |
-| 11 | Verdania mit eigenem Leiter | sehr groß | Space, Pack | 7 |
-| 12 | [Wachen an den Basen](#wachen-an-den-basen) | mittel | Space | 7, bewusst ganz am Ende |
+| 8 | `/gm 1 @a`: Auswahl wie `@a` und `@p` bei `/gm` erlauben, bisher geht nur ein Spielername (User, 2026-12-28). Die Auswahl gibt es schon bei `/give` in Core | klein | CyberEnte, Core | – |
+| 9 | Zeichen für `/god` und `/vanish` in der Tab-Liste und über dem Namen, nur für das Team, also wer `/god` oder `/vanish` benutzen darf. Unsichtbare sieht weiter nur, wer selbst unsichtbar ist, dann aber Figur, Tab-Liste und Namen mit Zeichen (User, 2026-12-28) | klein | CyberEnte, Core | – |
+| 10 | [Verlauf der Space Coins](#verlauf): `/coins history` | klein | Core | 1 |
+| 11 | [Leuchtende Kühe nur für den Spieler](#leuchtende-kühe) | klein | Space | – |
+| 12 | Sichtlinien in `/settings`: Jeder schaltet die blaue Linie der geschützten Zone für sich an oder aus (User, 2026-12-28). Die Meldung beim Betreten bleibt (Annahme). Aus der Linie wird in der Nähe eine Wand aus Partikeln, wie bei der Grenze des Abwehr-Lasers, auch weiter oben in der Luft zu erkennen (User, 2026-12-28) | klein | Space | Schalter `zone_border` |
+| 13 | [`/bases`](#landeplätze-startbahn-und-bases) mit Koordinaten und Kompass | klein | Space | 7 |
+| 14 | [Missionen für Admins](#missionen-für-admins) | klein | Space | – |
+| 15 | [Gravity Gun](#waffen-für-missionen): Gravitationslaser packt und schleudert Monster | klein | Space | 4 |
+| 16 | [API für Missionen](#api-für-missionen) und [Scheitern](#missionen-können-scheitern) | mittel | Space | 4 |
+| 17 | [Laser Gun](#waffen-für-missionen) für Kampfmissionen | mittel | Space, Pack | – |
+| 18 | [Freunde](#freunde): Anfragen, Liste, Nachspringen auf den Server eines Freundes | mittel | Core | – |
+| 19 | [Gemeinsame Whitelist](#gemeinsame-whitelist) in der Datenbank | mittel | Core | – |
+| 20 | [Gemeinsame API für Fahrzeuge](#gemeinsame-api-für-fahrzeuge) | mittel | Space | 4 |
+| 21 | [Raketen für den Jäger](#raketen-für-den-jäger) | mittel | Space, Pack | 4, 20 |
+| 22 | [Landeplätze und Startbahn an den Basen](#landeplätze-startbahn-und-bases) | mittel | Space | 7; Startbahn für 24 |
+| | **Großes Release:** Gesamttest, Update-Test, neue Hauptversionen, Backup, Installation | | alle | 1–22 |
+| 23 | [Bordmenü für Fahrzeuge](#bordmenü-für-fahrzeuge): Bedienung und Belegung wählbar | groß | Space | 20; Belegung vorher mit dem User planen |
+| 24 | [Flugzeuge](#flugzeuge) | groß | Space, Pack, Java-Addon | 20, 22 |
+| 25 | `earth`, `nether`, `end` mit eigener Basis | sehr groß | Space | 7 |
+| 26 | Verdania mit eigenem Leiter | sehr groß | Space, Pack | 7 |
+| 27 | [Wachen an den Basen](#wachen-an-den-basen) | mittel | Space | 7, 17, bewusst spät |
+| 28 | [Rennstrecken](race-track.md) | sehr groß | Space | Party |
+| 29 | Keine Plünderer-Patrouillen und fahrenden Händler auf den eigenen Welten, per Gamerule; `world` bleibt, wie sie ist (User, 2026-12-28) | klein | Core | vorgezogen, vor der Pause |
 
-Nach dem großen Release ist jede Nummer ein eigenes Update: bauen, testen, veröffentlichen, Backup, installieren.
+Ab Nr. 8 neu vom Kleinen zum Großen sortiert (User, 2026-12-28). Danach kommen die Wachen und ganz zum Schluss die Rennstrecken, wie gewünscht.
+
+**Umfang des großen Release** (User, 2026-12-28): alles bis Nr. 22, also auch alle kleinen und mittleren Punkte. Danach ist Pause, Nr. 23 bis 28 beginnen erst auf
+Zuruf des Users. Dann ist jede Nummer ein eigenes Update: bauen, testen, veröffentlichen, Backup, installieren.
 
 Der Kreativ-Reiter der Mod ist seit 1.0.6 da und noch am echten Server zu prüfen.
 

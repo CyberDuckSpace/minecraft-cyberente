@@ -22,6 +22,7 @@ PAD = 16
 LINE = 20
 
 NAMES = {
+    "PAPER": "Papier", "GUNPOWDER": "Schwarzpulver",
     "GLASS": "Glas", "IRON_BLOCK": "Eisenblock", "ENDER_PEARL": "Enderperle", "DIAMOND": "Diamant",
     "REDSTONE_BLOCK": "Redstoneblock", "AMETHYST_SHARD": "Amethystscherbe", "IRON_INGOT": "Eisenbarren",
     "LEATHER": "Leder", "SUGAR": "Zucker", "POTION": "Wasserflasche", "BREAD": "Brot", "APPLE": "Apfel",
@@ -62,6 +63,11 @@ def armor(part, color, trim):
 
 
 ICONS = {
+    "PAPER": '<path d="M8 12 34 6 41 36 15 43Z" fill="#f4f1e6"/><path d="M14 18 32 14M16 25 34 21M17 32 30 29" stroke="#c9c3ae" stroke-width="2"/>',
+    "GUNPOWDER": '<path d="M5 37 13 26 22 20 33 25 43 37Z" fill="#5b5b5b"/><path d="M5 37H43L34 31H15Z" fill="#3a3a3a"/>'
+                 '<circle cx="20" cy="26" r="2" fill="#8d8d8d"/><circle cx="29" cy="29" r="2" fill="#8d8d8d"/>',
+    "ship_rocket": '<path d="M36 5 43 12 40 19 29 8Z" fill="#d6282b"/><path d="M29 8 40 19 22 37 11 26Z" fill="#e6eaee"/>'
+                   '<path d="M14 23 5 27 9 33 17 31ZM25 34 21 43 15 39 17 31Z" fill="#c2181c"/><path d="M11 32 16 37 6 42Z" fill="#ff9a2e"/>',
     "GLASS": '<rect x="7" y="7" width="34" height="34" rx="2" fill="#d8f1f8" fill-opacity=".45" stroke="#eafaff" '
              'stroke-width="3"/><path d="M13 25 25 13M14 33 33 14" stroke="#fff" stroke-width="3"/>',
     "IRON_BLOCK": block("#f4f4f4", "#c9c9c9", "#aeaeae"),
@@ -79,6 +85,9 @@ ICONS = {
              'stroke="#4a2f12" stroke-width="3"/><rect x="21" y="18" width="6" height="9" fill="#d7dde2"/>',
     "BARREL": '<path d="M11 6H37L41 24 37 42H11L7 24Z" fill="#8a5f34"/><path d="M9 14H39M9 34H39" stroke="#4b4f55" '
               'stroke-width="4"/><path d="M19 6 17 42M29 6 31 42" stroke="#5f3f1f" stroke-width="2"/>',
+    "loading_crate": '<path d="M11 6H37L41 24 37 42H11L7 24Z" fill="#8a5f34"/><path d="M9 14H39M9 34H39" stroke="#d7dde2" '
+                     'stroke-width="4"/><rect x="16" y="17" width="16" height="14" fill="#f4f4f0"/>'
+                     '<path d="M19 21H29M19 25H26" stroke="#c98a12" stroke-width="2"/>',
     "IRON_SWORD": '<path d="M42 4V12L20 34 14 28 36 6Z" fill="#dfe5ea"/><path d="M10 24 24 38 20 41 7 28Z" fill="#7b858e"/>'
                   '<path d="M12 33 15 36 8 43 5 40Z" fill="#7a4f26"/>',
     "OAK_BOAT": '<path d="M4 20H44L37 37H11Z" fill="#a57a42"/><path d="M4 20H44L42 26H6Z" fill="#c79a5b"/>'
@@ -145,7 +154,7 @@ def suit():
     values = dict(re.findall(r"\.setIngredient\('(.)', ([^;]*)\);", text))
     pieces = re.findall(r"(\w+)\(Material\.(\w+), Material\.(\w+), ", (folder / "SuitPiece.java").read_text(encoding="utf-8"))
     for piece, base, extra in pieces:
-        meaning = {"Material.WHITE_WOOL": "WHITE_WOOL", "piece.extra()": extra, "piece.armor()": base}
+        meaning = {"Material.WHITE_WOOL": "WHITE_WOOL", "piece.extra()": extra, "piece.armor()": base, "material.armor(piece)": base}
         key = f"suit_{piece.lower()}"
         title = re.sub(r"<[^>]*>", "", names[f"suit.item.{key}"])
         yield key, title, rows, {letter: meaning.get(value, "crystal") for letter, value in values.items()}
@@ -201,9 +210,11 @@ def picture(key, title, rows, ingredients):
 
 
 PICTURES = [
-    (SPACE, f"{JAVA}/space/vehicles/UfoItem.java", {"ufo": "UFO"}),
+    (SPACE, f"{JAVA}/space/vehicles/ShipRecipes.java", {"ufo": "UFO"}),
     (SPACE, f"{JAVA}/space/moon/laser/LaserItem.java", {"moon_laser": "Abwehr-Laser"}),
+    (SPACE, f"{JAVA}/space/freight/CrateItem.java", {"loading_crate": "Verladekiste"}),
     (SPACE, f"{JAVA}/space/moon/air/AirItems.java", {"air_generator": "Lufterzeuger", "air_duct": "Luftleitung (8 Stück)"}),
+    (SPACE, f"{JAVA}/space/combat/RocketItem.java", {"ship_rocket": "Rakete (4 Stück)"}),
     (ROOT, f"{JAVA}/recipes/BreadRecipe.java", {
         "half_bread": "half bread", "quarter_bread": "quarter bread", "rett_bread": "rett bread",
         "drill_bread": "drill", "bire_bread": "bire bread"}),
@@ -214,6 +225,9 @@ for project, source, titles in PICTURES:
     folder = project / "docs/images/recipes"
     folder.mkdir(parents=True, exist_ok=True)
     for key, rows, ingredients in recipes(project / source):
+        # The ships have pictures of their own, not drawn here
+        if key not in titles:
+            continue
         (folder / f"{key}.svg").write_text(picture(key, titles[key], rows, ingredients), encoding="utf-8")
         print(folder.relative_to(ROOT) / f"{key}.svg")
 

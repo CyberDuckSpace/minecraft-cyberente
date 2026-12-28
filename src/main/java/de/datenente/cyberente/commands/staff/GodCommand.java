@@ -38,7 +38,7 @@ public class GodCommand extends PlayerTargetCommand {
                 "god",
                 messages.raw("command.god.description"),
                 messages.raw("command.god.usage"),
-                "cyberente.god",
+                GodMode.PERMISSION,
                 scheduler,
                 messages);
         this.godMode = godMode;

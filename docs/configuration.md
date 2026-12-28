@@ -70,7 +70,7 @@ Start gelesen, Änderungen brauchen einen Neustart.** Werte außerhalb ihres Ber
 
 ### Funktionen schalten
 
-Jede Funktion hat einen Schalter unter `features`. Alles ist an, nur die Cheat-Sperre, die Warps und `/back` sind aus. Fehlende Schalter werden
+Jede Funktion hat einen Schalter unter `features`. Alles ist an, nur die Cheat-Sperre, die Warps, `/back` und die Zeichen fürs Team sind aus. Fehlende Schalter werden
 beim Start mit ihrem Standard ergänzt. Im Spiel geht es mit `/cyberente features enable|disable <funktion>`: sofort, ohne Neustart, und
 gespeichert. Änderungen in der Datei gelten ab dem nächsten Start. Im Befehl schreibt man die Namen klein.
 
@@ -107,6 +107,7 @@ gespeichert. Änderungen in der Datei gelten ab dem nächsten Start. Im Befehl s
 | `heal` | `/heal` und `/feed` fehlen |
 | `god` | `/god` fehlt, niemand ist mehr unverwundbar. Beim Einschalten sind es dieselben Spieler wieder |
 | `vanish` | `/vanish` fehlt, alle sind sichtbar. Beim Einschalten sind dieselben Spieler wieder unsichtbar (mit Hinweis) |
+| `staffMarks` | Standard. Keine Zeichen am Namen. **Eingeschaltet** steht hinter dem Namen `[God]` für alle, die `/god` oder `/vanish` benutzen dürfen, und `[Vanish]` für alle, die selbst unsichtbar sind |
 | `invsee` | `/invsee` fehlt, offene Fenster bleiben bis zum Schließen |
 | `cheatBlock` | Standard. **Eingeschaltet** verhindert sie für alle Spieler Spielmodus-Wechsel außer zu Survival, Gamerule-Änderungen und Teleports per Befehl. Kollidiert mit Creative-Welten und mit `/gm` |
 
@@ -580,7 +581,8 @@ von Hand zu ändern bewirkt nichts.
 | `restart.countdownSeconds` | `30` | 1–3600 | Countdown von `/cyberente restart` ohne Zahl |
 | `money` | an | – | [Geld](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/money.md#einstellungen) |
 | `network` | aus | – | [Server verbinden](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/network.md#einstellungen) |
-| `party`, `names`, `blindness`, `npc` | aus | – | [Party](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/party.md), [Namen](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/names.md), [kurz blind beim Reisen](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/travel.md), [NPCs](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/npc.md). Schalten mit `/cyberente enable\|disable <funktion>`, gilt nach einem Neustart |
+| `whitelist` | aus | – | [Whitelist für alle Server](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/whitelist.md) |
+| `party`, `friends`, `names`, `blindness`, `npc`, `coins` | aus | – | [Party](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/party.md), [Freunde](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/friends.md), [Namen](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/names.md), [kurz blind beim Reisen](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/travel.md), [NPCs](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/npc.md), [Geld als Item](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/money.md#geld-als-item). Schalten mit `/cyberente enable\|disable <funktion>`, gilt nach einem Neustart |
 
 ## `death-messages.json`
 

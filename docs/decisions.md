@@ -1062,3 +1062,12 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
 - **Konsequenzen:** Mit neuem CyberEnte und altem oder ohne Space ruhen die Flaggen, gelöscht wird nichts. Wird in dieser Zeit eine Welt gelöscht, bleiben ihre
   Einträge in der Tabelle. Die leere `FlagRegistry` kann weg, wenn kein Server mehr Space 0.2.10 hat und Space ein CyberEnte ohne Flaggen verlangt.
 - **Status:** umgesetzt, noch nicht veröffentlicht
+
+## ADR-070: Space Coins als Item und `/coins`
+
+- **Entscheidung (User, 2026-12-28):** Geld lässt sich als Item mit Wert abheben, weitergeben und einmal einzahlen. Der Befehl heißt `/coins`, mit `pay` für
+  Spieler und `admin add|set|remove` für Admins. Große Beträge stehen kurz da (`100k`).
+- **Umsetzung:** Es zählt nur die Datenbank (`money_coins`), das Item trägt nur seine Nummer; Kopien sind wertlos. `/money` bleibt als zweiter Name,
+  `/money give|take|set` entfällt. Preise und Buchungen stehen nur gekürzt da, wenn nichts wegfällt.
+- **Annahmen, nicht bestätigt:** höchstens 1.000.000 je Item; ein verlorenes Item ist verlorenes Geld; ohne Platz im Inventar bleibt das Geld auf dem Konto.
+- **Status:** umgesetzt, noch nicht installiert

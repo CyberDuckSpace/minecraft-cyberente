@@ -41,7 +41,10 @@ import org.bukkit.plugin.Plugin;
  */
 public class GodMode implements Listener {
 
+    public static final String PERMISSION = "cyberente.god";
+
     final NamespacedKey key;
+    private volatile Runnable changed = () -> {};
 
     /** While the feature is off nobody is a god; the saved state counts again afterwards. */
     private final BooleanSupplier enabled;
@@ -49,6 +52,11 @@ public class GodMode implements Listener {
     public GodMode(Plugin plugin, BooleanSupplier enabled) {
         this.enabled = enabled;
         this.key = new NamespacedKey(plugin, "god_mode");
+    }
+
+    /** @param listener called on the thread of a player whose god mode was switched */
+    public void onChange(Runnable listener) {
+        this.changed = listener;
     }
 
     public boolean isGod(Player player) {
@@ -65,6 +73,7 @@ public class GodMode implements Listener {
         } else {
             player.getPersistentDataContainer().remove(this.key);
         }
+        this.changed.run();
         return on;
     }
 

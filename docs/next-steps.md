@@ -17,7 +17,7 @@ Punkte entfernen und den Stand anpassen.
 
 ## Stand
 
-Veröffentlicht: CyberEnte **3.11.6**, Core **3.1.7**, Space **0.2.10**, Resource Pack **3.0.17**, Java-Addon **1.0.6**, Bedrock-Addon **0.1.6** (Minecraft 26.3).
+Veröffentlicht: CyberEnte **4.0.0**, Core **4.0.0**, Space **1.0.0**, Resource Pack **4.0.0**, Java-Addon **2.0.0**, Bedrock-Addon **2.0.0** (Minecraft 26.3).
 Offene Prüfungen zu Fahrzeugen, Mond, UFO, Missionen, Hühnern und Zufallsrezepten:
 `docs/next-steps.md` in CyberEnte-Space. Was das Plugin kann, steht in [features.md](features.md), die Entscheidungen in
 [decisions.md](decisions.md).
@@ -35,22 +35,26 @@ Die neuen Funktionen sind auf den Servern noch **aus** und kommen erst bei Bedar
 Java-Addon **2.0.0**, Bedrock-Addon **2.0.0**. Sie kommen zusammen mit den größeren Basen und dem neuen Mond und Mars; Lufterzeuger, Stationslager und
 Flaggen sind im selben Release, damit die Welten nur einmal neu entstehen. Vor dem Installieren `majorUpdates` in `updater.json` auf beiden Servern prüfen,
 sonst wird die neue Hauptversion nur gemeldet. Vor diesem Release darf auf jedem Server das älteste Backup weg, gesperrte nie (User, 2026-12-28).
+Auf dem Space-Server darf der Agent jederzeit aktualisieren, neu starten und Welten neu erstellen, auch wenn Spieler online sind; auf dem CyberEnte-Server nur,
+wenn niemand online ist (User, 2026-12-28). `world` bleibt immer unberührt.
 
-Fertig, noch ohne Release, alles in `master`: Java-Mod, Lichter für Bedrock (Addon und Pack), Lufterzeuger und Flaggen (Space). In Arbeit: Stationslager (Space
-`feat/storage`), gemeinsame Mission in der Party, NPC-Art `shop` und Meldung bei `/give`
-(Core und Space `feat/party-missions`). Danach geht es vom Kleinen zum Großen weiter, siehe Plan.
+Alles bis zur Pause ist gebaut und kommt in diesem Release. Danach geht es mit Nr. 23 erst weiter, wenn der User es sagt. Offen daraus: Coin-Item als
+Bonus für die letzte Stufe einer Mission (`coins.give` mit Schlüssel). In Space vorhandene `shop.json` um Gravitationslaser, Raketen und Laser Gun
+ergänzen, siehe Konfiguration von Space.
 
 **`send-namespaced: false`** in `spigot.yml` hält Wörter mit Doppelpunkt von den Clients fern, richtige Befehle würden rot. Neue Befehle mit solchen Wörtern
 brauchen `Nodes.acceptOwnIds` (Core).
 
 ## Zu prüfen: Lichter auf Bedrock
 
-Nur in gerenderten Vorschauen geprüft, nicht im Spiel. Auf dem Server (Geyser): Leuchten die Lampen, kommt das Triebwerksfeuer erst im Flug
-(`q.ground_speed` am Rüstungsständer ist unbestätigt), liegt der grüne Schein knapp über dem Boden? Sind an den Autos von außen Felgen zu sehen? Fehlen sie,
-sind in `scripts/generate_car.py` des Packs `east` und `west` vertauscht (`BEDROCK_SIDES`). Im Addon: Helligkeit der Lichtkegel, Bremslichter, Auspuff, Lenkrad.
+Nur in gerenderten Vorschauen und mit simulierten Spielern geprüft, nicht im Spiel. Auf dem Server (Geyser), am besten nachts:
 
-Lichtkegel, Bremslichter und Auspuff fehlen auf dem Server für Bedrock noch, weil das Modell dort nichts über Fahrer und Dunkelheit weiß. Gewünscht (User,
-2026-12-28): Space schickt den Zustand (fährt, bremst, dunkel) am Rüstungsständer mit, das Pack zeigt ihn.
+- **Gehen Lichtkegel, Bremslichter und Auspuff überhaupt an?** Space schreibt den Zustand (fährt, dunkel, bremst) in das linke Bein des Rüstungsständers
+  (`BedrockSignal`), Geyser macht daraus `q.skin_id`. Dass ein Modell am Kopf das lesen kann, ist nirgends beschrieben. Sonst sieht alles aus wie vorher.
+- Kommt das Triebwerksfeuer im Flug (`q.ground_speed`), die kleine Flamme mit Pilot, und geht nach dem Aussteigen alles aus?
+- Richtung und Helligkeit der Kegel, grüner Schein unter dem UFO, Felgen von außen (waren falsch herum), nichts verschwindet am Bildrand.
+
+Im Addon: Helligkeit der Lichtkegel, Bremslichter, Auspuff, Lenkrad.
 
 ## Später auf dem Live-Server umstellen
 
