@@ -72,3 +72,5 @@ Weitere in der [Hilfe von Space](https://github.com/keksgauner/minecraft-cyberen
 - `/vanish` macht dich für alle unsichtbar, die nicht selbst unsichtbar sind, auch in der Tab-Liste und ohne
   Join-Meldung. Unsichtbare sehen sich leuchtend, Truhen öffnen leise, Druckplatten und Mobs reagieren nicht. Es bleibt
   nach Rejoin und Neustart an, bis du es ausschaltest.
+- `[God]` hinter einem Namen heißt unverwundbar, `[Vanish]` unsichtbar. Das Erste sieht nur das Team, das Zweite nur, wer selbst
+  unsichtbar ist. Dafür muss `staffMarks` an sein.
