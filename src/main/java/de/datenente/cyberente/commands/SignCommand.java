@@ -94,7 +94,7 @@ public class SignCommand extends Command implements Listener, TreeCommand {
     final Messages messages;
 
     public SignCommand(SignColorListener signColorListener, Messages messages, int range) {
-        super("sign", messages.raw("command.sign.description"), messages.raw("command.sign.usage"), List.of("schild"));
+        super("sign", messages.raw("command.sign.description"), messages.raw("command.sign.usage"), List.of());
         this.setPermission(SignColorListener.PERMISSION);
         this.signColorListener = signColorListener;
         this.messages = messages;

@@ -47,7 +47,7 @@ public class GodCommand extends PlayerTargetCommand {
     @Override
     Keys apply(Player target) {
         return this.godMode.toggle(target)
-                ? new Keys("god.on-self", "god.on-other")
+                ? new Keys("god.enabled-self", "god.on-other")
                 : new Keys("god.off-self", "god.off-other");
     }
 }

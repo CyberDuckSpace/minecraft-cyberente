@@ -21,25 +21,31 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-package de.datenente.cyberente.commands;
+package de.datenente.cyberente.places;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import java.util.Optional;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.World;
+import org.jspecify.annotations.Nullable;
 
-import java.util.OptionalInt;
-import org.junit.jupiter.api.Test;
+/** A position as it is written in {@code places.json}. */
+public record SavedPlace(@Nullable String world, double x, double y, double z, float yaw, float pitch) {
 
-class HelpSubcommandTest {
-
-    @Test
-    void aNumberIsAPageAndAWordATopic() {
-        assertEquals(OptionalInt.of(3), HelpSubcommand.page("3"));
-        assertEquals(OptionalInt.empty(), HelpSubcommand.page("ufo"));
+    public static SavedPlace of(Location location) {
+        return new SavedPlace(
+                location.getWorld().getName(),
+                location.getX(),
+                location.getY(),
+                location.getZ(),
+                location.getYaw(),
+                location.getPitch());
     }
 
-    @Test
-    void thePagesHoldAllLines() {
-        assertEquals(1, HelpSubcommand.pages(0));
-        assertEquals(1, HelpSubcommand.pages(HelpSubcommand.PAGE_SIZE));
-        assertEquals(2, HelpSubcommand.pages(HelpSubcommand.PAGE_SIZE + 1));
+    /** Empty while its world is not loaded. */
+    public Optional<Location> location() {
+        World loaded = this.world == null ? null : Bukkit.getWorld(this.world);
+        if (loaded == null) return Optional.empty();
+        return Optional.of(new Location(loaded, this.x, this.y, this.z, this.yaw, this.pitch));
     }
 }

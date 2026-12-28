@@ -25,7 +25,10 @@ package de.datenente.cyberente;
 
 import de.datenente.cyberente.commands.*;
 import de.datenente.cyberente.commands.brigadier.BrigadierCommands;
+import de.datenente.cyberente.commands.help.HelpIndex;
+import de.datenente.cyberente.commands.help.HelpPlugin;
 import de.datenente.cyberente.commands.help.HelpTopics;
+import de.datenente.cyberente.commands.help.PluginHelpCommand;
 import de.datenente.cyberente.commands.staff.FeedCommand;
 import de.datenente.cyberente.commands.staff.GodCommand;
 import de.datenente.cyberente.commands.staff.HealCommand;
@@ -46,23 +49,34 @@ import de.datenente.cyberente.features.Feature;
 import de.datenente.cyberente.flags.FlagItem;
 import de.datenente.cyberente.hibernate.database.PlayerDatabase;
 import de.datenente.cyberente.listeners.*;
+import de.datenente.cyberente.menu.MenuButton;
 import de.datenente.cyberente.menu.MenuDialogs;
+import de.datenente.cyberente.menu.MenuStyle;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.quickmenu.HelpMenu;
 import de.datenente.cyberente.quickmenu.MenuItem;
 import de.datenente.cyberente.quickmenu.QuickMenu;
 import de.datenente.cyberente.root.RootCommand;
 import de.datenente.cyberente.scheduler.TaskScheduler;
+import de.datenente.cyberente.settings.PlayerSettings;
 import de.datenente.cyberente.settings.PluginConfig;
 import de.datenente.cyberente.switches.SwitchCommands;
 import de.datenente.cyberente.switches.SwitchLinks;
 import de.datenente.cyberente.switches.SwitchedCommand;
 import de.datenente.cyberente.switches.Switches;
+import de.datenente.cyberente.warps.WarpCommand;
+import de.datenente.cyberente.warps.WarpCommands;
+import de.datenente.cyberente.warps.WarpMenu;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.BooleanSupplier;
 import java.util.stream.Stream;
+import org.bukkit.Bukkit;
+import org.bukkit.Material;
 import org.bukkit.command.Command;
+import org.bukkit.permissions.Permission;
+import org.bukkit.permissions.PermissionDefault;
 
 /** Creates all commands with what belongs to them (menu, help) and registers them; part of {@link CyberEnteServices}. */
 final class CommandSetup {
@@ -120,8 +134,11 @@ final class CommandSetup {
 
         MenuDialogs dialogs = new MenuDialogs(this.taskScheduler, this.messages);
         QuickMenu quickMenu = quickMenu(dialogs, signCommand);
+        quickMenu.setSettings(settingsButton(quickMenu));
         commands.add(menuCommand(quickMenu));
-        commands.addAll(teleportCommands(dialogs));
+        TeleportWarmup warmup = warmup();
+        commands.addAll(teleportCommands(dialogs, warmup));
+        commands.addAll(warpCommands(quickMenu, warmup));
 
         // Not switched itself: while the feature is off it is the command of vanilla, which it replaces
         Command teleport = new TeleportCommand(this.taskScheduler, this.messages, this.features.when(Feature.TELEPORT));
@@ -133,9 +150,14 @@ final class CommandSetup {
         HelpTopics topics = HelpTopics.bundled(this.plugin.getLogger());
         for (Feature feature : Feature.values()) topics.feature(feature.id(), this.features.when(feature));
         RootCommand root = this.core.getRootCommand();
-        HelpMenu helpMenu = new HelpMenu(dialogs, this.messages, topics, root);
-        HelpSubcommand help = new HelpSubcommand(topics, helpMenu, this.core.getBedrockPlayers(), root, this.messages);
-        help.addCommands(commands);
+        HelpIndex index = new HelpIndex(topics, root::entries, CommandSetup::isForOperators);
+        HelpMenu helpMenu = new HelpMenu(dialogs, this.messages, topics, index);
+        HelpSubcommand help =
+                new HelpSubcommand(topics, index, helpMenu, this.core.getBedrockPlayers(), root, this.messages);
+        Command pluginHelp = new PluginHelpCommand(index, helpMenu, this.core.getBedrockPlayers(), this.messages);
+        registered.add(pluginHelp);
+        commands.add(pluginHelp);
+        help.addCommands(HelpPlugin.CYBERENTE, commands);
         root.addStart(help);
         root.add(new FeaturesSubcommand(
                 new SwitchCommands<>(
@@ -156,6 +178,11 @@ final class CommandSetup {
                 .registerEventHandler(
                         LifecycleEvents.COMMANDS, event -> BrigadierCommands.register(event.registrar(), registered));
         return new Result(quickMenu, topics, help);
+    }
+
+    private static boolean isForOperators(String permission) {
+        Permission known = Bukkit.getPluginManager().getPermission(permission);
+        return known != null && known.getDefault() == PermissionDefault.OP;
     }
 
     private Command switched(Feature feature, Command command) {
@@ -220,21 +247,63 @@ final class CommandSetup {
                 this.features);
     }
 
+    private MenuButton settingsButton(QuickMenu quickMenu) {
+        return new MenuButton(
+                this.messages.text("menu.settings"),
+                PlayerSettings.PERMISSION,
+                () -> true,
+                Material.COMPARATOR,
+                player -> this.core.getPlayerSettings().open(player, quickMenu::open));
+    }
+
     private Command menuCommand(QuickMenu quickMenu) {
         MenuItem menuItem = new MenuItem(this.plugin, this.messages);
         this.services.listen(
                 new QuickMenuListener(this.taskScheduler, quickMenu, menuItem, this.features.when(Feature.MENU)));
         this.features.onChange(Feature.MENU, on -> this.services.installQuickActions());
-        return switched(Feature.MENU, new MenuCommand(quickMenu, menuItem, this.messages));
+        return switched(
+                Feature.MENU, new MenuCommand(quickMenu, menuItem, this.core.getPlayerSettings(), this.messages));
+    }
+
+    /** The countdown all teleports share: a player has only one. */
+    private TeleportWarmup warmup() {
+        TeleportWarmup warmup = new TeleportWarmup(this.taskScheduler, this.messages);
+        this.services.listen(warmup);
+        for (Feature feature : List.of(Feature.SPAWN, Feature.WARPS)) {
+            this.features.onChange(feature, on -> {
+                if (!on) warmup.cancelPlaces();
+            });
+        }
+        return warmup;
+    }
+
+    /** {@code /warp}, {@code /setwarp}, {@code /delwarp} and the button in the quick menu. */
+    private List<Command> warpCommands(QuickMenu quickMenu, TeleportWarmup warmup) {
+        BooleanSupplier enabled = this.features.when(Feature.WARPS);
+        WarpMenu menu = new WarpMenu(
+                new MenuDialogs(this.taskScheduler, this.messages, MenuStyle.CHEST),
+                this.messages,
+                this.services.getWarps());
+        quickMenu.addButton(new MenuButton(
+                this.messages.text("menu.warps"),
+                WarpCommand.PERMISSION,
+                enabled,
+                Material.ENDER_PEARL,
+                player -> menu.open(player, quickMenu::open)));
+        return WarpCommands.create(
+                        this.taskScheduler,
+                        this.messages,
+                        this.services.getWarps(),
+                        menu,
+                        warmup,
+                        this.config.getSpawnWarmupSeconds())
+                .stream()
+                .map(command -> switched(Feature.WARPS, command))
+                .toList();
     }
 
     /** {@code /spawn}, {@code /setspawn} and the requests between players. */
-    private List<Command> teleportCommands(MenuDialogs dialogs) {
-        TeleportWarmup warmup = new TeleportWarmup(this.taskScheduler, this.messages);
-        this.services.listen(warmup);
-        this.features.onChange(Feature.SPAWN, on -> {
-            if (!on) warmup.cancelPlaces();
-        });
+    private List<Command> teleportCommands(MenuDialogs dialogs, TeleportWarmup warmup) {
         TpaService tpaService = new TpaService(
                 this.taskScheduler,
                 this.messages,
@@ -253,8 +322,14 @@ final class CommandSetup {
                 switched(
                         Feature.SPAWN,
                         new SpawnCommand(
-                                this.taskScheduler, this.messages, warmup, this.config.getSpawnWarmupSeconds())),
-                switched(Feature.SPAWN, new SetSpawnCommand(this.taskScheduler, this.messages)),
+                                this.taskScheduler,
+                                this.messages,
+                                this.services.getMainSpawn(),
+                                warmup,
+                                this.config.getSpawnWarmupSeconds())),
+                switched(
+                        Feature.SPAWN,
+                        new SetSpawnCommand(this.taskScheduler, this.messages, this.services.getMainSpawn())),
                 switched(Feature.TPA, TpaCommand.tpa(tpaService, this.messages)),
                 switched(Feature.TPA, TpaCommand.tpaHere(tpaService, this.messages)),
                 switched(Feature.TPA, TpaAnswerCommand.accept(tpaService, this.messages)),

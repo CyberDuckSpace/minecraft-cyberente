@@ -140,7 +140,7 @@ public class PluginObject {
         int tpaCooldownSeconds = 10;
         // Countdown before the teleport after accepting; moving to another block cancels it. 0 = at once
         int tpaWarmupSeconds = 3;
-        // Countdown before /spawn; moving to another block cancels it. 0 = at once, OPs never wait
+        // Countdown before /spawn and /warp; moving to another block cancels it. 0 = at once
         int spawnWarmupSeconds = 3;
     }
 

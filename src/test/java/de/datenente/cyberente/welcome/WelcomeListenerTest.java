@@ -37,6 +37,7 @@ import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.platform.BedrockPlayers;
 import de.datenente.cyberente.scheduler.TaskScheduler;
 import de.datenente.cyberente.updater.Version;
+import java.util.Optional;
 import java.util.Set;
 import java.util.function.Consumer;
 import org.bukkit.entity.Player;
@@ -50,12 +51,22 @@ class WelcomeListenerTest {
     private final BedrockPlayers bedrockPlayers = mock();
     private final Messages messages = mock();
     private final NewestMod newestMod = mock();
+    private final NewestMod newestAddon = mock();
+    private Optional<String> place = Optional.empty();
 
     @Test
     void withoutTheModThereIsAHint() {
         join(false, Set.of("minecraft:brand"));
         verify(this.messages).send(this.player, "welcome.line");
         verify(this.messages).send(this.player, "welcome.mod-tip");
+    }
+
+    @Test
+    void inANetworkTheServerIsNamed() {
+        this.place = Optional.of("Space");
+        join(true, Set.of());
+        verify(this.messages).send(this.player, "welcome.line-server", "Space");
+        verify(this.messages, never()).send(this.player, "welcome.line");
     }
 
     @Test
@@ -102,12 +113,16 @@ class WelcomeListenerTest {
     }
 
     private void newest(String version) {
+        newest(this.newestMod, version);
+    }
+
+    private void newest(NewestMod mod, String version) {
         doAnswer(call -> {
                     call.<Consumer<Version>>getArgument(0)
                             .accept(Version.parse(version).orElseThrow());
                     return null;
                 })
-                .when(this.newestMod)
+                .when(mod)
                 .find(any());
         when(this.scheduler.runOn(eq(this.player), any(), any())).thenAnswer(call -> {
             call.<Runnable>getArgument(1).run();
@@ -116,10 +131,12 @@ class WelcomeListenerTest {
     }
 
     @Test
-    void bedrockPlayersOnlySeeTheLine() {
+    void bedrockPlayersHearOfTheAddon() {
+        newest(this.newestAddon, "0.1.6");
         join(true, Set.of());
         verify(this.messages).send(this.player, "welcome.line");
         verify(this.messages, never()).send(this.player, "welcome.mod-tip");
+        verify(this.messages).send(this.player, "welcome.addon-tip", Version.of(0, 1, 6));
     }
 
     private void join(boolean bedrock, Set<String> channels) {
@@ -132,6 +149,13 @@ class WelcomeListenerTest {
                 });
         PlayerJoinEvent event = mock();
         when(event.getPlayer()).thenReturn(this.player);
-        new WelcomeListener(this.scheduler, this.bedrockPlayers, this.messages, this.newestMod).onPlayerJoin(event);
+        new WelcomeListener(
+                        this.scheduler,
+                        this.bedrockPlayers,
+                        this.messages,
+                        this.newestMod,
+                        this.newestAddon,
+                        () -> this.place)
+                .onPlayerJoin(event);
     }
 }

@@ -36,6 +36,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 import net.kyori.adventure.text.Component;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
 
 /** The homes part of the {@link QuickMenu}: teleport, set and delete. Call on the player's thread. */
@@ -67,12 +68,17 @@ final class HomesMenu {
         List<String> homes = cachedHomes(player);
         for (String home : homes) {
             buttons.add(this.dialogs.button(
-                    Component.text(home), (clicker, view) -> this.dialogs.run(clicker, "home " + home)));
+                    Component.text(home),
+                    Material.OAK_DOOR,
+                    (clicker, view) -> this.dialogs.run(clicker, "home " + home)));
         }
-        buttons.add(this.dialogs.button(this.messages.text("menu.homes.new"), (clicker, view) -> setHomeMenu(clicker)));
+        buttons.add(this.dialogs.button(
+                this.messages.text("menu.homes.new"), Material.LIME_DYE, (clicker, view) -> setHomeMenu(clicker)));
         if (!homes.isEmpty()) {
             buttons.add(this.dialogs.button(
-                    this.messages.text("menu.homes.delete"), (clicker, view) -> deleteHomeMenu(clicker)));
+                    this.messages.text("menu.homes.delete"),
+                    Material.LAVA_BUCKET,
+                    (clicker, view) -> deleteHomeMenu(clicker)));
         }
         List<DialogBody> body =
                 homes.isEmpty() ? List.of(DialogBody.plainMessage(this.messages.text("menu.homes.none"))) : List.of();
@@ -93,7 +99,7 @@ final class HomesMenu {
                 .width(MenuDialogs.INPUT_WIDTH)
                 .maxLength(HOME_NAME_LENGTH)
                 .build();
-        ActionButton set = this.dialogs.button(this.messages.text("menu.homes.set"), this::setHome);
+        ActionButton set = this.dialogs.button(this.messages.text("menu.homes.set"), Material.LIME_DYE, this::setHome);
         List<DialogBody> body = List.of(DialogBody.plainMessage(this.messages.text("menu.homes.set.hint")));
         DialogBase base = DialogBase.builder(this.messages.text("menu.homes.set.title"))
                 .body(body)
@@ -114,13 +120,15 @@ final class HomesMenu {
     void deleteHomeMenu(Player player) {
         List<ActionButton> buttons = new ArrayList<>();
         for (String home : cachedHomes(player)) {
-            buttons.add(this.dialogs.button(Component.text(home), (clicker, view) -> confirmDeleteHome(clicker, home)));
+            buttons.add(this.dialogs.button(
+                    Component.text(home), Material.OAK_DOOR, (clicker, view) -> confirmDeleteHome(clicker, home)));
         }
         if (buttons.isEmpty()) {
             homesMenu(player);
             return;
         }
-        ActionButton back = this.dialogs.button(this.messages.text("menu.back"), (clicker, view) -> homesMenu(clicker));
+        ActionButton back = this.dialogs.button(
+                this.messages.text("menu.back"), Material.ARROW, (clicker, view) -> homesMenu(clicker));
         this.dialogs.show(
                 player,
                 this.messages.text("menu.homes.delete.title"),
@@ -134,9 +142,10 @@ final class HomesMenu {
     void confirmDeleteHome(Player player, String home) {
         ActionButton yes = this.dialogs.button(
                 this.messages.text("menu.homes.delete.yes"),
+                Material.LAVA_BUCKET,
                 (clicker, view) -> this.dialogs.run(clicker, "home delete " + home));
         ActionButton no = this.dialogs.button(
-                this.messages.text("menu.homes.delete.no"), (clicker, view) -> deleteHomeMenu(clicker));
+                this.messages.text("menu.homes.delete.no"), Material.ARROW, (clicker, view) -> deleteHomeMenu(clicker));
         List<DialogBody> body = List.of(DialogBody.plainMessage(this.messages.text("menu.homes.delete.confirm", home)));
         DialogBase base = DialogBase.builder(this.messages.text("menu.homes.delete.title"))
                 .body(body)

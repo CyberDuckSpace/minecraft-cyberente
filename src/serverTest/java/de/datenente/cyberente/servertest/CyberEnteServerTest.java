@@ -27,19 +27,29 @@ import de.datenente.cyberente.CyberEnte;
 import de.datenente.cyberente.CyberEnteServices;
 import de.datenente.cyberente.features.Feature;
 import de.datenente.cyberente.hibernate.database.HomeDatabase;
+import de.datenente.cyberente.places.MainSpawn;
+import de.datenente.cyberente.warps.FixedWarp;
+import de.datenente.cyberente.warps.Warps;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.regex.Pattern;
+import net.kyori.adventure.text.Component;
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.World;
 
 /** CyberEnte with the core. */
 public final class CyberEnteServerTest extends ServerTestPlugin {
 
     private static final List<String> COMMANDS =
-            List.of("cyberente", "gm", "home", "menu", "flag", "invsee", "spawn", "tp", "tpa", "vanish");
+            List.of("cyberente", "gm", "home", "menu", "flag", "invsee", "spawn", "tp", "tpa", "vanish", "warp");
 
     /** Commands of a feature that do no harm from the console; the others only listen. */
     private static final Map<Feature, List<String>> FEATURE_COMMANDS = Map.ofEntries(
@@ -47,6 +57,7 @@ public final class CyberEnteServerTest extends ServerTestPlugin {
             Map.entry(Feature.CHAT_IMAGE, List.of("chatimage")),
             Map.entry(Feature.HOMES, List.of("home")),
             Map.entry(Feature.SPAWN, List.of("spawn", "setspawn")),
+            Map.entry(Feature.WARPS, List.of("warp", "setwarp", "delwarp")),
             Map.entry(Feature.TPA, List.of("tpa", "tpahere", "tpaccept", "tpdeny")),
             Map.entry(Feature.MENU, List.of("menu")),
             Map.entry(Feature.AFK, List.of("afk")),
@@ -89,11 +100,19 @@ public final class CyberEnteServerTest extends ServerTestPlugin {
             check("feature " + feature.id() + " is switched", () -> isSwitched(feature));
         }
         check("without teleport /tp is the command of Minecraft", this::forwardsTeleport);
+        new MenuChecks(this, services).run();
         check("the list names every feature", () -> {
             String list = answer("cyberente features");
             isTrue(list.lines().count() > Feature.values().length, list);
         });
         check("/worlds is gone", () -> isTrue(!isUsable("worlds list"), "still there"));
+        check(
+                "warps are off on a server that does not know them",
+                () -> isTrue(config().contains(entry(Feature.WARPS, false)), config()));
+        check("/help shows our plugins, /minecraft:help is still there", this::helpsByPlugin);
+        check("/spawn takes no world", this::spawnTakesNoWorld);
+        check("the main spawn is in the home world and moves", () -> movesSpawn(services.getMainSpawn()));
+        check("a fixed warp comes and goes and cannot be deleted", () -> fixedWarp(services.getWarps()));
         if (DATABASE) check("a home is saved", () -> savesHome(services));
     }
 
@@ -106,7 +125,7 @@ public final class CyberEnteServerTest extends ServerTestPlugin {
             eventually(() -> config().contains(entry(feature, on)), "not saved: " + answer);
             for (String command : commands) {
                 isTrue(isUsable(command) == on, "/" + command + " with the feature " + (on ? "on" : "off"));
-                String help = answer("cyberente help");
+                String help = answer("help cyberente");
                 boolean listed =
                         Pattern.compile("/" + command + "\\b").matcher(help).find();
                 isTrue(listed == on, "/" + command + " in the help with the feature " + (on ? "on" : "off"));
@@ -121,6 +140,67 @@ public final class CyberEnteServerTest extends ServerTestPlugin {
         answer("cyberente features enable teleport");
         isTrue(off.equals(answer("minecraft:tp Nobody 0 64 0")), off);
         isTrue(!on.isBlank(), "no answer");
+    }
+
+    private void helpsByPlugin() throws Exception {
+        String plugins = answer("help");
+        isTrue(plugins.contains("CyberEnte"), plugins);
+        String commands = answer("help cyberente");
+        isTrue(commands.contains("/tpa"), commands);
+        isTrue(getServer().getCommandMap().getCommand("minecraft:help") != null, "/minecraft:help is gone");
+    }
+
+    private void spawnTakesNoWorld() throws Exception {
+        String world = onServer(() -> getServer().getWorlds().getFirst().getName());
+        // The game rejects the argument itself, with its own message to the player
+        String problem = "";
+        try {
+            isUsable("spawn " + world);
+        } catch (ExecutionException failure) {
+            Throwable cause = failure;
+            while (cause.getCause() != null) cause = cause.getCause();
+            problem = cause.toString();
+        }
+        isTrue(problem.contains("Incorrect argument"), "/spawn " + world + " exists: " + problem);
+        isTrue(isUsable("spawn"), "/spawn is gone");
+    }
+
+    private void movesSpawn(MainSpawn spawn) throws Exception {
+        World main = onServer(() -> getServer().getWorlds().getFirst());
+        World other = onServer(() -> getServer().getWorlds().getLast());
+        isTrue(onServer(spawn::location).getWorld().equals(main), "not in the main world");
+        spawn.homeIn(() -> Optional.of(other));
+        isTrue(onServer(spawn::location).getWorld().equals(other), "not in the home world");
+        spawn.homeIn(Optional::empty);
+        Location place = new Location(other, 1.5, 70, 2.5, 90, 0);
+        onServer(() -> {
+            spawn.move(place);
+            return true;
+        });
+        isTrue(place.equals(onServer(spawn::location)), "not moved");
+        eventually(() -> places().contains(other.getName()), "not saved");
+        onServer(() -> {
+            spawn.move(main.getSpawnLocation());
+            return true;
+        });
+    }
+
+    private void fixedWarp(Warps warps) throws Exception {
+        AtomicReference<Location> place = new AtomicReference<>();
+        warps.add(new FixedWarp(
+                "station", Component.text("Station"), Material.BEACON, () -> Optional.ofNullable(place.get())));
+        isTrue(warps.find("station").isEmpty(), "there without a place");
+        place.set(onServer(() -> getServer().getWorlds().getFirst().getSpawnLocation()));
+        isTrue(warps.find("Station").isPresent(), "missing");
+        answer("cyberente features enable warps");
+        eventually(() -> isUsable("delwarp station"), "/delwarp is off");
+        isTrue(!answer("delwarp station").isBlank(), "no answer");
+        isTrue(warps.find("station").isPresent(), "deleted");
+        answer("cyberente features disable warps");
+    }
+
+    private static String places() throws IOException {
+        return Files.readString(Path.of("plugins", "CyberEnte", "places.json"));
     }
 
     private static String entry(Feature feature, boolean on) {

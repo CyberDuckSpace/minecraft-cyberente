@@ -18,10 +18,30 @@ Punkte entfernen und den Stand anpassen.
 
 ## Stand
 
-Veröffentlicht: CyberEnte **3.11.4**, Core **3.1.5**, Space **0.2.8**, Resource Pack **3.0.16**, Java-Addon **1.0.5**, Bedrock-Addon **0.1.6** (Minecraft 26.3).
+Veröffentlicht: CyberEnte **3.11.5**, Core **3.1.6**, Space **0.2.8**, Resource Pack **3.0.16**, Java-Addon **1.0.6**, Bedrock-Addon **0.1.6** (Minecraft 26.3).
 Offene Prüfungen zu Fahrzeugen, Mond, UFO, Missionen, Hühnern und Zufallsrezepten:
 `docs/next-steps.md` in CyberEnte-Space. Was das Plugin kann, steht in [features.md](features.md), die Entscheidungen in
 [decisions.md](decisions.md).
+
+## Übergabe (2026-12-28)
+
+Alles ist committet und auf GitHub. Diese Branches sind noch nicht veröffentlicht. Reihenfolge und Wünsche: [Plan](concepts/missions-ships-party.md).
+
+| Repo | Branch | Inhalt | Es fehlt |
+|---|---|---|---|
+| Space | `fix/pack-up-vehicles` | 0.2.9: Fahrzeuge abbauen, Schutzzone, UFO-Strahl | Servertests, PR |
+| Space | `feat/lobby-home` | Hauptstation, Krankenstation, Landeplätze ohne Rahmen | in 0.2.9 mergen (5 Konflikte in Texten und Doku), Spiel- und Servertest |
+| Space | `feat/missions-3` | Level, Missionsleiter, mehrere Missionen | letzter Teil `a08ecec`: Build, Spieltest, Servertests; Folia |
+| Space, Pack | `feat/ships`, `work/ships` | Raumschiffe | `c7fcaf9` mit Core 3.1.6 bauen; Fehler im Spieltest: Rettungskabinen lassen fünf statt vier heraus und nehmen Tiere nicht wieder auf; Servertests 26.2, Folia |
+| Space, Pack | `feat/shop`, `work/npcs` | Shop, NPC-Skins | nach den Missionen mergen |
+| Core | `feat/party` | Party, Namen | nach 3.1.6 mergen, `ChatList` nutzen, Servertests; danach Namen in den Texten von CyberEnte |
+
+Die Spieltests mit simulierten Spielern liegen nur lokal unter `~/.cache/cyberente-agents/probe-*`.
+
+Danach: `/npc` in Core (Befehle mit Spieler- oder Admin-Rechten), Flaggen nach Space, Schutzzone sichtbar machen.
+
+**Beim Aktualisieren der Server:** Core zuerst, dann CyberEnte, dann Space. Auf Space `/cyberente features enable warps`. Von 0.2.8 aus gehen `lobby_home` und
+`station_building` mit an, weil fehlende Schalter in alten Configs an sind.
 
 ## Zu prüfen: Inventare in der Datenbank (ADR-050)
 

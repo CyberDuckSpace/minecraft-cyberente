@@ -2,6 +2,8 @@
   "topics": [
     {
       "name": "flags",
+      "group": "building",
+      "commands": ["flag"],
       "aliases": ["flaggen"],
       "permission": "cyberente.flag",
       "feature": "flags",
@@ -18,6 +20,8 @@
     },
     {
       "name": "signs",
+      "group": "building",
+      "commands": ["sign"],
       "aliases": ["schilder"],
       "permission": "cyberente.sign.color",
       "feature": "signs",
@@ -33,6 +37,7 @@
     },
     {
       "name": "sit",
+      "group": "general",
       "aliases": ["sitzen"],
       "permission": null,
       "feature": "sit",
@@ -44,6 +49,7 @@
     },
     {
       "name": "dropchest",
+      "group": "general",
       "aliases": [],
       "permission": null,
       "feature": "dropChest",
@@ -55,6 +61,8 @@
     },
     {
       "name": "death",
+      "group": "general",
+      "commands": ["death", "deathmessages"],
       "aliases": ["tod"],
       "permission": null,
       "title": "Tod",
@@ -68,6 +76,8 @@
     },
     {
       "name": "chat",
+      "group": "general",
+      "commands": ["chatimage"],
       "aliases": [],
       "permission": null,
       "feature": "chat",
@@ -79,24 +89,30 @@
     },
     {
       "name": "teleport",
+      "group": "travel",
+      "commands": ["spawn", "warp", "home", "tpa", "tpahere", "tpaccept", "tpdeny"],
       "aliases": ["teleportieren", "tpa"],
       "permission": "cyberente.tpa",
       "title": "Teleportieren",
       "lines": [
-        { "feature": "spawn", "text": "<yellow>/spawn</yellow> bringt dich nach kurzem Countdown zum Spawn deiner Welt, <yellow>/spawn \\<welt></yellow> zu dem einer anderen (nicht bewegen)." },
+        { "feature": "spawn", "text": "<yellow>/spawn</yellow> bringt dich aus jeder Welt nach kurzem Countdown zum Spawn des Servers (nicht bewegen)." },
+        { "feature": "warps", "text": "<yellow>/warp</yellow> zeigt alle Warps, <yellow>/warp \\<name></yellow> bringt dich direkt hin, auch mit Countdown." },
         { "feature": "tpa", "text": "<yellow>/tpa \\<spieler></yellow> fragt, ob du dich zu ihm teleportieren darfst, <yellow>/tpahere \\<spieler></yellow>, ob er zu dir kommt. Ohne Namen wählst du den Spieler aus einer Liste." },
         { "feature": "tpa", "text": "Wer gefragt wird, klickt <green>[Annehmen]</green> oder <red>[Ablehnen]</red> (Bedrock: Formular) bzw. schreibt <yellow>/tpaccept</yellow> oder <yellow>/tpdeny</yellow>. Die Anfrage gilt eine Minute." },
-        { "feature": "tpa", "text": "Nach dem Annehmen läuft ein kurzer Countdown: stehen bleiben \u2013 wer geht oder Schaden nimmt, bricht den Teleport ab." }
+        { "feature": "tpa", "text": "Nach dem Annehmen läuft ein kurzer Countdown: stehen bleiben \u2013 wer geht oder Schaden nimmt, bricht den Teleport ab. Man landet immer sicher neben dem anderen, fliegt er, auf dem Boden unter ihm." }
       ]
     },
     {
       "name": "staff",
+      "group": "team",
+      "commands": ["setspawn", "setwarp", "delwarp", "tp"],
       "aliases": ["op"],
       "permission": "cyberente.vanish",
       "title": "OP-Werkzeuge",
       "lines": [
         { "feature": "teleport", "text": "<yellow>/tp \\<spieler></yellow>, <yellow>/tp \\<spieler> \\<ziel></yellow>, <yellow>/tp [spieler] \\<x> \\<y> \\<z> [welt]</yellow> \u2013 auch in andere Welten; mit @p, ~ oder ^ gilt der Vanilla-Befehl." },
-        { "feature": "spawn", "text": "<yellow>/setspawn</yellow> setzt den Spawn der Welt, in der du stehst." },
+        { "feature": "spawn", "text": "<yellow>/setspawn</yellow> verschiebt den Spawn des Servers an deine Position, auch in eine andere Welt." },
+        { "feature": "warps", "text": "<yellow>/setwarp \\<name> [item]</yellow> legt hier einen Warp an oder verschiebt ihn, das Item ist sein Symbol in Kisten-Menüs. <yellow>/delwarp \\<name></yellow> löscht ihn." },
         { "feature": "heal", "text": "<yellow>/heal</yellow> und <yellow>/feed</yellow> gehen für dich oder einen Spieler." },
         { "feature": "god", "text": "<yellow>/god</yellow> (kein Schaden, kein Hunger) geht für dich oder einen Spieler und bleibt nach Rejoin und Neustart an, bis du es ausschaltest." },
         { "feature": "vanish", "text": "<yellow>/vanish</yellow> macht dich für alle unsichtbar, die nicht selbst unsichtbar sind, auch in der Tab-Liste und ohne Join-Meldung. Unsichtbare sehen sich leuchtend, Truhen öffnen leise, Druckplatten und Mobs reagieren nicht. Es bleibt nach Rejoin und Neustart an, bis du es ausschaltest." }

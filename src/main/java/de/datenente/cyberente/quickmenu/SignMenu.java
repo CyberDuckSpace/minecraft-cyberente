@@ -36,6 +36,7 @@ import java.util.List;
 import java.util.function.Consumer;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
 
 /** The sign part of the {@link QuickMenu}: edits the looked-at sign. Call on the player's thread. */
@@ -73,17 +74,22 @@ final class SignMenu {
         // Every button but paste takes over the typed text first: on Bedrock the buttons are a choice
         // in the same form as the inputs, the text would otherwise be lost
         List<ActionButton> buttons = List.of(
-                this.dialogs.button(this.messages.text("menu.sign.save"), this::saveSign),
+                this.dialogs.button(this.messages.text("menu.sign.save"), Material.LIME_DYE, this::saveSign),
                 this.dialogs.button(
                         this.messages.text("menu.sign.gradient"),
+                        Material.MAGENTA_DYE,
                         (clicker, view) -> gradientMenu(clicker, typedLines(view))),
                 this.dialogs.button(
                         this.messages.text("menu.sign.clear"),
+                        Material.SHEARS,
                         (clicker, view) -> typedThen(clicker, view, "sign clear")),
                 this.dialogs.button(
-                        this.messages.text("menu.sign.copy"), (clicker, view) -> typedThen(clicker, view, "sign copy")),
+                        this.messages.text("menu.sign.copy"),
+                        Material.WRITABLE_BOOK,
+                        (clicker, view) -> typedThen(clicker, view, "sign copy")),
                 this.dialogs.button(
                         this.messages.text("menu.sign.paste"),
+                        Material.BOOK,
                         (clicker, view) -> this.dialogs.run(clicker, "sign paste")));
         List<DialogBody> body = List.of(DialogBody.plainMessage(this.messages.text("menu.sign.hint")));
         this.dialogs.showSubmenu(player, "menu.sign.title", body, inputs, buttons, MenuDialogs.COLUMNS, this.back);
@@ -119,8 +125,8 @@ final class SignMenu {
         List<DialogInput> inputs = List.of(
                 colorInput("from", this.messages.text("menu.sign.from"), colors),
                 colorInput("to", this.messages.text("menu.sign.to"), colors));
-        List<ActionButton> buttons =
-                List.of(this.dialogs.button(this.messages.text("menu.sign.apply"), (clicker, view) -> {
+        List<ActionButton> buttons = List.of(this.dialogs.button(
+                this.messages.text("menu.sign.apply"), Material.LIME_DYE, (clicker, view) -> {
                     String from = view.getText("from");
                     String to = view.getText("to");
                     if (from == null || to == null) return;

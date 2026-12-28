@@ -40,7 +40,7 @@ public class PlaytimeCommand extends PlayerStatsCommand {
                 "playtime",
                 messages.raw("command.playtime.description"),
                 messages.raw("command.playtime.usage"),
-                List.of("spielzeit"),
+                List.of(),
                 "cyberente.playtime",
                 database,
                 scheduler,

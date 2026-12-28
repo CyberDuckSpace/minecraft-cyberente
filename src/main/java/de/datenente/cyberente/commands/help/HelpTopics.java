@@ -52,9 +52,14 @@ public final class HelpTopics {
     /**
      * One help topic: English lower-case name for the command, German aliases, the permission needed to see
      * it ({@code null} = everyone), the feature it belongs to ({@code null} = always there), title and the text lines.
+     *
+     * @param group where it is listed
+     * @param commands names of the commands that are listed in the same group
      */
     public record Topic(
             String name,
+            HelpGroup group,
+            List<String> commands,
             List<String> aliases,
             @Nullable String permission,
             @Nullable String feature,
@@ -152,6 +157,8 @@ public final class HelpTopics {
             JsonObject topic = element.getAsJsonObject();
             topics.add(new Topic(
                     topic.get("name").getAsString(),
+                    group(topic),
+                    topic.has("commands") ? strings(topic, "commands") : List.of(),
                     strings(topic, "aliases"),
                     optional(topic, "permission"),
                     optional(topic, "feature"),
@@ -159,6 +166,13 @@ public final class HelpTopics {
                     lines(topic)));
         }
         return List.copyOf(topics);
+    }
+
+    /** Plugins from before the groups name none. */
+    private static HelpGroup group(JsonObject topic) {
+        return Optional.ofNullable(optional(topic, "group"))
+                .flatMap(HelpGroup::find)
+                .orElse(HelpGroup.GENERAL);
     }
 
     private static @Nullable String optional(JsonObject object, String member) {
@@ -200,6 +214,14 @@ public final class HelpTopics {
         return this.topics.stream()
                 .filter(topic -> isShown(topic) && topic.visibleFor(hasPermission))
                 .toList();
+    }
+
+    /** The group of the topic that names this command. */
+    Optional<HelpGroup> groupOf(String command) {
+        return this.topics.stream()
+                .filter(topic -> topic.commands().contains(command))
+                .map(Topic::group)
+                .findFirst();
     }
 
     /** The topic with this name or alias, ignoring case. */

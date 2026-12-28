@@ -25,6 +25,7 @@ package de.datenente.cyberente.switches;
 
 import com.mojang.brigadier.builder.ArgumentBuilder;
 import de.datenente.cyberente.commands.brigadier.Nodes;
+import de.datenente.cyberente.messages.ChatList;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.scheduler.TaskScheduler;
 import de.datenente.cyberente.utils.Message;
@@ -166,12 +167,13 @@ public final class SwitchCommands<S extends Enum<S> & Switch<S>> {
     }
 
     private void list(CommandSender sender) {
-        send(sender, "title");
+        ChatList look = new ChatList(this.messages);
+        sender.sendMessage(look.title(text("title")));
         for (S feature : this.switches.all()) {
             String key = ENTRY + stateOf(feature).name().toLowerCase(Locale.ROOT);
             String template = this.messages.raw(this.prefix + key).replace(FEATURE_TOKEN, feature.word());
-            sender.sendMessage(Message.text(
-                    template, feature.word(), this.messages.text(feature.messageKey()), parentOf(feature)));
+            sender.sendMessage(look.row(Message.text(
+                    template, feature.word(), this.messages.text(feature.messageKey()), parentOf(feature))));
         }
         this.links.others(sender, this.link).ifPresent(sender::sendMessage);
     }

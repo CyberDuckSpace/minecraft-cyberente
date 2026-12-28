@@ -39,7 +39,7 @@ public class DeathCommand extends PlayerStatsCommand {
                 "death",
                 messages.raw("command.death.description"),
                 messages.raw("command.death.usage"),
-                List.of("tode", "deaths"),
+                List.of("deaths"),
                 "cyberente.death",
                 database,
                 scheduler,

@@ -32,7 +32,6 @@ import de.datenente.cyberente.flags.FlagItem;
 import de.datenente.cyberente.hibernate.database.HomeDatabase;
 import de.datenente.cyberente.menu.MenuButton;
 import de.datenente.cyberente.menu.MenuDialogs;
-import de.datenente.cyberente.menu.MenuStyle;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.root.RootCommand;
 import de.datenente.cyberente.switches.Switches;
@@ -43,6 +42,7 @@ import io.papermc.paper.registry.data.dialog.input.SingleOptionDialogInput;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.Predicate;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
@@ -50,7 +50,7 @@ import org.bukkit.entity.Player;
 import org.jspecify.annotations.Nullable;
 
 /**
- * The quick menu ({@code /menu}): dialogs with buttons for the most used commands, for Java and
+ * The quick menu ({@code /menu}): menus with buttons for the most used commands, for Java and
  * Bedrock players alike (Geyser shows dialogs as forms).
  *
  * <p>Dialogs are built on every open, so every player only sees buttons for commands they may use.
@@ -71,7 +71,7 @@ public final class QuickMenu {
     // region Entries
     /** The buttons of the main menu, each only with the permission of its command and while its feature is on. */
     public enum Entry {
-        HOMES("menu.homes", "cyberente.home", Feature.HOMES, Material.RED_BED),
+        HOMES("menu.homes", "cyberente.home", Feature.HOMES, Material.OAK_DOOR),
         AFK("menu.afk", "cyberente.afk", Feature.AFK, Material.CLOCK),
         TRASH("menu.trash", "cyberente.trash", Feature.TRASH, Material.LAVA_BUCKET),
         DEATH_MESSAGES(
@@ -79,8 +79,8 @@ public final class QuickMenu {
         STATS("menu.stats", "cyberente.playtime", Feature.STATS, Material.WRITABLE_BOOK),
         SIGN("menu.sign", "cyberente.sign.color", Feature.SIGNS, Material.OAK_SIGN),
         FLAG("menu.flag", "cyberente.flag", Feature.FLAGS, Material.WHITE_BANNER),
-        HELP("menu.help", RootCommand.PERMISSION, null, Material.KNOWLEDGE_BOOK),
-        GAME_MODE("menu.gamemode", "cyberente.gamemode", Feature.GAME_MODE, Material.COMMAND_BLOCK);
+        GAME_MODE("menu.gamemode", "cyberente.gamemode", Feature.GAME_MODE, Material.COMMAND_BLOCK),
+        HELP("menu.help", RootCommand.PERMISSION, null, Material.KNOWLEDGE_BOOK);
 
         final String key;
         final String permission;
@@ -108,13 +108,13 @@ public final class QuickMenu {
     }
 
     /** The buttons of the statistics menu: label, command and permission. */
-    record Stat(String key, String command, String permission) {}
+    record Stat(String key, String command, String permission, Material icon) {}
 
     static final List<Stat> STATS = List.of(
-            new Stat("menu.stats.playtime", "playtime", "cyberente.playtime"),
-            new Stat("menu.stats.death", "death", "cyberente.death"),
-            new Stat("menu.stats.seen", "seen", "cyberente.seen"),
-            new Stat("menu.stats.info", "info", "cyberente.info"));
+            new Stat("menu.stats.playtime", "playtime", "cyberente.playtime", Material.CLOCK),
+            new Stat("menu.stats.death", "death", "cyberente.death", Material.SKELETON_SKULL),
+            new Stat("menu.stats.seen", "seen", "cyberente.seen", Material.ENDER_EYE),
+            new Stat("menu.stats.info", "info", "cyberente.info", Material.NAME_TAG));
     // endregion
 
     final MenuDialogs dialogs;
@@ -124,7 +124,10 @@ public final class QuickMenu {
     final SignMenu sign;
     private final Switches<Feature> features;
 
-    /** Buttons of other plugins, below the own ones. */
+    /** The last button. */
+    private @Nullable MenuButton settings;
+
+    /** Buttons of other plugins and for places. */
     private final List<MenuButton> added = new CopyOnWriteArrayList<>();
 
     public QuickMenu(
@@ -142,7 +145,12 @@ public final class QuickMenu {
         this.sign = new SignMenu(dialogs, messages, signCommand, this::open);
     }
 
-    /** Adds a button of another plugin to the main menu. */
+    /** The button for the settings of the player, always at the end. */
+    public void setSettings(MenuButton button) {
+        this.settings = button;
+    }
+
+    /** Adds a button to the main menu, mostly of another plugin. */
     public void addButton(MenuButton button) {
         this.added.add(button);
     }
@@ -155,38 +163,35 @@ public final class QuickMenu {
             return;
         }
         List<ActionButton> buttons = new ArrayList<>();
-        for (Entry entry : Entry.values()) {
-            if (!isShown(entry) || !player.hasPermission(entry.permission)) continue;
-            buttons.add(this.dialogs.button(
-                    this.messages.text(entry.key), entry.icon, (clicker, view) -> select(clicker, entry)));
-        }
-        for (MenuButton button : this.added) {
-            if (!button.shown().getAsBoolean() || !player.hasPermission(button.permission())) continue;
-            buttons.add(this.dialogs.button(
-                    button.label(),
-                    button.icon(),
-                    (clicker, view) -> button.onClick().accept(clicker)));
-        }
+        // Places and vehicles first, help and settings last
+        addOwn(player, buttons, entry -> entry == Entry.HOMES);
+        for (MenuButton button : this.added) addOther(player, buttons, button);
+        addOwn(player, buttons, entry -> entry != Entry.HOMES);
+        if (this.settings != null) addOther(player, buttons, this.settings);
         if (buttons.isEmpty()) {
             this.messages.send(player, "menu.empty");
             return;
         }
-        MenuStyle other = MenuStyle.of(player).other();
-        buttons.add(this.dialogs.button(
-                this.messages.text(other == MenuStyle.CHEST ? "menu.style.to-chest" : "menu.style.to-dialog"),
-                Material.CHEST,
-                (clicker, view) -> setStyle(clicker, other)));
         ActionButton close =
                 ActionButton.builder(this.messages.text("menu.close")).build();
         this.dialogs.show(
                 player, this.messages.text("menu.title"), List.of(), List.of(), buttons, MenuDialogs.COLUMNS, close);
     }
 
-    /** Saves how the player wants to see menus and shows it. On the player's thread. */
-    public void setStyle(Player player, MenuStyle style) {
-        style.save(player);
-        this.messages.send(player, style == MenuStyle.CHEST ? "menu.style.set-chest" : "menu.style.set-dialog");
-        open(player);
+    private void addOwn(Player player, List<ActionButton> buttons, Predicate<Entry> wanted) {
+        for (Entry entry : Entry.values()) {
+            if (!wanted.test(entry) || !isShown(entry) || !player.hasPermission(entry.permission)) continue;
+            buttons.add(this.dialogs.button(
+                    this.messages.text(entry.key), entry.icon, (clicker, view) -> select(clicker, entry)));
+        }
+    }
+
+    private void addOther(Player player, List<ActionButton> buttons, MenuButton button) {
+        if (!button.shown().getAsBoolean() || !player.hasPermission(button.permission())) return;
+        buttons.add(this.dialogs.button(
+                button.label(),
+                button.icon(),
+                (clicker, view) -> button.onClick().accept(clicker)));
     }
 
     boolean isShown(Entry entry) {
@@ -212,7 +217,9 @@ public final class QuickMenu {
         for (Stat stat : STATS) {
             if (!player.hasPermission(stat.permission())) continue;
             buttons.add(this.dialogs.button(
-                    this.messages.text(stat.key()), (clicker, view) -> this.dialogs.run(clicker, stat.command())));
+                    this.messages.text(stat.key()),
+                    stat.icon(),
+                    (clicker, view) -> this.dialogs.run(clicker, stat.command())));
         }
         this.dialogs.showSubmenu(
                 player, "menu.stats.title", List.of(), List.of(), buttons, MenuDialogs.COLUMNS, this::open);
@@ -244,12 +251,14 @@ public final class QuickMenu {
                 .width(MenuDialogs.INPUT_WIDTH)
                 .build());
         List<ActionButton> buttons = List.of(
-                this.dialogs.button(this.messages.text("menu.flag.get"), this::giveFlag),
+                this.dialogs.button(this.messages.text("menu.flag.get"), Material.WHITE_BANNER, this::giveFlag),
                 this.dialogs.button(
                         this.messages.text("menu.flag.remove"),
+                        Material.SHEARS,
                         (clicker, view) -> this.dialogs.run(clicker, "flag remove")),
                 this.dialogs.button(
                         this.messages.text("menu.flag.list"),
+                        Material.FILLED_MAP,
                         (clicker, view) -> this.dialogs.run(clicker, "flag list")));
         this.dialogs.showSubmenu(
                 player, "menu.flag.title", List.of(), inputs, buttons, MenuDialogs.COLUMNS, this::open);
@@ -264,11 +273,21 @@ public final class QuickMenu {
         this.dialogs.run(player, "flag item " + design + " " + size + " " + count);
     }
 
+    private static Material gameModeIcon(String mode) {
+        return switch (mode) {
+            case "creative" -> Material.GRASS_BLOCK;
+            case "adventure" -> Material.FILLED_MAP;
+            case "spectator" -> Material.ENDER_EYE;
+            default -> Material.IRON_SWORD;
+        };
+    }
+
     void gameModeMenu(Player player) {
         List<ActionButton> buttons = new ArrayList<>();
         for (String mode : GAME_MODES) {
             Component label = this.messages.text("gamemode.name." + mode);
-            buttons.add(this.dialogs.button(label, (clicker, view) -> this.dialogs.run(clicker, "gm " + mode)));
+            buttons.add(this.dialogs.button(
+                    label, gameModeIcon(mode), (clicker, view) -> this.dialogs.run(clicker, "gm " + mode)));
         }
         this.dialogs.showSubmenu(
                 player, "menu.gamemode", List.of(), List.of(), buttons, MenuDialogs.COLUMNS, this::open);

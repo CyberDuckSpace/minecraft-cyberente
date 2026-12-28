@@ -17,12 +17,21 @@ Danach: Verdania mit eigenem Leiter, dann Flugzeuge.
 
 ## Einstellungen und Menüs
 
-- Core bekommt `/settings` (`/einstellungen`) (Vorschlag für den Alias). Der erste Punkt ist die Art der Menüs, gespeichert am Spieler
+- Core bekommt `/settings`. Der erste Punkt ist die Art der Menüs, gespeichert am Spieler
   (`MenuStyle`): **Formular** (Standard), **Inventar**, **Chat** (Liste zum Anklicken).
 - `MenuDialogs` in Core bleibt der eine Baustein für alle Plugins: Ein Menü wird einmal beschrieben und je nach Einstellung gezeigt.
   Menüs mit Eingabefeldern bleiben Formulare.
 - Andere Plugins melden eigene Punkte an (`core.getPlayerSettings().add(…)`), zum Beispiel die Seitenleiste von Space.
 - `/menu style` bleibt und macht dasselbe.
+- **Ein Aussehen für alles** (User, 2026-12-28): In Menüs hat jeder Knopf ein Bild (`MenuIcons`), Bedrock bekommt Symbole. Listen im Chat baut
+  `ChatList`: Überschrift zwischen Linien, `›` vor Anklickbarem, ◀ ▶ zum Blättern, Aktionen als `[Knopf]` mit Erklärung im Hover.
+- **Neue Funktionen sind aus,** bis ein Admin sie einschaltet (User, 2026-12-28).
+- **Fahrzeuge:** Unter `vehicle` sind `cars`, `boats` und `ufo` einzeln schaltbar. Admins geben sie mit
+  `/item cyberente:vehicle [modell] [farbe] [hupe] [km/h]`, `/vehicle` (kurz `/vh`) öffnet das Menü.
+- **Wer hat was** (User, 2026-12-28): CyberEnte ist das Grundlegende wie `/tpa`, `/home` und `/spawn`. Alle Extras gehören nach Space: Welten,
+  Missionen, Fahrzeuge, besondere Items. Deshalb ziehen die **Flaggen nach Space** um, mit Code, Hilfe und Schalter. Gesetzte bleiben erhalten,
+  auf dem CyberEnte-Server sind sie weiter an.
+- Fahrzeuge aus dem Menü holen nur Admins. Spieler craften oder kaufen sie (User, 2026-12-28).
 
 ## Missionen
 
@@ -31,6 +40,10 @@ geschafft sind: Level 2 nach 3, danach nach 7, 12, 18, 25, 33, 42, 52, 63 (Vorsc
 
 **Freischalten:** Eine Mission kann ein Level ihres Typs oder eine andere Mission mehrmals verlangen, zum Beispiel dreimal Kühe retten.
 Der Leiter zeigt auch Gesperrtes, mit dem, was fehlt.
+
+**Mehrere annehmen, eine verfolgen** (User, 2026-12-28): Nur die verfolgte Mission zählt und steht in der Seitenleiste, die anderen ruhen und
+behalten ihren Fortschritt. `/mission` und jeder Leiter zeigen alle angenommenen (Formular, Inventar oder Chat) mit „Verfolgen“ und
+„Abbrechen“. Beides ist kostenlos und ohne Pause. Höchstens 5 gleichzeitig (User, 2026-12-28).
 
 **Pause:** 5 Minuten für genau diese Mission, nachdem sie geschafft ist.
 
@@ -51,6 +64,9 @@ vorhandene Dateien dazu wie bisher.
 Neue Aufgabenarten: `repair` (Bauwerk am Ziel anklicken und Material abgeben), `defeat` (Gegner am Ziel besiegen), `rescue_people`
 (Gefangene folgen dem Spieler zum Schiff oder zur Station), `transport` (Paket zu einem anderen Leiter), `signal`.
 
+**Nach der Abgabe** verschwindet das Item, das die Mission ausgegeben hat, wieder aus dem Inventar (User, 2026-12-28), ebenso bei Abbruch.
+Eigene Items bleiben, auch gleiche.
+
 ## Gravitationslaser und schwere Fracht
 
 Wunsch vom 2026-12-28: Schwere Objekte bewegt man mit einem Laser, nicht mit dem Körper, und bringt sie von A nach B. Einzelheiten sind Vorschläge.
@@ -64,6 +80,59 @@ Wunsch vom 2026-12-28: Schwere Objekte bewegt man mit einem Laser, nicht mit dem
 - **Eigene Missionen:** Objekt, Orte und Belohnung stehen in `missions.json`, Typ Transport.
 - Den Laser leiht der Leiter für die Mission aus, einen eigenen gibt es im Shop. In der Party tragen mehrere große Objekte gemeinsam.
 - **Offen:** Wer legt solche Aufträge an: nur Admins oder auch Spieler untereinander?
+
+## Luft und Basen auf Mond und Mars
+
+Wünsche (User, 2026-12-28), gelten für Mond und Mars gleich:
+
+- **Lufterzeuger:** ein größeres Gerät wie der Abwehr-Laser. Nur wo es steht oder wohin eine Leitung von ihm führt, hat ein dichter Raum mit
+  Tür Luft. Ohne Gerät gibt es keine, auch nicht in Räumen, die Spieler schon gebaut haben.
+- **Luftleitung:** ein Block, der Räume von A nach B verbindet, auch an einer Tür vorbei. Er ist selbst dicht.
+- **Größere Hauptbasis** auf beiden Planeten, mit Lufterzeuger und Leitungen in alle Räume.
+- **Kleine Basen** verstreut in der Welt (Strukturen), jede mit eigenem Lufterzeuger.
+
+**Grenze der geschützten Zone** (User, 2026-12-28): Man sieht, wo sie aufhört: Meldung beim Betreten und Verlassen, dazu eine blaue Linie am
+Boden in der Nähe. Die Zone reicht 10 Blöcke um jedes Gebäude: Abgraben geht dort nie, Bauen nur
+mit dem Schalter `station_building` (`/space`).
+
+**Ein Befehl für alle NPCs** (User, 2026-12-28): `/npc create <art> [ziel]` für Server, Bank, Shop und Weiteres, `/npc list` mit Klick zum
+Hinteleportieren, `/npc remove` für den, den man ansieht, sonst für den nächsten, auf den man in 30 Sekunden rechts klickt. Ersetzt
+`/server npc`, `/bank npc` und `/shop npc`.
+
+**Was ein NPC kann** (User, 2026-12-28), gewählt beim Anlegen und später änderbar:
+
+| Art | Befehl | Rechtsklick |
+|---|---|---|
+| Warp | `/npc create warp <name>` | bringt zum Warp, wie `/warp` |
+| Server | `/npc create server <name>` | wechselt den Server |
+| Befehl | `/npc create command <befehl>` | führt einen beliebigen Befehl aus |
+| Bank, Shop | `/npc create bank`, `/npc create shop` | öffnet das Menü |
+
+Die Standardnamen bleiben, wie sie sind, zum Beispiel beim Serverwechsel (User, 2026-12-28); ein eigener Name ist freiwillig.
+
+Der Befehl läuft mit den Rechten dessen, der klickt, oder auf Wunsch des Admins mit Admin-Rechten (`/npc create command admin <befehl>`),
+beides wählbar (User, 2026-12-28). `{player}` ist sein Name (Vorschlag). Dazu `/npc name <text>` und
+`/npc skin <aussehen>`. Plugins melden eigene Arten bei Core an, so kommt „Warp“ aus CyberEnte und „Shop“ aus Space.
+
+Vorschläge, noch nicht bestätigt: Die Hauptbasis wächst durch neue Räume an der bestehenden, Blöcke von Spielern bleiben. Kleine Basen
+entstehen nur, wo noch nichts gebaut ist, und haben etwas Beute und Betten; ihr Lufterzeuger lässt sich abbauen, der der Hauptbasis nicht.
+
+## Erde, Nether und End
+
+Wünsche (User, 2026-12-28): Erde, Nether und End des Weltraums sind **drei neue Welten**, getrennt von `world`, ihrem Nether und ihrem End.
+Die alten bleiben bestehen, man erreicht sie nur mit `/worlds tp`. Jede neue Welt hat eine geschützte Basis:
+
+| Welt | Basis | Ankunft |
+|---|---|---|
+| Erde | offen, denn Luft gibt es überall | Raumschiff, `/warp` |
+| Nether | abgekapselt, wie ein Schloss | Portal auf der Erde |
+| End | Glaskuppel | Raumschiff |
+
+Vorschläge, noch nicht bestätigt: Namen `earth`, `earth_nether`, `earth_the_end`; außerhalb der Basis baut jeder. Die Basis im End liegt
+abseits des Drachen. Bis es die Erde gibt, fehlt sie in der Reiseauswahl.
+
+Beim Umsetzen prüfen: Ohne eigene Regel führt Minecraft aus Nether und End in die Hauptwelt. Die Portale der neuen Welten gehören
+zusammen, die der alten auch.
 
 ## Raumschiffe
 
@@ -81,12 +150,33 @@ eingepackt. Fahrzeug heißt es für Spieler weiter.
 Werte und Preise sind Vorschläge. Schiffe bekommt man im Shop oder an der Werkbank, nicht kostenlos über `/vehicle`; dort stehen sie mit dem
 Hinweis darauf. `/vehicle color` gilt auch für sie. Spieler, Dorfbewohner und gezähmte Tiere trifft der Laser nicht.
 
+**UFO** (User, 2026-12-28): Linksklick blitzt. Rechtsklick halten zieht hoch, bis es ganz drin ist; loslassen hält auf der Höhe, kurz
+drücken lässt los. Leertaste steigt immer. Ein blauer Strich innen im Cockpit (in der Textur) zeigt, wo vorne ist. Eingesaugte Spieler bekommen
+einen freien Sitz, eingesaugte Tiere werden Items im Schiff, höchstens
+6. Das Mausrad wählt, was Rechtsklick tut: Strahl, Tiere absetzen oder Hupe. Ein bestimmtes Tier sucht man im F-Menü aus. Mausrad oder Zahlentaste hupt, auch in den anderen Schiffen.
+
+**Landeplatz belegt** (User, 2026-12-28): Das Schiff bleibt etwa 5 Blöcke darüber stehen, statt zu landen. Wird der Platz frei, landet es.
+
+**Bekommen:** Admins über `/item cyberente:vehicle …`, Raumschiffe über `/item cyberente:ship_…` (User, 2026-12-28). Kein `/vehicle give`.
+
+## Mod für Java
+
+Bestätigt (User, 2026-12-28). Alles auch ohne Resource-Pack zu sehen, der Server braucht nichts Neues:
+
+1. **UFO und Raumschiffe** mit eigenem Modell: Das UFO dreht sich und leuchtet, die anderen haben Triebwerksfeuer.
+2. **Autos und Boote:** Scheinwerfer bei Nacht, Bremslichter, drehendes Lenkrad, Auspuffwolken.
+3. **Weichere Bewegung** beim Fahren und Fliegen.
+4. **Raumanzug und Items** mit eigenem Aussehen.
+
+Dazu der Reiter „CyberEnte-Server“ im Kreativinventar mit allen Items des Servers. Die Autos der Mod stehen dort nur, wo der Server sie
+kennt: Paper trennt sonst die Verbindung (gemeldet 2026-12-28, behoben in 1.0.6).
+
 ## Shop
 
-- `/shop` (`/laden`, Vorschlag) und NPC **Nova** (Vorschlag). Admins stellen NPCs mit `/shop npc create|remove` auf, wie bei der Bank;
+- `/shop` und NPC **Nova** (Vorschlag). Admins stellen NPCs mit `/shop npc create|remove` auf, wie bei der Bank;
   in Hauptstation, Mond- und Marsstation steht von selbst einer.
 - Bezahlt wird mit Space Coins (`MoneyService`). Angebot in `shop.json`: Item, Menge, Preis, Gruppe. Items heißen wie bei
-  `/cyberente give` oder wie in Minecraft. Was es gerade nicht gibt, steht nicht da.
+  `/item cyberente:…` oder wie in Minecraft. Was es gerade nicht gibt, steht nicht da.
 - Gruppen: Raumschiffe, Missionen (Leine, Weizen, Spitzhacke, Abwehr-Laser …), Ausrüstung.
 - Reicht das Geld nicht oder ist das Inventar voll, wird nichts abgebucht.
 
@@ -108,6 +198,9 @@ Hinweis darauf. `/vehicle color` gilt auch für sie. Spieler, Dorfbewohner und g
 - **Für andere Plugins:** `core.getParties()`: Party eines Spielers, Rollen, Einstellungen, Meldungen bei Beitritt und Austritt, und ein
   Haken, mit dem ein Plugin vor dem Beitritt eine Warnung zeigt.
 
+- **Name:** In `/settings` wählt jeder Farbe oder Verlauf für den eigenen Namen, auch als MiniMessage. Erlaubt sind nur Farben und
+  Schriftstil, der Name selbst bleibt. Wer in einer Party ist, hat in Chat und Tabliste ein Zeichen am Namen (User, 2026-12-28).
+
 ## Spawn, Warps und Lobby
 
 - **`/spawn`** führt immer zum Hauptspawn des Servers, egal in welcher Welt man ist. Es gibt genau einen, ohne Weltnamen.
@@ -121,7 +214,62 @@ Hinweis darauf. `/vehicle color` gilt auch für sie. Spieler, Dorfbewohner und g
   es dort geht.
 - **Feste Warps von Space:** Mondstation, Landeplatz auf dem Mond, Marsstation und Lobby gibt es von selbst, sobald sie stehen. Warps sind die
   Alternative zum Raumschiff.
+- **Tod auf dem Space-Server** führt in die Krankenstation der Lobby.
+- **Von der Lobby herunter:** Man wird zurückgeschleudert, beim dritten Mal geht es zum Spawn. Niemand verlässt die Welt der Lobby, auch
+  nicht zur Seite (User, 2026-12-28).
 - Warps gehören zu CyberEnte (Schalter `warps`), standardmäßig aus. Auf dem Space-Server werden sie eingeschaltet, auf dem CyberEnte-Server nicht.
+
+**Landeplätze der Hauptstation** (User, 2026-12-28): ohne die viereckigen Rahmen, auch in vorhandenen Welten. Schiffe warten wie an den
+anderen Plätzen etwa 5 Blöcke darüber. Für Spieler heißt die Lobby „Hauptstation“, Nachrichten stehen ohne „Lobby »“ davor.
+
+## Raumanzug zum Aufrüsten
+
+**Wunsch** (User, 2026-12-28): Raumanzüge aus verschiedenen Rüstungen mit eigener Stärke, dazu Aufrüstungen wie ein Rucksack. Vorschlag, noch
+nicht bestätigt:
+
+- **Grundanzug** aus Leder, Eisen, Diamant oder Netherit. Er behält Schutz und Verzauberungen der Rüstung, das Material bestimmt die
+  Zahl der Steckplätze je Teil (1, 1, 2, 3).
+- **Module** in drei Stufen, eingebaut an einer **Anzugbank** in der Station. Bezahlt mit Mondkristallen, Marserz und Space Coins.
+
+| Teil | Module |
+|---|---|
+| Helm | Nachtsicht, Scanner (Erze in der Nähe leuchten kurz), mehr Luft |
+| Brust | Rucksack (9, 18, 27 Plätze), Jetpack, Schild |
+| Hose | schneller laufen, schneller abbauen |
+| Stiefel | Sprungdüsen, weiche Landung, Magnet für Items |
+
+- Stufe und Inhalt stehen im Item. Module lassen sich wieder ausbauen. Der Rucksack ist am Rücken zu sehen.
+
+## Space-Lager und Auktionshaus
+
+**Wunsch** (User, 2026-12-28): Ein Lager wie eine Endertruhe, das man erweitern kann, Abholaufträge und ein Auktionshaus für alle. Schwere
+Fracht-Missionen kommen nur von NPCs und Admins. Vorschlag, noch nicht bestätigt:
+
+- **Space-Lager:** eine eigene Endertruhe mit Fächern zu je 54 Plätzen. Das erste ist frei, weitere kosten Space Coins. In der Datenbank,
+  für Bedrock und Java gleich.
+- **Abholauftrag:** Spieler stellen eine **Verladekiste** an ihren Abbauort. Ein anderer holt die Ware mit dem Frachter ab und bringt sie zur
+  Station, dort landet sie im Lager des Auftraggebers. Der Lohn wird vorher hinterlegt.
+- **Auktionshaus:** `/auction` und ein NPC. Festpreis oder Gebote mit Laufzeit; Verkauftes und Abgelaufenes landet im Lager.
+
+## Fahrzeuge ohne Baumodus abbauen
+
+**Wunsch** (User, 2026-12-28): Fahrzeuge lassen sich überall abbauen, auch wenn der Baumodus (`/build`) aus ist, also auch in der Hauptstation und in den
+Schutzzonen. Im Code von Space 0.2.9 hängt das Abbauen nicht am Baumodus, in der Hauptstation im Spieltest mit Auto und Boot geprüft. Offen: UFO und
+Raumschiffe, die Schutzzonen auf Mond und Mars und ein echter Client.
+
+## Eigene Items mit der Mod
+
+**Wunsch** (User, 2026-12-28): Auch mit der Java-Mod soll man auf dem Server an die eigenen Items kommen. Dafür gibt es seit Java-Addon 1.0.6
+den Reiter „CyberEnte-Server“ im Kreativinventar. Offen: mit einem echten Client auf unseren Servern prüfen, danach nachbessern.
+
+## Offene Fragen an den User
+
+1. **Fahrzeuge bauen:** Bis der Shop da ist, kommen Spieler an kein neues Fahrzeug. Rezepte auf dem Space-Server einschalten?
+2. **Raumanzug:** Passt der Vorschlag mit Steckplätzen, Modulen und Anzugbank?
+3. **Space-Lager, Abholauftrag, Auktionshaus:** Passt der Vorschlag? Gebote oder nur Festpreise?
+4. **Basen:** Hauptbasis wächst mit neuen Räumen, dazu kleine Basen ohne Luft, bis ein Generator läuft. So gewünscht?
+5. **Erde, Nether, End:** Darf außerhalb der Basis jeder bauen und abbauen?
+6. **Zahlen:** Preise im Shop, Aufträge je Level und Belohnungen sind Annahmen. Erst spielen und dann anpassen?
 
 ## Reihenfolge
 
@@ -130,13 +278,21 @@ der nächste drankommt.
 
 | Schritt | Inhalt | Stand |
 |---|---|---|
-| 1 | `/settings` (Core 3.1.5 veröffentlicht), Hauptspawn, Warps, Lobby statt Hauptwelt | in Arbeit |
-| 2 | Raumschiffe, Shop, Skins der NPCs | in Arbeit |
-| 3 | Missionen mit Typen, Leveln, Tagesauftrag und eigenen Leitern | in Arbeit |
-| 4 | Party, danach die gemeinsame Mission | in Arbeit |
-| 5 | Gravitationslaser und schwere Fracht | offen |
-| 6 | Verdania mit eigenem Leiter | offen |
-| 7 | Flugzeuge | offen |
+| 1 | `/settings`, `/update`, `/item`, `/give` und `/summon` mit eigenen Dingen, `/help` je Plugin, Hilfe in Gruppen, Hauptspawn, Warps, Lobby statt Hauptwelt, Krankenstation, sicheres `/tpa`, Bilder in Menüs, einheitliche Listen im Chat, Arten von Fahrzeugen, eigene Geschwindigkeit, langsameres Raumauto, Felder in Stationen wachsen nach, Mod mit Kreativ-Reiter | in Arbeit |
+| 1b | Flaggen nach Space umziehen | offen |
+| 2 | Raumschiffe, Shop, Skins der NPCs, UFO-Steuerung, Grenze der Zone, `/npc` | in Arbeit |
+| 3 | Mod: Schiffe, Autos, Bewegung, Items | offen |
+| 4 | Missionen mit Typen, Leveln, Tagesauftrag und eigenen Leitern | in Arbeit |
+| 5 | Party, danach die gemeinsame Mission, Farbe des Namens | in Arbeit |
+| 6 | Lufterzeuger mit Leitungen, größere Hauptbasen, kleine Basen auf Mond und Mars | offen |
+| 7 | Erde, Nether und End als neue Welten mit eigener Basis | offen |
+| 8 | Gravitationslaser und schwere Fracht | offen |
+| 9 | Verdania mit eigenem Leiter | offen |
+| 10 | Flugzeuge | offen |
+| 11 | Space-Lager, Auktionshaus, Abholaufträge | offen, Vorschlag |
+| 12 | Raumanzug mit Modulen | offen, Vorschlag |
+| 13 | Eigene Items über den Kreativ-Tab der Mod | seit 1.0.6 da, am echten Server prüfen |
+
 
 ## Umsetzung mit mehreren Agenten
 

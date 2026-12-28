@@ -45,7 +45,7 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * The switches as a window: one button each, and it stays open while the player clicks. Bedrock players get the same as a
- * form, players who chose {@link MenuStyle#CHEST} a chest.
+ * form, others as chest or in the chat if they chose so ({@link MenuStyle}); there it comes again after each click.
  */
 public final class SwitchMenu {
 
@@ -96,9 +96,11 @@ public final class SwitchMenu {
      * @param others the lists of the other plugins
      */
     void show(Player player, Component title, List<Component> news, List<Item> items, List<SwitchLinks.Link> others) {
-        List<DialogBody> body = (news.isEmpty() ? List.of(this.messages.text("switches.menu.hint")) : news)
+        MenuStyle style = MenuStyle.of(player);
+        String hint = style == MenuStyle.CHAT ? "switches.menu.hint-chat" : "switches.menu.hint";
+        List<DialogBody> body = (news.isEmpty() ? List.of(this.messages.text(hint)) : news)
                 .stream().<DialogBody>map(DialogBody::plainMessage).toList();
-        if (MenuStyle.of(player) == MenuStyle.CHEST || this.bedrockPlayers.isBedrock(player)) {
+        if (style != MenuStyle.DIALOG || this.bedrockPlayers.isBedrock(player)) {
             showSimple(player, title, body, items, others);
             return;
         }
@@ -122,7 +124,7 @@ public final class SwitchMenu {
         this.dialogs.showDialog(player, base, type);
     }
 
-    /** With the descriptions on the buttons: forms and chests have no tooltips. */
+    /** With the descriptions on the buttons: only the window has tooltips. */
     private void showSimple(
             Player player, Component title, List<DialogBody> body, List<Item> items, List<SwitchLinks.Link> others) {
         List<ActionButton> buttons = new ArrayList<>();

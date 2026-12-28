@@ -7,6 +7,7 @@
 | Dokument | Inhalt |
 |---|---|
 | [features.md](features.md) | Übersicht aller Funktionen |
+| [recipes.md](recipes.md) | Alle Rezepte mit Bild |
 | [configuration.md](configuration.md) | Konfigurationsdateien und eigene Welten |
 | [commands.md](commands.md) | Befehle und Berechtigungen |
 | [help.md](help.md) | Hilfe für Spieler (wie `/cyberente help`) |
