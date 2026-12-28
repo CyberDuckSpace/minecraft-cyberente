@@ -53,6 +53,11 @@ einmal. Vor dem Mergen der Party umsetzen.
 Beachten: Größe des Pools, kein Schließen durch ein einzelnes Plugin, Ausfall und Wiederverbinden testen. Zu klären: `openShared` erlaubt für Geld und
 Netzwerk eine andere Datenbank (`network.database`), dafür bräuchte es einen zweiten Pool. Auf unseren Servern ist das Feld leer.
 
+## Kurz blind beim Reisen (offen)
+
+**Wunsch** (User, 2026-12-28): Beim Wechsel mit dem UFO und beim Teleportieren wird man kurz blind, als Übergang. Gilt auch für die Raumschiffe. Vorschlag:
+eine gemeinsame Stelle in Core für UFO, `/spawn`, `/warp`, `/home` und `/tpa`, etwa eine Sekunde, abschaltbar. Prüfen, dass der Effekt immer wieder endet.
+
 ## Zu prüfen: Inventare in der Datenbank (ADR-050)
 
 Geprüft auf Paper 26.2 mit MariaDB und einem simulierten Spieler: Import der alten Dateien aus 3.10.4, 200 Wechsel
