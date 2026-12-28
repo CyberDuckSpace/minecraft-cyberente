@@ -390,15 +390,22 @@ wohl eine neue Welt.
 3. **Formular:** dasselbe als Fenster mit Knöpfen.
 
 - **Belegung selbst wählen:** Welche Aktion auf welchem Platz und welcher Taste liegt, stellt jeder für sich ein. Sie gilt auf allen Servern.
+  Es gibt eine Belegung je Fahrzeugart (Auto, Boot, Raumschiff, später Flugzeug); was ein Modell nicht kann, wird übersprungen.
+- **Alles ist belegbar:** Leertaste, F, Links- und Rechtsklick und die Plätze der Leiste. Zur Wahl stehen die Aktionen des Fahrzeugs, dazu „Funktionen
+  durchschalten“ und „Menü öffnen“. Tasten, mit denen das Fahrzeug lenkt, sind dort nicht frei (im Raumschiff Springen und Sprinten).
+- **F öffnet das Bordmenü** in jedem Fahrzeug, solange man es nicht anders belegt. Auf Bedrock ist es ein Platz in der Leiste.
 - **Passt zur Art der Menüs in `/settings`:** Wer dort Inventare gewählt hat, bekommt nur Inventare, wer Formulare gewählt hat, nur Formulare.
 - **Kampfauto:** Beißen hupt nicht mehr. Die Hupe ist eine eigene Aktion (bisher macht die Leertaste beides).
 - **Ein Platz bleibt frei** (User, 2026-12-28): Auf Platz 9 liegt das eigene Item, zum Beispiel Essen, und funktioniert ganz normal.
 
-Ganz am Ende der Liste, die Einzelheiten werden vorher gemeinsam geplant (User, 2026-12-28). Vorschlag für das Menü:
+Vorschlag, noch nicht bestätigt:
+
+- **Anfangsbelegung Auto und Boot:** Leertaste hupt, im Kampfauto beißt sie und die Hupe liegt auf einem Platz.
+- **Schutz vor dem Aussperren:** Liegt das Menü auf keiner Taste, geht es weiter mit `/vehicle`. Dazu ein Knopf „Zurücksetzen“ je Fahrzeugart.
 
 - **Im Menü:** Reiseziel, Tiere, Boxen und Laderaum, Licht, Hupe, Farbe, Mitflieger, Einpacken. Es zeigt nur, was das Fahrzeug kann.
 - **Direkt auf den Tasten bleiben** Fliegen, Schießen und der Strahl: Bei offenem Menü kommen keine Bewegungstasten an, das Schiff würde stehen.
-- **Öffnen:** im Schiff mit F (Bedrock: Platz in der Leiste), von außen mit Schleichen und Rechtsklick. Rechtsklick allein steigt weiter ein.
+- **Von außen öffnen:** Schleichen und Rechtsklick. Rechtsklick allein steigt weiter ein.
 - Baut auf dem Menü auf, das Schiffe schon mit F öffnen (Reiseziele und Tiere).
 
 ## Raketen für den Jäger
@@ -451,7 +458,7 @@ CyberEnte, Core und Space, ohne sie einzeln umzubauen.
 als Mod-Fenster, Formular, Inventar oder Chat gezeigt. CyberEnte, Core, Space, das Bordmenü (Nr. 23) und andere Plugins benutzen nur diese API, keins baut eigene
 Fenster. Sie entsteht aus `MenuDialogs` und `MenuEntry` und gehört zu Schritt 1.
 
-Reihenfolge: 1 bis 3 für Java, dann 5, Bedrock zuletzt. Das Bordmenü (Nr. 23) nutzt dieselben Menüs, darum vor Nr. 23 entscheiden, was zuerst kommt.
+**Reihenfolge** (User, 2026-12-28): Schritt 1, dann das Bordmenü (Nr. 23) darauf, danach 2 und 3 für Java, dann 5, Bedrock zuletzt.
 
 **Vorher mit dem User klären:** Aussehen (Vorschau zeigen), ob auch das Inventar-Menü ein eigenes Aussehen bekommt, und ob auf Bedrock alle mit dem Pack das neue
 Aussehen bekommen.
@@ -477,7 +484,7 @@ Offen: genaue Werte, Preise und Rezepte. Auf Bedrock wirken die Fähigkeiten üb
 Vom Kleinen zum Großen (User, 2026-12-28), aber nie vor dem, was gebraucht wird. Alles umsetzen, am Ende testen, dann auf die Server laden. Was nicht
 voneinander abhängt, geht mit mehreren Agenten gleichzeitig.
 
-**Stand:** Nr. 1 bis 22 und 29 sind veröffentlicht und auf beiden Servern installiert (2026-12-28). Die Pause ist vorbei, Nr. 23 und Nr. 30 werden mit dem User geplant.
+**Stand:** Nr. 1 bis 22 und 29 sind veröffentlicht und auf beiden Servern installiert (2026-12-28). Als Nächstes kommt die Menü-API (Nr. 30, Schritt 1), dann Nr. 23.
 
 **Geplant**
 
@@ -506,14 +513,14 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig.
 | 21 | [Raketen für den Jäger](#raketen-für-den-jäger) | mittel | Space, Pack | 4, 20 |
 | 22 | [Landeplätze und Startbahn an den Basen](#landeplätze-startbahn-und-bases) | mittel | Space | 7; Startbahn für 24 |
 | | **Großes Release:** Gesamttest, Update-Test, neue Hauptversionen, Backup, Installation | | alle | 1–22 |
-| 23 | [Bordmenü für Fahrzeuge](#bordmenü-für-fahrzeuge): Bedienung und Belegung wählbar | groß | Space | 20; Belegung vorher mit dem User planen |
+| 23 | [Bordmenü für Fahrzeuge](#bordmenü-für-fahrzeuge): Bedienung und Belegung wählbar | groß | Space, Core | 20 und Schritt 1 von 30 |
 | 24 | [Flugzeuge](#flugzeuge) | groß | Space, Pack, Java-Addon | 20, 22 |
 | 25 | `earth`, `nether`, `end` mit eigener Basis | sehr groß | Space | 7 |
 | 26 | Verdania mit eigenem Leiter | sehr groß | Space, Pack | 7 |
 | 27 | [Wachen an den Basen](#wachen-an-den-basen) | mittel | Space | 7, 17, bewusst spät |
 | 28 | [Rennstrecken](race-track.md) | sehr groß | Space | Party |
 | 29 | Keine Plünderer-Patrouillen und fahrenden Händler auf den eigenen Welten, per Gamerule; `world` bleibt, wie sie ist (User, 2026-12-28) | klein | Core | fertig |
-| 30 | [Eigene Menüs in Mod und Addon](#eigene-menüs-in-mod-und-addon), Standard für alle, die sie haben | groß | Core, Java-Addon, Pack, Bedrock-Addon | erst nach der Pause; besser vor 23 planen |
+| 30 | [Eigene Menüs in Mod und Addon](#eigene-menüs-in-mod-und-addon), Standard für alle, die sie haben | groß | Core, Java-Addon, Pack, Bedrock-Addon | Schritt 1 vor 23, der Rest danach |
 | 31 | [Kampf-Sachen für den Weltraum](#kampf-sachen-für-den-weltraum) | mittel | Space, Pack | erst nach der Pause; Werte vorher mit dem User |
 
 Ab Nr. 8 neu vom Kleinen zum Großen sortiert (User, 2026-12-28). Danach kommen die Wachen und ganz zum Schluss die Rennstrecken, wie gewünscht.

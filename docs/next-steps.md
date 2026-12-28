@@ -25,7 +25,7 @@ Offene Prüfungen zu Fahrzeugen, Mond, UFO, Missionen, Hühnern und Zufallsrezep
 ## Übergabe (2026-12-28)
 
 Das große Release ist veröffentlicht und auf beiden Servern installiert, der Plan bis Nr. 22 und Nr. 29 ist damit fertig. Auf dem Space-Server ist `bases` an, Mond und
-Mars sind neu erstellt. Die Pause ist vorbei (User, 2026-12-28), als Nächstes wird Nr. 23 mit dem User geplant.
+Mars sind neu erstellt. Die Pause ist vorbei (User, 2026-12-28), als Nächstes kommen die Menü-API (Nr. 30, Schritt 1) und das Bordmenü (Nr. 23).
 
 Core 4.1.0 und Space 1.1.0 (eigene Bilder in den Menüs) laufen seit 2026-12-28 auf beiden Servern, die `shop.json` auf dem Space-Server ist angepasst.
 Offen: die Bilder mit echten Clients ansehen, Java mit und ohne Pack.
