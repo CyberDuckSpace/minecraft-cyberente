@@ -399,6 +399,7 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig. Das große Release
 | 16 | [`/bases`](#landeplätze-startbahn-und-bases) mit Koordinaten und Kompass | klein | Space | 7 |
 | 17 | [Bordmenü für Fahrzeuge](#bordmenü-für-fahrzeuge) | mittel | Space | 4; vorher mit dem User planen |
 | 18 | [Leuchtende Kühe nur für den Spieler](#leuchtende-kühe) | klein | Space | vorher mit dem User planen |
+| 19 | `/gm 1 @a`: Auswahl wie `@a` und `@p` bei `/gm` erlauben, bisher geht nur ein Spielername (User, 2026-12-28). Die Auswahl gibt es schon bei `/give` in Core | klein | CyberEnte, Core | – |
 
 Nach dem großen Release ist jede Nummer ein eigenes Update: bauen, testen, veröffentlichen, Backup, installieren.
 
