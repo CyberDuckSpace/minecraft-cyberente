@@ -35,6 +35,8 @@ Die neuen Funktionen sind auf den Servern noch **aus** und kommen erst bei Bedar
 Java-Addon **2.0.0**, Bedrock-Addon **2.0.0**. Sie kommen zusammen mit den größeren Basen und dem neuen Mond und Mars; Lufterzeuger, Stationslager und
 Flaggen sind im selben Release, damit die Welten nur einmal neu entstehen. Vor dem Installieren `majorUpdates` in `updater.json` auf beiden Servern prüfen,
 sonst wird die neue Hauptversion nur gemeldet. Vor diesem Release darf auf jedem Server das älteste Backup weg, gesperrte nie (User, 2026-12-28).
+Auf dem Space-Server darf der Agent jederzeit aktualisieren, neu starten und Welten neu erstellen, auch wenn Spieler online sind; auf dem CyberEnte-Server nur,
+wenn niemand online ist (User, 2026-12-28). `world` bleibt immer unberührt.
 
 Fertig, noch ohne Release, alles in `master`: Java-Mod, Lichter für Bedrock (Addon und Pack), Lufterzeuger, Flaggen und Stationslager (Space). In Arbeit:
 gemeinsame Mission in der Party, NPC-Art `shop` und Meldung bei `/give` (Core und Space `feat/party-missions`), Space Coins als Item (Core `feat/coin-item`, Pack
