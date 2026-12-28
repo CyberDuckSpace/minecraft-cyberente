@@ -317,7 +317,7 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig. Das große Release
 | Mod: Schiffe, Autos, Bewegung; Lichter und Feuer auch für Bedrock (Addon und Pack) | in `master`, noch ohne Release |
 | Lufterzeuger und Luftleitungen, auch in den Stationen | in `master`, noch ohne Release |
 | Stationslager: Fächer, Kisten, Endertruhe | in Arbeit |
-| Flaggen nach Space | gebaut, noch nicht gemergt |
+| Flaggen nach Space | in `master`, noch ohne Release |
 | NPC für den Shop, gemeinsame Mission in der Party, Meldung bei `/give` | in Arbeit |
 
 **Geplant**
