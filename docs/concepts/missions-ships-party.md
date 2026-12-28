@@ -220,12 +220,10 @@ kennt: Paper trennt sonst die Verbindung (gemeldet 2026-12-28, behoben in 1.0.6)
 **Wunsch** (User, 2026-12-28): Ein Freundesystem, auch mit Nachspringen.
 
 - **Befehle** (`/friend`): `add`, `accept`, `deny`, `cancel`, `remove`, `list`, `requests`, `jump`, `toggle`. Ohne Zusatz ein Menü.
-- **Nachspringen:** `/friend jump <name>` wechselt auf den Server des Freundes, wenn er es erlaubt. Wer unsichtbar ist, gilt als offline.
+- **Nachspringen:** `/friend jump <name>` wechselt nur auf den Server des Freundes, wenn er es erlaubt; zum Spieler selbst geht es mit `/tpa` (User, 2026-12-28). Wer unsichtbar ist, gilt als offline.
 - **Meldungen:** Freund online oder offline, neue Anfrage, Anfrage angenommen.
 - **Jeder stellt für sich ein:** Nachspringen, Nachrichten, Anfragen, Online-Status und Meldungen. Das steht in `/settings`.
 - **Speicher:** gemeinsame Datenbank wie bei der Party, gilt auf beiden Servern. Serverwechsel und Einladungen gibt es für die Party schon.
-
-Zu klären: Führt der Sprung nur auf den Server oder bis zum Freund?
 
 ## Spawn, Warps und Lobby
 
@@ -421,7 +419,8 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig. Das große Release
 | NPC für den Shop, gemeinsame Mission in der Party, Meldung bei `/give` | in `master`, noch ohne Release |
 | Space Coins als Item, `/coins` mit Admin-Befehlen und kurzen Beträgen (Nr. 1, Core und Pack) | in `master`, Core als Vorabversion 4.0.0-beta.2 |
 | Mod-Reiter „CyberEnte-Server“: Ente als Symbol, Raumanzug mit richtiger Textur | in `master`, noch ohne Release; mit echtem Client am Server zu prüfen |
-| Nr. 4 bis 7 der Liste unten | in Arbeit |
+| `/gm 1 @a` (Nr. 8) | gebaut, auf dem Branch `docs/plan` |
+| Nr. 4 bis 7 und 10 der Liste unten | in Arbeit |
 
 **Geplant**
 
@@ -436,7 +435,7 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig. Das große Release
 | 7 | Größere Hauptbasen, Nebenbasen, kaputte Basen mit Beute; dann Mond und Mars einmal neu erstellen | groß | Space | Lufterzeuger, Stationslager, 1 |
 | | **Großes Release:** Gesamttest, Update-Test, neue Hauptversionen, Backup, Installation | | alle | 1–7 |
 | 8 | `/gm 1 @a`: Auswahl wie `@a` und `@p` bei `/gm` erlauben, bisher geht nur ein Spielername (User, 2026-12-28). Die Auswahl gibt es schon bei `/give` in Core | klein | CyberEnte, Core | – |
-| 9 | Zeichen für `/god` und `/vanish` in der Tab-Liste und über dem Namen, für Mitglieder sichtbar (User, 2026-12-28). Zu klären: Wer sind die Mitglieder, und sehen sie Unsichtbare dann auch selbst? Bisher sehen sich nur Unsichtbare untereinander | klein | CyberEnte, Core | – |
+| 9 | Zeichen für `/god` und `/vanish` in der Tab-Liste und über dem Namen, nur für das Team, also wer `/god` oder `/vanish` benutzen darf. Unsichtbare sieht weiter nur, wer selbst unsichtbar ist, dann aber Figur, Tab-Liste und Namen mit Zeichen (User, 2026-12-28) | klein | CyberEnte, Core | – |
 | 10 | [Verlauf der Space Coins](#verlauf): `/coins history` | klein | Core | 1 |
 | 11 | [Leuchtende Kühe nur für den Spieler](#leuchtende-kühe) | klein | Space | – |
 | 12 | Sichtlinien in `/settings`: Jeder schaltet die blaue Linie der geschützten Zone für sich an oder aus (User, 2026-12-28). Die Meldung beim Betreten bleibt (Annahme). Aus der Linie wird in der Nähe eine Wand aus Partikeln, wie bei der Grenze des Abwehr-Lasers, auch weiter oben in der Luft zu erkennen (User, 2026-12-28) | klein | Space | Schalter `zone_border` |
