@@ -323,10 +323,15 @@ wohl eine neue Welt.
 
 ## Bordmenü für Fahrzeuge
 
-**Entschieden** (User, 2026-12-28): Jeder wählt in `/settings`, wie er sein Fahrzeug bedient:
+**Entschieden** (User, 2026-12-28), gilt für alle Fahrzeuge, auch Autos. Jeder wählt in `/settings`, wie er sein Fahrzeug bedient:
 
-- **Slotleiste**, wie bisher und der Standard: 1 Strahl, 2 Tiere absetzen, 3 Hupe und so weiter, mit Mausrad oder Zahlentaste.
-- **Menü:** Ein Klick öffnet ein Inventar mit allem, was das Fahrzeug kann.
+1. **Slotleiste**, bevorzugt und der Standard: Der gewählte Platz sagt, was Rechts- und Linksklick tun, zum Beispiel 1 Strahl, 2 Tiere absetzen, 3 Hupe.
+2. **Menü-Item:** Ein Item in der Leiste öffnet immer ein Inventar, in dem man die Aktion wählt.
+3. **Formular:** dasselbe als Fenster mit Knöpfen.
+
+- **Belegung selbst wählen:** Welche Aktion auf welchem Platz und welcher Taste liegt, stellt jeder für sich ein. Sie gilt auf allen Servern.
+- **Passt zur Art der Menüs in `/settings`:** Wer dort Inventare gewählt hat, bekommt nur Inventare, wer Formulare gewählt hat, nur Formulare.
+- **Kampfauto:** Beißen hupt nicht mehr. Die Hupe ist eine eigene Aktion (bisher macht die Leertaste beides).
 - **Essen geht trotzdem:** Mausrad und Zahlentasten wählen im Fahrzeug Werkzeuge statt eigener Items, essen muss man aber können. Vorschlag: ein Platz der
   Leiste heißt „Essen“, Rechtsklick halten isst dort etwas aus dem Inventar.
 
@@ -406,7 +411,7 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig. Das große Release
 | 14 | [Missionen für Admins](#missionen-für-admins) | klein | Space | – |
 | 15 | [Landeplätze und Startbahn an den Basen](#landeplätze-startbahn-und-bases) | mittel | Space | 7; Startbahn für 8 |
 | 16 | [`/bases`](#landeplätze-startbahn-und-bases) mit Koordinaten und Kompass | klein | Space | 7 |
-| 17 | [Bordmenü für Fahrzeuge](#bordmenü-für-fahrzeuge) | mittel | Space | 4; vorher mit dem User planen |
+| 17 | [Bordmenü für Fahrzeuge](#bordmenü-für-fahrzeuge): Bedienung und Belegung wählbar | groß | Space | 4; vorher mit dem User planen |
 | 18 | [Leuchtende Kühe nur für den Spieler](#leuchtende-kühe) | klein | Space | vorher mit dem User planen |
 | 19 | `/gm 1 @a`: Auswahl wie `@a` und `@p` bei `/gm` erlauben, bisher geht nur ein Spielername (User, 2026-12-28). Die Auswahl gibt es schon bei `/give` in Core | klein | CyberEnte, Core | – |
 | 20 | [Raketen für den Jäger](#raketen-für-den-jäger) | mittel | Space, Pack | 4 |
