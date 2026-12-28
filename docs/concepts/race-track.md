@@ -42,6 +42,12 @@ Paket `race/` in Space, eine Aufgabe pro Klasse:
 
 **Vorarbeit für Teil 3:** `StationChunks` ist nur in `moon/station` sichtbar und muss in ein gemeinsames Paket.
 
-## Noch offen
+## Teilnehmer und Geld
 
-Wie viel Geld es gibt und wie viele Spieler in ein Rennen passen.
+**Entschieden** (User, 2026-12-28):
+
+- Höchstens 8 Spieler in einem Rennen.
+- Jeder zahlt vor dem Start denselben Einsatz. Den Topf teilen sich nur die ersten drei nach Prozent.
+
+Vorschlag: 50, 30 und 20 %, bei zwei Fahrern 70 und 30 %. Den Einsatz legt der Ersteller fest, 0 ist erlaubt. Wird das Rennen vor dem Start abgesagt, bekommt
+jeder seinen Einsatz zurück. Allein auf Zeit kostet nichts und gibt kein Geld, nur einen Platz in der Bestenliste.

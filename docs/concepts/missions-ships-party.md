@@ -86,7 +86,7 @@ Wunsch vom 2026-12-28: Schwere Objekte bewegt man mit einem Laser, nicht mit dem
 **Wunsch** (User, 2026-12-28). Wann das passiert, ist ein Vorschlag und steht je Mission in `missions.json`:
 
 - **Gründe:** Zeit abgelaufen, Gefangener oder Kuh gestorben, Fracht zerstört, beim Kampf gestorben. Eine Mission ohne Eintrag scheitert nie.
-- **Folge:** Die Stufe beginnt von vorn oder die Mission endet ohne Belohnung und mit kurzer Pause. Level bleiben. Geliehene Items sind weg.
+- **Folge** (User, 2026-12-28): Die Mission ist vorbei, ohne Belohnung und mit kurzer Pause, danach kann man sie neu annehmen. Level bleiben. Geliehene Items sind weg.
 - **Anzeige:** Restzeit in der Seitenleiste, Titel und Ton beim Scheitern. In der Party gilt es für alle.
 
 ## Waffen für Missionen
@@ -94,7 +94,8 @@ Wunsch vom 2026-12-28: Schwere Objekte bewegt man mit einem Laser, nicht mit dem
 **Wunsch** (User, 2026-12-28): eine Laser Gun und eine Gravity Gun. Einzelheiten sind Vorschläge:
 
 - **Laser Gun:** Rechtsklick schießt einen Strahl in Blickrichtung, mit Schaden und Abkühlung. Der Leiter leiht sie für Kampfmissionen aus, eine eigene gibt
-  es im Shop. Sie trifft wie der Jäger nichts in geschützten Zonen, Blöcke bleiben ganz. Die Wachen an den Basen benutzen sie später auch.
+  es im Shop. Sie trifft Monster und Spieler, aber nichts in geschützten Zonen und niemanden aus der eigenen Party, solange die das nicht anders einstellt (User, 2026-12-28).
+  Blöcke bleiben ganz. Die Wachen an den Basen benutzen sie später auch.
 - **Gravity Gun:** der [Gravitationslaser](#gravitationslaser-und-schwere-fracht), erweitert: Er packt auch Monster, und Linksklick schleudert weg, was er hält.
   Spieler packt er nicht.
 
