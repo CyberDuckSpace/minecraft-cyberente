@@ -60,6 +60,9 @@ Java geht zurzeit vor, Bedrock immer mitdenken: Alles muss dort bedienbar bleibe
   oder ausgeschriebener Befehl.
 - **Kein Thema vor der Nachricht** (User, 2026-12-28): nicht „Lobby » Willkommen …“, nur „Willkommen in der Hauptstation!“. Namen nur in
   Überschriften und bei NPCs, die sprechen. Die Lobby-Welt heißt für Spieler „Hauptstation“.
+- **Chat-Nachrichten kurz** (User, 2026-12-29): kein Fließtext, höchstens zwei bis drei kurze Zeilen. Tasten als „**Taste** Wirkung · **Taste** Wirkung“,
+  Einzelheiten in die Hilfe.
+- **Menüs und Items nicht überladen** (User, 2026-12-29): nur zeigen, was gerade geht, wenige Knöpfe, kurze Beschreibungen; Seltenes eine Ebene tiefer.
 - **Neue Funktionen sind aus,** bis ein Admin sie einschaltet (User, 2026-12-28).
 - **Rezepte immer mit Bild,** in `docs/recipes.md` des Projekts, nicht in der README (User, 2026-12-28). Nach einem neuen oder geänderten Rezept
   `python3 scripts/recipe_images.py` ausführen, neue Bilder dort einbinden.
