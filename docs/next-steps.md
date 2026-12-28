@@ -49,8 +49,8 @@ Nur in gerenderten Vorschauen geprüft, nicht im Spiel. Auf dem Server (Geyser):
 (`q.ground_speed` am Rüstungsständer ist unbestätigt), liegt der grüne Schein knapp über dem Boden? Sind an den Autos von außen Felgen zu sehen? Fehlen sie,
 sind in `scripts/generate_car.py` des Packs `east` und `west` vertauscht (`BEDROCK_SIDES`). Im Addon: Helligkeit der Lichtkegel, Bremslichter, Auspuff, Lenkrad.
 
-Lichtkegel, Bremslichter und Auspuff gibt es auf dem Server für Bedrock nicht, weil das Modell dort nichts über Fahrer und Dunkelheit weiß. Möglich wäre es
-mit einem Zustand, den Space am Rüstungsständer mitschickt (Vorschlag). Zurückgestellt, Java geht vor.
+Lichtkegel, Bremslichter und Auspuff fehlen auf dem Server für Bedrock noch, weil das Modell dort nichts über Fahrer und Dunkelheit weiß. Gewünscht (User,
+2026-12-28), Stufe 2e: Space schickt den Zustand (fährt, bremst, dunkel) am Rüstungsständer mit, das Pack zeigt ihn.
 
 ## Später auf dem Live-Server umstellen
 

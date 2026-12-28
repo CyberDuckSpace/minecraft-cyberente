@@ -309,6 +309,7 @@ Stufe steht, hängt nicht voneinander ab und geht mit mehreren Agenten gleichzei
 | 2b | Lufterzeuger und Luftleitungen, auch in den Stationen | – | in `master`, noch ohne Release |
 | 2c | Stationslager: Fächer, Kisten, Endertruhe | – | in Arbeit |
 | 2d | NPC für den Shop, Flaggen nach Space, gemeinsame Mission in der Party, Meldung bei `/give` | 1 | in Arbeit |
+| 2e | Lichtkegel, Bremslichter und Auspuff für Bedrock auf dem Server (Space schickt den Zustand, Pack zeigt ihn) | 2a | offen |
 | 3a | Größere Hauptbasen, Nebenbasen, kaputte Basen; Mond und Mars dafür nur einmal neu erstellen | 2b, 2c | offen |
 | 3b | Auktionshaus und Abholaufträge | 2c, Frachter | offen |
 | 3c | Raumanzug mit Modulen, Anzugbank in der Station; dazu Anzug und Items in der Mod | 2b | offen |
