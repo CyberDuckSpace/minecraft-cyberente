@@ -614,6 +614,7 @@ von Hand zu ändern bewirkt nichts.
 | `restart.countdownSeconds` | `30` | 1–3600 | Countdown von `/cyberente restart` ohne Zahl |
 | `money` | an | – | [Geld](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/money.md#einstellungen) |
 | `network` | aus | – | [Server verbinden](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/network.md#einstellungen) |
+| `party`, `names`, `blindness`, `npc` | aus | – | [Party](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/party.md), [Namen](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/names.md), [kurz blind beim Reisen](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/travel.md), [NPCs](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/npc.md). Schalten mit `/cyberente enable\|disable <funktion>`, gilt nach einem Neustart |
 
 ## `death-messages.json`
 

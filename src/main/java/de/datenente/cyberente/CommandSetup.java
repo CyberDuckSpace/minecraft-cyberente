@@ -310,7 +310,9 @@ final class CommandSetup {
                         teleports,
                         arrival,
                         warmup,
-                        this.config.getSpawnWarmupSeconds())
+                        this.config.getSpawnWarmupSeconds(),
+                        this.core.getNpcs(),
+                        enabled)
                 .stream()
                 .map(command -> switched(Feature.WARPS, command))
                 .toList();

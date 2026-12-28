@@ -1029,8 +1029,8 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
 
 ## ADR-067: Ein Aussehen und eine Ordnung für Befehle, Menüs und Texte
 
-- **Entscheidung (User, 2026-12-28):** `/help` ordnet nach Plugins, `/update` ist ein eigener Befehl, besondere Items kommen über `/item`, `/give` und
-  `/summon` kennen auch unsere Dinge. Befehle und Kurzformen sind nur englisch. Knöpfe in Menüs haben Bilder, Listen im Chat sehen
+- **Entscheidung (User, 2026-12-28):** `/help` ordnet nach Plugins, `/update` ist ein eigener Befehl, alle eigenen Items kommen über `/give` und
+  `/item`, `/summon` kennt auch unsere Mobs. Befehle und Kurzformen sind nur englisch. Knöpfe in Menüs haben Bilder, Listen im Chat sehen
   überall gleich aus, Nachrichten beginnen nicht mit ihrem Thema. Neue Funktionen sind aus, bis ein Admin sie einschaltet. Fahrzeuge sind
   nach Art schaltbar und über `/item` mit eigener Geschwindigkeit zu haben.
 - **Umsetzung:** `ChatList`, `MenuIcons` und `ExtraItems.Choice` in Core. Die Bilder sind Sprites von Minecraft (`menu-icons.txt`, erzeugt mit
@@ -1046,4 +1046,4 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
 - **Entscheidung (User, 2026-12-28):** Es gibt nur einen Pool, und er gehört Core. Alle Plugins nutzen ihn mit, keins öffnet eigene Verbindungen.
 - **Konsequenzen:** Jedes Plugin behält seine `SessionFactory` (eigener Classloader), bekommt aber die `DataSource` von Core. Nur Core schließt den Pool.
   Nutzt ein Server für Geld oder Netzwerk eine andere Datenbank (`network.database`), bekommt diese einen zweiten Pool.
-- **Status:** umgesetzt in Core (PR #15), noch nicht veröffentlicht
+- **Status:** umgesetzt

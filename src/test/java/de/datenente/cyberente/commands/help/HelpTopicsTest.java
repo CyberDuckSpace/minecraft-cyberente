@@ -119,6 +119,8 @@ class HelpTopicsTest {
     @Test
     void featuresHideTheirTopicsAndLines() {
         Set<String> ids = Arrays.stream(Feature.values()).map(Feature::id).collect(Collectors.toSet());
+        // Warps together with /npc of the core
+        ids.add("warpNpc");
         for (HelpTopics.Topic topic : this.topics.all()) {
             assertTrue(topic.feature() == null || ids.contains(topic.feature()), topic.name());
             for (HelpTopics.Line line : topic.lines()) {

@@ -115,6 +115,7 @@
         { "feature": "teleport", "text": "<yellow>/tp \\<spieler></yellow>, <yellow>/tp \\<spieler> \\<ziel></yellow>, <yellow>/tp [spieler] \\<x> \\<y> \\<z> [welt]</yellow> \u2013 auch in andere Welten; mit @p, ~ oder ^ gilt der Vanilla-Befehl." },
         { "feature": "spawn", "text": "<yellow>/setspawn</yellow> verschiebt den Spawn des Servers an deine Position, auch in eine andere Welt." },
         { "feature": "warps", "text": "<yellow>/setwarp \\<name> [item]</yellow> legt hier einen Warp an oder verschiebt ihn, das Item ist sein Symbol in Kisten-Menüs. <yellow>/delwarp \\<name></yellow> löscht ihn." },
+        { "feature": "warpNpc", "text": "<yellow>/npc create warp \\<name></yellow> stellt eine Figur auf, die beim Klick zu diesem Warp führt." },
         { "feature": "heal", "text": "<yellow>/heal</yellow> und <yellow>/feed</yellow> gehen für dich oder einen Spieler." },
         { "feature": "god", "text": "<yellow>/god</yellow> (kein Schaden, kein Hunger) geht für dich oder einen Spieler und bleibt nach Rejoin und Neustart an, bis du es ausschaltest." },
         { "feature": "vanish", "text": "<yellow>/vanish</yellow> macht dich für alle unsichtbar, die nicht selbst unsichtbar sind, auch in der Tab-Liste und ohne Join-Meldung. Unsichtbare sehen sich leuchtend, Truhen öffnen leise, Druckplatten und Mobs reagieren nicht. Es bleibt nach Rejoin und Neustart an, bis du es ausschaltest." }
