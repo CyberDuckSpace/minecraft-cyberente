@@ -454,7 +454,9 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig.
 | Größere Basen, Nebenbasen, kaputte Basen (Nr. 7) | gebaut, PR 28 in Space offen: Auf manchem Gelände fehlen die Flügel, wird behoben. Schalter `bases` muss an sein, bevor Mond und Mars neu entstehen |
 | Gravitationslaser und schwere Fracht (Nr. 4) | in `master` von Space und Pack, noch ohne Release |
 | Freunde (Nr. 18) | in `master` von Core, noch ohne Release |
-| Nr. 5 bis 7, 9, 11 bis 17 und 19 bis 22 der Liste unten | in Arbeit |
+| API für Missionen, Scheitern, Admin-Befehle, leuchtende Kühe (Nr. 11, 14, 16) | in `master` von Space, noch ohne Release; `fail` fehlt in vorhandenen `missions.json` |
+| Raumanzug mit Modulen und Anzugbank (Nr. 6) | fertig getestet; Pack in `master`, Space wartet auf Nr. 7 |
+| Nr. 5, 7, 9, 12, 13, 15, 17 und 19 bis 22 der Liste unten | in Arbeit |
 
 **Geplant**
 
