@@ -231,9 +231,11 @@ public final class CyberEnteServices {
         CoreConfig coreConfig = this.core.getCoreConfig();
         boolean names = coreConfig.isEnabled(CoreFeature.NAMES);
         boolean blindness = coreConfig.isEnabled(CoreFeature.BLINDNESS);
+        boolean coins = coreConfig.isEnabled(CoreFeature.COINS);
         boolean npc = coreConfig.isEnabled(CoreFeature.NPC);
         topics.feature("names", () -> names);
         topics.feature("blindness", () -> blindness);
+        topics.feature("coins", () -> coins);
         topics.showWhile("npc", () -> npc);
         BooleanSupplier warps = this.features.when(Feature.WARPS);
         topics.feature("warpNpc", () -> npc && warps.getAsBoolean());
