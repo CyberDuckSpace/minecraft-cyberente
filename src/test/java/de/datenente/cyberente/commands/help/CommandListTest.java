@@ -21,25 +21,25 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-package de.datenente.cyberente.commands;
+package de.datenente.cyberente.commands.help;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.OptionalInt;
 import org.junit.jupiter.api.Test;
 
-class HelpSubcommandTest {
+class CommandListTest {
 
     @Test
     void aNumberIsAPageAndAWordATopic() {
-        assertEquals(OptionalInt.of(3), HelpSubcommand.page("3"));
-        assertEquals(OptionalInt.empty(), HelpSubcommand.page("ufo"));
+        assertEquals(OptionalInt.of(3), CommandList.page("3"));
+        assertEquals(OptionalInt.empty(), CommandList.page("ufo"));
     }
 
     @Test
     void thePagesHoldAllLines() {
-        assertEquals(1, HelpSubcommand.pages(0));
-        assertEquals(1, HelpSubcommand.pages(HelpSubcommand.PAGE_SIZE));
-        assertEquals(2, HelpSubcommand.pages(HelpSubcommand.PAGE_SIZE + 1));
+        assertEquals(1, CommandList.pages(0));
+        assertEquals(1, CommandList.pages(CommandList.PAGE_SIZE));
+        assertEquals(2, CommandList.pages(CommandList.PAGE_SIZE + 1));
     }
 }

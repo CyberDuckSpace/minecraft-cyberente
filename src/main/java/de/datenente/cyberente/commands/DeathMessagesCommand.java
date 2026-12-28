@@ -57,7 +57,7 @@ public class DeathMessagesCommand extends Command implements TreeCommand {
                 "deathmessages",
                 messages.raw("command.deathmessages.description"),
                 messages.raw("command.deathmessages.usage"),
-                List.of("todesnachrichten"));
+                List.of());
         this.setPermission("cyberente.deathmessages");
         this.optOutKey = DeathMessageListener.optOutKey(plugin);
         this.messages = messages;

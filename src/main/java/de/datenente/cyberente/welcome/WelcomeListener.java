@@ -29,6 +29,7 @@ import de.datenente.cyberente.scheduler.TaskScheduler;
 import de.datenente.cyberente.updater.Version;
 import java.util.Optional;
 import java.util.Set;
+import java.util.function.Supplier;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -36,8 +37,8 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
 
 /**
- * Greets a player with a line, and tells Java players without the CyberEnte mod about it. Bedrock players do not get the
- * hint: their addon only works in own worlds, not through Geyser.
+ * Greets a player with a line, and tells Java players without the CyberEnte mod about it. Bedrock players hear of their
+ * addon for own worlds: Geyser only sends resource packs, and it does not tell who has the addon.
  */
 public class WelcomeListener implements Listener {
 
@@ -54,25 +55,43 @@ public class WelcomeListener implements Listener {
     private final BedrockPlayers bedrockPlayers;
     private final Messages messages;
     private final NewestMod newestMod;
+    private final NewestMod newestAddon;
+    private final Supplier<Optional<String>> place;
 
+    /** @param place where the player is, for example Space; empty without a network */
     public WelcomeListener(
-            TaskScheduler scheduler, BedrockPlayers bedrockPlayers, Messages messages, NewestMod newestMod) {
+            TaskScheduler scheduler,
+            BedrockPlayers bedrockPlayers,
+            Messages messages,
+            NewestMod newestMod,
+            NewestMod newestAddon,
+            Supplier<Optional<String>> place) {
         this.scheduler = scheduler;
         this.bedrockPlayers = bedrockPlayers;
         this.messages = messages;
         this.newestMod = newestMod;
+        this.newestAddon = newestAddon;
+        this.place = place;
     }
 
     /** Before everything else that is told on join. */
     @EventHandler(priority = EventPriority.LOWEST)
     public void onPlayerJoin(PlayerJoinEvent joinEvent) {
         Player player = joinEvent.getPlayer();
-        this.messages.send(player, "welcome.line");
+        this.place
+                .get()
+                .ifPresentOrElse(
+                        name -> this.messages.send(player, "welcome.line-server", name),
+                        () -> this.messages.send(player, "welcome.line"));
         this.scheduler.runOnLater(player, () -> suggestMod(player), null, HINT_DELAY_TICKS);
     }
 
     private void suggestMod(Player player) {
-        if (this.bedrockPlayers.isBedrock(player)) return;
+        if (this.bedrockPlayers.isBedrock(player)) {
+            this.newestAddon.find(newest ->
+                    this.scheduler.runOn(player, () -> this.messages.send(player, "welcome.addon-tip", newest), null));
+            return;
+        }
         Set<String> channels = player.getListeningPluginChannels();
         if (!channels.contains(MOD_CHANNEL)) {
             this.messages.send(player, "welcome.mod-tip");

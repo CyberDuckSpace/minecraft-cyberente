@@ -37,17 +37,17 @@ import java.util.function.Consumer;
 import java.util.logging.Logger;
 import org.jspecify.annotations.Nullable;
 
-/** The newest version of the Fabric mod, looked up on GitHub when somebody with the mod joins. */
+/** The newest version of one of our mods, looked up on GitHub when somebody joins who could use it. */
 public final class NewestMod {
 
-    static final URI RELEASES =
-            URI.create("https://api.github.com/repos/keksgauner/minecraft-cyberente-java-addon/releases?per_page=10");
+    private static final String RELEASES = "https://api.github.com/repos/keksgauner/%s/releases?per_page=10";
 
     /** A lookup counts for this long, also a failed one: GitHub only allows a few per hour. */
     static final long LIFETIME_NANOS = Duration.ofHours(1).toNanos();
 
     private static final long MAX_BYTES = 1024L * 1024;
 
+    private final String repository;
     private final Logger logger;
     private final TaskScheduler scheduler;
     private final UpdateHttp http;
@@ -56,7 +56,9 @@ public final class NewestMod {
     private @Nullable Version newest;
     private @Nullable Long lookedUp;
 
-    public NewestMod(Logger logger, TaskScheduler scheduler, UpdateHttp http) {
+    /** @param repository its name on GitHub */
+    public NewestMod(String repository, Logger logger, TaskScheduler scheduler, UpdateHttp http) {
+        this.repository = repository;
         this.logger = logger;
         this.scheduler = scheduler;
         this.http = http;
@@ -72,10 +74,11 @@ public final class NewestMod {
         if (this.lookedUp == null || now - this.lookedUp > LIFETIME_NANOS) {
             this.lookedUp = now;
             try {
-                this.newest = newestOf(this.http.text(RELEASES, MAX_BYTES)).orElse(this.newest);
+                this.newest = newestOf(this.http.text(URI.create(RELEASES.formatted(this.repository)), MAX_BYTES))
+                        .orElse(this.newest);
             } catch (IOException | RuntimeException failure) {
                 // Gson throws unchecked exceptions for unexpected answers
-                this.logger.info("The newest version of the mod is unknown: " + failure.getMessage());
+                this.logger.info("The newest version of " + this.repository + " is unknown: " + failure.getMessage());
             }
         }
         return Optional.ofNullable(this.newest);

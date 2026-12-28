@@ -109,6 +109,7 @@ public final class CyberEnteServerTest extends ServerTestPlugin {
         check(
                 "warps are off on a server that does not know them",
                 () -> isTrue(config().contains(entry(Feature.WARPS, false)), config()));
+        check("/help shows our plugins, /minecraft:help is still there", this::helpsByPlugin);
         check("/spawn takes no world", this::spawnTakesNoWorld);
         check("the main spawn is in the home world and moves", () -> movesSpawn(services.getMainSpawn()));
         check("a fixed warp comes and goes and cannot be deleted", () -> fixedWarp(services.getWarps()));
@@ -139,6 +140,14 @@ public final class CyberEnteServerTest extends ServerTestPlugin {
         answer("cyberente features enable teleport");
         isTrue(off.equals(answer("minecraft:tp Nobody 0 64 0")), off);
         isTrue(!on.isBlank(), "no answer");
+    }
+
+    private void helpsByPlugin() throws Exception {
+        String plugins = answer("help");
+        isTrue(plugins.contains("CyberEnte"), plugins);
+        String commands = answer("help cyberente");
+        isTrue(commands.contains("/tpa"), commands);
+        isTrue(getServer().getCommandMap().getCommand("minecraft:help") != null, "/minecraft:help is gone");
     }
 
     private void spawnTakesNoWorld() throws Exception {

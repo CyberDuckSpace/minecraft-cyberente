@@ -83,11 +83,7 @@ public class FlagCommand extends Command implements TreeCommand {
             TaskScheduler scheduler,
             Messages messages,
             FlagItem.Limits limits) {
-        super(
-                "flag",
-                messages.raw("command.flag.description"),
-                messages.raw("command.flag.usage"),
-                List.of("flagge", "flags"));
+        super("flag", messages.raw("command.flag.description"), messages.raw("command.flag.usage"), List.of("flags"));
         this.setPermission(FlagListener.PERMISSION);
         this.registry = registry;
         this.designs = designs;

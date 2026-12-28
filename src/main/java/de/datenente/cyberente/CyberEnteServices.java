@@ -24,19 +24,23 @@
 package de.datenente.cyberente;
 
 import de.datenente.cyberente.commands.*;
+import de.datenente.cyberente.commands.help.HelpPlugin;
 import de.datenente.cyberente.commands.help.HelpTopics;
 import de.datenente.cyberente.core.CyberEnteCore;
 import de.datenente.cyberente.deathmessages.DeathMessages;
 import de.datenente.cyberente.features.Feature;
 import de.datenente.cyberente.flags.BedrockFlagModel;
 import de.datenente.cyberente.flags.FlagDatabase;
+import de.datenente.cyberente.flags.FlagDesign;
 import de.datenente.cyberente.flags.FlagDesigns;
 import de.datenente.cyberente.flags.FlagItem;
 import de.datenente.cyberente.flags.FlagRegistry;
 import de.datenente.cyberente.flags.SQLFlag;
 import de.datenente.cyberente.hibernate.PluginDatabase;
+import de.datenente.cyberente.items.ExtraItems;
 import de.datenente.cyberente.listeners.*;
 import de.datenente.cyberente.messages.Messages;
+import de.datenente.cyberente.network.Network;
 import de.datenente.cyberente.places.MainSpawn;
 import de.datenente.cyberente.places.PlacesFile;
 import de.datenente.cyberente.platform.AfkState;
@@ -67,6 +71,9 @@ import de.datenente.cyberente.welcome.NewestMod;
 import de.datenente.cyberente.welcome.WelcomeListener;
 import java.nio.file.Path;
 import java.time.Instant;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 import java.util.function.BiConsumer;
 import java.util.function.BooleanSupplier;
 import java.util.logging.Level;
@@ -216,9 +223,18 @@ public final class CyberEnteServices {
 
         // Special Features
         BiConsumer<String, ItemStack> items =
-                (id, item) -> this.core.getExtraItems().add(id, this.features.when(Feature.RECIPES), () -> item);
+                (id, item) -> this.core.getExtraItems().addPlain(id, this.features.when(Feature.RECIPES), () -> item);
         BreadRecipe.register(this.plugin, this.messages, items);
         PotionRecipe.register(this.plugin, this.messages, items);
+        this.core
+                .getExtraItems()
+                .addVariants(
+                        "flag",
+                        this.features.when(Feature.FLAGS),
+                        List.of(
+                                ExtraItems.Choice.listed("design", this.flagDesigns.ids()),
+                                ExtraItems.Choice.of("size", FlagItem.Size.NAMES)),
+                        this::createFlag);
         this.playTime.startPlayTimeTask();
         runWhile(Feature.AFK, this.afkDetector::startAFKCheckTask, this.afkDetector::removeAll);
         runWhile(Feature.DAY_NIGHT, this.dayNight::startDayNightCycleTask, this.dayNight::removeAll);
@@ -229,9 +245,29 @@ public final class CyberEnteServices {
         this.flagRegistry.load();
     }
 
+    /** Which server of the network this is, for the greeting. */
+    private Optional<String> serverPlace() {
+        Network network = this.core.getNetwork();
+        if (!network.isEnabled()) return Optional.empty();
+        String name = network.shownName();
+        return Optional.of(name.equals(this.plugin.getName()) ? this.messages.raw("welcome.main-server") : name);
+    }
+
+    /** For {@code /item cyberente:flag [design] [size]}: own lengths are in {@code /flag item}. */
+    private ItemStack createFlag(Map<String, String> words) {
+        FlagDesign design = Optional.ofNullable(words.get("design"))
+                .flatMap(this.flagDesigns::get)
+                .orElseGet(() -> this.flagDesigns.all().getFirst());
+        double scale = Optional.ofNullable(words.get("size"))
+                .flatMap(FlagItem.Size::parse)
+                .orElse(FlagItem.Size.DEFAULT)
+                .scale();
+        return this.flagItem.create(design, scale, scale, 1);
+    }
+
     /** What the core shows and asks: its commands and topics in the help, the servers in the menu, AFK and vanish. */
     private void connectCore(CommandSetup.Result commands) {
-        commands.help().addCommands(this.core.getCommands());
+        commands.help().addCommands(HelpPlugin.CORE, this.core.getCommands());
         HelpTopics topics = commands.helpTopics();
         topics.add(CyberEnteCore.class, this.plugin.getLogger());
         topics.showWhile("money", () -> this.core.getMoney().isPresent());
@@ -339,7 +375,9 @@ public final class CyberEnteServices {
                         this.taskScheduler,
                         this.core.getBedrockPlayers(),
                         this.messages,
-                        new NewestMod(this.plugin.getLogger(), this.taskScheduler, new JavaUpdateHttp())));
+                        newest("minecraft-cyberente-java-addon"),
+                        newest("minecraft-cyberente-bedrock-addon"),
+                        this::serverPlace));
         listenWhile(Feature.TAB_LIST, this.tabList);
         listenWhile(
                 Feature.DEATH_MESSAGES,
@@ -373,6 +411,10 @@ public final class CyberEnteServices {
                         && keyed.getKey().getNamespace().equals(recipes),
                 this.features.when(Feature.RECIPES)));
         registerStaffListeners();
+    }
+
+    private NewestMod newest(String repository) {
+        return new NewestMod(repository, this.plugin.getLogger(), this.taskScheduler, new JavaUpdateHttp());
     }
 
     /** {@code /god} and {@code /vanish}. */

@@ -25,7 +25,10 @@ package de.datenente.cyberente;
 
 import de.datenente.cyberente.commands.*;
 import de.datenente.cyberente.commands.brigadier.BrigadierCommands;
+import de.datenente.cyberente.commands.help.HelpIndex;
+import de.datenente.cyberente.commands.help.HelpPlugin;
 import de.datenente.cyberente.commands.help.HelpTopics;
+import de.datenente.cyberente.commands.help.PluginHelpCommand;
 import de.datenente.cyberente.commands.staff.FeedCommand;
 import de.datenente.cyberente.commands.staff.GodCommand;
 import de.datenente.cyberente.commands.staff.HealCommand;
@@ -48,6 +51,7 @@ import de.datenente.cyberente.hibernate.database.PlayerDatabase;
 import de.datenente.cyberente.listeners.*;
 import de.datenente.cyberente.menu.MenuButton;
 import de.datenente.cyberente.menu.MenuDialogs;
+import de.datenente.cyberente.menu.MenuStyle;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.quickmenu.HelpMenu;
 import de.datenente.cyberente.quickmenu.MenuItem;
@@ -68,8 +72,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BooleanSupplier;
 import java.util.stream.Stream;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.command.Command;
+import org.bukkit.permissions.Permission;
+import org.bukkit.permissions.PermissionDefault;
 
 /** Creates all commands with what belongs to them (menu, help) and registers them; part of {@link CyberEnteServices}. */
 final class CommandSetup {
@@ -127,11 +134,11 @@ final class CommandSetup {
 
         MenuDialogs dialogs = new MenuDialogs(this.taskScheduler, this.messages);
         QuickMenu quickMenu = quickMenu(dialogs, signCommand);
-        quickMenu.addButton(settingsButton(quickMenu));
+        quickMenu.setSettings(settingsButton(quickMenu));
         commands.add(menuCommand(quickMenu));
         TeleportWarmup warmup = warmup();
         commands.addAll(teleportCommands(dialogs, warmup));
-        commands.addAll(warpCommands(dialogs, quickMenu, warmup));
+        commands.addAll(warpCommands(quickMenu, warmup));
 
         // Not switched itself: while the feature is off it is the command of vanilla, which it replaces
         Command teleport = new TeleportCommand(this.taskScheduler, this.messages, this.features.when(Feature.TELEPORT));
@@ -143,9 +150,14 @@ final class CommandSetup {
         HelpTopics topics = HelpTopics.bundled(this.plugin.getLogger());
         for (Feature feature : Feature.values()) topics.feature(feature.id(), this.features.when(feature));
         RootCommand root = this.core.getRootCommand();
-        HelpMenu helpMenu = new HelpMenu(dialogs, this.messages, topics, root);
-        HelpSubcommand help = new HelpSubcommand(topics, helpMenu, this.core.getBedrockPlayers(), root, this.messages);
-        help.addCommands(commands);
+        HelpIndex index = new HelpIndex(topics, root::entries, CommandSetup::isForOperators);
+        HelpMenu helpMenu = new HelpMenu(dialogs, this.messages, topics, index);
+        HelpSubcommand help =
+                new HelpSubcommand(topics, index, helpMenu, this.core.getBedrockPlayers(), root, this.messages);
+        Command pluginHelp = new PluginHelpCommand(index, helpMenu, this.core.getBedrockPlayers(), this.messages);
+        registered.add(pluginHelp);
+        commands.add(pluginHelp);
+        help.addCommands(HelpPlugin.CYBERENTE, commands);
         root.addStart(help);
         root.add(new FeaturesSubcommand(
                 new SwitchCommands<>(
@@ -166,6 +178,11 @@ final class CommandSetup {
                 .registerEventHandler(
                         LifecycleEvents.COMMANDS, event -> BrigadierCommands.register(event.registrar(), registered));
         return new Result(quickMenu, topics, help);
+    }
+
+    private static boolean isForOperators(String permission) {
+        Permission known = Bukkit.getPluginManager().getPermission(permission);
+        return known != null && known.getDefault() == PermissionDefault.OP;
     }
 
     private Command switched(Feature feature, Command command) {
@@ -261,9 +278,12 @@ final class CommandSetup {
     }
 
     /** {@code /warp}, {@code /setwarp}, {@code /delwarp} and the button in the quick menu. */
-    private List<Command> warpCommands(MenuDialogs dialogs, QuickMenu quickMenu, TeleportWarmup warmup) {
+    private List<Command> warpCommands(QuickMenu quickMenu, TeleportWarmup warmup) {
         BooleanSupplier enabled = this.features.when(Feature.WARPS);
-        WarpMenu menu = new WarpMenu(dialogs, this.messages, this.services.getWarps());
+        WarpMenu menu = new WarpMenu(
+                new MenuDialogs(this.taskScheduler, this.messages, MenuStyle.CHEST),
+                this.messages,
+                this.services.getWarps());
         quickMenu.addButton(new MenuButton(
                 this.messages.text("menu.warps"),
                 WarpCommand.PERMISSION,

@@ -47,7 +47,7 @@ public class SeenCommand extends PlayerStatsCommand {
                 "seen",
                 messages.raw("command.seen.description"),
                 messages.raw("command.seen.usage"),
-                List.of("zuletzt"),
+                List.of(),
                 "cyberente.seen",
                 database,
                 scheduler,

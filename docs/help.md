@@ -2,7 +2,7 @@
 
 Im Spiel zeigt **`/cyberente help`** (kurz `/ce`) nur das, worauf du Zugriff hast: alle Befehle, die du benutzen darfst – ein Klick
 auf einen Befehl schreibt ihn in den Chat, der Hover zeigt die Benutzung. OPs sehen dort auch
-`/cyberente update`, `/cyberente update server`, `/cyberente restart` und `/cyberente features`. Ist eine Funktion ausgeschaltet, fehlen
+`/update`, `/update server`, `/cyberente restart` und `/cyberente features`. Ist eine Funktion ausgeschaltet, fehlen
 ihre Befehle, Themen und Zeilen. Darunter stehen die
 Themen dieser Seite zum Anklicken – Themen wie Flaggen oder Schilder nur mit der passenden
 Berechtigung. Die Themen heißen englisch wie die Befehle, die deutschen
@@ -66,6 +66,7 @@ Aktionen statt Java-Tasten (Schleichen statt Shift, „Rechtsklick bzw. Benutzen
 - Wer gefragt wird, klickt **[Annehmen]** oder **[Ablehnen]** (Bedrock: Formular) bzw. schreibt `/tpaccept` oder
   `/tpdeny`. Die Anfrage gilt eine Minute.
 - Nach dem Annehmen läuft ein kurzer Countdown: stehen bleiben – wer geht oder Schaden nimmt, bricht den Teleport ab.
+- Du landest immer sicher neben dem anderen, fliegt er, auf dem Boden unter ihm. Gibt es keinen sicheren Platz, bleibst du, wo du bist.
 
 ## 🛡️ OP-Werkzeuge (nur OPs) – `/cyberente help staff` (oder `op`)
 
