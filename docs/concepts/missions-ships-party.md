@@ -361,6 +361,7 @@ Wunsch für ganz am Ende (User, 2026-12-28), über den Missionsbefehl und nur f�
 - **Nie ineinander:** Steht ein Schiff im Weg, weicht das ankommende aus. Beim Reisen mit Schiffen gibt es das schon; es soll für alle Fahrzeuge gelten,
   auch beim Hinstellen.
 - **Startbahn** an den Basen, für die [Flugzeuge](#flugzeuge).
+- **Abwehr-Laser auf dem Turm** der Mondstation statt am Boden, damit er nach Abwehr aussieht (User, 2026-12-28). Gilt für neu gebaute Stationen.
 - **`/bases`** zeigt die Koordinaten der offiziellen Basen. **`/bases <base>`** gibt einen Kompass, der dorthin zeigt; ist man in der Nähe,
   verschwindet er.
 
@@ -432,7 +433,7 @@ den Reiter „CyberEnte-Server“ im Kreativinventar. Offen: mit einem echten Cl
 ## Reihenfolge
 
 Vom Kleinen zum Großen (User, 2026-12-28), aber nie vor dem, was gebraucht wird. Alles umsetzen, am Ende testen, dann auf die Server laden. Was nicht
-voneinander abhängt, geht mit mehreren Agenten gleichzeitig. 
+voneinander abhängt, geht mit mehreren Agenten gleichzeitig.
 
 **Schon gebaut oder in Arbeit**
 
