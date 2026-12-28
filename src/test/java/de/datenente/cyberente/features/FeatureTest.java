@@ -46,7 +46,7 @@ class FeatureTest {
     static final Logger LOGGER = Logger.getLogger(FeatureTest.class.getName());
 
     private static final Set<Feature> OFF =
-            Set.of(Feature.CHEAT_BLOCK, Feature.WARPS, Feature.BACK_TELEPORT, Feature.BACK_DEATH);
+            Set.of(Feature.CHEAT_BLOCK, Feature.WARPS, Feature.BACK_TELEPORT, Feature.BACK_DEATH, Feature.STAFF_MARKS);
 
     @TempDir
     Path folder;

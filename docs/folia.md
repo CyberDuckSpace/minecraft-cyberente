@@ -37,6 +37,7 @@ Im Plugin abstrahiert durch `scheduler/TaskScheduler` (siehe [architecture.md](a
 | `WorldCreator.createWorld` | `supportsWorldManagement()` | `special/WorldLoader.java:44` | Auf Folia: Welten aus `worlds.json` werden nicht geladen (Warnung im Log). Auf Canvas: werden geladen. |
 | `createWorld` / `Bukkit.unloadWorld` / Löschen | `supportsWorldManagement()` | `worlds/WorldManagement` in Space (`denyWorldManagement`) | Auf Folia: `generate`, `remove`, `delete` melden „nicht verfügbar“; auf Canvas funktionieren sie (Unload via `unloadWorldAsync`); `tp` geht überall |
 | Scoreboard-Teams | `supportsScoreboards()` | `special/AFKDetector.java:72, 167, 218` | kein AFK-Prefix, AFK-Status/Broadcast funktioniert |
+| Zeichen fürs Team | `supportsScoreboards()` | `staff/marks/` | nichts über dem Kopf; die Namen stehen unter der Tabliste (braucht `tabList`) |
 | Eigenes Scoreboard je Spieler | `supportsScoreboards()` | `scoreboard/Sidebars` in Space | keine Seitenleiste, kein `/sidebar`, eine Meldung im Log. Die Tabliste geht |
 | `world.getEntities()` + `remove()` beim Disable | `supportsWorldEntityIteration()` | `StairSittingListener#clean` | Cleanup übersprungen; Sitz-Schweine sind `setPersistent(false)` und verschwinden beim Chunk-Unload/Neustart von selbst |
 
