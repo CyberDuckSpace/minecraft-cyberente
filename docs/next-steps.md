@@ -32,9 +32,10 @@ Stufe 1 des [Plans](concepts/missions-ships-party.md#reihenfolge) ist veröffent
 Die neuen Funktionen sind auf den Servern noch **aus** und kommen erst bei Bedarf an (User, 2026-12-28): `party`, `names`, `blindness`, `npc`
 (`/cyberente enable <funktion>`, dann Neustart), auf dem Space-Server `ships`, `shop`, `lobby_home`, `world_warps`, `zone_border` (`/space enable <funktion>`).
 
-**Nächste Versionen** (User, 2026-12-28): Space **1.0.0** und CyberEnte **4.0.0**, zusammen mit den größeren Basen und dem neuen Mond und Mars. Lufterzeuger,
-Stationslager und Flaggen kommen im selben Release, damit die Welten nur einmal neu entstehen. Core, Pack und Mod bleiben bei Patch-Versionen. Vor dem
-Installieren `majorUpdates` in `updater.json` auf beiden Servern prüfen, sonst wird die neue Hauptversion nur gemeldet.
+**Nächste Versionen** (User, 2026-12-28), alle eine Hauptversion höher: CyberEnte **4.0.0**, Core **4.0.0**, Space **1.0.0**, Resource Pack **4.0.0**,
+Java-Addon **2.0.0**, Bedrock-Addon **1.0.0**. Sie kommen zusammen mit den größeren Basen und dem neuen Mond und Mars; Lufterzeuger, Stationslager und
+Flaggen sind im selben Release, damit die Welten nur einmal neu entstehen. Vor dem Installieren `majorUpdates` in `updater.json` auf beiden Servern prüfen,
+sonst wird die neue Hauptversion nur gemeldet.
 
 In Arbeit: Java-Mod (`feat/ships`), Lufterzeuger (Space `feat/air`). Offen aus Stufe 2: NPC-Art `shop` (Space, statt `/shop npc`), Flaggen nach Space,
 gemeinsame Mission in der Party, Stationslager.
