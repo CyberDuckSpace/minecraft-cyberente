@@ -38,20 +38,22 @@ sonst wird die neue Hauptversion nur gemeldet. Vor diesem Release darf auf jedem
 
 Fertig, noch ohne Release, alles in `master`: Java-Mod, Lichter für Bedrock (Addon und Pack), Lufterzeuger, Flaggen und Stationslager (Space). In Arbeit:
 gemeinsame Mission in der Party, NPC-Art `shop` und Meldung bei `/give` (Core und Space `feat/party-missions`), Space Coins als Item (Core `feat/coin-item`, Pack
-`work/coin`), Wind für Flaggen (Space `feat/flag-wind`), Lichter für Bedrock auf dem Server (Space `feat/bedrock-lights`, Pack `work/server-lights`). Danach
-geht es vom Kleinen zum Großen weiter, siehe Plan.
+`work/coin`), Wind für Flaggen (Space `feat/flag-wind`), Gravitationslaser (Space
+`feat/gravity-laser`, Pack `work/gravity`). Danach geht es vom Kleinen zum Großen weiter, siehe Plan.
 
 **`send-namespaced: false`** in `spigot.yml` hält Wörter mit Doppelpunkt von den Clients fern, richtige Befehle würden rot. Neue Befehle mit solchen Wörtern
 brauchen `Nodes.acceptOwnIds` (Core).
 
 ## Zu prüfen: Lichter auf Bedrock
 
-Nur in gerenderten Vorschauen geprüft, nicht im Spiel. Auf dem Server (Geyser): Leuchten die Lampen, kommt das Triebwerksfeuer erst im Flug
-(`q.ground_speed` am Rüstungsständer ist unbestätigt), liegt der grüne Schein knapp über dem Boden? Sind an den Autos von außen Felgen zu sehen? Fehlen sie,
-sind in `scripts/generate_car.py` des Packs `east` und `west` vertauscht (`BEDROCK_SIDES`). Im Addon: Helligkeit der Lichtkegel, Bremslichter, Auspuff, Lenkrad.
+Nur in gerenderten Vorschauen und mit simulierten Spielern geprüft, nicht im Spiel. Auf dem Server (Geyser), am besten nachts:
 
-Lichtkegel, Bremslichter und Auspuff fehlen auf dem Server für Bedrock noch, weil das Modell dort nichts über Fahrer und Dunkelheit weiß. Gewünscht (User,
-2026-12-28): Space schickt den Zustand (fährt, bremst, dunkel) am Rüstungsständer mit, das Pack zeigt ihn.
+- **Gehen Lichtkegel, Bremslichter und Auspuff überhaupt an?** Space schreibt den Zustand (fährt, dunkel, bremst) in das linke Bein des Rüstungsständers
+  (`BedrockSignal`), Geyser macht daraus `q.skin_id`. Dass ein Modell am Kopf das lesen kann, ist nirgends beschrieben. Sonst sieht alles aus wie vorher.
+- Kommt das Triebwerksfeuer im Flug (`q.ground_speed`), die kleine Flamme mit Pilot, und geht nach dem Aussteigen alles aus?
+- Richtung und Helligkeit der Kegel, grüner Schein unter dem UFO, Felgen von außen (waren falsch herum), nichts verschwindet am Bildrand.
+
+Im Addon: Helligkeit der Lichtkegel, Bremslichter, Auspuff, Lenkrad.
 
 ## Später auf dem Live-Server umstellen
 
