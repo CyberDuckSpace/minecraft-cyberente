@@ -461,31 +461,7 @@ Aussehen bekommen.
 Vom Kleinen zum Großen (User, 2026-12-28), aber nie vor dem, was gebraucht wird. Alles umsetzen, am Ende testen, dann auf die Server laden. Was nicht
 voneinander abhängt, geht mit mehreren Agenten gleichzeitig.
 
-**Schon gebaut oder in Arbeit**
-
-| Inhalt | Stand |
-|---|---|
-| Party, Missionen mit Leveln, Raumschiffe, Shop, Hauptstation, Warps, `/back`, `/npc`, `/give`, geschützte Zonen | veröffentlicht, auf den Servern noch aus |
-| Mod: Schiffe, Autos, Bewegung; Lichter und Feuer auch für Bedrock (Addon und Pack) | in `master`, noch ohne Release |
-| Lufterzeuger und Luftleitungen, auch in den Stationen | in `master`, noch ohne Release |
-| Stationslager: Fächer, Kisten, Endertruhe | in `master`, noch ohne Release |
-| Flaggen nach Space, mit Wind (Nr. 2) | in `master`, noch ohne Release |
-| Lichtkegel, Bremslichter und Auspuff für Bedrock auf dem Server (Nr. 3) | in `master`, noch ohne Release |
-| NPC für den Shop, gemeinsame Mission in der Party, Meldung bei `/give` | in `master`, noch ohne Release |
-| Space Coins als Item, `/coins` mit Admin-Befehlen und kurzen Beträgen (Nr. 1, Core und Pack) | in `master`, Core als Vorabversion 4.0.0-beta.2 |
-| Mod-Reiter „CyberEnte-Server“: Ente als Symbol, Raumanzug mit richtiger Textur | in `master`, noch ohne Release; mit echtem Client am Server zu prüfen |
-| `/gm 1 @a` (Nr. 8) | gebaut, auf dem Branch `docs/plan` |
-| Verlauf der Space Coins, `/coins history` (Nr. 10) | in `master` von Core, noch ohne Release |
-| Größere Basen, Nebenbasen, kaputte Basen (Nr. 7) | gebaut, PR 28 in Space offen: Auf manchem Gelände fehlen die Flügel, wird behoben. Schalter `bases` muss an sein, bevor Mond und Mars neu entstehen |
-| Gravitationslaser und schwere Fracht (Nr. 4) | in `master` von Space und Pack, noch ohne Release |
-| Freunde (Nr. 18) | in `master` von Core, noch ohne Release |
-| API für Missionen, Scheitern, Admin-Befehle, leuchtende Kühe (Nr. 11, 14, 16) | in `master` von Space, noch ohne Release; `fail` fehlt in vorhandenen `missions.json` |
-| Raumanzug mit Modulen und Anzugbank (Nr. 6) | fertig getestet; Pack in `master`, Space wartet auf Nr. 7 |
-| Zeichen für `/god` und `/vanish` (Nr. 9) | gebaut und getestet, auf dem Branch `docs/plan` |
-| Gemeinsame Whitelist (Nr. 19) | in `master` von Core, noch ohne Release |
-| Gravity Gun und Laser Gun (Nr. 15, 17) | in `master` von Space und Pack, noch ohne Release, Schalter `guns` |
-| Schnittstelle für alle Fahrzeuge, Raketen für den Jäger (Nr. 20, 21) | in `master` von Space und Pack, noch ohne Release, Schalter `rockets` |
-| Nr. 5, 7, 12, 13 und 22 der Liste unten | gebaut, letzte Tests |
+**Stand:** Nr. 1 bis 22 und 29 sind veröffentlicht und auf beiden Servern installiert (2026-12-28). Weiter geht es nach der Pause mit Nr. 23, wenn der User es sagt.
 
 **Geplant**
 
@@ -520,7 +496,7 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig.
 | 26 | Verdania mit eigenem Leiter | sehr groß | Space, Pack | 7 |
 | 27 | [Wachen an den Basen](#wachen-an-den-basen) | mittel | Space | 7, 17, bewusst spät |
 | 28 | [Rennstrecken](race-track.md) | sehr groß | Space | Party |
-| 29 | Keine Plünderer-Patrouillen und fahrenden Händler auf den eigenen Welten, per Gamerule; `world` bleibt, wie sie ist (User, 2026-12-28) | klein | Core | vorgezogen, vor der Pause |
+| 29 | Keine Plünderer-Patrouillen und fahrenden Händler auf den eigenen Welten, per Gamerule; `world` bleibt, wie sie ist (User, 2026-12-28) | klein | Core | fertig |
 | 30 | [Eigene Menüs in Mod und Addon](#eigene-menüs-in-mod-und-addon), Standard für alle, die sie haben | groß | Core, Java-Addon, Pack, Bedrock-Addon | erst nach der Pause; besser vor 23 planen |
 
 Ab Nr. 8 neu vom Kleinen zum Großen sortiert (User, 2026-12-28). Danach kommen die Wachen und ganz zum Schluss die Rennstrecken, wie gewünscht.
