@@ -17,30 +17,26 @@ Punkte entfernen und den Stand anpassen.
 
 ## Stand
 
-Veröffentlicht: CyberEnte **4.0.0**, Core **4.0.0**, Space **1.0.0**, Resource Pack **4.0.0**, Java-Addon **2.0.0**, Bedrock-Addon **2.0.0** (Minecraft 26.3).
+Veröffentlicht: CyberEnte **4.0.0**, Core **4.0.0**, Space **1.0.1**, Resource Pack **4.0.0**, Java-Addon **2.0.0**, Bedrock-Addon **2.0.0** (Minecraft 26.3).
 Offene Prüfungen zu Fahrzeugen, Mond, UFO, Missionen, Hühnern und Zufallsrezepten:
 `docs/next-steps.md` in CyberEnte-Space. Was das Plugin kann, steht in [features.md](features.md), die Entscheidungen in
 [decisions.md](decisions.md).
 
 ## Übergabe (2026-12-28)
 
-Der erste Teil des [Plans](concepts/missions-ships-party.md#reihenfolge) ist veröffentlicht und auf beiden Servern installiert. Getestet mit Servertests auf Paper
-26.2, 26.3 und Folia, einem Update von den alten Versionen und simulierten Spielern, nicht mit echten Clients. Die Spieltests liegen nur lokal unter
-`~/.cache/cyberente-agents/probe-*`.
+Das große Release ist veröffentlicht und auf beiden Servern installiert, der Plan bis Nr. 22 und Nr. 29 ist damit fertig. Auf dem Space-Server ist `bases` an, Mond und
+Mars sind neu erstellt. **Jetzt ist Pause:** Mit Nr. 23 geht es erst weiter, wenn der User es sagt.
 
-Die neuen Funktionen sind auf den Servern noch **aus** und kommen erst bei Bedarf an, das macht der User selbst (User, 2026-12-28): `party`, `names`, `blindness`, `npc`
-(`/cyberente enable <funktion>`, dann Neustart), auf dem Space-Server `ships`, `shop`, `lobby_home`, `world_warps`, `zone_border` (`/space enable <funktion>`).
+Getestet mit Servertests auf Paper 26.2, 26.3 und Folia, einem Update von den alten Versionen (auch mit neu erstelltem Mond und Mars) und einzeln mit simulierten Spielern,
+nicht mit echten Clients. Die Spieltests liegen nur lokal unter `~/.cache/cyberente-agents/probe-*`.
 
-**Nächste Versionen** (User, 2026-12-28), alle eine Hauptversion höher: CyberEnte **4.0.0**, Core **4.0.0**, Space **1.0.0**, Resource Pack **4.0.0**,
-Java-Addon **2.0.0**, Bedrock-Addon **2.0.0**. Sie kommen zusammen mit den größeren Basen und dem neuen Mond und Mars; Lufterzeuger, Stationslager und
-Flaggen sind im selben Release, damit die Welten nur einmal neu entstehen. Vor dem Installieren `majorUpdates` in `updater.json` auf beiden Servern prüfen,
-sonst wird die neue Hauptversion nur gemeldet. Vor diesem Release darf auf jedem Server das älteste Backup weg, gesperrte nie (User, 2026-12-28).
+Alle anderen neuen Funktionen sind auf den Servern noch **aus**, der User schaltet sie selbst ein (User, 2026-12-28): `/cyberente enable <funktion>` und
+`/space enable <funktion>`. In vorhandenen `shop.json` fehlen Gravitationslaser, Raketen und Laser Gun, siehe Konfiguration von Space.
+
+Offen aus dem Plan: Coin-Item als Bonus für die letzte Stufe einer Mission (`coins.give` mit Schlüssel). `CyberEnteSpace.java` aufteilen.
+
 Auf dem Space-Server darf der Agent jederzeit aktualisieren, neu starten und Welten neu erstellen, auch wenn Spieler online sind; auf dem CyberEnte-Server nur,
 wenn niemand online ist (User, 2026-12-28). `world` bleibt immer unberührt.
-
-Alles bis zur Pause ist gebaut und kommt in diesem Release. Danach geht es mit Nr. 23 erst weiter, wenn der User es sagt. Offen daraus: Coin-Item als
-Bonus für die letzte Stufe einer Mission (`coins.give` mit Schlüssel). In Space vorhandene `shop.json` um Gravitationslaser, Raketen und Laser Gun
-ergänzen, siehe Konfiguration von Space.
 
 **`send-namespaced: false`** in `spigot.yml` hält Wörter mit Doppelpunkt von den Clients fern, richtige Befehle würden rot. Neue Befehle mit solchen Wörtern
 brauchen `Nodes.acceptOwnIds` (Core).

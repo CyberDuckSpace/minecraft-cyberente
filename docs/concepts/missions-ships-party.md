@@ -431,36 +431,37 @@ Raumschiffe, die Schutzzonen auf Mond und Mars und ein echter Client.
 **Wunsch** (User, 2026-12-28): Auch mit der Java-Mod soll man auf dem Server an die eigenen Items kommen. Dafür gibt es seit Java-Addon 1.0.6
 den Reiter „CyberEnte-Server“ im Kreativinventar. Offen: mit einem echten Client auf unseren Servern prüfen, danach nachbessern.
 
+## Eigene Menüs in Mod und Addon
+
+Wunsch (User, 2026-12-28): Menüs im eigenen Aussehen. Wer die Mod oder das Addon hat, bekommt sie von selbst, alle anderen das Formular. Umstellen geht weiter
+in `/settings`. Kommt erst nach der Pause.
+
+**Grundlage:** Alle Menüs laufen schon über Core (`MenuDialogs`, `MenuStyle` mit `dialog`, `chest`, `chat`). Eine vierte Art `mod` gilt damit für alle Menüs von
+CyberEnte, Core und Space, ohne sie einzeln umzubauen.
+
+| Schritt | Was | Aufwand |
+|---|---|---|
+| 1 | **Core:** gemeinsame Menü-API und Art `mod`. Ohne eigene Wahl ist sie Standard, wenn die Mod sie kann, sonst das Formular. Eine eigene Wahl bleibt. Fehlt die Mod später, kommt das Formular | mittel |
+| 2 | **Verbindung zur Mod:** Die Mod meldet beim Beitritt, dass sie Menüs kann. Der Server schickt Titel, Text, Knöpfe, Symbole und Eingabefelder, die Mod nur zurück, welcher Knopf geklickt wurde. Der Server prüft jeden Klick wie beim Chat (nur einmal, nur dieses Menü) | mittel |
+| 3 | **Java-Mod:** Fenster im CyberEnte-Stil mit Symbolen, Seiten zum Blättern, Eingabefeldern, Zurück und Tastatur | mittel bis groß |
+| 4 | **Bedrock:** Formulare über das Pack anders gestalten (JSON-UI, erkannt am Titel). Zuerst nur ein Versuch: ob das über Geyser auf allen Geräten hält, ist offen. Klappt es nicht, bleibt das Formular | mittel, unsicher |
+| 5 | Tests: alte Mod mit neuem Server und umgekehrt, Umstellen, Mod entfernt, falsche Klicks | mittel |
+
+**Eine gemeinsame API (User, 2026-12-28):** Ein Menü wird in Core einmal beschrieben (Titel, Text, Knöpfe mit Symbol, Eingabefelder, Zurück, Aktion) und je Spieler
+als Mod-Fenster, Formular, Inventar oder Chat gezeigt. CyberEnte, Core, Space, das Bordmenü (Nr. 23) und andere Plugins benutzen nur diese API, keins baut eigene
+Fenster. Sie entsteht aus `MenuDialogs` und `MenuEntry` und gehört zu Schritt 1.
+
+Reihenfolge: 1 bis 3 für Java, dann 5, Bedrock zuletzt. Das Bordmenü (Nr. 23) nutzt dieselben Menüs, darum vor Nr. 23 entscheiden, was zuerst kommt.
+
+**Vorher mit dem User klären:** Aussehen (Vorschau zeigen), ob auch das Inventar-Menü ein eigenes Aussehen bekommt, und ob auf Bedrock alle mit dem Pack das neue
+Aussehen bekommen.
+
 ## Reihenfolge
 
 Vom Kleinen zum Großen (User, 2026-12-28), aber nie vor dem, was gebraucht wird. Alles umsetzen, am Ende testen, dann auf die Server laden. Was nicht
 voneinander abhängt, geht mit mehreren Agenten gleichzeitig.
 
-**Schon gebaut oder in Arbeit**
-
-| Inhalt | Stand |
-|---|---|
-| Party, Missionen mit Leveln, Raumschiffe, Shop, Hauptstation, Warps, `/back`, `/npc`, `/give`, geschützte Zonen | veröffentlicht, auf den Servern noch aus |
-| Mod: Schiffe, Autos, Bewegung; Lichter und Feuer auch für Bedrock (Addon und Pack) | in `master`, noch ohne Release |
-| Lufterzeuger und Luftleitungen, auch in den Stationen | in `master`, noch ohne Release |
-| Stationslager: Fächer, Kisten, Endertruhe | in `master`, noch ohne Release |
-| Flaggen nach Space, mit Wind (Nr. 2) | in `master`, noch ohne Release |
-| Lichtkegel, Bremslichter und Auspuff für Bedrock auf dem Server (Nr. 3) | in `master`, noch ohne Release |
-| NPC für den Shop, gemeinsame Mission in der Party, Meldung bei `/give` | in `master`, noch ohne Release |
-| Space Coins als Item, `/coins` mit Admin-Befehlen und kurzen Beträgen (Nr. 1, Core und Pack) | in `master`, Core als Vorabversion 4.0.0-beta.2 |
-| Mod-Reiter „CyberEnte-Server“: Ente als Symbol, Raumanzug mit richtiger Textur | in `master`, noch ohne Release; mit echtem Client am Server zu prüfen |
-| `/gm 1 @a` (Nr. 8) | gebaut, auf dem Branch `docs/plan` |
-| Verlauf der Space Coins, `/coins history` (Nr. 10) | in `master` von Core, noch ohne Release |
-| Größere Basen, Nebenbasen, kaputte Basen (Nr. 7) | gebaut, PR 28 in Space offen: Auf manchem Gelände fehlen die Flügel, wird behoben. Schalter `bases` muss an sein, bevor Mond und Mars neu entstehen |
-| Gravitationslaser und schwere Fracht (Nr. 4) | in `master` von Space und Pack, noch ohne Release |
-| Freunde (Nr. 18) | in `master` von Core, noch ohne Release |
-| API für Missionen, Scheitern, Admin-Befehle, leuchtende Kühe (Nr. 11, 14, 16) | in `master` von Space, noch ohne Release; `fail` fehlt in vorhandenen `missions.json` |
-| Raumanzug mit Modulen und Anzugbank (Nr. 6) | fertig getestet; Pack in `master`, Space wartet auf Nr. 7 |
-| Zeichen für `/god` und `/vanish` (Nr. 9) | gebaut und getestet, auf dem Branch `docs/plan` |
-| Gemeinsame Whitelist (Nr. 19) | in `master` von Core, noch ohne Release |
-| Gravity Gun und Laser Gun (Nr. 15, 17) | in `master` von Space und Pack, noch ohne Release, Schalter `guns` |
-| Schnittstelle für alle Fahrzeuge, Raketen für den Jäger (Nr. 20, 21) | in `master` von Space und Pack, noch ohne Release, Schalter `rockets` |
-| Nr. 5, 7, 12, 13 und 22 der Liste unten | gebaut, letzte Tests |
+**Stand:** Nr. 1 bis 22 und 29 sind veröffentlicht und auf beiden Servern installiert (2026-12-28). Weiter geht es nach der Pause mit Nr. 23, wenn der User es sagt.
 
 **Geplant**
 
@@ -495,7 +496,8 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig.
 | 26 | Verdania mit eigenem Leiter | sehr groß | Space, Pack | 7 |
 | 27 | [Wachen an den Basen](#wachen-an-den-basen) | mittel | Space | 7, 17, bewusst spät |
 | 28 | [Rennstrecken](race-track.md) | sehr groß | Space | Party |
-| 29 | Keine Plünderer-Patrouillen und fahrenden Händler auf den eigenen Welten, per Gamerule; `world` bleibt, wie sie ist (User, 2026-12-28) | klein | Core | vorgezogen, vor der Pause |
+| 29 | Keine Plünderer-Patrouillen und fahrenden Händler auf den eigenen Welten, per Gamerule; `world` bleibt, wie sie ist (User, 2026-12-28) | klein | Core | fertig |
+| 30 | [Eigene Menüs in Mod und Addon](#eigene-menüs-in-mod-und-addon), Standard für alle, die sie haben | groß | Core, Java-Addon, Pack, Bedrock-Addon | erst nach der Pause; besser vor 23 planen |
 
 Ab Nr. 8 neu vom Kleinen zum Großen sortiert (User, 2026-12-28). Danach kommen die Wachen und ganz zum Schluss die Rennstrecken, wie gewünscht.
 
