@@ -398,14 +398,15 @@ wohl eine neue Welt.
 - **Kampfauto:** Beißen hupt nicht mehr. Die Hupe ist eine eigene Aktion (bisher macht die Leertaste beides).
 - **Ein Platz bleibt frei** (User, 2026-12-28): Auf Platz 9 liegt das eigene Item, zum Beispiel Essen, und funktioniert ganz normal.
 
-Vorschlag, noch nicht bestätigt:
+Bestätigt (User, 2026-12-28):
 
 - **Anfangsbelegung Auto und Boot:** Leertaste hupt, im Kampfauto beißt sie und die Hupe liegt auf einem Platz.
 - **Schutz vor dem Aussperren:** Liegt das Menü auf keiner Taste, geht es weiter mit `/vehicle`. Dazu ein Knopf „Zurücksetzen“ je Fahrzeugart.
 
 - **Im Menü:** Reiseziel, Tiere, Boxen und Laderaum, Licht, Hupe, Farbe, Mitflieger, Einpacken. Es zeigt nur, was das Fahrzeug kann.
 - **Direkt auf den Tasten bleiben** Fliegen, Schießen und der Strahl: Bei offenem Menü kommen keine Bewegungstasten an, das Schiff würde stehen.
-- **Von außen öffnen:** Schleichen und Rechtsklick. Rechtsklick allein steigt weiter ein.
+- **Von außen öffnen:** Schleichen und Rechtsklick. Rechtsklick allein steigt weiter ein. Einpacken und Laderaum, die heute dort liegen, stehen dann im Menü;
+  zweimal schlagen packt weiter ein.
 - Baut auf dem Menü auf, das Schiffe schon mit F öffnen (Reiseziele und Tiere).
 
 ## Raketen für den Jäger
