@@ -49,6 +49,10 @@ Danach: `/npc` in Core (Befehle mit Spieler- oder Admin-Rechten), Flaggen nach S
 ## Später auf dem Live-Server umstellen
 
 - Space-Server: `recipes` in `vehicle.json` auf `true`, damit Spieler Fahrzeuge craften können (User, 2026-12-28: später). Vorher Freigabe holen.
+- Space-Server: Welten neu erstellen, wenn sich an ihnen etwas geändert hat (User, 2026-12-28), zusammen mit dem Release, das die Änderung bringt. Gemeint sind
+  Mond, Mars und Lobby, nie `world` (Annahme). Vorher Backup im Panel und dem User sagen, welche Welt es trifft: Bauten und Kisten darin gehen verloren.
+  Die offenen PRs brauchen es nicht: Gelände und Stationen sind gleich, die Lobby baut sich in bestehenden Welten selbst um (`LobbyFrames`, `LobbyBay`).
+  Nötig wird es wohl mit Lufterzeuger, größerer Hauptbasis und kleinen Basen.
 
 ## Zu prüfen: `/back`, kurz blind beim Reisen, Warps je Welt
 
