@@ -17,7 +17,7 @@ Punkte entfernen und den Stand anpassen.
 
 ## Stand
 
-Veröffentlicht: CyberEnte **4.0.0**, Core **4.1.0**, Space **1.1.0**, Resource Pack **4.1.0**, Java-Addon **2.0.0**, Bedrock-Addon **2.0.0** (Minecraft 26.3).
+Veröffentlicht: CyberEnte **4.0.0**, Core **4.1.0**, Space **1.1.0**, Resource Pack **4.1.1**, Java-Addon **2.0.0**, Bedrock-Addon **2.0.0** (Minecraft 26.3).
 Offene Prüfungen zu Fahrzeugen, Mond, UFO, Missionen, Hühnern und Zufallsrezepten:
 `docs/next-steps.md` in CyberEnte-Space. Was das Plugin kann, steht in [features.md](features.md), die Entscheidungen in
 [decisions.md](decisions.md).
@@ -44,16 +44,18 @@ wenn niemand online ist (User, 2026-12-28). `world` bleibt immer unberührt.
 **`send-namespaced: false`** in `spigot.yml` hält Wörter mit Doppelpunkt von den Clients fern, richtige Befehle würden rot. Neue Befehle mit solchen Wörtern
 brauchen `Nodes.acceptOwnIds` (Core).
 
-## Zu prüfen: Lichter auf Bedrock
+## Zu prüfen: Fahrzeuge auf Bedrock
 
-Nur in gerenderten Vorschauen und mit simulierten Spielern geprüft, nicht im Spiel. Auf dem Server (Geyser), am besten nachts:
+- **Stehen Autos, Boote und Schiffe mit Pack 4.1.1 wieder richtig?** Vorher steckten sie im Boden, weil Bedrock nur den ersten Render-Controller auf den Kopf
+  des Rüstungsständers setzt (User, 2026-12-28, Foto). Ursache aus dem Foto geschlossen, die Lösung ist noch nicht im Spiel gesehen.
+- Die Lichter im Pack sind dafür aus. Zurück kommen sie nur mit einem Weg, der mit einem Controller auskommt, oder über das Addon.
+- Im Addon: Helligkeit der Lichtkegel, Bremslichter, Auspuff, Lenkrad.
 
-- **Gehen Lichtkegel, Bremslichter und Auspuff überhaupt an?** Space schreibt den Zustand (fährt, dunkel, bremst) in das linke Bein des Rüstungsständers
-  (`BedrockSignal`), Geyser macht daraus `q.skin_id`. Dass ein Modell am Kopf das lesen kann, ist nirgends beschrieben. Sonst sieht alles aus wie vorher.
-- Kommt das Triebwerksfeuer im Flug (`q.ground_speed`), die kleine Flamme mit Pilot, und geht nach dem Aussteigen alles aus?
-- Richtung und Helligkeit der Kegel, grüner Schein unter dem UFO, Felgen von außen (waren falsch herum), nichts verschwindet am Bildrand.
+## In Arbeit
 
-Im Addon: Helligkeit der Lichtkegel, Bremslichter, Auspuff, Lenkrad.
+- Core 4.2.0 (Menü-API) und Space 1.2.0 (Koordinaten, Kompass, Items nur einmal): fertig und getestet, warten auf den Merge (Core PR 27, Space PR 36).
+- Space 1.3.0 (gemeinsame Bedienung, Bilder in der Leiste): Pull Request auf dem Branch von PR 36. Danach folgen die eigene Belegung je Spieler (`ControlChoice`),
+  die Bedienarten Menü-Item und Formular in `/settings` und das volle Bordmenü für Autos. Mit echten Clients ansehen, vor allem Bedrock.
 
 ## Später auf dem Live-Server umstellen
 
