@@ -34,9 +34,11 @@ Alles ist committet und auf GitHub, noch nichts davon veröffentlicht. Reihenfol
 | Space | `fix/pack-up-vehicles` | 0.2.9: Fahrzeuge abbauen, Schutzzone, UFO-Strahl | Servertests, PR |
 | Space | `feat/lobby-home` | Hauptstation, Krankenstation, Landeplätze ohne Rahmen | in 0.2.9 mergen (5 Konflikte in Texten und Doku), Spiel- und Servertest |
 | Space | `feat/missions-3` | Level, Missionsleiter, mehrere Missionen | letzter Teil `a08ecec`: Build, Spieltest, Servertests; Folia |
-| Space, Pack | `feat/ships`, `work/ships` | Raumschiffe | an Core 3.1.6 anpassen, Servertests |
+| Space, Pack | `feat/ships`, `work/ships` | Raumschiffe | `c7fcaf9` mit Core 3.1.6 bauen; Fehler im Spieltest: Rettungskabinen lassen fünf statt vier heraus und nehmen Tiere nicht wieder auf; Servertests 26.2, Folia |
 | Space, Pack | `feat/shop`, `work/npcs` | Shop, NPC-Skins | nach den Missionen mergen |
-| Core | `feat/party` | Party, Namen | nach 3.1.6 mergen, `ChatList` nutzen |
+| Core | `feat/party` | Party, Namen | nach 3.1.6 mergen, `ChatList` nutzen, Servertests; danach Namen in den Texten von CyberEnte |
+
+Die Spieltests mit simulierten Spielern liegen nur lokal unter `~/.cache/cyberente-agents/probe-*`.
 
 Danach: `/npc` in Core (Befehle mit Spieler- oder Admin-Rechten), Flaggen nach Space, Schutzzone sichtbar machen.
 
