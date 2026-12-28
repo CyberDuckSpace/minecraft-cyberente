@@ -36,6 +36,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.logging.Logger;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -43,6 +44,9 @@ import org.junit.jupiter.api.io.TempDir;
 class FeatureTest {
 
     static final Logger LOGGER = Logger.getLogger(FeatureTest.class.getName());
+
+    private static final Set<Feature> OFF =
+            Set.of(Feature.CHEAT_BLOCK, Feature.WARPS, Feature.BACK_TELEPORT, Feature.BACK_DEATH);
 
     @TempDir
     Path folder;
@@ -60,11 +64,10 @@ class FeatureTest {
     }
 
     @Test
-    void everythingButTheCheatBlockAndTheWarpsIsOnByDefault() throws IOException {
+    void onlyWhatIsNotWantedEverywhereIsOffByDefault() throws IOException {
         Switches<Feature> features = load();
         for (Feature feature : Feature.values()) {
-            boolean off = feature == Feature.CHEAT_BLOCK || feature == Feature.WARPS;
-            assertEquals(!off, features.isOn(feature), feature.id());
+            assertEquals(!OFF.contains(feature), features.isOn(feature), feature.id());
             assertTrue(written().contains("\"" + feature.id() + "\": "), written());
         }
     }

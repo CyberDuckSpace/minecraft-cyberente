@@ -73,14 +73,14 @@ Start gelesen, Änderungen brauchen einen Neustart.** Werte außerhalb ihres Ber
 | `teleport.tpaTimeoutSeconds` | `60` | 10–600 | So lange gilt eine `/tpa`- bzw. `/tpahere`-Anfrage |
 | `teleport.tpaCooldownSeconds` | `10` | 0–600 | Wartezeit zwischen zwei Anfragen eines Spielers |
 | `teleport.tpaWarmupSeconds` | `3` | 0–30 | Countdown nach dem Annehmen; Gehen auf einen anderen Block oder Schaden bricht ab. `0` = sofort |
-| `teleport.spawnWarmupSeconds` | `3` | 0–30 | Countdown vor `/spawn` und `/warp`, Abbruch wie bei `/tpa`. `0` = sofort; mit `cyberente.spawn.nowarmup` immer sofort |
+| `teleport.spawnWarmupSeconds` | `3` | 0–30 | Countdown vor `/spawn`, `/warp` und `/back`, Abbruch wie bei `/tpa`. `0` = sofort; mit `cyberente.spawn.nowarmup` immer sofort |
 | `vanish.itemPickup` | `false` | – | Unsichtbare (`/vanish`) heben Items auf |
 | `vanish.silentContainers` | `true` | – | Unsichtbare öffnen Truhen, Fässer und Shulkerkisten ohne Deckel und Geräusch (Kopie, die jeden Tick mit der Kiste abgeglichen wird; ändern Spieler und Welt denselben Platz, werden gleiche Items verrechnet, sonst wird die Änderung des Spielers rückgängig gemacht – nichts wird verdoppelt oder geht verloren); Kisten mit noch nicht erzeugtem Loot öffnen normal; in die Kopie einer Shulkerkiste passen keine Shulkerkisten |
 | `vanish.glow` | `true` | – | Unsichtbare sehen andere Unsichtbare leuchtend |
 
 ### Funktionen schalten
 
-Jede Funktion hat einen Schalter unter `features`. Alles ist an, nur die Cheat-Sperre und die Warps sind aus. Fehlende Schalter werden
+Jede Funktion hat einen Schalter unter `features`. Alles ist an, nur die Cheat-Sperre, die Warps und `/back` sind aus. Fehlende Schalter werden
 beim Start mit ihrem Standard ergänzt. Im Spiel geht es mit `/cyberente features enable|disable <funktion>`: sofort, ohne Neustart, und
 gespeichert. Änderungen in der Datei gelten ab dem nächsten Start. Im Befehl schreibt man die Namen klein.
 
@@ -95,6 +95,8 @@ gespeichert. Änderungen in der Datei gelten ab dem nächsten Start. Im Befehl s
 | `homes` | `/home` fehlt, gespeicherte Homes bleiben |
 | `spawn` | `/spawn` und `/setspawn` fehlen, laufende Countdowns enden |
 | `warps` | Standard. `/warp`, `/setwarp`, `/delwarp` und der Menüknopf fehlen, laufende Countdowns enden. Gesetzte Warps bleiben gespeichert |
+| `backTeleport` | Standard. `/back` führt nicht an den Ort vor dem letzten Teleport, laufende Countdowns enden |
+| `backDeath` | Standard. `/back` führt nicht an den Ort des Todes, laufende Countdowns enden. Sind beide aus, fehlt der Befehl |
 | `tpa` | `/tpa`, `/tpahere`, `/tpaccept` und `/tpdeny` fehlen, offene Anfragen verfallen |
 | `menu` | `/menu` und Menü-Item gehen nicht. Die Quick Actions verschwinden nach dem nächsten Neustart |
 | `afk` | `/afk` fehlt, niemand ist mehr AFK |

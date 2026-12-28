@@ -23,9 +23,10 @@
  */
 package de.datenente.cyberente.warps;
 
+import de.datenente.cyberente.back.Teleports;
 import de.datenente.cyberente.commands.teleport.TeleportWarmup;
 import de.datenente.cyberente.messages.Messages;
-import de.datenente.cyberente.scheduler.TaskScheduler;
+import de.datenente.cyberente.places.Arrival;
 import java.util.List;
 import org.bukkit.command.Command;
 
@@ -36,13 +37,14 @@ public final class WarpCommands {
 
     /** @param warmupSeconds the countdown of {@code /spawn} */
     public static List<Command> create(
-            TaskScheduler scheduler,
             Messages messages,
             Warps warps,
             WarpMenu menu,
+            Teleports teleports,
+            Arrival arrival,
             TeleportWarmup warmup,
             int warmupSeconds) {
-        WarpTravel travel = new WarpTravel(scheduler, messages, warps, warmup, warmupSeconds);
+        WarpTravel travel = new WarpTravel(messages, warps, teleports, arrival, warmup, warmupSeconds);
         return List.of(
                 new WarpCommand(messages, warps, travel, menu),
                 new SetWarpCommand(messages, warps),

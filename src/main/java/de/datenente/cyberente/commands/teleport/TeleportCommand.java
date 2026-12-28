@@ -23,6 +23,7 @@
  */
 package de.datenente.cyberente.commands.teleport;
 
+import de.datenente.cyberente.back.Teleports;
 import de.datenente.cyberente.commands.Replies;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.scheduler.TaskScheduler;
@@ -53,13 +54,15 @@ public class TeleportCommand extends Command {
     final TaskScheduler scheduler;
     final Messages messages;
 
+    private final Teleports teleports;
     private final BooleanSupplier enabled;
 
-    public TeleportCommand(TaskScheduler scheduler, Messages messages, BooleanSupplier enabled) {
+    public TeleportCommand(TaskScheduler scheduler, Messages messages, Teleports teleports, BooleanSupplier enabled) {
         super("tp", messages.raw("command.tp.description"), messages.raw("command.tp.usage"), List.of());
         this.setPermission("cyberente.tp");
         this.scheduler = scheduler;
         this.messages = messages;
+        this.teleports = teleports;
         this.enabled = enabled;
     }
 
@@ -149,7 +152,8 @@ public class TeleportCommand extends Command {
     void teleport(CommandSender sender, Player mover, Location destination, String description) {
         this.scheduler.runOn(
                 mover,
-                () -> mover.teleportAsync(destination, PlayerTeleportEvent.TeleportCause.COMMAND)
+                () -> this.teleports
+                        .start(mover, destination, PlayerTeleportEvent.TeleportCause.COMMAND)
                         .thenAccept(success -> {
                             if (!success) {
                                 Replies.send(this.scheduler, this.messages, sender, "tp.failed", mover.getName());

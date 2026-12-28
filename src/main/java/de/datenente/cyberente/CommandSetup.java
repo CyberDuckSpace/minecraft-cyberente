@@ -23,6 +23,8 @@
  */
 package de.datenente.cyberente;
 
+import de.datenente.cyberente.back.BackCommand;
+import de.datenente.cyberente.back.Teleports;
 import de.datenente.cyberente.commands.*;
 import de.datenente.cyberente.commands.brigadier.BrigadierCommands;
 import de.datenente.cyberente.commands.help.HelpIndex;
@@ -53,6 +55,7 @@ import de.datenente.cyberente.menu.MenuButton;
 import de.datenente.cyberente.menu.MenuDialogs;
 import de.datenente.cyberente.menu.MenuStyle;
 import de.datenente.cyberente.messages.Messages;
+import de.datenente.cyberente.places.Arrival;
 import de.datenente.cyberente.quickmenu.HelpMenu;
 import de.datenente.cyberente.quickmenu.MenuItem;
 import de.datenente.cyberente.quickmenu.QuickMenu;
@@ -108,6 +111,8 @@ final class CommandSetup {
 
     Result register() {
         List<Command> commands = new ArrayList<>();
+        Teleports teleports = new Teleports();
+        this.services.listen(teleports);
         commands.addAll(chatCommands());
         commands.addAll(statsCommands());
         commands.addAll(staffCommands());
@@ -116,7 +121,11 @@ final class CommandSetup {
         commands.add(switched(
                 Feature.HOMES,
                 new HomeCommand(
-                        this.core.getDatabases(), this.taskScheduler, this.messages, this.config.getMaxHomes())));
+                        this.core.getDatabases(),
+                        this.taskScheduler,
+                        this.messages,
+                        teleports,
+                        this.config.getMaxHomes())));
         commands.add(switched(Feature.DEATH_MESSAGES, new DeathMessagesCommand(this.plugin, this.messages)));
         commands.add(switched(
                 Feature.FLAGS,
@@ -137,11 +146,14 @@ final class CommandSetup {
         quickMenu.setSettings(settingsButton(quickMenu));
         commands.add(menuCommand(quickMenu));
         TeleportWarmup warmup = warmup();
-        commands.addAll(teleportCommands(dialogs, warmup));
-        commands.addAll(warpCommands(quickMenu, warmup));
+        Arrival arrival = new Arrival(this.taskScheduler, this.messages);
+        commands.addAll(teleportCommands(dialogs, teleports, warmup));
+        commands.addAll(warpCommands(quickMenu, teleports, arrival, warmup));
+        commands.add(backCommand(teleports, arrival, warmup));
 
         // Not switched itself: while the feature is off it is the command of vanilla, which it replaces
-        Command teleport = new TeleportCommand(this.taskScheduler, this.messages, this.features.when(Feature.TELEPORT));
+        Command teleport =
+                new TeleportCommand(this.taskScheduler, this.messages, teleports, this.features.when(Feature.TELEPORT));
         List<Command> registered = new ArrayList<>(commands);
         registered.add(teleport);
         commands.add(switched(Feature.TELEPORT, teleport));
@@ -269,7 +281,7 @@ final class CommandSetup {
     private TeleportWarmup warmup() {
         TeleportWarmup warmup = new TeleportWarmup(this.taskScheduler, this.messages);
         this.services.listen(warmup);
-        for (Feature feature : List.of(Feature.SPAWN, Feature.WARPS)) {
+        for (Feature feature : List.of(Feature.SPAWN, Feature.WARPS, Feature.BACK_TELEPORT, Feature.BACK_DEATH)) {
             this.features.onChange(feature, on -> {
                 if (!on) warmup.cancelPlaces();
             });
@@ -278,7 +290,8 @@ final class CommandSetup {
     }
 
     /** {@code /warp}, {@code /setwarp}, {@code /delwarp} and the button in the quick menu. */
-    private List<Command> warpCommands(QuickMenu quickMenu, TeleportWarmup warmup) {
+    private List<Command> warpCommands(
+            QuickMenu quickMenu, Teleports teleports, Arrival arrival, TeleportWarmup warmup) {
         BooleanSupplier enabled = this.features.when(Feature.WARPS);
         WarpMenu menu = new WarpMenu(
                 new MenuDialogs(this.taskScheduler, this.messages, MenuStyle.CHEST),
@@ -291,10 +304,11 @@ final class CommandSetup {
                 Material.ENDER_PEARL,
                 player -> menu.open(player, quickMenu::open)));
         return WarpCommands.create(
-                        this.taskScheduler,
                         this.messages,
                         this.services.getWarps(),
                         menu,
+                        teleports,
+                        arrival,
                         warmup,
                         this.config.getSpawnWarmupSeconds())
                 .stream()
@@ -302,13 +316,20 @@ final class CommandSetup {
                 .toList();
     }
 
+    private Command backCommand(Teleports teleports, Arrival arrival, TeleportWarmup warmup) {
+        BackCommand back = new BackCommand(
+                this.messages, this.features, teleports, arrival, warmup, this.config.getSpawnWarmupSeconds());
+        return new SwitchedCommand(back, back::isEnabled);
+    }
+
     /** {@code /spawn}, {@code /setspawn} and the requests between players. */
-    private List<Command> teleportCommands(MenuDialogs dialogs, TeleportWarmup warmup) {
+    private List<Command> teleportCommands(MenuDialogs dialogs, Teleports teleports, TeleportWarmup warmup) {
         TpaService tpaService = new TpaService(
                 this.taskScheduler,
                 this.messages,
                 this.core.getBedrockPlayers(),
                 dialogs,
+                teleports,
                 warmup,
                 new TpaService.Settings(
                         this.config.getTpaTimeoutSeconds(),
@@ -325,6 +346,7 @@ final class CommandSetup {
                                 this.taskScheduler,
                                 this.messages,
                                 this.services.getMainSpawn(),
+                                teleports,
                                 warmup,
                                 this.config.getSpawnWarmupSeconds())),
                 switched(

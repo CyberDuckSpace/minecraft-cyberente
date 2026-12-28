@@ -23,6 +23,7 @@
  */
 package de.datenente.cyberente.commands.teleport;
 
+import de.datenente.cyberente.back.Teleports;
 import de.datenente.cyberente.menu.MenuDialogs;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.places.SafePlace;
@@ -46,7 +47,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerQuitEvent;
-import org.bukkit.event.player.PlayerTeleportEvent;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -81,6 +81,7 @@ public class TpaService implements Listener {
     final MenuDialogs dialogs;
     final Settings settings;
     final TpaBook book;
+    private final Teleports teleports;
     final TeleportWarmup warmup;
 
     public TpaService(
@@ -88,6 +89,7 @@ public class TpaService implements Listener {
             Messages messages,
             BedrockPlayers bedrockPlayers,
             MenuDialogs dialogs,
+            Teleports teleports,
             TeleportWarmup warmup,
             Settings settings) {
         this.scheduler = scheduler;
@@ -95,6 +97,7 @@ public class TpaService implements Listener {
         this.bedrockPlayers = bedrockPlayers;
         this.dialogs = dialogs;
         this.settings = settings;
+        this.teleports = teleports;
         this.warmup = warmup;
         this.book = new TpaBook(
                 TimeUnit.SECONDS.toNanos(settings.timeoutSeconds()),
@@ -277,7 +280,8 @@ public class TpaService implements Listener {
                     }
                     this.scheduler.runOn(
                             mover,
-                            () -> mover.teleportAsync(place.get(), PlayerTeleportEvent.TeleportCause.PLUGIN)
+                            () -> this.teleports
+                                    .start(mover, place.get())
                                     .thenAccept(success -> tell(
                                             mover.getUniqueId(),
                                             success ? "teleport.teleported" : "teleport.failed",

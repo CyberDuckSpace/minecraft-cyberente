@@ -101,8 +101,14 @@ permissions:
     description: Erlaubt /spawn - zum Spawn des Servers teleportieren (nach dem Countdown teleport.spawnWarmupSeconds).
     default: true
   cyberente.spawn.nowarmup:
-    description: /spawn und /warp ohne Countdown.
+    description: /spawn, /warp und /back ohne Countdown.
     default: false
+  cyberente.back.teleport:
+    description: Erlaubt /back an den Ort vor dem letzten Teleport (Countdown wie bei /spawn).
+    default: true
+  cyberente.back.death:
+    description: Erlaubt /back an den Ort des letzten Todes (Countdown wie bei /spawn).
+    default: true
   cyberente.setspawn:
     description: Erlaubt /setspawn - den Spawn des Servers verschieben.
     default: op
