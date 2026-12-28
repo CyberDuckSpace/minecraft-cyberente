@@ -339,11 +339,12 @@ Ganz am Ende der Liste, die Einzelheiten werden vorher gemeinsam geplant (User, 
 
 ## Raketen für den Jäger
 
-**Wunsch** (User, 2026-12-28): Der Jäger schießt Raketen in die Richtung, in die der Pilot schaut, und sie machen Schaden. Bisher trifft sein Laser nur
-feindliche Mobs.
+**Entschieden** (User, 2026-12-28):
 
-Vorschlag, noch nicht bestätigt: Raketen sind ein zweites Werkzeug neben dem Laser, mit kurzer Nachladezeit. Sie treffen wie die Waffen der
-[Flugzeuge](#flugzeuge) alle außer Spieler in geschützten Zonen, Blöcke bleiben ganz.
+- Der Jäger schießt Raketen in die Richtung, in die der Pilot schaut, und sie machen Schaden.
+- **Jeder ist angreifbar**, auch Spieler, außer in den geschützten Zonen wie am Spawn. Bisher trifft der Laser nur feindliche Mobs, er gilt dann genauso.
+
+Annahmen: Raketen sind ein zweites Werkzeug neben dem Laser, mit kurzer Nachladezeit. Blöcke bleiben ganz. In der Lobby trifft weiter nichts.
 
 ## Leuchtende Kühe
 
