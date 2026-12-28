@@ -42,6 +42,9 @@ geschafft sind: Level 2 nach 3, danach nach 7, 12, 18, 25, 33, 42, 52, 63 (Vorsc
 **Freischalten:** Eine Mission kann ein Level ihres Typs oder eine andere Mission mehrmals verlangen, zum Beispiel dreimal Kühe retten.
 Der Leiter zeigt auch Gesperrtes, mit dem, was fehlt.
 
+**Weg zum Ziel** (User, 2026-12-28): Die Seitenleiste zeigt die eigenen Koordinaten und hinter denen des Ziels den Abstand in Klammern (plus/minus), keine
+Abgabe, wenn man am Ziel fertig wird. Wer sie nicht nutzen möchte, holt sich bei `/mission` einen Kompass mit Metern, denselben wie bei `/bases`.
+
 **Mehrere annehmen, eine verfolgen** (User, 2026-12-28): Nur die verfolgte Mission zählt und steht in der Seitenleiste, die anderen ruhen und
 behalten ihren Fortschritt. `/mission` und jeder Leiter zeigen alle angenommenen (Formular, Inventar oder Chat) mit „Verfolgen“ und
 „Abbrechen“. Beides ist kostenlos und ohne Pause. Höchstens 5 gleichzeitig (User, 2026-12-28).
