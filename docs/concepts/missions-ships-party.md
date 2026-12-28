@@ -305,7 +305,7 @@ Stufe steht, hängt nicht voneinander ab und geht mit mehreren Agenten gleichzei
 | Stufe | Inhalt | Braucht | Stand |
 |---|---|---|---|
 | 1 | Party, Missionen mit Leveln, Raumschiffe, Shop, Hauptstation, Warps, `/back`, `/npc`, `/give`, geschützte Zonen | – | veröffentlicht, auf den Servern noch aus |
-| 2a | Mod: Schiffe, Autos, Bewegung; Lichter und Feuer auch für Bedrock (Addon und Pack) | – | Mod in `master`, Bedrock in Arbeit |
+| 2a | Mod: Schiffe, Autos, Bewegung; Lichter und Feuer auch für Bedrock (Addon und Pack) | – | in `master`, noch ohne Release |
 | 2b | Lufterzeuger und Luftleitungen, auch in den Stationen | – | PR offen |
 | 2c | Stationslager: Fächer, Kisten, Endertruhe | – | in Arbeit |
 | 2d | NPC für den Shop, Flaggen nach Space, gemeinsame Mission in der Party, Meldung bei `/give` | 1 | Flaggen in Arbeit |
