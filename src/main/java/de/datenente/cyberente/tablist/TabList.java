@@ -30,6 +30,7 @@ import de.datenente.cyberente.scheduler.TaskHandle;
 import de.datenente.cyberente.scheduler.TaskScheduler;
 import java.util.List;
 import java.util.function.Consumer;
+import java.util.function.Function;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -52,8 +53,9 @@ public final class TabList implements Listener {
     private final Network network;
     private final TabListTexts texts;
 
-    private @Nullable TaskHandle check;
+    private volatile @Nullable TaskHandle check;
     private volatile List<OtherServer> others = List.of();
+    private volatile Function<Player, Component> ownLines = player -> Component.empty();
 
     /** @param server name of this server, see {@code network.server} in the {@code config.json} of the core */
     public TabList(
@@ -64,13 +66,18 @@ public final class TabList implements Listener {
         this.texts = new TabListTexts(messages, server);
     }
 
+    /** @param lines what only this player sees at the end; empty for nothing. Asked on his thread */
+    public void addLines(Function<Player, Component> lines) {
+        this.ownLines = lines;
+    }
+
     // region Lifecycle
     /** Shows it to everybody and keeps it up to date. On the global region. */
     public void start() {
         if (this.check != null) return;
         this.others = readOthers();
-        forEveryone(this::show);
         this.check = this.scheduler.runGlobalTimer(handle -> update(), CHECK_TICKS, CHECK_TICKS);
+        forEveryone(this::show);
     }
 
     /** Takes it away from everybody. On the global region. */
@@ -99,9 +106,12 @@ public final class TabList implements Listener {
         return OtherServer.of(this.network.servers(), this.network.serverName());
     }
 
-    private void show(Player player) {
+    /** Sends everything again, unless the tab list is off. On the player's thread. */
+    public void show(Player player) {
+        if (this.check == null) return;
         player.sendPlayerListHeaderAndFooter(
-                this.texts.header(this.bedrockPlayers.isBedrock(player)), this.texts.footer(this.others));
+                this.texts.header(this.bedrockPlayers.isBedrock(player)),
+                this.texts.footer(this.others).append(this.ownLines.apply(player)));
     }
 
     private void forEveryone(Consumer<Player> action) {

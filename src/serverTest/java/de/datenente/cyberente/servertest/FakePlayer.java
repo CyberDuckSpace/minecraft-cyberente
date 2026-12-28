@@ -24,15 +24,20 @@
 package de.datenente.cyberente.servertest;
 
 import io.papermc.paper.threadedregions.scheduler.EntityScheduler;
+import io.papermc.paper.threadedregions.scheduler.GlobalRegionScheduler;
+import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
 import java.nio.ByteBuffer;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
+import java.util.function.Function;
 import java.util.regex.MatchResult;
 import java.util.regex.Pattern;
 import net.kyori.adventure.audience.Audience;
@@ -68,9 +73,14 @@ final class FakePlayer implements InvocationHandler {
     private final PersistentDataContainer data =
             ItemStack.of(Material.STONE).getItemMeta().getPersistentDataContainer();
     private final List<Component> messages = new CopyOnWriteArrayList<>();
+    /** What a test needs besides menus, by the name of the method. */
+    private final Map<String, Function<Object[], @Nullable Object>> answers = new ConcurrentHashMap<>();
+
     private volatile String brand = "vanilla";
     private volatile int dialogs;
     private volatile @Nullable Inventory chest;
+    private volatile @Nullable Component displayName;
+    private volatile @Nullable Component listName;
 
     FakePlayer(Plugin plugin) {
         this.plugin = plugin;
@@ -83,6 +93,8 @@ final class FakePlayer implements InvocationHandler {
 
     @Override
     public @Nullable Object invoke(Object proxy, Method method, Object @Nullable [] args) {
+        Function<Object[], @Nullable Object> answer = this.answers.get(method.getName());
+        if (answer != null) return answer.apply(args == null ? new Object[0] : args);
         switch (method.getName()) {
             case "getUniqueId" -> {
                 return this.id;
@@ -113,6 +125,8 @@ final class FakePlayer implements InvocationHandler {
             case "openInventory" -> this.chest = (Inventory) args[0];
             case "closeInventory" -> this.chest = null;
             case "closeDialog" -> {}
+            case "displayName" -> this.displayName = (Component) args[0];
+            case "playerListName" -> this.listName = (Component) args[0];
             case "getOpenInventory" -> {
                 return view();
             }
@@ -123,10 +137,13 @@ final class FakePlayer implements InvocationHandler {
 
     @SuppressWarnings("unchecked")
     private Object schedule(Object proxy, Method method, Object[] args) {
-        if (!method.getName().equals("run")) throw new UnsupportedOperationException(method.toString());
-        return this.plugin.getServer().getGlobalRegionScheduler().run((Plugin) args[0], (Consumer<
-                        io.papermc.paper.threadedregions.scheduler.ScheduledTask>)
-                args[1]);
+        GlobalRegionScheduler scheduler = this.plugin.getServer().getGlobalRegionScheduler();
+        Consumer<ScheduledTask> task = (Consumer<ScheduledTask>) args[1];
+        return switch (method.getName()) {
+            case "run" -> scheduler.run((Plugin) args[0], task);
+            case "runDelayed" -> scheduler.runDelayed((Plugin) args[0], task, (long) args[3]);
+            default -> throw new UnsupportedOperationException(method.toString());
+        };
     }
 
     private InventoryView view() {
@@ -142,8 +159,23 @@ final class FakePlayer implements InvocationHandler {
         return this.player;
     }
 
+    /** From now on this method does something, or something else. */
+    void answer(String method, Function<Object[], @Nullable Object> answer) {
+        this.answers.put(method, answer);
+    }
+
     void joinWith(String clientBrand) {
         this.brand = clientBrand;
+    }
+
+    /** What a plugin set for the chat, or null. */
+    @Nullable Component displayName() {
+        return this.displayName;
+    }
+
+    /** What a plugin set for the tab list, or null. */
+    @Nullable Component listName() {
+        return this.listName;
     }
 
     /** How many dialogs he was shown. */
@@ -172,7 +204,7 @@ final class FakePlayer implements InvocationHandler {
         return names.toString();
     }
 
-    private static String plain(Component text) {
+    static String plain(Component text) {
         return PlainTextComponentSerializer.plainText().serialize(text);
     }
 

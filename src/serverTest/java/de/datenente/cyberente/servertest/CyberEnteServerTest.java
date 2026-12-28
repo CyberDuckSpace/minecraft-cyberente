@@ -99,6 +99,7 @@ public final class CyberEnteServerTest extends ServerTestPlugin {
         }
         check("without teleport /tp is the command of Minecraft", this::forwardsTeleport);
         new MenuChecks(this, services).run();
+        new MarkChecks(this, services).run();
         check("the list names every feature", () -> {
             String list = answer("cyberente features");
             isTrue(list.lines().count() > Feature.values().length, list);

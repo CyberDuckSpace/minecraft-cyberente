@@ -100,7 +100,8 @@
         { "feature": "warpNpc", "text": "<yellow>/npc create warp \\<name></yellow> stellt eine Figur auf, die beim Klick zu diesem Warp führt." },
         { "feature": "heal", "text": "<yellow>/heal</yellow> und <yellow>/feed</yellow> gehen für dich oder einen Spieler." },
         { "feature": "god", "text": "<yellow>/god</yellow> (kein Schaden, kein Hunger) geht für dich oder einen Spieler und bleibt nach Rejoin und Neustart an, bis du es ausschaltest." },
-        { "feature": "vanish", "text": "<yellow>/vanish</yellow> macht dich für alle unsichtbar, die nicht selbst unsichtbar sind, auch in der Tab-Liste und ohne Join-Meldung. Unsichtbare sehen sich leuchtend, Truhen öffnen leise, Druckplatten und Mobs reagieren nicht. Es bleibt nach Rejoin und Neustart an, bis du es ausschaltest." }
+        { "feature": "vanish", "text": "<yellow>/vanish</yellow> macht dich für alle unsichtbar, die nicht selbst unsichtbar sind, auch in der Tab-Liste und ohne Join-Meldung. Unsichtbare sehen sich leuchtend, Truhen öffnen leise, Druckplatten und Mobs reagieren nicht. Es bleibt nach Rejoin und Neustart an, bis du es ausschaltest." },
+        { "feature": "staffMarks", "text": "<gold>[God]</gold> hinter einem Namen heißt unverwundbar, <aqua>[Vanish]</aqua> unsichtbar. Das Erste sieht nur das Team, das Zweite nur, wer selbst unsichtbar ist." }
       ]
     }
   ]

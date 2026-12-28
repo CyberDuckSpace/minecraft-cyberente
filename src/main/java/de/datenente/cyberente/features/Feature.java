@@ -71,6 +71,8 @@ public enum Feature implements Switch<Feature> {
     HEAL("heal", "feature.heal"),
     GOD("god", "feature.god"),
     VANISH("vanish", "feature.vanish"),
+    /** Marks for the two above, only for the staff. Off unless switched on. */
+    STAFF_MARKS("staffMarks", "feature.staff-marks", false),
     INVSEE("invsee", "feature.invsee"),
     /** Off unless switched on: it breaks the creative mode in creative worlds and {@code /gm}. */
     CHEAT_BLOCK("cheatBlock", "feature.cheat-block", false);
