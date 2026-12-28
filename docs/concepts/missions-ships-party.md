@@ -321,6 +321,16 @@ Wunsch für ganz am Ende (User, 2026-12-28), über den Missionsbefehl und nur f�
 Vor dem Bauen klären: Zählen Autos und Boote auch zu den Fahrzeugen, die nur auf Landeplätze dürfen? Eine Startbahn an schon gebauten Basen braucht
 wohl eine neue Welt.
 
+## Gemeinsame API für Fahrzeuge
+
+**Wunsch** (User, 2026-12-28): Alle Fahrzeuge funktionieren gleich, und wo sie verschieden sind, auf dieselbe Art verschieden.
+
+- **Jedes Fahrzeug meldet, was es kann:** eine Liste von Aktionen (Hupe, Strahl, Laser, Raketen, Beißen, Laderaum, Licht …) mit Name, Symbol und Wirkung.
+  Slotleiste, Menü, Formular, Bedrock und `/vehicle` entstehen daraus von selbst.
+- **Grundlage ist da:** Raumschiffe haben das schon (`ShipAbility`, `ShipTool`), Autos und Boote haben ihre Tasten fest eingebaut. Die Schnittstelle wird für
+  alle Fahrzeuge gleich, das Verhalten ändert sich dabei noch nicht.
+- **Danach** nutzen sie Flugzeuge, Raketen und das Bordmenü.
+
 ## Bordmenü für Fahrzeuge
 
 **Entschieden** (User, 2026-12-28), gilt für alle Fahrzeuge, auch Autos. Jeder wählt in `/settings`, wie er sein Fahrzeug bedient:
@@ -402,6 +412,7 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig. Das große Release
 | 6 | Raumanzug mit Modulen, Anzugbank in der Station; dazu Anzug und Items in der Mod | groß | Space, Pack, Java-Addon | Lufterzeuger |
 | 7 | Größere Hauptbasen, Nebenbasen, kaputte Basen mit Beute; dann Mond und Mars einmal neu erstellen | groß | Space | Lufterzeuger, Stationslager, 1 |
 | | **Großes Release:** Gesamttest, Update-Test, neue Hauptversionen, Backup, Installation | | alle | 1–7 |
+| 8a | [Gemeinsame API für Fahrzeuge](#gemeinsame-api-für-fahrzeuge), kommt vor den Flugzeugen (Vorschlag) | mittel | Space | 4 |
 | 8 | [Flugzeuge](#flugzeuge) | groß | Space, Pack, Java-Addon | – |
 | 9 | [Rennstrecken](race-track.md) | sehr groß | Space | Party |
 | 10 | `earth`, `nether`, `end` mit eigener Basis | sehr groß | Space | 7 |
