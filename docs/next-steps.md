@@ -41,14 +41,17 @@ Danach: `/npc` in Core (Befehle mit Spieler- oder Admin-Rechten), Flaggen nach S
 
 Space 0.2.9 ist nur auf Paper 26.3 im Servertest geprüft, 26.2 und Folia fehlen noch.
 
-## Datenbank: ein gemeinsamer Verbindungspool (offen)
+## Datenbank: ein Verbindungspool im Core (beschlossen, offen)
 
 **Befund** (User-Frage, 2026-12-28, im Quellcode gelesen): Core öffnet je Server fünf eigene Pools: Core selbst, Geld, Netzwerk, Flaggen (CyberEnte) und
 Missionen (Space). Jeder hält mindestens 1 und höchstens 4 Verbindungen, mit der Party wird es ein Pool mehr. Nötig ist nur die eigene
 `SessionFactory` je Plugin, wegen des Classloaders (ADR-053).
 
-**Vorschlag:** Core hält einen Pool je Datenbankname, und jede `SessionFactory` bekommt ihn als fertige `DataSource`. Dazu Threads und Watchdog einmal je Pool.
-Beachten: Größe des gemeinsamen Pools, kein Schließen durch ein einzelnes Plugin, Ausfall und Wiederverbinden testen. Vor dem Mergen der Party.
+**Entschieden** (User, 2026-12-28, ADR-068): ein Pool im Core, jede `SessionFactory` bekommt ihn als fertige `DataSource`. Dazu Threads und Watchdog nur
+einmal. Vor dem Mergen der Party umsetzen.
+
+Beachten: Größe des Pools, kein Schließen durch ein einzelnes Plugin, Ausfall und Wiederverbinden testen. Zu klären: `openShared` erlaubt für Geld und
+Netzwerk eine andere Datenbank (`network.database`), dafür bräuchte es einen zweiten Pool. Auf unseren Servern ist das Feld leer.
 
 ## Zu prüfen: Inventare in der Datenbank (ADR-050)
 
