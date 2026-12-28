@@ -277,6 +277,7 @@ Entschieden (User, 2026-12-28):
 - **Befehl `/coins`** (User, 2026-12-28): `/coins pay` für Spieler, `/coins admin add|set|remove` für Admins. Große Beträge stehen kurz da, 100.000 als
   `100k`.
 - **Woher:** selbst abheben, als Beute in den kaputten Basen, als Belohnung für Missionen. Nicht von Monstern.
+- **Missionen:** Der normale Lohn geht wie bisher aufs Konto, nur die letzte Stufe gibt zusätzlich ein Item (User, 2026-12-28).
 
 ## Flugzeuge
 
@@ -299,7 +300,8 @@ Wunsch für ganz am Ende (User, 2026-12-28):
 - **Eigene Whitelist in der Datenbank,** nicht die von Minecraft.
 - **Später über eine Webseite:** Die Daten und die Schnittstelle dafür gleich so anlegen, dass die Webseite sie benutzen kann.
 
-Vor dem Bauen klären: Wer darf hinein, wenn die Datenbank nicht antwortet, und werden die Spieler aus der Whitelist von Minecraft einmal übernommen?
+**Entschieden** (User, 2026-12-28): Antwortet die Datenbank nicht, kommen nur Admins (OPs) hinein. Beim Einschalten werden die Whitelists von Minecraft beider
+Server einmal übernommen.
 
 ## Missionen für Admins
 
@@ -313,12 +315,14 @@ Wunsch für ganz am Ende (User, 2026-12-28), über den Missionsbefehl und nur f�
 
 **Wunsch** (User, 2026-12-28), ganz am Ende der Liste:
 
-- **Fahrzeuge in geschützten Basen** lassen sich nur auf Landeplätzen hinstellen, und die sind sichtbar markiert.
+- **Start- und Landeplätze** an den Basen, sichtbar markiert. Fahrzeuge darf man weiter überall hinstellen, ein Verbot gibt es nicht (User, 2026-12-28).
+- **Nie ineinander:** Steht ein Schiff im Weg, weicht das ankommende aus. Beim Reisen mit Schiffen gibt es das schon; es soll für alle Fahrzeuge gelten,
+  auch beim Hinstellen.
 - **Startbahn** an den Basen, für die [Flugzeuge](#flugzeuge).
 - **`/bases`** zeigt die Koordinaten der offiziellen Basen. **`/bases <base>`** gibt einen Kompass, der dorthin zeigt; ist man in der Nähe,
   verschwindet er.
 
-Vor dem Bauen klären: Zählen Autos und Boote auch zu den Fahrzeugen, die nur auf Landeplätze dürfen? Eine Startbahn an schon gebauten Basen braucht
+Eine Startbahn an schon gebauten Basen braucht
 wohl eine neue Welt.
 
 ## Gemeinsame API für Fahrzeuge
@@ -342,8 +346,7 @@ wohl eine neue Welt.
 - **Belegung selbst wählen:** Welche Aktion auf welchem Platz und welcher Taste liegt, stellt jeder für sich ein. Sie gilt auf allen Servern.
 - **Passt zur Art der Menüs in `/settings`:** Wer dort Inventare gewählt hat, bekommt nur Inventare, wer Formulare gewählt hat, nur Formulare.
 - **Kampfauto:** Beißen hupt nicht mehr. Die Hupe ist eine eigene Aktion (bisher macht die Leertaste beides).
-- **Essen geht trotzdem:** Mausrad und Zahlentasten wählen im Fahrzeug Werkzeuge statt eigener Items, essen muss man aber können. Vorschlag: ein Platz der
-  Leiste heißt „Essen“, Rechtsklick halten isst dort etwas aus dem Inventar.
+- **Ein Platz bleibt frei** (User, 2026-12-28): Auf Platz 9 liegt das eigene Item, zum Beispiel Essen, und funktioniert ganz normal.
 
 Ganz am Ende der Liste, die Einzelheiten werden vorher gemeinsam geplant (User, 2026-12-28). Vorschlag für das Menü:
 
@@ -358,13 +361,14 @@ Ganz am Ende der Liste, die Einzelheiten werden vorher gemeinsam geplant (User, 
 
 - Der Jäger schießt Raketen in die Richtung, in die der Pilot schaut, und sie machen Schaden.
 - **Jeder ist angreifbar**, auch Spieler, außer in den geschützten Zonen wie am Spawn. Bisher trifft der Laser nur feindliche Mobs, er gilt dann genauso.
+- **Munition** sind Items aus dem Inventar des Piloten.
 
-Annahmen: Raketen sind ein zweites Werkzeug neben dem Laser, mit kurzer Nachladezeit. Blöcke bleiben ganz. In der Lobby trifft weiter nichts.
+Annahmen: Munition ist ein eigenes Item zum Craften und im Shop. Raketen sind ein zweites Werkzeug neben dem Laser, mit kurzer Nachladezeit. Blöcke bleiben ganz. In der Lobby trifft weiter nichts.
 
 ## Leuchtende Kühe
 
-**Wunsch** (User, 2026-12-28): Das Leuchten der gesuchten Kühe in der Rettungsmission sieht nur, wer die Mission hat. Wird vorher gemeinsam geplant; zu
-klären ist, ob die Party es auch sieht.
+**Entschieden** (User, 2026-12-28): Das Leuchten der gesuchten Kühe in der Rettungsmission sieht nur, wer die Mission hat. Macht die Party sie zusammen, sehen
+es alle Mitglieder.
 
 ## `/give`
 
@@ -423,10 +427,10 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig. Das große Release
 | 15 | [Landeplätze und Startbahn an den Basen](#landeplätze-startbahn-und-bases) | mittel | Space | 7; Startbahn für 8 |
 | 16 | [`/bases`](#landeplätze-startbahn-und-bases) mit Koordinaten und Kompass | klein | Space | 7 |
 | 17 | [Bordmenü für Fahrzeuge](#bordmenü-für-fahrzeuge): Bedienung und Belegung wählbar | groß | Space | 4; vorher mit dem User planen |
-| 18 | [Leuchtende Kühe nur für den Spieler](#leuchtende-kühe) | klein | Space | vorher mit dem User planen |
+| 18 | [Leuchtende Kühe nur für den Spieler](#leuchtende-kühe) | klein | Space | – |
 | 19 | `/gm 1 @a`: Auswahl wie `@a` und `@p` bei `/gm` erlauben, bisher geht nur ein Spielername (User, 2026-12-28). Die Auswahl gibt es schon bei `/give` in Core | klein | CyberEnte, Core | – |
 | 20 | [Raketen für den Jäger](#raketen-für-den-jäger) | mittel | Space, Pack | 4 |
-| 21 | Sichtlinien in `/settings`: Jeder schaltet die blaue Linie der geschützten Zone für sich an oder aus (User, 2026-12-28). Die Meldung beim Betreten bleibt (Annahme). Aus der Linie wird in der Nähe eine Wand aus Partikeln, wie bei der Grenze des Abwehr-Lasers (User, 2026-12-28) | klein | Space | Schalter `zone_border` |
+| 21 | Sichtlinien in `/settings`: Jeder schaltet die blaue Linie der geschützten Zone für sich an oder aus (User, 2026-12-28). Die Meldung beim Betreten bleibt (Annahme). Aus der Linie wird in der Nähe eine Wand aus Partikeln, wie bei der Grenze des Abwehr-Lasers, auch weiter oben in der Luft zu erkennen (User, 2026-12-28) | klein | Space | Schalter `zone_border` |
 
 Nach dem großen Release ist jede Nummer ein eigenes Update: bauen, testen, veröffentlichen, Backup, installieren.
 
