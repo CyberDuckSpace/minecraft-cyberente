@@ -93,8 +93,9 @@ Wünsche (User, 2026-12-28), gelten für Mond und Mars gleich:
 - **Kleine Basen** verstreut in der Welt (Strukturen): funktionierende mit eigenem Lufterzeuger und kaputte, siehe unten.
 
 **Grenze der geschützten Zone** (User, 2026-12-28), gebaut mit dem Schalter `zone_border`: Man sieht, wo sie aufhört: Meldung beim Betreten und Verlassen, dazu eine blaue Linie am
-Boden in der Nähe. Die Zone reicht 10 Blöcke um jedes Gebäude: Abgraben geht dort nie, Bauen nur
-mit dem Schalter `station_building` (`/space`).
+Boden in der Nähe. Die Zone reicht 30 Blöcke um jedes Gebäude. Darin ist alles fest, auch in der Basis: nichts abbauen, setzen oder verändern, nur Admins
+mit `/build`. Türen, Knöpfe, Druckplatten, Kisten, Geräte und Betten gehen, reife Felder darf man ernten. Den Schalter `station_building` gibt es nicht mehr.
+Kisten in der Basis werden zum Stationslager (nur diese Station), Endertruhen öffnen die Lager aller Stationen.
 
 **Ein Befehl für alle NPCs** (User, 2026-12-28): `/npc create <art> [ziel]` für Server, Bank, Shop und Weiteres, `/npc list` mit Klick zum
 Hinteleportieren, `/npc remove` für den, den man ansieht, sonst für den nächsten, auf den man in 30 Sekunden rechts klickt. Ersetzt

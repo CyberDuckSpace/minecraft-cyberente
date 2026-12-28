@@ -1018,8 +1018,8 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
   zurück; das gilt auch für selbst gebaute Räume. Stationen sind geschützt, Admins schalten das Bauen mit `/build` ein. Von der
   Landebahn führt ein Gang in die Mondbasis. Beim UFO macht Linksklick einen Blitz mit Schaden, Rechtsklick zieht Spieler hinein oder
   hält Tiere in der Schwebe. Missionen zeigen Ziel und Abgabe.
-- **Umsetzung:** `AirScan` sucht den Raum um den Spieler ab, statt Räume zu speichern. Geschützt sind nur die Blöcke der Baupläne, nicht das
-  Gelände darum. `BuildMode` gilt für Stationen und Lobby. Der Pilot hat im UFO ein unsichtbares `Interaction`-Entity vor sich, sonst schickt
+- **Umsetzung:** `AirScan` sucht den Raum um den Spieler ab, statt Räume zu speichern. Geschützt sind die Gebäude mit 30 Blöcken
+  darum, darin ist alles fest (User, 2026-12-28). `BuildMode` gilt für Stationen und Lobby. Der Pilot hat im UFO ein unsichtbares `Interaction`-Entity vor sich, sonst schickt
   Java bei einem Rechtsklick mit leerer Hand nichts.
 - **Konsequenzen:** Die Permission `cyberente.lobby.build` heißt jetzt `cyberente.build`. Der Gang entsteht auch in vorhandenen Welten, wenn
   auf dem Weg nichts von Spielern steht.
