@@ -81,6 +81,14 @@ Wunsch vom 2026-12-28: Schwere Objekte bewegt man mit einem Laser, nicht mit dem
 - Den Laser leiht der Leiter für die Mission aus, einen eigenen gibt es im Shop. In der Party tragen mehrere große Objekte gemeinsam.
 - **Aufträge** (User, 2026-12-28) kommen von NPCs, Admins und Spielern. Gelieferte Fracht landet im [Stationslager](#stationslager-und-auktionshaus).
 
+## API für Missionen
+
+**Wunsch** (User, 2026-12-28): Missionen gehen auch über eine API, und was sich vereinheitlichen lässt, wird einheitlich.
+
+- Andere Plugins melden eigene Aufgabenarten, Missionen und Leiter an, starten oder beenden Missionen für Spieler und erfahren von Annahme, Fortschritt,
+  Erfolg und Scheitern.
+- Die eingebauten Aufgabenarten benutzen dieselbe Schnittstelle. Befehle für Admins, Scheitern und Aufträge bauen darauf auf.
+
 ## Missionen können scheitern
 
 **Wunsch** (User, 2026-12-28). Wann das passiert, ist ein Vorschlag und steht je Mission in `missions.json`:
@@ -422,7 +430,7 @@ den Reiter „CyberEnte-Server“ im Kreativinventar. Offen: mit einem echten Cl
 ## Reihenfolge
 
 Vom Kleinen zum Großen (User, 2026-12-28), aber nie vor dem, was gebraucht wird. Alles umsetzen, am Ende testen, dann auf die Server laden. Was nicht
-voneinander abhängt, geht mit mehreren Agenten gleichzeitig. Das große Release kommt erst mit den Basen (User, 2026-12-28).
+voneinander abhängt, geht mit mehreren Agenten gleichzeitig. 
 
 **Schon gebaut oder in Arbeit**
 
@@ -451,7 +459,6 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig. Das große Release
 | 5 | Auktionshaus und Abholaufträge | mittel | Space | Stationslager |
 | 6 | Raumanzug mit Modulen, Anzugbank in der Station; dazu Anzug und Items in der Mod | groß | Space, Pack, Java-Addon | Lufterzeuger |
 | 7 | Größere Hauptbasen, Nebenbasen, kaputte Basen mit Beute; dann Mond und Mars einmal neu erstellen | groß | Space | Lufterzeuger, Stationslager, 1 |
-| | **Großes Release:** Gesamttest, Update-Test, neue Hauptversionen, Backup, Installation | | alle | 1–7 |
 | 8 | `/gm 1 @a`: Auswahl wie `@a` und `@p` bei `/gm` erlauben, bisher geht nur ein Spielername (User, 2026-12-28). Die Auswahl gibt es schon bei `/give` in Core | klein | CyberEnte, Core | – |
 | 9 | Zeichen für `/god` und `/vanish` in der Tab-Liste und über dem Namen, nur für das Team, also wer `/god` oder `/vanish` benutzen darf. Unsichtbare sieht weiter nur, wer selbst unsichtbar ist, dann aber Figur, Tab-Liste und Namen mit Zeichen (User, 2026-12-28) | klein | CyberEnte, Core | – |
 | 10 | [Verlauf der Space Coins](#verlauf): `/coins history` | klein | Core | 1 |
@@ -460,13 +467,14 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig. Das große Release
 | 13 | [`/bases`](#landeplätze-startbahn-und-bases) mit Koordinaten und Kompass | klein | Space | 7 |
 | 14 | [Missionen für Admins](#missionen-für-admins) | klein | Space | – |
 | 15 | [Gravity Gun](#waffen-für-missionen): Gravitationslaser packt und schleudert Monster | klein | Space | 4 |
-| 16 | [Missionen können scheitern](#missionen-können-scheitern) | mittel | Space | – |
+| 16 | [API für Missionen](#api-für-missionen) und [Scheitern](#missionen-können-scheitern) | mittel | Space | 4 |
 | 17 | [Laser Gun](#waffen-für-missionen) für Kampfmissionen | mittel | Space, Pack | – |
 | 18 | [Freunde](#freunde): Anfragen, Liste, Nachspringen auf den Server eines Freundes | mittel | Core | – |
 | 19 | [Gemeinsame Whitelist](#gemeinsame-whitelist) in der Datenbank | mittel | Core | – |
 | 20 | [Gemeinsame API für Fahrzeuge](#gemeinsame-api-für-fahrzeuge) | mittel | Space | 4 |
 | 21 | [Raketen für den Jäger](#raketen-für-den-jäger) | mittel | Space, Pack | 4, 20 |
 | 22 | [Landeplätze und Startbahn an den Basen](#landeplätze-startbahn-und-bases) | mittel | Space | 7; Startbahn für 24 |
+| | **Großes Release:** Gesamttest, Update-Test, neue Hauptversionen, Backup, Installation | | alle | 1–22 |
 | 23 | [Bordmenü für Fahrzeuge](#bordmenü-für-fahrzeuge): Bedienung und Belegung wählbar | groß | Space | 20; Belegung vorher mit dem User planen |
 | 24 | [Flugzeuge](#flugzeuge) | groß | Space, Pack, Java-Addon | 20, 22 |
 | 25 | [Rennstrecken](race-track.md) | sehr groß | Space | Party |
@@ -476,7 +484,8 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig. Das große Release
 
 Ab Nr. 8 neu vom Kleinen zum Großen sortiert (User, 2026-12-28). Die Wachen bleiben am Schluss, wie gewünscht.
 
-Nach dem großen Release ist jede Nummer ein eigenes Update: bauen, testen, veröffentlichen, Backup, installieren.
+**Umfang des großen Release** (User, 2026-12-28): alles bis Nr. 22, also auch alle kleinen und mittleren Punkte. Danach ist Pause, Nr. 23 bis 28 beginnen erst auf
+Zuruf des Users. Dann ist jede Nummer ein eigenes Update: bauen, testen, veröffentlichen, Backup, installieren.
 
 Der Kreativ-Reiter der Mod ist seit 1.0.6 da und noch am echten Server zu prüfen.
 
