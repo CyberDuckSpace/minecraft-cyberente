@@ -401,7 +401,8 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig. Das große Release
 | Flaggen nach Space, mit Wind (Nr. 2) | in `master`, noch ohne Release |
 | Lichtkegel, Bremslichter und Auspuff für Bedrock auf dem Server (Nr. 3) | in `master`, noch ohne Release |
 | NPC für den Shop, gemeinsame Mission in der Party, Meldung bei `/give` | in `master`, noch ohne Release |
-| Space Coins als Item, `/coins` mit Admin-Befehlen und kurzen Beträgen (Nr. 1, Core und Pack) | in `master`, Core als Vorabversion 4.0.0-beta.1 |
+| Space Coins als Item, `/coins` mit Admin-Befehlen und kurzen Beträgen (Nr. 1, Core und Pack) | in `master`, Core als Vorabversion 4.0.0-beta.2 |
+| Mod-Reiter „CyberEnte-Server“: Ente als Symbol, Raumanzug mit richtiger Textur | in `master`, noch ohne Release; mit echtem Client am Server zu prüfen |
 | Nr. 4 bis 7 der Liste unten | in Arbeit |
 
 **Geplant**
