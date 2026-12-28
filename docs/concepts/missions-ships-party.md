@@ -215,6 +215,18 @@ kennt: Paper trennt sonst die Verbindung (gemeldet 2026-12-28, behoben in 1.0.6)
 - **Name:** In `/settings` wählt jeder Farbe oder Verlauf für den eigenen Namen, auch als MiniMessage. Erlaubt sind nur Farben und
   Schriftstil, der Name selbst bleibt. Wer in einer Party ist, hat in Chat und Tabliste ein Zeichen am Namen (User, 2026-12-28).
 
+## Freunde
+
+**Wunsch** (User, 2026-12-28): Freunde wie auf EnderNation, auch mit Nachspringen. So arbeitet es dort:
+
+- **Befehle** (`/friend`): `add`, `accept`, `deny`, `cancel`, `remove`, `list`, `requests`, `jump`, `toggle`. Ohne Zusatz ein Menü.
+- **Nachspringen:** `/friend jump <name>` wechselt auf den Server des Freundes, wenn er es erlaubt. Wer unsichtbar ist, gilt als offline.
+- **Meldungen:** Freund online oder offline, neue Anfrage, Anfrage angenommen.
+- **Jeder stellt für sich ein:** Nachspringen, Nachrichten, Anfragen, Online-Status und Meldungen. Hier gehört das in `/settings`.
+- **Speicher:** gemeinsame Datenbank wie bei der Party, gilt auf beiden Servern. Serverwechsel und Einladungen gibt es dort schon.
+
+Zu klären: Führt der Sprung nur auf den Server oder bis zum Freund?
+
 ## Spawn, Warps und Lobby
 
 - **`/spawn`** führt immer zum Hauptspawn des Servers, egal in welcher Welt man ist. Es gibt genau einen, ohne Weltnamen.
@@ -333,7 +345,7 @@ wohl eine neue Welt.
   Slotleiste, Menü, Formular, Bedrock und `/vehicle` entstehen daraus von selbst.
 - **Grundlage ist da:** Raumschiffe haben das schon (`ShipAbility`, `ShipTool`), Autos und Boote haben ihre Tasten fest eingebaut. Die Schnittstelle wird für
   alle Fahrzeuge gleich, das Verhalten ändert sich dabei noch nicht.
-- **Danach** nutzen sie Flugzeuge, Raketen und das Bordmenü.
+- **Danach** nutzen sie Raketen, Bordmenü und Flugzeuge.
 
 ## Bordmenü für Fahrzeuge
 
@@ -417,22 +429,25 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig. Das große Release
 | 6 | Raumanzug mit Modulen, Anzugbank in der Station; dazu Anzug und Items in der Mod | groß | Space, Pack, Java-Addon | Lufterzeuger |
 | 7 | Größere Hauptbasen, Nebenbasen, kaputte Basen mit Beute; dann Mond und Mars einmal neu erstellen | groß | Space | Lufterzeuger, Stationslager, 1 |
 | | **Großes Release:** Gesamttest, Update-Test, neue Hauptversionen, Backup, Installation | | alle | 1–7 |
-| 8a | [Gemeinsame API für Fahrzeuge](#gemeinsame-api-für-fahrzeuge), kommt vor den Flugzeugen (Vorschlag) | mittel | Space | 4 |
-| 8 | [Flugzeuge](#flugzeuge) | groß | Space, Pack, Java-Addon | – |
-| 9 | [Rennstrecken](race-track.md) | sehr groß | Space | Party |
-| 10 | `earth`, `nether`, `end` mit eigener Basis | sehr groß | Space | 7 |
-| 11 | Verdania mit eigenem Leiter | sehr groß | Space, Pack | 7 |
-| 12 | [Wachen an den Basen](#wachen-an-den-basen) | mittel | Space | 7, bewusst ganz am Ende |
-| 13 | [Gemeinsame Whitelist](#gemeinsame-whitelist) in der Datenbank | mittel | Core | – |
-| 14 | [Missionen für Admins](#missionen-für-admins) | klein | Space | – |
-| 15 | [Landeplätze und Startbahn an den Basen](#landeplätze-startbahn-und-bases) | mittel | Space | 7; Startbahn für 8 |
-| 16 | [`/bases`](#landeplätze-startbahn-und-bases) mit Koordinaten und Kompass | klein | Space | 7 |
-| 17 | [Bordmenü für Fahrzeuge](#bordmenü-für-fahrzeuge): Bedienung und Belegung wählbar | groß | Space | 4; vorher mit dem User planen |
-| 18 | [Leuchtende Kühe nur für den Spieler](#leuchtende-kühe) | klein | Space | – |
-| 19 | `/gm 1 @a`: Auswahl wie `@a` und `@p` bei `/gm` erlauben, bisher geht nur ein Spielername (User, 2026-12-28). Die Auswahl gibt es schon bei `/give` in Core | klein | CyberEnte, Core | – |
-| 20 | [Raketen für den Jäger](#raketen-für-den-jäger) | mittel | Space, Pack | 4 |
-| 21 | Sichtlinien in `/settings`: Jeder schaltet die blaue Linie der geschützten Zone für sich an oder aus (User, 2026-12-28). Die Meldung beim Betreten bleibt (Annahme). Aus der Linie wird in der Nähe eine Wand aus Partikeln, wie bei der Grenze des Abwehr-Lasers, auch weiter oben in der Luft zu erkennen (User, 2026-12-28) | klein | Space | Schalter `zone_border` |
-| 22 | Zeichen für `/god` und `/vanish` in der Tab-Liste und über dem Namen, für Mitglieder sichtbar (User, 2026-12-28). Zu klären: Wer sind die Mitglieder, und sehen sie Unsichtbare dann auch selbst? Bisher sehen sich nur Unsichtbare untereinander | klein | CyberEnte, Core | – |
+| 8 | `/gm 1 @a`: Auswahl wie `@a` und `@p` bei `/gm` erlauben, bisher geht nur ein Spielername (User, 2026-12-28). Die Auswahl gibt es schon bei `/give` in Core | klein | CyberEnte, Core | – |
+| 9 | Zeichen für `/god` und `/vanish` in der Tab-Liste und über dem Namen, für Mitglieder sichtbar (User, 2026-12-28). Zu klären: Wer sind die Mitglieder, und sehen sie Unsichtbare dann auch selbst? Bisher sehen sich nur Unsichtbare untereinander | klein | CyberEnte, Core | – |
+| 10 | [Leuchtende Kühe nur für den Spieler](#leuchtende-kühe) | klein | Space | – |
+| 11 | Sichtlinien in `/settings`: Jeder schaltet die blaue Linie der geschützten Zone für sich an oder aus (User, 2026-12-28). Die Meldung beim Betreten bleibt (Annahme). Aus der Linie wird in der Nähe eine Wand aus Partikeln, wie bei der Grenze des Abwehr-Lasers, auch weiter oben in der Luft zu erkennen (User, 2026-12-28) | klein | Space | Schalter `zone_border` |
+| 12 | [`/bases`](#landeplätze-startbahn-und-bases) mit Koordinaten und Kompass | klein | Space | 7 |
+| 13 | [Missionen für Admins](#missionen-für-admins) | klein | Space | – |
+| 14 | [Freunde](#freunde): Anfragen, Liste, Nachspringen auf den Server eines Freundes | mittel | Core | – |
+| 15 | [Gemeinsame Whitelist](#gemeinsame-whitelist) in der Datenbank | mittel | Core | – |
+| 16 | [Gemeinsame API für Fahrzeuge](#gemeinsame-api-für-fahrzeuge) | mittel | Space | 4 |
+| 17 | [Raketen für den Jäger](#raketen-für-den-jäger) | mittel | Space, Pack | 4, 16 |
+| 18 | [Landeplätze und Startbahn an den Basen](#landeplätze-startbahn-und-bases) | mittel | Space | 7; Startbahn für 20 |
+| 19 | [Bordmenü für Fahrzeuge](#bordmenü-für-fahrzeuge): Bedienung und Belegung wählbar | groß | Space | 16; Belegung vorher mit dem User planen |
+| 20 | [Flugzeuge](#flugzeuge) | groß | Space, Pack, Java-Addon | 16, 18 |
+| 21 | [Rennstrecken](race-track.md) | sehr groß | Space | Party |
+| 22 | `earth`, `nether`, `end` mit eigener Basis | sehr groß | Space | 7 |
+| 23 | Verdania mit eigenem Leiter | sehr groß | Space, Pack | 7 |
+| 24 | [Wachen an den Basen](#wachen-an-den-basen) | mittel | Space | 7, bewusst ganz am Ende |
+
+Ab Nr. 8 neu vom Kleinen zum Großen sortiert (User, 2026-12-28). Die Wachen bleiben am Schluss, wie gewünscht.
 
 Nach dem großen Release ist jede Nummer ein eigenes Update: bauen, testen, veröffentlichen, Backup, installieren.
 
