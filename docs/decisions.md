@@ -1039,3 +1039,10 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
   100 km/h auf Mond und Mars); selbst eingestellte Werte bleiben.
 - **Annahmen, nicht bestätigt:** eigene Geschwindigkeit von 5 bis 100 km/h; Bedrock-Symbole statt Bildern.
 - **Status:** umgesetzt. Offen: echte Clients
+
+## ADR-068: Ein Verbindungspool im Core
+
+- **Kontext:** Core, Geld, Netzwerk, Flaggen und Missionen öffnen je einen eigenen Pool mit 1 bis 4 Verbindungen (ADR-053).
+- **Entscheidung (User, 2026-12-28):** Es gibt nur einen Pool, und er gehört Core. Alle Plugins nutzen ihn mit, keins öffnet eigene Verbindungen.
+- **Konsequenzen:** Jedes Plugin behält seine `SessionFactory` (eigener Classloader), bekommt aber die `DataSource` von Core. Nur Core schließt den Pool.
+- **Status:** beschlossen, noch nicht umgesetzt
