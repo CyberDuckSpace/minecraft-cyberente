@@ -14,7 +14,11 @@ Punkte entfernen und den Stand anpassen.
 3. **Flugzeuge** als Fahrzeuge.
 4. **Rennstrecken**, die sich nach Auswahl selbst bauen (vorgemerkt): [concepts/race-track.md](concepts/race-track.md).
 5. **Flaggen Phase 3** – Wind-Richtung pro Welt, evtl. Rezept für das Flaggen-Item.
-6. Zurückgestellt: InfoWorld, New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
+6. **`/give` statt `/item`** (User, 2026-12-28, „später“; ändert ADR-067): `/give <spieler> cyberente:vehicle …` soll auch die besonderen Items mit ihren
+   Angaben (Modell, Farbe, Hupe, km/h) geben, wie bei normalen Items. Heute verweist es auf `/item`. Zu klären: Schreibweise der Angaben, ob `/item` als zweiter Weg
+   bleibt, und was am Aussehen anders sein soll. Dazu gehört ein Fehler: Mit der Java-Mod schlägt `/item` auch `cyberente_addon:classic_car` und
+   andere Items der Mod vor, die ein Paper-Server nicht kennt („Unknown item“). Sie sollen aus den Vorschlägen verschwinden.
+7. Zurückgestellt: InfoWorld, New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
 
 ## Stand
 
@@ -45,7 +49,7 @@ Texte von CyberEnte, dazu die Schalter `names` und `blindness` für die Zeilen d
 Getestet sind Build, Servertests auf Paper 26.2, 26.3 und Folia und Spieltests mit simulierten Spielern, nicht mit echten Clients. Die Spieltests
 liegen nur lokal unter `~/.cache/cyberente-agents/probe-*`.
 
-Danach: `/npc` in Core (Befehle mit Spieler- oder Admin-Rechten), Flaggen nach Space, Schutzzone sichtbar machen.
+Danach: `/npc` in Core fertig machen (Branch `feat/npc`), Flaggen nach Space.
 
 ## Später auf dem Live-Server umstellen
 
