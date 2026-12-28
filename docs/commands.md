@@ -73,6 +73,7 @@ Auf dem Server gibt es **kein Permission-Plugin** – `default: op` bedeutet dah
 | `/coins`, `/pay`, `/bank` | `/money` | Geld und Bank, aus Core: [Geld](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/money.md#befehle) | `cyberente.money`, `cyberente.pay` | alle |
 | `/server [name\|list]` | – | Server ansehen und wechseln, aus Core, nur mit verbundenen Servern: [Server verbinden](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/network.md#befehle) | `cyberente.server` | OP |
 | `/party`, `/pc` | `/p` | Zusammen spielen, auch über mehrere Server, aus Core: [Party](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/party.md) | `cyberente.party` | alle |
+| `/friend` | `/friends` | Freunde auf allen Servern: Anfragen, Liste, Nachspringen auf den Server, aus Core: [Freunde](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/friends.md) | `cyberente.friends` | alle |
 | `/npc` | – | Figuren, die beim Klick etwas tun, aus Core: [NPCs](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/npc.md). CyberEnte ergänzt `/npc create warp <name>`: führt zu einem Warp, mit Countdown und der Permission von `/warp` | `cyberente.npc` | OP |
 
 ## Weitere Berechtigungen

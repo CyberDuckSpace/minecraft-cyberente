@@ -232,6 +232,7 @@ public final class CyberEnteServices {
                         .isPresent());
         topics.showWhile("server", this.core.getNetwork()::isEnabled);
         topics.showWhile("party", () -> this.core.getParties().isPresent());
+        topics.showWhile("friends", () -> this.core.getFriends().isPresent());
         // These need a restart, so what counts is how the core has started
         CoreConfig coreConfig = this.core.getCoreConfig();
         boolean names = coreConfig.isEnabled(CoreFeature.NAMES);

@@ -25,7 +25,8 @@ Danach: Flugzeuge, Verdania mit eigenem Leiter, Wachen an den Basen und ganz am 
 - `/menu style` bleibt und macht dasselbe.
 - **Ein Aussehen für alles** (User, 2026-12-28): In Menüs hat jeder Knopf ein Bild (`MenuIcons`), Bedrock bekommt Symbole. Listen im Chat baut
   `ChatList`: Überschrift zwischen Linien, `›` vor Anklickbarem, ◀ ▶ zum Blättern, Aktionen als `[Knopf]` mit Erklärung im Hover.
-- **Neue Funktionen sind aus,** bis ein Admin sie einschaltet (User, 2026-12-28).
+- **Neue Funktionen sind aus,** bis ein Admin sie einschaltet (User, 2026-12-28). Ausnahme: `bases` auf dem Space-Server schaltet der Agent beim großen Update ein,
+  bevor er Mond und Mars neu erstellt; Nebenbasen und Flügel entstehen nur so (User, 2026-12-28).
 - **Fahrzeuge:** Unter `vehicle` sind `cars`, `boats` und `ufo` einzeln schaltbar. Admins geben sie mit
   `/item cyberente:vehicle [modell] [farbe] [hupe] [km/h]`, `/vehicle` (kurz `/vh`) öffnet das Menü.
 - **Wer hat was** (User, 2026-12-28): CyberEnte ist das Grundlegende wie `/tpa`, `/home` und `/spawn`. Alle Extras gehören nach Space: Welten,
@@ -361,6 +362,7 @@ Wunsch für ganz am Ende (User, 2026-12-28), über den Missionsbefehl und nur f�
 - **Nie ineinander:** Steht ein Schiff im Weg, weicht das ankommende aus. Beim Reisen mit Schiffen gibt es das schon; es soll für alle Fahrzeuge gelten,
   auch beim Hinstellen.
 - **Startbahn** an den Basen, für die [Flugzeuge](#flugzeuge).
+- **Abwehr-Laser auf dem Turm** der Mondstation statt am Boden, damit er nach Abwehr aussieht (User, 2026-12-28). Gilt für neu gebaute Stationen.
 - **`/bases`** zeigt die Koordinaten der offiziellen Basen. **`/bases <base>`** gibt einen Kompass, der dorthin zeigt; ist man in der Nähe,
   verschwindet er.
 
@@ -432,7 +434,7 @@ den Reiter „CyberEnte-Server“ im Kreativinventar. Offen: mit einem echten Cl
 ## Reihenfolge
 
 Vom Kleinen zum Großen (User, 2026-12-28), aber nie vor dem, was gebraucht wird. Alles umsetzen, am Ende testen, dann auf die Server laden. Was nicht
-voneinander abhängt, geht mit mehreren Agenten gleichzeitig. 
+voneinander abhängt, geht mit mehreren Agenten gleichzeitig.
 
 **Schon gebaut oder in Arbeit**
 
@@ -449,7 +451,10 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig.
 | Mod-Reiter „CyberEnte-Server“: Ente als Symbol, Raumanzug mit richtiger Textur | in `master`, noch ohne Release; mit echtem Client am Server zu prüfen |
 | `/gm 1 @a` (Nr. 8) | gebaut, auf dem Branch `docs/plan` |
 | Verlauf der Space Coins, `/coins history` (Nr. 10) | in `master` von Core, noch ohne Release |
-| Nr. 4 bis 7, 11, 14, 16 und 18 der Liste unten | in Arbeit |
+| Größere Basen, Nebenbasen, kaputte Basen (Nr. 7) | gebaut, PR 28 in Space offen: Auf manchem Gelände fehlen die Flügel, wird behoben. Schalter `bases` muss an sein, bevor Mond und Mars neu entstehen |
+| Gravitationslaser und schwere Fracht (Nr. 4) | in `master` von Space und Pack, noch ohne Release |
+| Freunde (Nr. 18) | in `master` von Core, noch ohne Release |
+| Nr. 5 bis 7, 9, 11 bis 17 und 19 bis 22 der Liste unten | in Arbeit |
 
 **Geplant**
 
