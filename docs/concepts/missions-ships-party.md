@@ -224,6 +224,17 @@ kennt: Paper trennt sonst die Verbindung (gemeldet 2026-12-28, behoben in 1.0.6)
 - Gruppen: Raumschiffe, Missionen (Leine, Weizen, Spitzhacke, Abwehr-Laser …), Ausrüstung.
 - Reicht das Geld nicht oder ist das Inventar voll, wird nichts abgebucht.
 
+### Verkaufen im Shop
+
+**Wunsch** (User, 2026-12-28): Im Shop öffnet man ein Inventar und legt hinein, was man verkaufen will. Beim Drüberfahren sieht man den Preis jedes Items. Bis zum Verkauf
+kann man alles wieder herausnehmen.
+
+- **Ankaufsliste** in `shop.json` mit festem Preis je Item (User, 2026-12-28): Erze, Mondkristalle, Marserz, Ernte, Beute. Was nicht darin steht, nimmt Nova nicht an.
+- **Tagesgrenze** je Spieler, einstellbar (User, 2026-12-28), zum Beispiel 200 Space Coins.
+- Annahmen: Ein Knopf zeigt die Summe und verkauft; wer das Fenster schließt, bekommt alles zurück. Items mit Verzauberung, eigenem Namen oder Inhalt und Sachen aus
+  Missionen nimmt Nova nicht an. Ein Ankaufspreis liegt immer unter dem, was Item oder Zutaten im Shop kosten, sonst entsteht Geld aus dem Nichts.
+- Offen: die Preise, vor dem Bau mit dem User.
+
 ## Party
 
 - **Rollen:** Leiter, Co-Leiter, Mitglied. Höchstens 8 (Vorschlag). Eine Einladung gilt 60 Sekunden (Vorschlag).
@@ -518,6 +529,7 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig.
 | 22 | [Landeplätze und Startbahn an den Basen](#landeplätze-startbahn-und-bases) | mittel | Space | 7; Startbahn für 24 |
 | | **Großes Release:** Gesamttest, Update-Test, neue Hauptversionen, Backup, Installation | | alle | 1–22 |
 | 23 | [Bordmenü für Fahrzeuge](#bordmenü-für-fahrzeuge): Bedienung und Belegung wählbar | groß | Space, Core | 20 und Schritt 1 von 30 |
+| 32 | [Verkaufen im Shop](#verkaufen-im-shop) (User, 2026-12-28: direkt nach dem Bordmenü) | mittel | Space | 23 |
 | 24 | [Flugzeuge](#flugzeuge) | groß | Space, Pack, Java-Addon | 20, 22 |
 | 25 | `earth`, `nether`, `end` mit eigener Basis | sehr groß | Space | 7 |
 | 26 | Verdania mit eigenem Leiter | sehr groß | Space, Pack | 7 |
