@@ -19,6 +19,7 @@ Konstanten statt Magic Numbers, sprechende Namen. Pakete nach Fachbereich (`inve
 | Flag-Parameter, nackte Strings für Typen | Enums, eigene Typen |
 | Seiteneffekte an falscher Stelle (IO im Konstruktor, Logik im Listener) | Service |
 | Fremd-Plugins über Reflection oder interne Klassen | ihre offizielle API, `compileOnly`, optional im Deskriptor |
+| dasselbe je Fall anders gelöst (Fahrzeuge, Missionen, Menüs) | eine gemeinsame API, die auch die eingebauten Fälle benutzen; vorhandene zuerst nutzen (User, 2026-12-28) |
 | toter Code, Over-Engineering | löschen, KISS/YAGNI |
 
 **Vor jedem Merge** die Änderungen gegen diese Tabelle prüfen (User, 2026-12-28), auch die von Subagenten.
