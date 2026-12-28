@@ -251,6 +251,12 @@ Fracht-Missionen kommen nur von NPCs und Admins. Vorschlag, noch nicht bestätig
   Station, dort landet sie im Lager des Auftraggebers. Der Lohn wird vorher hinterlegt.
 - **Auktionshaus:** `/auction` und ein NPC. Festpreis oder Gebote mit Laufzeit; Verkauftes und Abgelaufenes landet im Lager.
 
+## Fahrzeuge ohne Baumodus abbauen
+
+**Wunsch** (User, 2026-12-28): Fahrzeuge lassen sich überall abbauen, auch wenn der Baumodus (`/build`) aus ist, also auch in der Hauptstation und in den
+Schutzzonen. Im Code von Space 0.2.9 hängt das Abbauen nicht am Baumodus, in der Hauptstation im Spieltest mit Auto und Boot geprüft. Offen: UFO und
+Raumschiffe, die Schutzzonen auf Mond und Mars und ein echter Client.
+
 ## Eigene Items mit der Mod
 
 **Wunsch** (User, 2026-12-28): Auch mit der Java-Mod soll man auf dem Server an die eigenen Items kommen. Dafür gibt es seit Java-Addon 1.0.6
