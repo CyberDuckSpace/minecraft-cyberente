@@ -9,12 +9,11 @@ Auf die Frage „Was sind die nächsten Punkte?“ gilt diese Liste, in dieser R
 Punkte entfernen und den Stand anpassen.
 
 1. **Der Plan in Stufen** (User, 2026-12-28), in Arbeit: [concepts/missions-ships-party.md](concepts/missions-ships-party.md#reihenfolge),
-   bis Verdania und Flugzeuge. In Etappen testen, mergen, veröffentlichen (nur Patch) und auf beide Server laden, vorher Backup im Panel. Nur für diesen
+   bis Verdania, Flugzeuge, [Rennstrecken](concepts/race-track.md) und Wachen. In Etappen testen, mergen, veröffentlichen und auf beide Server laden, vorher Backup im Panel. Nur für diesen
    Plan darf der Agent selbst mergen und Releases erstellen (User, 2026-12-28).
 2. Weitere Planeten nach Verdania: [concepts/space.md](concepts/space.md).
-3. **Rennstrecken**, die sich nach Auswahl selbst bauen (vorgemerkt): [concepts/race-track.md](concepts/race-track.md).
-4. **Flaggen Phase 3** – Wind-Richtung pro Welt, evtl. Rezept für das Flaggen-Item.
-5. Zurückgestellt: InfoWorld, New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
+3. **Flaggen Phase 3** – Wind-Richtung pro Welt, evtl. Rezept für das Flaggen-Item.
+4. Zurückgestellt: InfoWorld, New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
 
 ## Stand
 
@@ -25,18 +24,33 @@ Offene Prüfungen zu Fahrzeugen, Mond, UFO, Missionen, Hühnern und Zufallsrezep
 
 ## Übergabe (2026-12-28)
 
-Stufe 1 des [Plans](concepts/missions-ships-party.md#reihenfolge) ist veröffentlicht und auf beiden Servern installiert. Getestet mit Servertests auf Paper
+Der erste Teil des [Plans](concepts/missions-ships-party.md#reihenfolge) ist veröffentlicht und auf beiden Servern installiert. Getestet mit Servertests auf Paper
 26.2, 26.3 und Folia, einem Update von den alten Versionen und simulierten Spielern, nicht mit echten Clients. Die Spieltests liegen nur lokal unter
 `~/.cache/cyberente-agents/probe-*`.
 
-Die neuen Funktionen sind auf den Servern noch **aus** und kommen erst bei Bedarf an (User, 2026-12-28): `party`, `names`, `blindness`, `npc`
+Die neuen Funktionen sind auf den Servern noch **aus** und kommen erst bei Bedarf an, das macht der User selbst (User, 2026-12-28): `party`, `names`, `blindness`, `npc`
 (`/cyberente enable <funktion>`, dann Neustart), auf dem Space-Server `ships`, `shop`, `lobby_home`, `world_warps`, `zone_border` (`/space enable <funktion>`).
 
-In Arbeit: Java-Mod (`feat/ships`), Lufterzeuger (Space `feat/air`). Offen aus Stufe 2: NPC-Art `shop` (Space, statt `/shop npc`), Flaggen nach Space,
-gemeinsame Mission in der Party, Stationslager.
+**Nächste Versionen** (User, 2026-12-28), alle eine Hauptversion höher: CyberEnte **4.0.0**, Core **4.0.0**, Space **1.0.0**, Resource Pack **4.0.0**,
+Java-Addon **2.0.0**, Bedrock-Addon **2.0.0**. Sie kommen zusammen mit den größeren Basen und dem neuen Mond und Mars; Lufterzeuger, Stationslager und
+Flaggen sind im selben Release, damit die Welten nur einmal neu entstehen. Vor dem Installieren `majorUpdates` in `updater.json` auf beiden Servern prüfen,
+sonst wird die neue Hauptversion nur gemeldet. Vor diesem Release darf auf jedem Server das älteste Backup weg, gesperrte nie (User, 2026-12-28).
+
+Fertig, noch ohne Release, alles in `master`: Java-Mod, Lichter für Bedrock (Addon und Pack), Lufterzeuger und Flaggen (Space). In Arbeit: Stationslager (Space
+`feat/storage`), gemeinsame Mission in der Party, NPC-Art `shop` und Meldung bei `/give`
+(Core und Space `feat/party-missions`). Danach geht es vom Kleinen zum Großen weiter, siehe Plan.
 
 **`send-namespaced: false`** in `spigot.yml` hält Wörter mit Doppelpunkt von den Clients fern, richtige Befehle würden rot. Neue Befehle mit solchen Wörtern
-brauchen `Nodes.acceptOwnIds` (Core). Offen für den User: was an `/give` „ein bisschen anders“ aussehen soll.
+brauchen `Nodes.acceptOwnIds` (Core).
+
+## Zu prüfen: Lichter auf Bedrock
+
+Nur in gerenderten Vorschauen geprüft, nicht im Spiel. Auf dem Server (Geyser): Leuchten die Lampen, kommt das Triebwerksfeuer erst im Flug
+(`q.ground_speed` am Rüstungsständer ist unbestätigt), liegt der grüne Schein knapp über dem Boden? Sind an den Autos von außen Felgen zu sehen? Fehlen sie,
+sind in `scripts/generate_car.py` des Packs `east` und `west` vertauscht (`BEDROCK_SIDES`). Im Addon: Helligkeit der Lichtkegel, Bremslichter, Auspuff, Lenkrad.
+
+Lichtkegel, Bremslichter und Auspuff fehlen auf dem Server für Bedrock noch, weil das Modell dort nichts über Fahrer und Dunkelheit weiß. Gewünscht (User,
+2026-12-28): Space schickt den Zustand (fährt, bremst, dunkel) am Rüstungsständer mit, das Pack zeigt ihn.
 
 ## Später auf dem Live-Server umstellen
 
@@ -44,6 +58,12 @@ brauchen `Nodes.acceptOwnIds` (Core). Offen für den User: was an `/give` „ein
 - Space-Server: Welten neu erstellen, wenn sich an ihnen etwas geändert hat (User, 2026-12-28), zusammen mit dem Release, das die Änderung bringt. Gemeint sind
   Mond, Mars und Lobby, nie `world` (Annahme). Vorher Backup im Panel, danach ohne weitere Rückfrage (User, 2026-12-28) und dem User berichten: Bauten und Kisten darin gehen verloren.
   Nötig wird es wohl mit Lufterzeuger, größerer Hauptbasis und kleinen Basen.
+
+## Zu prüfen: Flaggen in Space (ADR-069)
+
+Gebaut (User, 2026-12-28): Code, Hilfe und Schalter der Flaggen gehören zu Space, das Schalter, Grenzen und eigene Entwürfe einmal von hier übernimmt. Neues
+CyberEnte und neues Space am besten im selben Neustart installieren, sonst ruhen die Flaggen bis zum nächsten. Prüfstand:
+[next-steps von Space](https://github.com/keksgauner/minecraft-cyberente-space/blob/master/docs/next-steps.md).
 
 ## Zu prüfen: `/back`, kurz blind beim Reisen, Warps je Welt
 

@@ -23,22 +23,15 @@
  */
 package de.datenente.cyberente.quickmenu;
 
-import de.datenente.cyberente.commands.FlagCommand;
 import de.datenente.cyberente.commands.SignCommand;
 import de.datenente.cyberente.features.Feature;
-import de.datenente.cyberente.flags.FlagDesign;
-import de.datenente.cyberente.flags.FlagDesigns;
-import de.datenente.cyberente.flags.FlagItem;
 import de.datenente.cyberente.hibernate.database.HomeDatabase;
 import de.datenente.cyberente.menu.MenuButton;
 import de.datenente.cyberente.menu.MenuDialogs;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.root.RootCommand;
 import de.datenente.cyberente.switches.Switches;
-import io.papermc.paper.dialog.DialogResponseView;
 import io.papermc.paper.registry.data.dialog.ActionButton;
-import io.papermc.paper.registry.data.dialog.input.DialogInput;
-import io.papermc.paper.registry.data.dialog.input.SingleOptionDialogInput;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -78,7 +71,6 @@ public final class QuickMenu {
                 "menu.deathmessages", "cyberente.deathmessages", Feature.DEATH_MESSAGES, Material.SKELETON_SKULL),
         STATS("menu.stats", "cyberente.playtime", Feature.STATS, Material.WRITABLE_BOOK),
         SIGN("menu.sign", "cyberente.sign.color", Feature.SIGNS, Material.OAK_SIGN),
-        FLAG("menu.flag", "cyberente.flag", Feature.FLAGS, Material.WHITE_BANNER),
         GAME_MODE("menu.gamemode", "cyberente.gamemode", Feature.GAME_MODE, Material.COMMAND_BLOCK),
         HELP("menu.help", RootCommand.PERMISSION, null, Material.KNOWLEDGE_BOOK);
 
@@ -119,7 +111,6 @@ public final class QuickMenu {
 
     final MenuDialogs dialogs;
     final Messages messages;
-    final FlagDesigns flagDesigns;
     final HomesMenu homes;
     final SignMenu sign;
     private final Switches<Feature> features;
@@ -134,13 +125,11 @@ public final class QuickMenu {
             MenuDialogs dialogs,
             Messages messages,
             HomeDatabase homeDatabase,
-            FlagDesigns flagDesigns,
             SignCommand signCommand,
             Switches<Feature> features) {
         this.features = features;
         this.dialogs = dialogs;
         this.messages = messages;
-        this.flagDesigns = flagDesigns;
         this.homes = new HomesMenu(dialogs, messages, homeDatabase, this::open);
         this.sign = new SignMenu(dialogs, messages, signCommand, this::open);
     }
@@ -206,7 +195,6 @@ public final class QuickMenu {
             case DEATH_MESSAGES -> this.dialogs.run(player, "deathmessages");
             case STATS -> statsMenu(player);
             case SIGN -> this.sign.signMenu(player);
-            case FLAG -> flagMenu(player);
             case HELP -> this.dialogs.run(player, "cyberente help");
             case GAME_MODE -> gameModeMenu(player);
         }
@@ -223,54 +211,6 @@ public final class QuickMenu {
         }
         this.dialogs.showSubmenu(
                 player, "menu.stats.title", List.of(), List.of(), buttons, MenuDialogs.COLUMNS, this::open);
-    }
-
-    void flagMenu(Player player) {
-        List<SingleOptionDialogInput.OptionEntry> designs = new ArrayList<>();
-        for (FlagDesign design : this.flagDesigns.all()) {
-            Component display = Component.text(design.name());
-            designs.add(SingleOptionDialogInput.OptionEntry.create(design.id(), display, designs.isEmpty()));
-        }
-        List<SingleOptionDialogInput.OptionEntry> sizes = new ArrayList<>();
-        for (String size : FlagItem.Size.NAMES) {
-            boolean initial = size.equals(FlagItem.Size.DEFAULT.label());
-            sizes.add(SingleOptionDialogInput.OptionEntry.create(size, Component.text(size), initial));
-        }
-        List<DialogInput> inputs = new ArrayList<>();
-        if (!designs.isEmpty()) {
-            inputs.add(DialogInput.singleOption("design", this.messages.text("menu.flag.design"), designs)
-                    .width(MenuDialogs.INPUT_WIDTH)
-                    .build());
-        }
-        inputs.add(DialogInput.singleOption("size", this.messages.text("menu.flag.size"), sizes)
-                .width(MenuDialogs.INPUT_WIDTH)
-                .build());
-        inputs.add(DialogInput.numberRange("amount", this.messages.text("menu.flag.amount"), 1, FlagCommand.MAX_AMOUNT)
-                .step(1f)
-                .initial(1f)
-                .width(MenuDialogs.INPUT_WIDTH)
-                .build());
-        List<ActionButton> buttons = List.of(
-                this.dialogs.button(this.messages.text("menu.flag.get"), Material.WHITE_BANNER, this::giveFlag),
-                this.dialogs.button(
-                        this.messages.text("menu.flag.remove"),
-                        Material.SHEARS,
-                        (clicker, view) -> this.dialogs.run(clicker, "flag remove")),
-                this.dialogs.button(
-                        this.messages.text("menu.flag.list"),
-                        Material.FILLED_MAP,
-                        (clicker, view) -> this.dialogs.run(clicker, "flag list")));
-        this.dialogs.showSubmenu(
-                player, "menu.flag.title", List.of(), inputs, buttons, MenuDialogs.COLUMNS, this::open);
-    }
-
-    void giveFlag(Player player, DialogResponseView view) {
-        String design = view.getText("design");
-        String size = view.getText("size");
-        Float amount = view.getFloat("amount");
-        if (design == null || size == null) return;
-        int count = amount == null ? 1 : Math.round(amount);
-        this.dialogs.run(player, "flag item " + design + " " + size + " " + count);
     }
 
     private static Material gameModeIcon(String mode) {

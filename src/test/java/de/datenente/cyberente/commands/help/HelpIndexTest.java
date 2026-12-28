@@ -74,9 +74,9 @@ class HelpIndexTest {
 
     @Test
     void commandsAreInTheGroupOfTheirTopic() {
-        this.index.add(HelpPlugin.CYBERENTE, List.of(command("spawn", "a"), command("flag", "b")));
+        this.index.add(HelpPlugin.CYBERENTE, List.of(command("spawn", "a"), command("sign", "b")));
         assertEquals(List.of("spawn"), names(HelpGroup.TRAVEL, sender(false)));
-        assertEquals(List.of("flag"), names(HelpGroup.BUILDING, sender(false)));
+        assertEquals(List.of("sign"), names(HelpGroup.BUILDING, sender(false)));
     }
 
     @Test

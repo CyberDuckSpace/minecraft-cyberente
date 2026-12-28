@@ -38,7 +38,7 @@ Im Plugin abstrahiert durch `scheduler/TaskScheduler` (siehe [architecture.md](a
 | `createWorld` / `Bukkit.unloadWorld` / Löschen | `supportsWorldManagement()` | `worlds/WorldManagement` in Space (`denyWorldManagement`) | Auf Folia: `generate`, `remove`, `delete` melden „nicht verfügbar“; auf Canvas funktionieren sie (Unload via `unloadWorldAsync`); `tp` geht überall |
 | Scoreboard-Teams | `supportsScoreboards()` | `special/AFKDetector.java:72, 167, 218` | kein AFK-Prefix, AFK-Status/Broadcast funktioniert |
 | Eigenes Scoreboard je Spieler | `supportsScoreboards()` | `scoreboard/Sidebars` in Space | keine Seitenleiste, kein `/sidebar`, eine Meldung im Log. Die Tabliste geht |
-| `world.getEntities()` + `remove()` beim Disable | `supportsWorldEntityIteration()` | `StairSittingListener#clean`, `FlagRegistry#despawnAll` | Cleanup übersprungen; Sitz-Schweine sind `setPersistent(false)` und verschwinden beim Chunk-Unload/Neustart von selbst |
+| `world.getEntities()` + `remove()` beim Disable | `supportsWorldEntityIteration()` | `StairSittingListener#clean` | Cleanup übersprungen; Sitz-Schweine sind `setPersistent(false)` und verschwinden beim Chunk-Unload/Neustart von selbst |
 
 ## Canvas (Folia-Fork)
 
@@ -64,13 +64,12 @@ Im Plugin abstrahiert durch `scheduler/TaskScheduler` (siehe [architecture.md](a
 | Inventare der Welt-Gruppen | Wechsel im Thread des Spielers (Events und `runGlobalTimer(…, 20, 20)` → `runOn(player)`), dort auch Journal und Spielerdatei schreiben, weil sie vor dem nächsten Schritt sicher sein müssen; Laden und Schreiben der Datenbank auf dem DB-Executor, je Spieler nacheinander, Ergebnis per `runOn(player)`. Folia meldet keinen Weltwechsel, dort greift der Timer (bis zu 1 s später) | `inventories/` |
 | Wer hat das Resource Pack | `PlayerResourcePackStatusEvent`/`PlayerQuitEvent` in ein `ConcurrentHashMap`-Set | `platform/ResourcePackPlayers` |
 | PlayTime | `runGlobalTimer(1, 1200)` für den UUID-Snapshot, atomares `addPlaytime` auf dem DB-Executor | `special/PlayTime` |
-| Schalter (`/cyberente features`) | Schalten und Aufräumen per `runGlobal`; Spieler per `runOn(player)`, Flaggen per `runAt(mast)`. Der Zustand ist aus jedem Thread lesbar und wird bei jedem Ereignis gefragt | `switches/Switches`, `CyberEnteServices` |
+| Schalter (`/cyberente features`) | Schalten und Aufräumen per `runGlobal`; Spieler per `runOn(player)`. Der Zustand ist aus jedem Thread lesbar und wird bei jedem Ereignis gefragt | `switches/Switches`, `CyberEnteServices` |
 | AFK-Check | `runGlobalTimer(1, 20)`, pro Spieler `runOn(player, checkStatus)` | `special/AFKDetector` |
 | Tag/Nacht-BossBar | `runGlobalTimer(…, 20)`, Handle wird in `removeAll()` abgebrochen | `special/DayNight` |
 | ChatImage-Download | `runAsync` → `runGlobal` → pro Spieler `runOn` | `commands/ChatImageCommand` |
 | `/worlds tp`, World-Unload | `whenComplete` → `runGlobal`/`runOn`; Unload erst nach `allOf(teleports)` | `worlds/WorldManagement` in Space, `utils/worlds/CustomWorldCreator` |
 | Ping-Sound im Chat | `runOn(player, …)` | `listeners/ChatListener` |
-| Flaggen | Spawnen per `runAt(mast)` bei Chunk-Load, Animation per `runOnTimer(anker)`, Cleanup beim Disable nur auf Paper | `flags/` |
 | `/sign` | im Thread des Spielers; das Schild ist in Reichweite und damit in derselben Region | `commands/SignCommand` |
 | `/info <spieler>` | Daten des Ziels per `runOn(target)`, Antwort per `runOn(sender)`; TPS = Region des Fragenden | `commands/stats/InfoCommand` |
 | `/invsee` | Fenster zeigt nur Kopien; jeder Klick wird im Thread des Ziels geprüft und gebucht, danach bekommt der Betrachter das Item in seinem Thread | `invsee/InvseeWindow`, `inventories/InventoryAccess` |

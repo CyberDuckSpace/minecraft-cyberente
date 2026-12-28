@@ -49,7 +49,7 @@ import org.bukkit.World;
 public final class CyberEnteServerTest extends ServerTestPlugin {
 
     private static final List<String> COMMANDS =
-            List.of("cyberente", "gm", "home", "menu", "flag", "invsee", "spawn", "tp", "tpa", "vanish", "warp");
+            List.of("cyberente", "gm", "home", "menu", "invsee", "spawn", "tp", "tpa", "vanish", "warp");
 
     /** Commands of a feature that do no harm from the console; the others only listen. */
     private static final Map<Feature, List<String>> FEATURE_COMMANDS = Map.ofEntries(
@@ -66,7 +66,6 @@ public final class CyberEnteServerTest extends ServerTestPlugin {
             Map.entry(Feature.STATS, List.of("playtime", "death", "seen", "info")),
             Map.entry(Feature.PING, List.of("ping")),
             Map.entry(Feature.TRASH, List.of("trash")),
-            Map.entry(Feature.FLAGS, List.of("flag")),
             Map.entry(Feature.SIGNS, List.of("sign")),
             Map.entry(Feature.DEATH_MESSAGES, List.of("deathmessages")),
             Map.entry(Feature.GAME_MODE, List.of("gm")),
@@ -87,9 +86,6 @@ public final class CyberEnteServerTest extends ServerTestPlugin {
                             onServer(() -> getServer().getCommandMap().getCommand(command)) != null,
                             "command is missing"));
         }
-        check(
-                "flag designs are loaded",
-                () -> isTrue(!services.getFlagDesigns().all().isEmpty(), "no designs"));
         check(
                 "/cyberente help works",
                 () -> isTrue(

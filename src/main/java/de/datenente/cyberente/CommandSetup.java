@@ -48,7 +48,6 @@ import de.datenente.cyberente.commands.teleport.TpaCommand;
 import de.datenente.cyberente.commands.teleport.TpaService;
 import de.datenente.cyberente.core.CyberEnteCore;
 import de.datenente.cyberente.features.Feature;
-import de.datenente.cyberente.flags.FlagItem;
 import de.datenente.cyberente.hibernate.database.PlayerDatabase;
 import de.datenente.cyberente.listeners.*;
 import de.datenente.cyberente.menu.MenuButton;
@@ -127,15 +126,6 @@ final class CommandSetup {
                         teleports,
                         this.config.getMaxHomes())));
         commands.add(switched(Feature.DEATH_MESSAGES, new DeathMessagesCommand(this.plugin, this.messages)));
-        commands.add(switched(
-                Feature.FLAGS,
-                new FlagCommand(
-                        this.services.getFlagRegistry(),
-                        this.services.getFlagDesigns(),
-                        this.services.getFlagItem(),
-                        this.taskScheduler,
-                        this.messages,
-                        new FlagItem.Limits(this.config.getFlagMaxLength(), this.config.getFlagMaxHeight()))));
         SignCommand signCommand =
                 new SignCommand(this.services.getSignColorListener(), this.messages, this.config.getSignRange());
         commands.add(switched(Feature.SIGNS, signCommand));
@@ -251,12 +241,7 @@ final class CommandSetup {
 
     private QuickMenu quickMenu(MenuDialogs dialogs, SignCommand signCommand) {
         return new QuickMenu(
-                dialogs,
-                this.messages,
-                this.core.getDatabases().getHomeDatabase(),
-                this.services.getFlagDesigns(),
-                signCommand,
-                this.features);
+                dialogs, this.messages, this.core.getDatabases().getHomeDatabase(), signCommand, this.features);
     }
 
     private MenuButton settingsButton(QuickMenu quickMenu) {

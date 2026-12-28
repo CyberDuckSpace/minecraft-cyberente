@@ -8,7 +8,7 @@
 |---|---|---|---|
 | **CyberEnte** | Basis-Befehle | Core | dieses |
 | **Core** | Datenbank, Inventare, Geld, Menüs, Texte, Updater, Server verbinden; lädt CyberEnte und Space | – | `other/minecraft-cyberente-core` |
-| **Space** | Planeten, Autos und Boote, Missionen, `/worlds` | Core, CyberEnte | `other/minecraft-cyberente-space` |
+| **Space** | Planeten, Fahrzeuge, Missionen, Flaggen, `/worlds` | Core, CyberEnte | `other/minecraft-cyberente-space` |
 | **Resource-Pack** | Modelle, Texturen, Sounds für Java und Bedrock | – | `other/minecraft-cyberente-resource-pack` |
 | **Java-Addon** | Fabric-Mod, optional | – | `other/minecraft-cyberente-java-addon` |
 | **Bedrock-Addon** | Addon für eigene Bedrock-Welten, optional | – | `other/minecraft-cyberente-bedrock-addon` |
@@ -27,7 +27,7 @@ Pfade unten sind relativ zu `src/main/java/de/datenente/cyberente/` in CyberEnte
 | Plugin | Pakete |
 |---|---|
 | Core | `core` (Start), `platform`, `scheduler`, `hibernate`, `configuration`, `messages`, `menu`, `settings`, `inventories`, `invsee`, `money`, `network`, `npc`, `updater`, `restart`, `root` (`/cyberente`), `utils` |
-| CyberEnte | `settings`, `switches`, `flags`, `quickmenu`, `chat`, `sitting`, `staff`, `special`, `recipes`, `deathmessages`, `install`, `commands`, `listeners` |
+| CyberEnte | `settings`, `switches`, `quickmenu`, `chat`, `sitting`, `staff`, `special`, `recipes`, `deathmessages`, `install`, `commands`, `listeners` |
 
 Start: `CyberEnteCore#onEnable` erzeugt die gemeinsamen Dienste. `CyberEnte` prüft, ob Core da ist, und startet dann
 `CyberEnteServices`. Beide erzeugen alles an einer Stelle und reichen es per Konstruktor weiter.
@@ -81,10 +81,10 @@ TabList(TaskScheduler, BedrockPlayers, Network, Servername, Messages)
 PlayerSessionListener(Databases, AFKDetector, DayNight)
 StairSittingListener(Plugin, ServerPlatform)     MoveListener(AFKDetector)
 ResourcePackPlayers(BedrockPlayers)              (Listener: wer das Resource Pack geladen hat)
-SignColorListener(Plugin, TaskScheduler)         FlagListener(FlagRegistry, FlagDesigns, FlagItem)
+SignColorListener(Plugin, TaskScheduler)
 HomeCommand(Databases, TaskScheduler)            ChatImageCommand(Logger, TaskScheduler)
 AFKCommand(AFKDetector)
-SignCommand(SignColorListener)                   FlagCommand(FlagRegistry, FlagDesigns, FlagItem, TaskScheduler)
+SignCommand(SignColorListener)
 ```
 
 ## Schalter (`switches/`, `features/`)
@@ -157,14 +157,6 @@ gespeichert.
 Befehle teleportieren Spieler nur über `back/Teleports`: Es merkt sich den Ort davor für `/back`. `places/Arrival` lädt die Chunks und sucht vorher einen
 sicheren Platz.
 
-## Flaggen (`flags/`)
-
-- **`FlagDesigns`** lädt `flags.json` (Ressource + Plugin-Ordner), **`FlagGrid`** zerlegt ein Bild in Spalten-Runs, **`WaveAnimation`** berechnet Winkel und Kette (beides reine Logik mit Unit-Tests).
-- **`FlagItem`** kennt als einzige Klasse die PDC-Schlüssel (`flag_design`, `flag_scale`, `flag_version`).
-- **`FlagRegistry`**: Laden, Platzieren/Entfernen (DB über `FlagDatabase`), Einstieg für Listener und Befehle. **`FlagIndex`**: Cache aller Flaggen (`ConcurrentHashMap`s nach ID, Mast, Chunk), Hinzufügen/Vergessen atomar. **`FlagSpawner`**: Spawnen bei Chunk-Load per `runAt`, Animation per `runOnTimer` am Anker-Display, Hitbox → Flagge. **`FlagModel`** = gespawnte Displays + `Interaction`-Hitboxen einer Flagge, nur im Region-Thread des Masts angefasst.
-- **`BedrockFlagModel`**: Marker-Rüstungsständer mit dem Flaggen-Modell aus dem Resource Pack (`cyberente:flag_<id>`), nur für Bedrock-Spieler sichtbar.
-- `FlagListener` (Platzieren, Abbauen, Mast-Schutz, Crafting/Webstuhl sperren, Chunk-Load), `FlagCommand` (`/flag`).
-
 ## Befehle (`commands/`)
 
 - Registriert über Paper-Brigadier im Lifecycle-Event `COMMANDS` (`commands/brigadier/BrigadierCommands`, ADR-021). Die Befehlsklassen sind weiter `org.bukkit.command.Command` mit `execute`; `Nodes` baut die Knoten, jeder ruft `execute` mit den getippten Wörtern auf.
@@ -229,7 +221,7 @@ sicheren Platz.
 
 - **Texte:** Spieler sehen nur Texte aus `messages.json` (ADR-022). `messages/Messages` (per Konstruktor weitergereicht) liefert `send`, `text`, `lines`, `broadcast`, `raw` zu einem Schlüssel; fehlende Schlüssel zeigen den Schlüssel selbst und landen im Log. `MessagesTest` prüft: jeder Schlüssel im Code existiert, jeder Schlüssel der Datei wird benutzt (dynamische Präfixe wie `gamemode.name.` im Test eingetragen), alles ist gültiges MiniMessage.
 - `utils/Message.text(template, args…)` ist der Formatierer dahinter: Werte als MiniMessage-Placeholder (`Placeholder.unparsed`, Components per `Placeholder.component`) → keine Injection über Namen/Eingaben. Feste Namen in Click-Argumenten (dort gehen keine Platzhalter) über Tokens wie `%command%` (siehe `CyberEnteCommand`).
-- JSON aus Jar und Plugin-Ordner liest `utils/configuration/JsonFiles` (`flags.json`, `death-messages.json`, `messages.json`, `help.json`). In der Jar liegen sie unter `storage/` (`src/main/resources/storage/`), im Plugin-Ordner direkt in `plugins/CyberEnte/`.
+- JSON aus Jar und Plugin-Ordner liest `utils/configuration/JsonFiles` (`death-messages.json`, `messages.json`, `help.json`). In der Jar liegen sie unter `storage/` (`src/main/resources/storage/`), im Plugin-Ordner direkt in `plugins/CyberEnte/`.
 - `ChatListener` nutzt `AsyncChatEvent.renderer(…)` statt Cancel + Rebroadcast. Spieler-MiniMessage: Style-Tags für alle (`STYLE_MINI_MESSAGE`), voller Tag-Satz mit `cyberente.chat.advanced` (= OPs, `ADVANCED_MINI_MESSAGE`), siehe ADR-011. Beide Parser liegen in `utils/PlayerFormatting` und werden auch von Schildern genutzt.
 - `SignColorListener`: `&`-Codes (`utils/LegacyCodes`) + Style-Tags auf Schildern, Rohtext im PDC für erneutes Bearbeiten (ADR-018). Ping-Sound über `runOn(player, …)`.
 
@@ -240,14 +232,14 @@ sicheren Platz.
 2. `MySQLConfig`, `WorldsConfig`, `Messages`
 3. `Databases` → `openDatabaseConnection()` → `startDatabaseConnectTask()`
 4. `AFKDetector`, `DayNight`, `PlayTime`, `WorldLoader`, `BedrockPlayers` erzeugen
-5. Flaggen: `FlagDesigns.load()`, `FlagItem`, `FlagRegistry`; Todesnachrichten: `DeathMessages.load()`; `UpdaterModule` (`UpdaterConfig`, `UpdaterState`, `ResourcePackSender` mit Warnung bei `resource-pack` in `server.properties`, `Updater`), `ServerRestart`
+5. Todesnachrichten: `DeathMessages.load()`; `UpdaterModule` (`UpdaterConfig`, `UpdaterState`, `ResourcePackSender` mit Warnung bei `resource-pack` in `server.properties`, `Updater`), `ServerRestart`
 6. `registerListeners()`, `registerCommands()` (Befehle über Paper-Brigadier im Lifecycle-Event `COMMANDS`, siehe ADR-021)
 7. Rezepte (`BreadRecipe`, `PotionRecipe`)
 8. Timer starten: PlayTime, AFK-Check, DayNight; `updaterModule.start()` (Prüfung beim Start/im Intervall, async)
-9. `runGlobalLater(worldLoader::load, WORLD_LOAD_DELAY_TICKS)` (auf Folia übersprungen), `flagRegistry.load()` (async aus der DB, wiederholt bei DB-Ausfall)
+9. `runGlobalLater(worldLoader::load, WORLD_LOAD_DELAY_TICKS)` (auf Folia übersprungen)
 
 **`onDisable`** – jeder Schritt einzeln in try/catch und null-geprüft (falls `onEnable` abbrach):
 1. `taskScheduler.shutdown()` – **zuerst** (bricht auch einen laufenden Neustart-Countdown ab), direkt danach `updaterModule.stop()` (bricht laufende Prüfungen und Downloads ab, danach wird nichts mehr verschoben)
-2. Death-Inventare sichern, Sitz-/Flaggen-Cleanup (Folia: übersprungen), `afkDetector.removeAll()`, `dayNight.removeAll()`
+2. Death-Inventare sichern, Sitz-Cleanup (Folia: übersprungen), `afkDetector.removeAll()`, `dayNight.removeAll()`
 3. `databases.close()` – laufende DB-Arbeit wird noch abgeschlossen
 4. `resetRecipes()`

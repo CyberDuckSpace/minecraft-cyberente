@@ -7,7 +7,7 @@ Gilt für neuen und geänderten Code in diesem Repo und den Submodulen. Den Best
 
 **Bevorzugt:** eine Aufgabe pro Klasse (Befehl → Service → Datenbank), Constructor Injection, reine Regeln als
 kleine testbare Klassen, Strategy/Enum/Registry statt langer `switch`-Ketten, Records und `Optional`, frühe Returns,
-Konstanten statt Magic Numbers, sprechende Namen. Pakete nach Fachbereich (`inventories/`, `flags/`, `menu/`,
+Konstanten statt Magic Numbers, sprechende Namen. Pakete nach Fachbereich (`inventories/`, `quickmenu/`, `menu/`,
 `sitting/`): keine neuen Klassen in `commands/`, `listeners/`, `utils/`, beim Anfassen umziehen.
 
 | Anti-Pattern | Stattdessen |
@@ -25,6 +25,10 @@ Konstanten statt Magic Numbers, sprechende Namen. Pakete nach Fachbereich (`inve
 
 Gefundene Anti-Patterns kurz nennen (Muster, Fundstelle, Vorschlag); nur Sicherheitsfehler nebenbei beheben, den
 Rest in `docs/findings.md` notieren.
+
+## Java und Bedrock
+
+Java geht zurzeit vor, Bedrock immer mitdenken: Alles muss dort bedienbar bleiben, das Aussehen darf einfacher sein (User, 2026-12-28).
 
 ## Aufräumen
 

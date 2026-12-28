@@ -41,9 +41,9 @@ import java.util.logging.Logger;
 
 /**
  * {@code plugins/CyberEnte/config.json}: limits, times and switches a server admin may change (ADR-035). Read on
- * start; values outside their range are clamped (logged once), the file keeps what was written. The feature switches,
- * the flag limits were in {@code storage.json} up to 3.7.0: a file without
- * {@code configVersion} takes them from there once ({@link #migrateFromStorage}).
+ * start; values outside their range are clamped (logged once), the file keeps what was written. Two switches
+ * and the flag limits were in {@code storage.json} up to 3.7.0: a file without {@code configVersion}
+ * takes them from there once ({@link #migrateFromStorage}).
  */
 public class PluginConfig extends BoundedConfig<PluginObject> implements SwitchStore<Feature> {
 
@@ -56,15 +56,6 @@ public class PluginConfig extends BoundedConfig<PluginObject> implements SwitchS
     static final String STORAGE_FILE = "storage.json";
 
     // region Ranges
-    static final int MAX_FLAGS_PER_CHUNK = 256;
-    static final int MAX_FLAG_DISPLAYS = 1024;
-    static final int MAX_FLAG_UPDATE_PERIOD = 20;
-    static final int MIN_DESIGN_SIZE = 8;
-    static final int MAX_DESIGN_SIZE = 256;
-    static final double MIN_FLAG_LENGTH = 1.0;
-    static final double MAX_FLAG_LENGTH = 32.0;
-    static final double MIN_FLAG_HEIGHT = 0.5;
-    static final double MAX_FLAG_HEIGHT = 32.0;
     static final int MAX_HOMES = 100;
     static final int MIN_AFK_SECONDS = 30;
     static final int MAX_AFK_SECONDS = 86_400;
@@ -112,16 +103,16 @@ public class PluginConfig extends BoundedConfig<PluginObject> implements SwitchS
         JsonObject old = storage.get();
         PluginObject config = this.getStorage();
         if (config.getFeatures() == null) config.setFeatures(new LinkedHashMap<>());
-        if (config.getFlags() == null) config.setFlags(new PluginObject.Flags());
         Map<String, Boolean> features = config.getFeatures();
-        PluginObject.Flags flags = config.getFlags();
+        JsonObject flags = new JsonObject();
         int taken = 0;
         taken += copy(old, "cheatBlockEnabled", value -> features.put(Feature.CHEAT_BLOCK.id(), value.getAsBoolean()));
         taken += copy(
                 old, "deathMessagesEnabled", value -> features.put(Feature.DEATH_MESSAGES.id(), value.getAsBoolean()));
-        taken += copy(old, "flagMaxPerChunk", value -> flags.setMaxPerChunk(value.getAsInt()));
-        taken += copy(old, "flagMaxDisplays", value -> flags.setMaxDisplays(value.getAsInt()));
-        taken += copy(old, "flagUpdatePeriod", value -> flags.setUpdatePeriod(value.getAsInt()));
+        taken += copy(old, "flagMaxPerChunk", value -> flags.add("maxPerChunk", value));
+        taken += copy(old, "flagMaxDisplays", value -> flags.add("maxDisplays", value));
+        taken += copy(old, "flagUpdatePeriod", value -> flags.add("updatePeriod", value));
+        if (!flags.isEmpty()) config.setFlags(flags);
         if (taken > 0) {
             this.getPluginLogger()
                     .info("Moved " + taken + " settings from " + STORAGE_FILE + " to " + FILE_NAME
@@ -144,7 +135,6 @@ public class PluginConfig extends BoundedConfig<PluginObject> implements SwitchS
 
     /** Sections set to {@code null} in the file get their defaults. */
     static void fillDefaults(PluginObject config) {
-        if (config.getFlags() == null) config.setFlags(new PluginObject.Flags());
         if (config.getHomes() == null) config.setHomes(new PluginObject.Homes());
         if (config.getAfk() == null) config.setAfk(new PluginObject.Afk());
         if (config.getChatImage() == null) config.setChatImage(new PluginObject.ChatImage());
@@ -195,38 +185,6 @@ public class PluginConfig extends BoundedConfig<PluginObject> implements SwitchS
         if (!(root.get("features") instanceof JsonObject)) root.add("features", new JsonObject());
         root.getAsJsonObject("features").addProperty(feature.id(), on);
         JsonFiles.write(path, root, this.getPluginLogger());
-    }
-    // endregion
-
-    // region Flags
-    public int getFlagMaxPerChunk() {
-        return bounded("flags.maxPerChunk", this.getStorage().getFlags().getMaxPerChunk(), 1, MAX_FLAGS_PER_CHUNK);
-    }
-
-    public int getFlagMaxDisplays() {
-        return bounded("flags.maxDisplays", this.getStorage().getFlags().getMaxDisplays(), 1, MAX_FLAG_DISPLAYS);
-    }
-
-    public int getFlagUpdatePeriod() {
-        return bounded("flags.updatePeriod", this.getStorage().getFlags().getUpdatePeriod(), 1, MAX_FLAG_UPDATE_PERIOD);
-    }
-
-    public int getFlagMaxDesignSize() {
-        return bounded(
-                "flags.maxDesignSize",
-                this.getStorage().getFlags().getMaxDesignSize(),
-                MIN_DESIGN_SIZE,
-                MAX_DESIGN_SIZE);
-    }
-
-    public double getFlagMaxLength() {
-        return bounded(
-                "flags.maxLength", this.getStorage().getFlags().getMaxLength(), MIN_FLAG_LENGTH, MAX_FLAG_LENGTH);
-    }
-
-    public double getFlagMaxHeight() {
-        return bounded(
-                "flags.maxHeight", this.getStorage().getFlags().getMaxHeight(), MIN_FLAG_HEIGHT, MAX_FLAG_HEIGHT);
     }
     // endregion
 

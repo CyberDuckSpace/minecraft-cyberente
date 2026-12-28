@@ -54,7 +54,6 @@ public enum Feature implements Switch<Feature> {
     PING("ping", "feature.ping"),
     TRASH("trash", "feature.trash"),
     // World
-    FLAGS("flags", "feature.flags"),
     SIGNS("signs", "feature.signs"),
     SIT("sit", "feature.sit"),
     DROP_CHEST("dropChest", "feature.drop-chest"),

@@ -20,11 +20,11 @@
 <text x="62" y="262" font-size="17" font-weight="bold" fill="#fff">Dein Server (Paper)</text>
 <rect x="75" y="285" width="320" height="105" rx="10" fill="#13243a" stroke="#ffc20e" stroke-width="2.5"/>
 <text x="235.0" y="317" font-size="19" font-weight="bold" fill="#ffc20e" text-anchor="middle">CyberEnte</text>
-<text x="235.0" y="342" font-size="14.5" fill="#d5e0ec" text-anchor="middle">/home, /tpa, /gm, Flaggen, Menü</text>
+<text x="235.0" y="342" font-size="14.5" fill="#d5e0ec" text-anchor="middle">/home, /tpa, /warp, /gm, Menü</text>
 <text x="235.0" y="363" font-size="14.5" fill="#d5e0ec" text-anchor="middle">jede Funktion schaltbar</text>
 <rect x="425" y="285" width="320" height="105" rx="10" fill="#13243a" stroke="#a98bff" stroke-width="2.5"/>
 <text x="585.0" y="317" font-size="19" font-weight="bold" fill="#a98bff" text-anchor="middle">CyberEnte Space</text>
-<text x="585.0" y="342" font-size="14.5" fill="#d5e0ec" text-anchor="middle">Planeten, Autos, Missionen, /worlds</text>
+<text x="585.0" y="342" font-size="14.5" fill="#d5e0ec" text-anchor="middle">Planeten, Autos, Missionen, Flaggen</text>
 <text x="585.0" y="363" font-size="14.5" fill="#d5e0ec" text-anchor="middle">neu installiert ist alles aus</text>
 <rect x="75" y="455" width="670" height="100" rx="10" fill="#13243a" stroke="#19c8f5" stroke-width="2.5"/>
 <text x="410.0" y="487" font-size="19" font-weight="bold" fill="#19c8f5" text-anchor="middle">CyberEnte Core</text>

@@ -49,7 +49,7 @@ Jeder sieht nur Knöpfe für Befehle, die er benutzen darf (wie `/cyberente help
     eingegebenen Text (`SignCommand#prepareLines`) – auf Bedrock sind die Knöpfe eine Auswahl im
     selben Formular, der Text ginge sonst verloren. Schaut der Spieler auf kein Schild, Hinweis
     statt Dialog.
-  - **Flagge:** Auswahl Design (Dropdown aller Designs), Größe (`klein`/`mittel`/`gross`) und
+  - **Flagge** (aus Space): Auswahl Design (Dropdown aller Designs), Größe (`klein`/`mittel`/`gross`) und
     Anzahl → `/flag item …`; Knöpfe `remove` und `list`.
   - **Statistiken:** `/playtime`, `/death`, `/seen`, `/info` für sich selbst.
   - **OP:** Spielmodus (4 Knöpfe) → `/gm <modus>`; Welten (Liste, aus Space) → `/worlds tp <welt>`.
