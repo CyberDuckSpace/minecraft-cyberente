@@ -9,7 +9,7 @@ Auf die Frage „Was sind die nächsten Punkte?“ gilt diese Liste, in dieser R
 Punkte entfernen und den Stand anpassen.
 
 1. **Der Plan in Stufen** (User, 2026-12-28), in Arbeit: [concepts/missions-ships-party.md](concepts/missions-ships-party.md#reihenfolge),
-   bis Verdania und Flugzeuge. In Etappen testen, mergen, veröffentlichen (nur Patch) und auf beide Server laden, vorher Backup im Panel. Nur für diesen
+   bis Verdania und Flugzeuge. In Etappen testen, mergen, veröffentlichen und auf beide Server laden, vorher Backup im Panel. Nur für diesen
    Plan darf der Agent selbst mergen und Releases erstellen (User, 2026-12-28).
 2. Weitere Planeten nach Verdania: [concepts/space.md](concepts/space.md).
 3. **Rennstrecken**, die sich nach Auswahl selbst bauen (vorgemerkt): [concepts/race-track.md](concepts/race-track.md).
@@ -31,6 +31,10 @@ Stufe 1 des [Plans](concepts/missions-ships-party.md#reihenfolge) ist veröffent
 
 Die neuen Funktionen sind auf den Servern noch **aus** und kommen erst bei Bedarf an (User, 2026-12-28): `party`, `names`, `blindness`, `npc`
 (`/cyberente enable <funktion>`, dann Neustart), auf dem Space-Server `ships`, `shop`, `lobby_home`, `world_warps`, `zone_border` (`/space enable <funktion>`).
+
+**Nächste Versionen** (User, 2026-12-28): Space **1.0.0** und CyberEnte **4.0.0**, zusammen mit den größeren Basen und dem neuen Mond und Mars. Lufterzeuger,
+Stationslager und Flaggen kommen im selben Release, damit die Welten nur einmal neu entstehen. Core, Pack und Mod bleiben bei Patch-Versionen. Vor dem
+Installieren `majorUpdates` in `updater.json` auf beiden Servern prüfen, sonst wird die neue Hauptversion nur gemeldet.
 
 In Arbeit: Java-Mod (`feat/ships`), Lufterzeuger (Space `feat/air`). Offen aus Stufe 2: NPC-Art `shop` (Space, statt `/shop npc`), Flaggen nach Space,
 gemeinsame Mission in der Party, Stationslager.
