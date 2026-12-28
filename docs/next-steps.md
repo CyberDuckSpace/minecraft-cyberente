@@ -9,12 +9,11 @@ Auf die Frage „Was sind die nächsten Punkte?“ gilt diese Liste, in dieser R
 Punkte entfernen und den Stand anpassen.
 
 1. **Der Plan in Stufen** (User, 2026-12-28), in Arbeit: [concepts/missions-ships-party.md](concepts/missions-ships-party.md#reihenfolge),
-   bis Verdania und Flugzeuge. In Etappen testen, mergen, veröffentlichen und auf beide Server laden, vorher Backup im Panel. Nur für diesen
+   bis Verdania, Flugzeuge, [Rennstrecken](concepts/race-track.md) und Wachen. In Etappen testen, mergen, veröffentlichen und auf beide Server laden, vorher Backup im Panel. Nur für diesen
    Plan darf der Agent selbst mergen und Releases erstellen (User, 2026-12-28).
 2. Weitere Planeten nach Verdania: [concepts/space.md](concepts/space.md).
-3. **Rennstrecken**, die sich nach Auswahl selbst bauen (vorgemerkt): [concepts/race-track.md](concepts/race-track.md).
-4. **Flaggen Phase 3** – Wind-Richtung pro Welt, evtl. Rezept für das Flaggen-Item.
-5. Zurückgestellt: InfoWorld, New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
+3. **Flaggen Phase 3** – Wind-Richtung pro Welt, evtl. Rezept für das Flaggen-Item.
+4. Zurückgestellt: InfoWorld, New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
 
 ## Stand
 
@@ -37,11 +36,21 @@ Java-Addon **2.0.0**, Bedrock-Addon **2.0.0**. Sie kommen zusammen mit den grö�
 Flaggen sind im selben Release, damit die Welten nur einmal neu entstehen. Vor dem Installieren `majorUpdates` in `updater.json` auf beiden Servern prüfen,
 sonst wird die neue Hauptversion nur gemeldet.
 
-In Arbeit: Java-Mod (`feat/ships`), Lufterzeuger (Space `feat/air`). Offen aus Stufe 2: NPC-Art `shop` (Space, statt `/shop npc`),
-gemeinsame Mission in der Party, Stationslager.
+Fertig, noch ohne Release, alles in `master`: Java-Mod, Lichter für Bedrock (Addon und Pack), Lufterzeuger (Space). In Arbeit: Stationslager (Space
+`feat/storage`), Flaggen nach Space (gebaut, noch nicht gemergt: Space `feat/flags`, CyberEnte `feat/flags-to-space`), gemeinsame Mission in der Party, NPC-Art `shop` und Meldung bei `/give`
+(Core und Space `feat/party-missions`). Danach die Basen (Stufe 3a).
 
 **`send-namespaced: false`** in `spigot.yml` hält Wörter mit Doppelpunkt von den Clients fern, richtige Befehle würden rot. Neue Befehle mit solchen Wörtern
-brauchen `Nodes.acceptOwnIds` (Core). Offen für den User: was an `/give` „ein bisschen anders“ aussehen soll.
+brauchen `Nodes.acceptOwnIds` (Core).
+
+## Zu prüfen: Lichter auf Bedrock
+
+Nur in gerenderten Vorschauen geprüft, nicht im Spiel. Auf dem Server (Geyser): Leuchten die Lampen, kommt das Triebwerksfeuer erst im Flug
+(`q.ground_speed` am Rüstungsständer ist unbestätigt), liegt der grüne Schein knapp über dem Boden? Sind an den Autos von außen Felgen zu sehen? Fehlen sie,
+sind in `scripts/generate_car.py` des Packs `east` und `west` vertauscht (`BEDROCK_SIDES`). Im Addon: Helligkeit der Lichtkegel, Bremslichter, Auspuff, Lenkrad.
+
+Lichtkegel, Bremslichter und Auspuff gibt es auf dem Server für Bedrock nicht, weil das Modell dort nichts über Fahrer und Dunkelheit weiß. Möglich wäre es
+mit einem Zustand, den Space am Rüstungsständer mitschickt (Vorschlag).
 
 ## Später auf dem Live-Server umstellen
 
