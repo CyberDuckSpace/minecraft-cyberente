@@ -28,13 +28,13 @@ Stufe 1 des [Plans](concepts/missions-ships-party.md#reihenfolge) ist veröffent
 26.2, 26.3 und Folia, einem Update von den alten Versionen und simulierten Spielern, nicht mit echten Clients. Die Spieltests liegen nur lokal unter
 `~/.cache/cyberente-agents/probe-*`.
 
-Die neuen Funktionen sind auf den Servern noch **aus** und kommen erst bei Bedarf an (User, 2026-12-28): `party`, `names`, `blindness`, `npc`
+Die neuen Funktionen sind auf den Servern noch **aus** und kommen erst bei Bedarf an, das macht der User selbst (User, 2026-12-28): `party`, `names`, `blindness`, `npc`
 (`/cyberente enable <funktion>`, dann Neustart), auf dem Space-Server `ships`, `shop`, `lobby_home`, `world_warps`, `zone_border` (`/space enable <funktion>`).
 
 **Nächste Versionen** (User, 2026-12-28), alle eine Hauptversion höher: CyberEnte **4.0.0**, Core **4.0.0**, Space **1.0.0**, Resource Pack **4.0.0**,
 Java-Addon **2.0.0**, Bedrock-Addon **2.0.0**. Sie kommen zusammen mit den größeren Basen und dem neuen Mond und Mars; Lufterzeuger, Stationslager und
 Flaggen sind im selben Release, damit die Welten nur einmal neu entstehen. Vor dem Installieren `majorUpdates` in `updater.json` auf beiden Servern prüfen,
-sonst wird die neue Hauptversion nur gemeldet.
+sonst wird die neue Hauptversion nur gemeldet. Vor diesem Release darf auf jedem Server das älteste Backup weg, gesperrte nie (User, 2026-12-28).
 
 Fertig, noch ohne Release, alles in `master`: Java-Mod, Lichter für Bedrock (Addon und Pack), Lufterzeuger (Space). In Arbeit: Stationslager (Space
 `feat/storage`), Flaggen nach Space (Space `feat/flags`, CyberEnte `feat/flags-to-space`), gemeinsame Mission in der Party, NPC-Art `shop` und Meldung bei `/give`
@@ -50,7 +50,7 @@ Nur in gerenderten Vorschauen geprüft, nicht im Spiel. Auf dem Server (Geyser):
 sind in `scripts/generate_car.py` des Packs `east` und `west` vertauscht (`BEDROCK_SIDES`). Im Addon: Helligkeit der Lichtkegel, Bremslichter, Auspuff, Lenkrad.
 
 Lichtkegel, Bremslichter und Auspuff gibt es auf dem Server für Bedrock nicht, weil das Modell dort nichts über Fahrer und Dunkelheit weiß. Möglich wäre es
-mit einem Zustand, den Space am Rüstungsständer mitschickt (Vorschlag).
+mit einem Zustand, den Space am Rüstungsständer mitschickt (Vorschlag). Zurückgestellt, Java geht vor.
 
 ## Später auf dem Live-Server umstellen
 
