@@ -173,7 +173,7 @@ kennt: Paper trennt sonst die Verbindung (gemeldet 2026-12-28, behoben in 1.0.6)
 
 ## Shop
 
-- `/shop` (`/laden`, Vorschlag) und NPC **Nova** (Vorschlag). Admins stellen NPCs mit `/shop npc create|remove` auf, wie bei der Bank;
+- `/shop` und NPC **Nova** (Vorschlag). Admins stellen NPCs mit `/shop npc create|remove` auf, wie bei der Bank;
   in Hauptstation, Mond- und Marsstation steht von selbst einer.
 - Bezahlt wird mit Space Coins (`MoneyService`). Angebot in `shop.json`: Item, Menge, Preis, Gruppe. Items heißen wie bei
   `/item cyberente:…` oder wie in Minecraft. Was es gerade nicht gibt, steht nicht da.
@@ -250,6 +250,15 @@ Fracht-Missionen kommen nur von NPCs und Admins. Vorschlag, noch nicht bestätig
 - **Abholauftrag:** Spieler stellen eine **Verladekiste** an ihren Abbauort. Ein anderer holt die Ware mit dem Frachter ab und bringt sie zur
   Station, dort landet sie im Lager des Auftraggebers. Der Lohn wird vorher hinterlegt.
 - **Auktionshaus:** `/auction` und ein NPC. Festpreis oder Gebote mit Laufzeit; Verkauftes und Abgelaufenes landet im Lager.
+
+## Offene Fragen an den User
+
+1. **Fahrzeuge bauen:** Bis der Shop da ist, kommen Spieler an kein neues Fahrzeug. Rezepte auf dem Space-Server einschalten?
+2. **Raumanzug:** Passt der Vorschlag mit Steckplätzen, Modulen und Anzugbank?
+3. **Space-Lager, Abholauftrag, Auktionshaus:** Passt der Vorschlag? Gebote oder nur Festpreise?
+4. **Basen:** Hauptbasis wächst mit neuen Räumen, dazu kleine Basen ohne Luft, bis ein Generator läuft. So gewünscht?
+5. **Erde, Nether, End:** Darf außerhalb der Basis jeder bauen und abbauen?
+6. **Zahlen:** Preise im Shop, Aufträge je Level und Belohnungen sind Annahmen. Erst spielen und dann anpassen?
 
 ## Reihenfolge
 
