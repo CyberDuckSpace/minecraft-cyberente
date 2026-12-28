@@ -29,6 +29,7 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
+import java.util.stream.IntStream;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
@@ -78,6 +79,19 @@ public final class SafePlace {
                 .map(offset -> middle.clone().add(offset))
                 .filter(SafePlace::isSafe)
                 .findFirst();
+    }
+
+    /**
+     * Like {@link #near}, otherwise the ground straight below, as long as there is nothing but air on the way: not a
+     * cave below a lake of lava.
+     */
+    public static Optional<Location> nearOrBelow(Location place, int depth) {
+        return near(place)
+                .or(() -> IntStream.rangeClosed(1, depth)
+                        .mapToObj(down -> place.clone().subtract(0, down, 0))
+                        .takeWhile(below -> below.getBlock().isEmpty())
+                        .filter(SafePlace::isSafe)
+                        .findFirst());
     }
 
     public static boolean isSafe(Location place) {

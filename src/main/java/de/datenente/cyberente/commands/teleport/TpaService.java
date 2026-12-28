@@ -25,6 +25,7 @@ package de.datenente.cyberente.commands.teleport;
 
 import de.datenente.cyberente.menu.MenuDialogs;
 import de.datenente.cyberente.messages.Messages;
+import de.datenente.cyberente.places.SafePlace;
 import de.datenente.cyberente.platform.BedrockPlayers;
 import de.datenente.cyberente.scheduler.TaskScheduler;
 import io.papermc.paper.registry.data.dialog.ActionButton;
@@ -40,6 +41,7 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -56,6 +58,9 @@ import org.jspecify.annotations.Nullable;
  * the destination is read on the destination's thread.
  */
 public class TpaService implements Listener {
+
+    /** How far below a flying player the ground may be. */
+    private static final int MAX_DEPTH = 64;
 
     public static final String PERMISSION = "cyberente.tpa";
 
@@ -140,9 +145,11 @@ public class TpaService implements Listener {
         if (this.bedrockPlayers.isBedrock(target)) {
             ActionButton accept = this.dialogs.button(
                     this.messages.text("teleport.button.accept"),
+                    Material.LIME_DYE,
                     (clicker, view) -> answer(clicker, name, request.number(), Answer.ACCEPT));
             ActionButton deny = this.dialogs.button(
                     this.messages.text("teleport.button.deny"),
+                    Material.RED_DYE,
                     (clicker, view) -> answer(clicker, name, request.number(), Answer.DENY));
             DialogBase base = DialogBase.builder(this.messages.text("teleport.dialog.title"))
                     .body(List.of(
@@ -230,6 +237,7 @@ public class TpaService implements Listener {
             String name = online.getName();
             buttons.add(this.dialogs.button(
                     Component.text(name),
+                    Material.PLAYER_HEAD,
                     (clicker, view) -> clicker.performCommand((here ? "tpahere " : "tpa ") + name)));
         }
         if (buttons.isEmpty()) {
@@ -255,16 +263,21 @@ public class TpaService implements Listener {
     }
 
     // region Teleport
-    /** Reads the destination's position on its thread, then teleports the mover on his. */
+    /** Looks for a safe place at the destination on its thread, then teleports the mover on his. */
     void teleport(Player mover, Player destination) {
         this.scheduler.runOn(
                 destination,
                 () -> {
-                    Location location = destination.getLocation();
+                    Optional<Location> place = arrival(destination);
                     String name = destination.getName();
+                    if (place.isEmpty()) {
+                        tell(mover.getUniqueId(), "teleport.unsafe", name);
+                        this.messages.send(destination, "teleport.unsafe-destination", mover.getName());
+                        return;
+                    }
                     this.scheduler.runOn(
                             mover,
-                            () -> mover.teleportAsync(location, PlayerTeleportEvent.TeleportCause.PLUGIN)
+                            () -> mover.teleportAsync(place.get(), PlayerTeleportEvent.TeleportCause.PLUGIN)
                                     .thenAccept(success -> tell(
                                             mover.getUniqueId(),
                                             success ? "teleport.teleported" : "teleport.failed",
@@ -272,6 +285,14 @@ public class TpaService implements Listener {
                             null);
                 },
                 () -> tell(mover.getUniqueId(), "common.player-left", destination.getName()));
+    }
+
+    /** Beside the player or on the ground below, for example while he flies. On his thread. */
+    private static Optional<Location> arrival(Player destination) {
+        Location place = destination.getLocation();
+        // Swimming is not dangerous, but there is no floor
+        if (destination.isInWater() && !destination.isUnderWater()) return Optional.of(place);
+        return SafePlace.nearOrBelow(place, MAX_DEPTH);
     }
 
     @EventHandler

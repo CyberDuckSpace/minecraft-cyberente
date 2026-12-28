@@ -55,6 +55,7 @@ class SafePlaceTest {
             Block block = mock(Block.class);
             Material type = type(call.getArgument(0));
             when(block.getType()).thenReturn(type);
+            when(block.isEmpty()).thenReturn(type == Material.AIR);
             return block;
         });
         when(this.world.hasCollisionsIn(any(BoundingBox.class))).thenAnswer(call -> collides(call.getArgument(0)));
@@ -96,6 +97,15 @@ class SafePlaceTest {
         assertEquals(1, free.distance(place), 0.01);
         assertEquals(64, free.getY());
         assertEquals(90, free.getYaw());
+    }
+
+    @Test
+    void onTheGroundBelowAFlyingPlayer() {
+        assertEquals(
+                at(0.5, 64, 0.5), SafePlace.nearOrBelow(at(0.5, 90, 0.5), 64).orElseThrow());
+        assertTrue(SafePlace.nearOrBelow(at(0.5, 90, 0.5), 10).isEmpty(), "too deep");
+        this.blocks.put(at(0, 80, 0), Material.LAVA);
+        assertTrue(SafePlace.nearOrBelow(at(0.5, 90, 0.5), 64).isEmpty(), "lava on the way");
     }
 
     @Test
