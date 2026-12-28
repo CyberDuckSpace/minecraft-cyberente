@@ -31,15 +31,7 @@ import de.datenente.cyberente.core.CoreFeature;
 import de.datenente.cyberente.core.CyberEnteCore;
 import de.datenente.cyberente.deathmessages.DeathMessages;
 import de.datenente.cyberente.features.Feature;
-import de.datenente.cyberente.flags.BedrockFlagModel;
-import de.datenente.cyberente.flags.FlagDatabase;
-import de.datenente.cyberente.flags.FlagDesign;
-import de.datenente.cyberente.flags.FlagDesigns;
-import de.datenente.cyberente.flags.FlagItem;
 import de.datenente.cyberente.flags.FlagRegistry;
-import de.datenente.cyberente.flags.SQLFlag;
-import de.datenente.cyberente.hibernate.PluginDatabase;
-import de.datenente.cyberente.items.ExtraItems;
 import de.datenente.cyberente.listeners.*;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.network.Network;
@@ -73,8 +65,6 @@ import de.datenente.cyberente.welcome.NewestMod;
 import de.datenente.cyberente.welcome.WelcomeListener;
 import java.nio.file.Path;
 import java.time.Instant;
-import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 import java.util.function.BiConsumer;
 import java.util.function.BooleanSupplier;
@@ -107,7 +97,6 @@ public final class CyberEnteServices {
     Instant startTime;
 
     TaskScheduler taskScheduler;
-    private PluginDatabase flagConnection;
 
     PluginConfig pluginConfig;
 
@@ -126,9 +115,9 @@ public final class CyberEnteServices {
     /** Other plugins can add fixed ones. */
     private Warps warps;
 
-    FlagDesigns flagDesigns;
-    FlagItem flagItem;
-    FlagRegistry flagRegistry;
+    /** For Space up to 0.2.10 only. */
+    private final FlagRegistry flagRegistry = new FlagRegistry();
+
     DeathMessages deathMessages;
     Messages messages;
     QuickMenu quickMenu;
@@ -191,27 +180,6 @@ public final class CyberEnteServices {
         this.mainSpawn = new MainSpawn(places);
         this.warps = new Warps(places);
 
-        // Flags
-        this.flagDesigns = new FlagDesigns(
-                logger,
-                dataDirectory,
-                this.pluginConfig.getFlagMaxDisplays(),
-                this.pluginConfig.getFlagMaxDesignSize());
-        this.flagDesigns.load();
-        this.flagConnection = this.core.getDatabases().openFor(this.plugin, SQLFlag.class);
-        this.flagItem = new FlagItem(this.plugin, this.messages);
-        this.flagRegistry = new FlagRegistry(
-                logger,
-                this.taskScheduler,
-                new FlagDatabase(this.flagConnection.getHibernateConnection(), this.flagConnection.getExecutor()),
-                this.flagDesigns,
-                this.flagItem,
-                new BedrockFlagModel(this.plugin, this.core.getBedrockPlayers()),
-                this.pluginConfig.getFlagMaxPerChunk(),
-                this.pluginConfig.getFlagUpdatePeriod(),
-                this.messages);
-        this.flagRegistry.setShown(this.features.isOn(Feature.FLAGS));
-
         this.deathMessages = new DeathMessages(logger, dataDirectory);
         this.deathMessages.load();
 
@@ -228,15 +196,6 @@ public final class CyberEnteServices {
                 (id, item) -> this.core.getExtraItems().addPlain(id, this.features.when(Feature.RECIPES), () -> item);
         BreadRecipe.register(this.plugin, this.messages, items);
         PotionRecipe.register(this.plugin, this.messages, items);
-        this.core
-                .getExtraItems()
-                .addVariants(
-                        "flag",
-                        this.features.when(Feature.FLAGS),
-                        List.of(
-                                ExtraItems.Choice.listed("design", this.flagDesigns.ids()),
-                                ExtraItems.Choice.of("size", FlagItem.Size.NAMES)),
-                        this::createFlag);
         this.playTime.startPlayTimeTask();
         runWhile(Feature.AFK, this.afkDetector::startAFKCheckTask, this.afkDetector::removeAll);
         runWhile(Feature.DAY_NIGHT, this.dayNight::startDayNightCycleTask, this.dayNight::removeAll);
@@ -244,7 +203,6 @@ public final class CyberEnteServices {
 
         this.taskScheduler.runGlobalLater(this.worldLoader::load, WORLD_LOAD_DELAY_TICKS);
         this.taskScheduler.runGlobalLater(this::installQuickActions, WORLD_LOAD_DELAY_TICKS);
-        this.flagRegistry.load();
     }
 
     /** Which server of the network this is, for the greeting. */
@@ -253,18 +211,6 @@ public final class CyberEnteServices {
         if (!network.isEnabled()) return Optional.empty();
         String name = network.shownName();
         return Optional.of(name.equals(this.plugin.getName()) ? this.messages.raw("welcome.main-server") : name);
-    }
-
-    /** For {@code /item cyberente:flag [design] [size]}: own lengths are in {@code /flag item}. */
-    private ItemStack createFlag(Map<String, String> words) {
-        FlagDesign design = Optional.ofNullable(words.get("design"))
-                .flatMap(this.flagDesigns::get)
-                .orElseGet(() -> this.flagDesigns.all().getFirst());
-        double scale = Optional.ofNullable(words.get("size"))
-                .flatMap(FlagItem.Size::parse)
-                .orElse(FlagItem.Size.DEFAULT)
-                .scale();
-        return this.flagItem.create(design, scale, scale, 1);
     }
 
     /** What the core shows and asks: its commands and topics in the help, the servers in the menu, AFK and vanish. */
@@ -317,10 +263,6 @@ public final class CyberEnteServices {
             safely("death inventory save", this.deathSkullListener::saveOpenInventories);
         }
         if (this.stairSittingListener != null) safely("seat cleanup", this.stairSittingListener::clean);
-        if (this.flagRegistry != null && this.core.getPlatform().supportsWorldEntityIteration()) {
-            // Folia: flags belong to different regions; they are not persistent and vanish with their chunks
-            safely("flag cleanup", this.flagRegistry::despawnAll);
-        }
         if (this.silentContainers != null && this.core.getPlatform().supportsWorldEntityIteration()) {
             // Paper: close the silent container copies after a last sync (Folia: players are on other threads)
             safely("silent container close", this.silentContainers::closeAll);
@@ -328,10 +270,7 @@ public final class CyberEnteServices {
         if (this.afkDetector != null) safely("AFK cleanup", this.afkDetector::removeAll);
         if (this.dayNight != null) safely("DayNight cleanup", this.dayNight::removeAll);
 
-        // 3. Database
-        if (this.flagConnection != null) safely("database close", this.flagConnection::close);
-
-        // 4. Recipes
+        // 3. Recipes
         safely("recipe reset", this.plugin.getServer()::resetRecipes);
     }
 
@@ -415,9 +354,6 @@ public final class CyberEnteServices {
         this.signColorListener =
                 new SignColorListener(this.plugin, this.taskScheduler, this.features.when(Feature.SIGNS));
         listen(this.signColorListener);
-        listen(new FlagListener(
-                this.flagRegistry, this.flagDesigns, this.flagItem, this.messages, this.features.when(Feature.FLAGS)));
-        this.features.onChange(Feature.FLAGS, this.flagRegistry::setShown);
         String recipes = new NamespacedKey(this.plugin, "recipes").getNamespace();
         listen(new SwitchedRecipe(
                 recipe -> recipe instanceof Keyed keyed

@@ -60,18 +60,13 @@ class PluginConfigTest {
         JsonObject json = written(folder);
         assertEquals(PluginConfig.CONFIG_VERSION, json.get("configVersion").getAsInt());
         for (String section : new String[] {
-            "features", "flags", "homes", "afk", "chatImage", "sign", "dropChest", "stats", "teleport", "vanish"
+            "features", "homes", "afk", "chatImage", "sign", "dropChest", "stats", "teleport", "vanish"
         }) {
             assertTrue(json.has(section), section);
         }
+        assertFalse(json.has("flags"), "a new installation has no limits of flags");
         assertFalse(config.isOn(Feature.CHEAT_BLOCK));
         assertTrue(config.isOn(Feature.DEATH_MESSAGES));
-        assertEquals(8, config.getFlagMaxPerChunk());
-        assertEquals(128, config.getFlagMaxDisplays());
-        assertEquals(4, config.getFlagUpdatePeriod());
-        assertEquals(64, config.getFlagMaxDesignSize());
-        assertEquals(8.0, config.getFlagMaxLength());
-        assertEquals(6.0, config.getFlagMaxHeight());
         assertEquals(3, config.getMaxHomes());
         assertEquals(300, config.getAfkTimeoutSeconds());
         assertEquals(30, config.getChatImageCooldownSeconds());
@@ -94,22 +89,38 @@ class PluginConfigTest {
 
         assertTrue(config.isOn(Feature.CHEAT_BLOCK));
         assertFalse(config.isOn(Feature.DEATH_MESSAGES));
-        assertEquals(4, config.getFlagMaxPerChunk());
-        assertEquals(256, config.getFlagMaxDisplays());
-        assertEquals(2, config.getFlagUpdatePeriod());
 
         // storage.json becomes worlds.json and drops the keys; config.json keeps them
         new WorldsConfig(LOGGER, folder, WorldTypes.bundled());
         assertFalse(Files.readString(folder.resolve(WorldsConfig.FILE_NAME)).contains("flagMaxPerChunk"));
-        assertEquals(4, new PluginConfig(LOGGER, folder).getFlagMaxPerChunk());
+        new PluginConfig(LOGGER, folder);
+        JsonObject flags = written(folder).getAsJsonObject("flags");
+        assertEquals(4, flags.get("maxPerChunk").getAsInt());
+        assertEquals(2, flags.get("updatePeriod").getAsInt());
     }
 
     @Test
     void existingConfigJsonIsNotOverwrittenFromStorageJson(@TempDir Path folder) throws IOException {
-        write(folder, "storage.json", "{\"flagMaxPerChunk\": 4}");
-        write(folder, PluginConfig.FILE_NAME, "{\"configVersion\": 1, \"flags\": {\"maxPerChunk\": 12}}");
+        write(folder, "storage.json", "{\"cheatBlockEnabled\": true, \"flagMaxPerChunk\": 4}");
+        write(folder, PluginConfig.FILE_NAME, "{\"configVersion\": 1}");
 
-        assertEquals(12, new PluginConfig(LOGGER, folder).getFlagMaxPerChunk());
+        assertFalse(new PluginConfig(LOGGER, folder).isOn(Feature.CHEAT_BLOCK));
+        assertFalse(written(folder).has("flags"));
+    }
+
+    /** Space takes them over from here, maybe only with a later start. */
+    @Test
+    void whatWasSetForFlagsStaysInTheFile(@TempDir Path folder) throws IOException {
+        write(
+                folder,
+                PluginConfig.FILE_NAME,
+                "{\"configVersion\": 1, \"features\": {\"flags\": false}, \"flags\": {\"maxPerChunk\": 12}}");
+        new PluginConfig(LOGGER, folder).set(Feature.AFK, false);
+        new PluginConfig(LOGGER, folder);
+
+        assertEquals(
+                12, written(folder).getAsJsonObject("flags").get("maxPerChunk").getAsInt());
+        assertFalse(written(folder).getAsJsonObject("features").get("flags").getAsBoolean());
     }
 
     @Test
@@ -117,16 +128,13 @@ class PluginConfigTest {
         write(
                 folder,
                 PluginConfig.FILE_NAME,
-                "{\"configVersion\": 1, \"flags\": {\"maxLength\": 10}, \"homes\": null}");
+                "{\"configVersion\": 1, \"teleport\": {\"tpaTimeoutSeconds\": 90}, \"homes\": null}");
 
         PluginConfig config = new PluginConfig(LOGGER, folder);
 
-        assertEquals(10.0, config.getFlagMaxLength());
-        assertEquals(6.0, config.getFlagMaxHeight());
         assertEquals(3, config.getMaxHomes());
-        JsonObject flags = written(folder).getAsJsonObject("flags");
-        assertEquals(10.0, flags.get("maxLength").getAsDouble());
-        assertTrue(flags.has("maxHeight"));
+        assertEquals(90, config.getTpaTimeoutSeconds());
+        assertTrue(written(folder).getAsJsonObject("teleport").has("tpaCooldownSeconds"));
         assertTrue(written(folder).getAsJsonObject("homes").has("maxHomes"));
     }
 
@@ -135,18 +143,16 @@ class PluginConfigTest {
         write(
                 folder,
                 PluginConfig.FILE_NAME,
-                "{\"configVersion\": 1, \"flags\": {\"maxLength\": 100, \"updatePeriod\": 0, \"maxDesignSize\": 2},"
+                "{\"configVersion\": 1, \"homes\": {\"maxHomes\": 1000},"
                         + " \"afk\": {\"timeoutSeconds\": 5},"
                         + " \"chatImage\": {\"cooldownSeconds\": -1}}");
 
         PluginConfig config = new PluginConfig(LOGGER, folder);
 
-        assertEquals(PluginConfig.MAX_FLAG_LENGTH, config.getFlagMaxLength());
-        assertEquals(1, config.getFlagUpdatePeriod());
-        assertEquals(PluginConfig.MIN_DESIGN_SIZE, config.getFlagMaxDesignSize());
+        assertEquals(PluginConfig.MAX_HOMES, config.getMaxHomes());
         assertEquals(PluginConfig.MIN_AFK_SECONDS, config.getAfkTimeoutSeconds());
         assertEquals(0, config.getChatImageCooldownSeconds());
         assertEquals(
-                100.0, written(folder).getAsJsonObject("flags").get("maxLength").getAsDouble());
+                1000, written(folder).getAsJsonObject("homes").get("maxHomes").getAsInt());
     }
 }

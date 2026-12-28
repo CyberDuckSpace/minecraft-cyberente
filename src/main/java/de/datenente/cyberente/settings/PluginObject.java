@@ -23,10 +23,12 @@
  */
 package de.datenente.cyberente.settings;
 
+import com.google.gson.JsonElement;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import lombok.Getter;
 import lombok.Setter;
+import org.jspecify.annotations.Nullable;
 
 /**
  * {@code plugins/CyberEnte/config.json}: values a server admin may change (limits, times, switches). Gson keeps the
@@ -42,8 +44,6 @@ public class PluginObject {
     int configVersion = 0;
     // Whether a feature (Feature#id) is on
     Map<String, Boolean> features = new LinkedHashMap<>();
-    // Flags: limits per chunk and of the designs, wave animation, size of the flag items
-    Flags flags = new Flags();
     // /home
     Homes homes = new Homes();
     // AFK detection
@@ -60,24 +60,8 @@ public class PluginObject {
     Teleport teleport = new Teleport();
     // /vanish
     Vanish vanish = new Vanish();
-
-    /** {@code "flags"}. */
-    @Getter
-    @Setter
-    public static class Flags {
-        // At most this many flags per chunk (no limit per player)
-        int maxPerChunk = 8;
-        // Designs needing more block displays are skipped when loading
-        int maxDisplays = 128;
-        // Ticks between two steps of the wave animation; the client interpolates in between
-        int updatePeriod = 4;
-        // Largest width and height of a design in flags.json, in pixels
-        int maxDesignSize = 64;
-        // Largest length of a flag item in blocks (/flag item <design> <length> or <length>x<height>)
-        double maxLength = 8.0;
-        // Largest height of a stretched flag item in blocks (<length>x<height>)
-        double maxHeight = 6.0;
-    }
+    // The limits of the flags up to 3.11.6. Never used here, kept until CyberEnte-Space has taken them over
+    @Nullable JsonElement flags;
 
     /** {@code "homes"}. */
     @Getter

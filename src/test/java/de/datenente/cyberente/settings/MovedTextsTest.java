@@ -79,6 +79,28 @@ class MovedTextsTest {
         assertEquals("Planeten", written().get("menu.worlds").getAsString());
     }
 
+    /** A new Space beside an older CyberEnte has written its own texts of the flags. */
+    @Test
+    void textsOfFlagsWinUntilSpaceHasTakenThem() throws IOException {
+        Files.writeString(
+                this.own.resolve(MovedTexts.FILE_NAME),
+                "{\"flag.removed\": \"Weg\", \"menu.flag\": \"Fahnen\", \"menu.flag.get\": \"Holen\","
+                        + " \"command.flag.usage\": \"/flag\", \"feature.flags\": \"Fahnen\", \"feature.afk\": \"x\"}");
+        Files.createDirectory(this.space.getParent());
+        Files.writeString(this.space, "{\"flag.removed\": \"Flagge entfernt\"}");
+        MovedTexts.toSpace(this.own, LOGGER);
+        assertEquals(
+                Set.of("flag.removed", "menu.flag", "menu.flag.get", "command.flag.usage", "feature.flags"),
+                written().keySet());
+        assertEquals("Weg", written().get("flag.removed").getAsString());
+
+        Files.writeString(this.space.resolveSibling(MovedTexts.FLAGS_TAKEN), "{}");
+        Files.writeString(this.space, "{\"flag.removed\": \"Neu\"}");
+        MovedTexts.toSpace(this.own, LOGGER);
+        assertEquals("Neu", written().get("flag.removed").getAsString());
+        assertEquals("Fahnen", written().get("menu.flag").getAsString());
+    }
+
     @Test
     void aBrokenFileOfSpaceIsLeftAlone() throws IOException {
         Files.createDirectory(this.space.getParent());

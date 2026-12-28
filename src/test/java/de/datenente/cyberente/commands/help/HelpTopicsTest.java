@@ -71,8 +71,8 @@ class HelpTopicsTest {
 
     @Test
     void findIgnoresCase() {
-        assertEquals("flags", this.topics.find("Flags").orElseThrow().name());
-        assertEquals("flags", this.topics.find("Flaggen").orElseThrow().name());
+        assertEquals("signs", this.topics.find("Signs").orElseThrow().name());
+        assertEquals("signs", this.topics.find("Schilder").orElseThrow().name());
         assertEquals(
                 List.of("sit", "sitzen"),
                 this.topics.find("sitzen").orElseThrow().keys());
@@ -81,11 +81,11 @@ class HelpTopicsTest {
 
     @Test
     void topicsNeedTheirPermission() {
-        assertTrue(this.topics.names().containsAll(List.of("flags", "sit")));
+        assertTrue(this.topics.names().containsAll(List.of("signs", "sit")));
         List<String> withoutPermissions = this.topics.visible(permission -> false).stream()
                 .map(HelpTopics.Topic::name)
                 .toList();
-        assertFalse(withoutPermissions.contains("flags"));
+        assertFalse(withoutPermissions.contains("signs"));
         assertTrue(withoutPermissions.contains("sit"));
     }
 
@@ -127,10 +127,10 @@ class HelpTopicsTest {
                 assertTrue(line.feature() == null || ids.contains(line.feature()), line.text());
             }
         }
-        Set<String> off = new HashSet<>(Set.of("flags", "deathSkull"));
+        Set<String> off = new HashSet<>(Set.of("signs", "deathSkull"));
         for (String id : ids) this.topics.feature(id, () -> !off.contains(id));
         HelpTopics.Topic death = this.topics.find("death").orElseThrow();
-        assertFalse(this.topics.isShown(this.topics.find("flags").orElseThrow()));
+        assertFalse(this.topics.isShown(this.topics.find("signs").orElseThrow()));
         assertTrue(this.topics.isShown(death));
         assertEquals(3, this.topics.lines(death).size());
 

@@ -33,16 +33,21 @@ import java.util.Map;
 import java.util.logging.Logger;
 
 /**
- * The texts of {@code /worlds}, which moved to CyberEnte-Space: an admin may have changed them. Copies them to the file of
- * Space before CyberEnte drops them from its own; texts Space already has win.
+ * The texts of {@code /worlds} and of the flags, which moved to CyberEnte-Space: an admin may have changed them. Copies
+ * them to the file of Space before CyberEnte drops them from its own; texts Space already has win. Only those of the flags
+ * win over them until Space has taken over the flags: a new Space beside an older CyberEnte has written its defaults.
  */
 public final class MovedTexts {
 
     static final String FILE_NAME = "messages.json";
     static final String SPACE_FOLDER = "CyberEnte-Space";
 
+    /** Space writes it when it takes over the flags. */
+    static final String FLAGS_TAKEN = "flag-settings.json";
+
     private static final String MENU = "menu.";
-    private static final List<String> MOVED = List.of("worlds.", "command.worlds.", MENU + "worlds");
+    private static final List<String> WORLDS = List.of("worlds.", "command.worlds.", MENU + "worlds");
+    private static final List<String> FLAGS = List.of("flag.", "command.flag.", MENU + "flag", "feature." + "flags");
 
     private MovedTexts() {}
 
@@ -60,14 +65,22 @@ public final class MovedTexts {
 
         JsonObject old =
                 JsonFiles.file(dataDirectory.resolve(FILE_NAME), logger).orElseGet(JsonObject::new);
+        boolean flagsTaken = Files.exists(folder.resolve(FLAGS_TAKEN));
         int moved = 0;
         for (Map.Entry<String, JsonElement> text : old.entrySet()) {
-            if (texts.has(text.getKey()) || MOVED.stream().noneMatch(text.getKey()::startsWith)) continue;
+            boolean flag = isOf(FLAGS, text.getKey());
+            if (!flag && !isOf(WORLDS, text.getKey())) continue;
+            JsonElement there = texts.get(text.getKey());
+            if (text.getValue().equals(there) || (there != null && (!flag || flagsTaken))) continue;
             texts.add(text.getKey(), text.getValue());
             moved++;
         }
         if (moved == 0) return;
         JsonFiles.write(target, texts, logger);
-        logger.info("Moved " + moved + " texts of /worlds to " + target);
+        logger.info("Moved " + moved + " texts to " + target);
+    }
+
+    private static boolean isOf(List<String> prefixes, String key) {
+        return prefixes.stream().anyMatch(key::startsWith);
     }
 }
