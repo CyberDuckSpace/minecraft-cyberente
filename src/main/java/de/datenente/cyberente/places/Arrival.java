@@ -36,6 +36,9 @@ public final class Arrival {
 
     private static final int CHUNK_BITS = 4;
 
+    /** How often the chunks are loaded again if they are gone. */
+    private static final int ATTEMPTS = 3;
+
     /** Where a free place may be. */
     public enum Search {
         /** At the place or right beside it. */
@@ -54,22 +57,44 @@ public final class Arrival {
 
     /** @param next gets the free place, on the player's thread */
     public void find(Player player, Location place, Search search, Consumer<Optional<Location>> next) {
+        find(player, place, search, next, ATTEMPTS);
+    }
+
+    private void find(Player player, Location place, Search search, Consumer<Optional<Location>> next, int attempts) {
         World world = place.getWorld();
-        world.getChunksAtAsync(
-                place.getBlockX() - SafePlace.REACH >> CHUNK_BITS,
-                place.getBlockZ() - SafePlace.REACH >> CHUNK_BITS,
-                place.getBlockX() + SafePlace.REACH >> CHUNK_BITS,
-                place.getBlockZ() + SafePlace.REACH >> CHUNK_BITS,
-                true,
-                () -> this.scheduler.runAt(place, () -> {
-                    Optional<Location> free = switch (search) {
-                        case NEAR -> SafePlace.near(place);
-                        case ALSO_BELOW ->
-                            SafePlace.nearOrBelow(place, place.getBlockY() - world.getMinHeight())
-                                    .or(() -> SafePlace.onWater(place));
-                    };
-                    this.scheduler.runOn(player, () -> next.accept(free), null);
-                }));
+        int minX = place.getBlockX() - SafePlace.REACH >> CHUNK_BITS;
+        int minZ = place.getBlockZ() - SafePlace.REACH >> CHUNK_BITS;
+        int maxX = place.getBlockX() + SafePlace.REACH >> CHUNK_BITS;
+        int maxZ = place.getBlockZ() + SafePlace.REACH >> CHUNK_BITS;
+        Runnable look = () -> {
+            // Chunks somebody has just left can unload before this runs, and then no place looks free
+            if (attempts > 1 && !areLoaded(world, minX, minZ, maxX, maxZ)) {
+                find(player, place, search, next, attempts - 1);
+                return;
+            }
+            Optional<Location> free = freePlace(place, search);
+            this.scheduler.runOn(player, () -> next.accept(free), null);
+        };
+        world.getChunksAtAsync(minX, minZ, maxX, maxZ, true, () -> this.scheduler.runAt(place, look));
+    }
+
+    private static boolean areLoaded(World world, int minX, int minZ, int maxX, int maxZ) {
+        for (int x = minX; x <= maxX; x++) {
+            for (int z = minZ; z <= maxZ; z++) {
+                if (!world.isChunkLoaded(x, z)) return false;
+            }
+        }
+        return true;
+    }
+
+    private static Optional<Location> freePlace(Location place, Search search) {
+        return switch (search) {
+            case NEAR -> SafePlace.near(place);
+            case ALSO_BELOW ->
+                SafePlace.nearOrBelow(
+                                place, place.getBlockY() - place.getWorld().getMinHeight())
+                        .or(() -> SafePlace.onWater(place));
+        };
     }
 
     /** From any thread; nothing if the player is gone. */
