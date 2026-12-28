@@ -145,7 +145,7 @@ def suit():
     values = dict(re.findall(r"\.setIngredient\('(.)', ([^;]*)\);", text))
     pieces = re.findall(r"(\w+)\(Material\.(\w+), Material\.(\w+), ", (folder / "SuitPiece.java").read_text(encoding="utf-8"))
     for piece, base, extra in pieces:
-        meaning = {"Material.WHITE_WOOL": "WHITE_WOOL", "piece.extra()": extra, "piece.armor()": base}
+        meaning = {"Material.WHITE_WOOL": "WHITE_WOOL", "piece.extra()": extra, "piece.armor()": base, "material.armor(piece)": base}
         key = f"suit_{piece.lower()}"
         title = re.sub(r"<[^>]*>", "", names[f"suit.item.{key}"])
         yield key, title, rows, {letter: meaning.get(value, "crystal") for letter, value in values.items()}
