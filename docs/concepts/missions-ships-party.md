@@ -299,6 +299,14 @@ Wunsch für ganz am Ende (User, 2026-12-28):
 
 Vor dem Bauen klären: Wer darf hinein, wenn die Datenbank nicht antwortet, und werden die Spieler aus der Whitelist von Minecraft einmal übernommen?
 
+## Missionen für Admins
+
+Wunsch für ganz am Ende (User, 2026-12-28), über den Missionsbefehl und nur für Admins:
+
+- **Selbst:** jede Mission annehmen und ablehnen, egal ob Level, Freischaltung oder Pause passen.
+- **Bei anderen Spielern:** Mission geben, abbrechen oder abschließen, dazu Level, Freischaltungen und Pausen ändern (Umfang ist ein Vorschlag).
+- Jede Änderung steht mit dem Namen des Admins im Log.
+
 ## `/give`
 
 Nach dem Geben kommt eine Meldung im CyberEnte-Stil mit Name, Anzahl und Empfänger (User, 2026-12-28).
@@ -349,6 +357,7 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig. Das große Release
 | 11 | Verdania mit eigenem Leiter | sehr groß | Space, Pack | 7 |
 | 12 | [Wachen an den Basen](#wachen-an-den-basen) | mittel | Space | 7, bewusst ganz am Ende |
 | 13 | [Gemeinsame Whitelist](#gemeinsame-whitelist) in der Datenbank | mittel | Core | – |
+| 14 | [Missionen für Admins](#missionen-für-admins) | klein | Space | – |
 
 Nach dem großen Release ist jede Nummer ein eigenes Update: bauen, testen, veröffentlichen, Backup, installieren.
 
