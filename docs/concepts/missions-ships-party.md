@@ -13,7 +13,7 @@ Status: **in Arbeit** (User, 2026-12-27). Was entschieden ist, steht ohne Zusatz
 | Spawn, Warps, Lobby | CyberEnte, Space | Ein Hauptspawn, `/warp` zu den wichtigen Orten, Lobby statt Hauptwelt auf dem Space-Server |
 | Party | Core, danach Space | Gemeinsam den Server wechseln und dieselbe Mission machen |
 
-Danach: Verdania mit eigenem Leiter, dann Flugzeuge, Rennstrecken und ganz am Ende Wachen an den Basen.
+Danach: Flugzeuge, Verdania mit eigenem Leiter, Wachen an den Basen und ganz am Ende Rennstrecken.
 
 ## Einstellungen und Menüs
 
@@ -479,12 +479,12 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig.
 | | **Großes Release:** Gesamttest, Update-Test, neue Hauptversionen, Backup, Installation | | alle | 1–22 |
 | 23 | [Bordmenü für Fahrzeuge](#bordmenü-für-fahrzeuge): Bedienung und Belegung wählbar | groß | Space | 20; Belegung vorher mit dem User planen |
 | 24 | [Flugzeuge](#flugzeuge) | groß | Space, Pack, Java-Addon | 20, 22 |
-| 25 | [Rennstrecken](race-track.md) | sehr groß | Space | Party |
-| 26 | `earth`, `nether`, `end` mit eigener Basis | sehr groß | Space | 7 |
-| 27 | Verdania mit eigenem Leiter | sehr groß | Space, Pack | 7 |
-| 28 | [Wachen an den Basen](#wachen-an-den-basen) | mittel | Space | 7, 17, bewusst ganz am Ende |
+| 25 | `earth`, `nether`, `end` mit eigener Basis | sehr groß | Space | 7 |
+| 26 | Verdania mit eigenem Leiter | sehr groß | Space, Pack | 7 |
+| 27 | [Wachen an den Basen](#wachen-an-den-basen) | mittel | Space | 7, 17, bewusst spät |
+| 28 | [Rennstrecken](race-track.md) | sehr groß | Space | Party |
 
-Ab Nr. 8 neu vom Kleinen zum Großen sortiert (User, 2026-12-28). Die Wachen bleiben am Schluss, wie gewünscht.
+Ab Nr. 8 neu vom Kleinen zum Großen sortiert (User, 2026-12-28). Danach kommen die Wachen und ganz zum Schluss die Rennstrecken, wie gewünscht.
 
 **Umfang des großen Release** (User, 2026-12-28): alles bis Nr. 22, also auch alle kleinen und mittleren Punkte. Danach ist Pause, Nr. 23 bis 28 beginnen erst auf
 Zuruf des Users. Dann ist jede Nummer ein eigenes Update: bauen, testen, veröffentlichen, Backup, installieren.
