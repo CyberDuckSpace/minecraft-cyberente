@@ -415,7 +415,7 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig. Das große Release
 | 18 | [Leuchtende Kühe nur für den Spieler](#leuchtende-kühe) | klein | Space | vorher mit dem User planen |
 | 19 | `/gm 1 @a`: Auswahl wie `@a` und `@p` bei `/gm` erlauben, bisher geht nur ein Spielername (User, 2026-12-28). Die Auswahl gibt es schon bei `/give` in Core | klein | CyberEnte, Core | – |
 | 20 | [Raketen für den Jäger](#raketen-für-den-jäger) | mittel | Space, Pack | 4 |
-| 21 | Sichtlinien in `/settings`: Jeder schaltet die blaue Linie der geschützten Zone für sich an oder aus (User, 2026-12-28). Die Meldung beim Betreten bleibt (Annahme) | klein | Space | Schalter `zone_border` |
+| 21 | Sichtlinien in `/settings`: Jeder schaltet die blaue Linie der geschützten Zone für sich an oder aus (User, 2026-12-28). Die Meldung beim Betreten bleibt (Annahme). Aus der Linie wird in der Nähe eine Wand aus Partikeln, wie bei der Grenze des Abwehr-Lasers (User, 2026-12-28) | klein | Space | Schalter `zone_border` |
 
 Nach dem großen Release ist jede Nummer ein eigenes Update: bauen, testen, veröffentlichen, Backup, installieren.
 
