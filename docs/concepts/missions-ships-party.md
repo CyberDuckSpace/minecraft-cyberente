@@ -453,7 +453,8 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig.
 | Verlauf der Space Coins, `/coins history` (Nr. 10) | in `master` von Core, noch ohne Release |
 | Größere Basen, Nebenbasen, kaputte Basen (Nr. 7) | gebaut, PR 28 in Space offen: Auf manchem Gelände fehlen die Flügel, wird behoben. Schalter `bases` muss an sein, bevor Mond und Mars neu entstehen |
 | Gravitationslaser und schwere Fracht (Nr. 4) | in `master` von Space und Pack, noch ohne Release |
-| Nr. 5, 6, 9, 11 bis 14, 16 und 18 bis 22 der Liste unten | in Arbeit |
+| Freunde (Nr. 18) | in `master` von Core, noch ohne Release |
+| Nr. 5 bis 7, 9, 11 bis 17 und 19 bis 22 der Liste unten | in Arbeit |
 
 **Geplant**
 
