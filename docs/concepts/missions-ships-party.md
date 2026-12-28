@@ -451,7 +451,7 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig.
 | `/gm 1 @a` (Nr. 8) | gebaut, auf dem Branch `docs/plan` |
 | Verlauf der Space Coins, `/coins history` (Nr. 10) | in `master` von Core, noch ohne Release |
 | Größere Basen, Nebenbasen, kaputte Basen (Nr. 7) | gebaut, PR 28 in Space offen: Auf manchem Gelände fehlen die Flügel, wird behoben. Schalter `bases` muss an sein, bevor Mond und Mars neu entstehen |
-| Gravitationslaser und schwere Fracht (Nr. 4) | fertig getestet, PR 29 in Space; Pack in `master` |
+| Gravitationslaser und schwere Fracht (Nr. 4) | in `master` von Space und Pack, noch ohne Release |
 | Nr. 5, 6, 9, 11 bis 14, 16 und 18 bis 22 der Liste unten | in Arbeit |
 
 **Geplant**
