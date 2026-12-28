@@ -39,9 +39,8 @@ Auf dem Space-Server darf der Agent jederzeit aktualisieren, neu starten und Wel
 wenn niemand online ist (User, 2026-12-28). `world` bleibt immer unberührt.
 
 Fertig, noch ohne Release, alles in `master`: Java-Mod, Lichter für Bedrock (Addon und Pack), Lufterzeuger, Flaggen und Stationslager (Space). In Arbeit:
-gemeinsame Mission in der Party, NPC-Art `shop` und Meldung bei `/give` (Core und Space `feat/party-missions`), Space Coins als Item (Core `feat/coin-item`, Pack
-`work/coin`), Wind für Flaggen (Space `feat/flag-wind`), Gravitationslaser (Space
-`feat/gravity-laser`, Pack `work/gravity`). Danach geht es vom Kleinen zum Großen weiter, siehe Plan.
+gemeinsame Mission in der Party, NPC-Art `shop` und Meldung bei `/give` (Core und Space `feat/party-missions`), Space Coins als Item (Core `feat/coin-item`), Wind für Flaggen (Space `feat/flag-wind`), Gravitationslaser (Space
+`feat/gravity-laser`, Pack `work/gravity`), Anzugmodule (Space `feat/suit-modules`, Pack `work/suit`), Basen (Space `feat/bases`). Danach geht es vom Kleinen zum Großen weiter, siehe Plan.
 
 **`send-namespaced: false`** in `spigot.yml` hält Wörter mit Doppelpunkt von den Clients fern, richtige Befehle würden rot. Neue Befehle mit solchen Wörtern
 brauchen `Nodes.acceptOwnIds` (Core).

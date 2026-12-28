@@ -336,8 +336,9 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig. Das große Release
 | Lufterzeuger und Luftleitungen, auch in den Stationen | in `master`, noch ohne Release |
 | Stationslager: Fächer, Kisten, Endertruhe | in `master`, noch ohne Release |
 | Flaggen nach Space | in `master`, noch ohne Release |
+| Lichtkegel, Bremslichter und Auspuff für Bedrock auf dem Server (Nr. 3) | in `master`, noch ohne Release |
 | NPC für den Shop, gemeinsame Mission in der Party, Meldung bei `/give` | in Arbeit |
-| Nr. 1 bis 3 der Liste unten | in Arbeit |
+| Nr. 1, 2, 4, 6 und 7 der Liste unten | in Arbeit |
 
 **Geplant**
 
