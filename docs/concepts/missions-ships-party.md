@@ -456,6 +456,22 @@ Reihenfolge: 1 bis 3 für Java, dann 5, Bedrock zuletzt. Das Bordmenü (Nr. 23) 
 **Vorher mit dem User klären:** Aussehen (Vorschau zeigen), ob auch das Inventar-Menü ein eigenes Aussehen bekommt, und ob auf Bedrock alle mit dem Pack das neue
 Aussehen bekommen.
 
+## Kampf-Sachen für den Weltraum
+
+Wunsch des Users (2026-12-28): Nova verkauft bei „Kampf“ Sachen, die zu Missionen im Weltraum passen, statt Eisenschwert, Bogen und Steak.
+Sie haben eigene Fähigkeiten. Wer sie nicht im Shop kauft, wertet an der Werkbank das normale Werkzeug auf.
+
+| Neu | Aus | Vorschlag für die Fähigkeit |
+|---|---|---|
+| Energieklinge | Eisenschwert | stößt Gegner weg |
+| Energieschild | Schild | hält auch Laser auf |
+| Kampfpanzer | Eisenrüstung | weniger Schaden durch Laser und Raketen |
+| Laser Gun | gibt es schon | ersetzt Bogen und Pfeile |
+| Weltraum-Ration | Steak | sättigt länger |
+| Med-Kit | goldener Apfel | heilt sofort, mit Wartezeit |
+
+Offen: genaue Werte, Preise und Rezepte. Auf Bedrock wirken die Fähigkeiten über das Plugin, die Bilder kommen aus dem Pack.
+
 ## Reihenfolge
 
 Vom Kleinen zum Großen (User, 2026-12-28), aber nie vor dem, was gebraucht wird. Alles umsetzen, am Ende testen, dann auf die Server laden. Was nicht
@@ -498,6 +514,7 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig.
 | 28 | [Rennstrecken](race-track.md) | sehr groß | Space | Party |
 | 29 | Keine Plünderer-Patrouillen und fahrenden Händler auf den eigenen Welten, per Gamerule; `world` bleibt, wie sie ist (User, 2026-12-28) | klein | Core | fertig |
 | 30 | [Eigene Menüs in Mod und Addon](#eigene-menüs-in-mod-und-addon), Standard für alle, die sie haben | groß | Core, Java-Addon, Pack, Bedrock-Addon | erst nach der Pause; besser vor 23 planen |
+| 31 | [Kampf-Sachen für den Weltraum](#kampf-sachen-für-den-weltraum) | mittel | Space, Pack | erst nach der Pause; Werte vorher mit dem User |
 
 Ab Nr. 8 neu vom Kleinen zum Großen sortiert (User, 2026-12-28). Danach kommen die Wachen und ganz zum Schluss die Rennstrecken, wie gewünscht.
 

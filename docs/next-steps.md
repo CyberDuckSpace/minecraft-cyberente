@@ -17,7 +17,7 @@ Punkte entfernen und den Stand anpassen.
 
 ## Stand
 
-Veröffentlicht: CyberEnte **4.0.0**, Core **4.0.0**, Space **1.0.1**, Resource Pack **4.0.0**, Java-Addon **2.0.0**, Bedrock-Addon **2.0.0** (Minecraft 26.3).
+Veröffentlicht: CyberEnte **4.0.0**, Core **4.1.0**, Space **1.1.0**, Resource Pack **4.1.0**, Java-Addon **2.0.0**, Bedrock-Addon **2.0.0** (Minecraft 26.3).
 Offene Prüfungen zu Fahrzeugen, Mond, UFO, Missionen, Hühnern und Zufallsrezepten:
 `docs/next-steps.md` in CyberEnte-Space. Was das Plugin kann, steht in [features.md](features.md), die Entscheidungen in
 [decisions.md](decisions.md).
@@ -25,7 +25,14 @@ Offene Prüfungen zu Fahrzeugen, Mond, UFO, Missionen, Hühnern und Zufallsrezep
 ## Übergabe (2026-12-28)
 
 Das große Release ist veröffentlicht und auf beiden Servern installiert, der Plan bis Nr. 22 und Nr. 29 ist damit fertig. Auf dem Space-Server ist `bases` an, Mond und
-Mars sind neu erstellt. **Jetzt ist Pause:** Mit Nr. 23 geht es erst weiter, wenn der User es sagt.
+Mars sind neu erstellt. Die Pause ist vorbei (User, 2026-12-28), nach den Menü-Bildern kommt Nr. 23.
+
+**In Arbeit: eigene Bilder in den Menüs.** Der Code ist fertig und mit Servertests auf 26.3, 26.2 und Folia getestet; Pack 4.1.0, Core 4.1.0 und Space 1.1.0 sind veröffentlicht.
+Es fehlt noch, in dieser Reihenfolge:
+
+1. Neues Backup, falls die vom 2026-12-28 („vor Core 4.1.0“, „vor Space 1.1.0“) zu alt sind, dann auf beide Server.
+2. `shop.json` auf dem Space-Server erst mit Space 1.1.0 anpassen, die alte Version kennt unsere Items nicht als Symbol. Vom User freigegeben: Symbole
+   `ship_scout`, `laser_gun` und `suit_helmet`; dazu Gravitationslaser (150, Missionen), Laser Gun (200) und 8 Raketen (20, beide Kampf).
 
 Getestet mit Servertests auf Paper 26.2, 26.3 und Folia, einem Update von den alten Versionen (auch mit neu erstelltem Mond und Mars) und einzeln mit simulierten Spielern,
 nicht mit echten Clients. Die Spieltests liegen nur lokal unter `~/.cache/cyberente-agents/probe-*`.
