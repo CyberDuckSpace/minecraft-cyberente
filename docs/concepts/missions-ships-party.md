@@ -306,9 +306,9 @@ Stufe steht, hängt nicht voneinander ab und geht mit mehreren Agenten gleichzei
 |---|---|---|---|
 | 1 | Party, Missionen mit Leveln, Raumschiffe, Shop, Hauptstation, Warps, `/back`, `/npc`, `/give`, geschützte Zonen | – | veröffentlicht, auf den Servern noch aus |
 | 2a | Mod: Schiffe, Autos, Bewegung; Lichter und Feuer auch für Bedrock (Addon und Pack) | – | in `master`, noch ohne Release |
-| 2b | Lufterzeuger und Luftleitungen, auch in den Stationen | – | PR offen |
+| 2b | Lufterzeuger und Luftleitungen, auch in den Stationen | – | in `master`, noch ohne Release |
 | 2c | Stationslager: Fächer, Kisten, Endertruhe | – | in Arbeit |
-| 2d | NPC für den Shop, Flaggen nach Space, gemeinsame Mission in der Party, Meldung bei `/give` | 1 | Flaggen in Arbeit |
+| 2d | NPC für den Shop, Flaggen nach Space, gemeinsame Mission in der Party, Meldung bei `/give` | 1 | in Arbeit |
 | 3a | Größere Hauptbasen, Nebenbasen, kaputte Basen; Mond und Mars dafür nur einmal neu erstellen | 2b, 2c | offen |
 | 3b | Auktionshaus und Abholaufträge | 2c, Frachter | offen |
 | 3c | Raumanzug mit Modulen, Anzugbank in der Station; dazu Anzug und Items in der Mod | 2b | offen |
