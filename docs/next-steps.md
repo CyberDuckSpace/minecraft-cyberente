@@ -30,15 +30,16 @@ Alles ist fertig gebaut und getestet, es fehlt nur das Mergen, in dieser Reihenf
 | Repo | Branch | Inhalt |
 |---|---|---|
 | Core | `feat/one-pool` (#15) | Ein Verbindungspool (ADR-068) |
-| Core | `feat/party` (#16) | Party, Namen |
+| Core | `feat/party` (#16) | Party, Namen, kurz blind beim Reisen |
 | Space | `feat/lobby-home` (#16) | Hauptstation, Krankenstation, feste Warps |
 | Space | `feat/missions-3` (#17) | Level, Missionsleiter, mehrere Missionen |
 | Space | `feat/ships` (#18) | Raumschiffe |
-| Space | `feat/shop` (#19) | Shop mit Nova |
+| Space | `feat/shop` (#19) | Shop mit Nova, Warps je Welt |
+| CyberEnte | `docs/answered-questions` (#96) | `/back`, Antworten des Users |
 | Pack | `work/ships` | Raumschiffe und Skins (`work/npcs` ist enthalten) |
 
-Der Pack-Branch ändert auch das Modell des UFOs: erst zusammen mit dem Release von Space auf `master`. Nach dem Merge der Party kommen die Namen in die
-Texte von CyberEnte. Neue Versionen erst auf Wunsch.
+Der Pack-Branch ändert auch das Modell des UFOs: erst zusammen mit dem Release von Space auf `master`. Nach dem Release der Party kommen die Namen in die
+Texte von CyberEnte, dazu die Schalter `names` und `blindness` für die Zeilen der Hilfe (`topics.feature`). Der User mergt ohne neue Version (2026-12-28).
 
 Getestet sind Build, Servertests auf Paper 26.2, 26.3 und Folia und Spieltests mit simulierten Spielern, nicht mit echten Clients. Die Spieltests
 liegen nur lokal unter `~/.cache/cyberente-agents/probe-*`.
@@ -49,22 +50,11 @@ Danach: `/npc` in Core (Befehle mit Spieler- oder Admin-Rechten), Flaggen nach S
 
 - Space-Server: `recipes` in `vehicle.json` auf `true`, damit Spieler Fahrzeuge craften können (User, 2026-12-28: später). Vorher Freigabe holen.
 
-## Kurz blind beim Reisen (offen)
+## Zu prüfen: `/back`, kurz blind beim Reisen, Warps je Welt
 
-**Wunsch** (User, 2026-12-28): Beim Wechsel mit dem UFO und beim Teleportieren wird man kurz blind, als Übergang. Gilt auch für die Raumschiffe. Vorschlag:
-eine gemeinsame Stelle in Core für UFO, `/spawn`, `/warp`, `/home` und `/tpa`, etwa eine Sekunde, abschaltbar. Prüfen, dass der Effekt immer wieder endet.
-
-## `/back` (offen)
-
-**Wunsch** (User, 2026-12-28): `/back` bringt zurück an den Ort vor dem letzten Teleport oder an den Ort des Todes. Beides ist getrennt einstellbar. Gehört
-nach CyberEnte. Vorschlag: zwei Schalter und zwei Rechte (Teleport, Tod), zuerst aus, Countdown und sicherer Platz wie bei `/tpa`. Zu klären:
-Verhältnis zu `/return` in Space.
-
-## Warps je Welt (offen)
-
-**Wunsch** (User, 2026-12-28): Auf dem Space-Server entsteht für jede Welt von selbst ein Warp. Das Warp-System bleibt in CyberEnte, Space meldet seine Welten
-dort nur an (`getWarps().add(new FixedWarp(…))`). `feat/lobby-home` macht das schon für Hauptstation und Stationen. Offen: neue Welten aus
-`/worlds`, Warp weg, wenn die Welt gelöscht wird, englische Namen statt `mondstation`.
+Gebaut (User, 2026-12-28) und mit einem simulierten Spieler auf Paper 26.3 geprüft. `/back` und `/return` bleiben getrennt. Die Blindheit (Core,
+`docs/travel.md`) schaltet der Admin für alle und jeder Spieler für sich. Warps je Welt (Space, `world_warps`) gibt es für alle Welten außer der alten
+Hauptwelt mit Nether und End. Offen: echte Clients (Java und Bedrock), wie lange es dunkel sein soll, `/back` auf Folia mit Spielern.
 
 ## Zu prüfen: Inventare in der Datenbank (ADR-050)
 

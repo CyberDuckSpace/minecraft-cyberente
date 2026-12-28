@@ -118,7 +118,13 @@ beides wählbar (User, 2026-12-28). `{player}` ist sein Name (Vorschlag). Dazu `
 Bestätigt (User, 2026-12-28): Die Hauptbasis wächst durch neue Räume an der bestehenden, Blöcke von Spielern bleiben. Kleine Basen
 entstehen nur, wo noch nichts gebaut ist, und haben etwas Beute und Betten. Ihr Lufterzeuger läuft von Anfang an.
 
-Vorschlag, noch nicht bestätigt: Der Lufterzeuger einer kleinen Basis lässt sich abbauen, der der Hauptbasis nicht.
+Kleine Basen sind nicht geschützt (User, 2026-12-28), nur die Hauptbasis. Der User hat gebeten, das auf Unbedachtes zu prüfen. Ergebnis:
+
+- **Fehlende Luft tötet niemanden,** sie nimmt nur die normale Schwerkraft. Eine ausgeräumte Basis ist also ungemütlich, aber nicht gefährlich.
+- **Lager:** Die Lagerkiste einer kleinen Basis lässt sich mit abbauen. Vorschlag: Die Kiste ist nur ein Zugang, der Inhalt liegt in der Datenbank, fällt
+  nicht heraus und bleibt über die Endertruhe jeder anderen Basis erreichbar.
+- **Abholaufträge** brauchen ein Ziel, das stehen bleibt. Vorschlag: Sie gehen nur zu Hauptbasen.
+- **Beute:** Jede kleine Basis enthält einen Lufterzeuger. Wer ihn nicht umsonst verteilen will, lässt ihn beim Abbauen nur Teile fallen lassen. Offen.
 
 ## Erde, Nether und End
 
@@ -134,8 +140,8 @@ Die alten bleiben bestehen, man erreicht sie nur mit `/worlds tp`. Jede neue Wel
 Alle drei Welten sind ganz geschützt, auch außerhalb der Basis (User, 2026-12-28). Die alte Welt `world` hat damit nichts zu tun, dort baut
 weiter jeder.
 
-Vorschläge, noch nicht bestätigt: Namen `earth`, `earth_nether`, `earth_the_end`. Die Basis im End liegt
-abseits des Drachen. Bis es die Erde gibt, fehlt sie in der Reiseauswahl.
+Die Welten heißen `earth`, `nether` und `end`. Die Basis im End steht auf der Hauptinsel beim Drachen (User, 2026-12-28), abseits des Portals in der Mitte.
+Der Drache darf ihre Blöcke nicht zerstören. Bis es die Erde gibt, fehlt sie in der Reiseauswahl.
 
 Beim Umsetzen prüfen: Ohne eigene Regel führt Minecraft aus Nether und End in die Hauptwelt. Die Portale der neuen Welten gehören
 zusammen, die der alten auch.
@@ -259,7 +265,7 @@ Entschieden (User, 2026-12-28):
   Station, dort landet sie im Lager des Auftraggebers. Der Lohn wird vorher hinterlegt.
 - **Auktionshaus:** `/auction` und ein NPC, nur Festpreise, keine Gebote. Verkauftes und Abgelaufenes landet im Lager.
 
-Annahme, nicht bestätigt: Das Stationslager ersetzt das früher geplante Space-Lager, das überall denselben Inhalt hatte.
+Das Stationslager ersetzt das früher geplante Space-Lager, das überall denselben Inhalt hatte (User, 2026-12-28).
 
 ## Fahrzeuge ohne Baumodus abbauen
 
