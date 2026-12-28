@@ -14,11 +14,7 @@ Punkte entfernen und den Stand anpassen.
 3. **Flugzeuge** als Fahrzeuge.
 4. **Rennstrecken**, die sich nach Auswahl selbst bauen (vorgemerkt): [concepts/race-track.md](concepts/race-track.md).
 5. **Flaggen Phase 3** – Wind-Richtung pro Welt, evtl. Rezept für das Flaggen-Item.
-6. **`/give` statt `/item`** (User, 2026-12-28, „später“; ändert ADR-067): `/give <spieler> cyberente:vehicle …` soll auch die besonderen Items mit ihren
-   Angaben (Modell, Farbe, Hupe, km/h) geben, wie bei normalen Items. Heute verweist es auf `/item`. Zu klären: Schreibweise der Angaben, ob `/item` als zweiter Weg
-   bleibt, und was am Aussehen anders sein soll. Dazu gehört ein Fehler: Mit der Java-Mod schlägt `/item` auch `cyberente_addon:classic_car` und
-   andere Items der Mod vor, die ein Paper-Server nicht kennt („Unknown item“). Sie sollen aus den Vorschlägen verschwinden.
-7. Zurückgestellt: InfoWorld, New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
+6. Zurückgestellt: InfoWorld, New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
 
 ## Stand
 
@@ -35,6 +31,8 @@ Alles ist fertig gebaut und getestet, es fehlt nur das Mergen, in dieser Reihenf
 |---|---|---|
 | Core | `feat/one-pool` (#15) | Ein Verbindungspool (ADR-068) |
 | Core | `feat/party` (#16) | Party, Namen, kurz blind beim Reisen |
+| Core | `feat/npc` (#17) | `/npc` statt `/server npc` und `/bank npc` |
+| Core | `feat/give` (#18) | `/give` für alle Items, richtige Befehle nicht mehr rot |
 | Space | `feat/lobby-home` (#16) | Hauptstation, Krankenstation, feste Warps |
 | Space | `feat/missions-3` (#17) | Level, Missionsleiter, mehrere Missionen |
 | Space | `feat/ships` (#18) | Raumschiffe |
@@ -44,12 +42,17 @@ Alles ist fertig gebaut und getestet, es fehlt nur das Mergen, in dieser Reihenf
 | Pack | `work/ships` | Raumschiffe und Skins (`work/npcs` ist enthalten) |
 
 Der Pack-Branch ändert auch das Modell des UFOs: erst zusammen mit dem Release von Space auf `master`. Nach dem Release der Party kommen die Namen in die
-Texte von CyberEnte, dazu die Schalter `names` und `blindness` für die Zeilen der Hilfe (`topics.feature`). Der User mergt ohne neue Version (2026-12-28).
+Texte von CyberEnte, dazu die Schalter `names`, `blindness` und `npc` für die Zeilen der Hilfe (`topics.feature`). Der User mergt ohne neue Version (2026-12-28).
 
 Getestet sind Build, Servertests auf Paper 26.2, 26.3 und Folia und Spieltests mit simulierten Spielern, nicht mit echten Clients. Die Spieltests
 liegen nur lokal unter `~/.cache/cyberente-agents/probe-*`.
 
-Danach: `/npc` in Core fertig machen (Branch `feat/npc`), Flaggen nach Space.
+Nach dem Release von Core: `/npc` und das neue `/give` in `docs/commands.md`, `docs/folia.md` und `docs/configuration.md` eintragen, ADR-067 anpassen
+(`/give` gibt auch besondere Items, `/item` bleibt), die Arten `warp` (CyberEnte) und `shop` (Space, statt `/shop npc`) anmelden, Flaggen nach Space.
+
+**`send-namespaced: false`** in `spigot.yml` hält Wörter mit Doppelpunkt von den Clients fern: `/item cyberente:ufo` wird rot, geht aber. Behoben in
+`feat/give` (`Nodes.acceptOwnIds`). Neue Befehle mit solchen Wörtern brauchen das auch. Bis dahin hilft `send-namespaced: true`. Offen für den User: was an
+`/give` „ein bisschen anders“ aussehen soll.
 
 ## Später auf dem Live-Server umstellen
 
