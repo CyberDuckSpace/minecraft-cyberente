@@ -316,7 +316,7 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig. Das große Release
 | Party, Missionen mit Leveln, Raumschiffe, Shop, Hauptstation, Warps, `/back`, `/npc`, `/give`, geschützte Zonen | veröffentlicht, auf den Servern noch aus |
 | Mod: Schiffe, Autos, Bewegung; Lichter und Feuer auch für Bedrock (Addon und Pack) | in `master`, noch ohne Release |
 | Lufterzeuger und Luftleitungen, auch in den Stationen | in `master`, noch ohne Release |
-| Stationslager: Fächer, Kisten, Endertruhe | in Arbeit |
+| Stationslager: Fächer, Kisten, Endertruhe | in `master`, noch ohne Release |
 | Flaggen nach Space | in `master`, noch ohne Release |
 | NPC für den Shop, gemeinsame Mission in der Party, Meldung bei `/give` | in Arbeit |
 | Nr. 1 bis 3 der Liste unten | in Arbeit |

@@ -36,9 +36,10 @@ Java-Addon **2.0.0**, Bedrock-Addon **2.0.0**. Sie kommen zusammen mit den grö�
 Flaggen sind im selben Release, damit die Welten nur einmal neu entstehen. Vor dem Installieren `majorUpdates` in `updater.json` auf beiden Servern prüfen,
 sonst wird die neue Hauptversion nur gemeldet. Vor diesem Release darf auf jedem Server das älteste Backup weg, gesperrte nie (User, 2026-12-28).
 
-Fertig, noch ohne Release, alles in `master`: Java-Mod, Lichter für Bedrock (Addon und Pack), Lufterzeuger und Flaggen (Space). In Arbeit: Stationslager (Space
-`feat/storage`), gemeinsame Mission in der Party, NPC-Art `shop` und Meldung bei `/give`
-(Core und Space `feat/party-missions`). Danach geht es vom Kleinen zum Großen weiter, siehe Plan.
+Fertig, noch ohne Release, alles in `master`: Java-Mod, Lichter für Bedrock (Addon und Pack), Lufterzeuger, Flaggen und Stationslager (Space). In Arbeit:
+gemeinsame Mission in der Party, NPC-Art `shop` und Meldung bei `/give` (Core und Space `feat/party-missions`), Space Coins als Item (Core `feat/coin-item`, Pack
+`work/coin`), Wind für Flaggen (Space `feat/flag-wind`), Lichter für Bedrock auf dem Server (Space `feat/bedrock-lights`, Pack `work/server-lights`). Danach
+geht es vom Kleinen zum Großen weiter, siehe Plan.
 
 **`send-namespaced: false`** in `spigot.yml` hält Wörter mit Doppelpunkt von den Clients fern, richtige Befehle würden rot. Neue Befehle mit solchen Wörtern
 brauchen `Nodes.acceptOwnIds` (Core).
