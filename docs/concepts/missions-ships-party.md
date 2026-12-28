@@ -321,6 +321,17 @@ Wunsch für ganz am Ende (User, 2026-12-28), über den Missionsbefehl und nur f�
 Vor dem Bauen klären: Zählen Autos und Boote auch zu den Fahrzeugen, die nur auf Landeplätze dürfen? Eine Startbahn an schon gebauten Basen braucht
 wohl eine neue Welt.
 
+## Bordmenü für Fahrzeuge
+
+**Wunsch** (User, 2026-12-28): Ein Klick öffnet ein Inventar, mit dem man das Fahrzeug steuert, statt vieler Werkzeuge in der Leiste.
+
+Vorschlag, noch nicht bestätigt:
+
+- **Im Menü:** Reiseziel, Tiere, Boxen und Laderaum, Licht, Hupe, Farbe, Mitflieger, Einpacken. Es zeigt nur, was das Fahrzeug kann.
+- **Direkt auf den Tasten bleiben** Fliegen, Schießen und der Strahl: Bei offenem Menü kommen keine Bewegungstasten an, das Schiff würde stehen.
+- **Öffnen:** im Schiff mit F (Bedrock: Platz in der Leiste), von außen mit Schleichen und Rechtsklick. Rechtsklick allein steigt weiter ein.
+- Baut auf dem Menü auf, das Schiffe schon mit F öffnen (Reiseziele und Tiere).
+
 ## `/give`
 
 Nach dem Geben kommt eine Meldung im CyberEnte-Stil mit Name, Anzahl und Empfänger (User, 2026-12-28).
@@ -376,6 +387,7 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig. Das große Release
 | 14 | [Missionen für Admins](#missionen-für-admins) | klein | Space | – |
 | 15 | [Landeplätze und Startbahn an den Basen](#landeplätze-startbahn-und-bases) | mittel | Space | 7; Startbahn für 8 |
 | 16 | [`/bases`](#landeplätze-startbahn-und-bases) mit Koordinaten und Kompass | klein | Space | 7 |
+| 17 | [Bordmenü für Fahrzeuge](#bordmenü-für-fahrzeuge) | mittel | Space | 4; am besten vor 8 (Vorschlag) |
 
 Nach dem großen Release ist jede Nummer ein eigenes Update: bauen, testen, veröffentlichen, Backup, installieren.
 
