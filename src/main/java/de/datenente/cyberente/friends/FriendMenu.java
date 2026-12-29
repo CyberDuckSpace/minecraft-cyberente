@@ -45,12 +45,6 @@ import org.bukkit.entity.Player;
 /** {@code /friend} without anything else: friends, requests and settings to click on. On the player's thread. */
 final class FriendMenu {
 
-    /** Together with the other buttons it still fits into a chest. */
-    private static final int PAGE_SIZE = 27;
-
-    /** Of each kind; those behind them follow when these are answered. */
-    private static final int MAX_REQUESTS = 12;
-
     private static final int MAX_PLAYERS = 35;
     private static final int MAX_NAME_LENGTH = 32;
     private static final String NAME = "name";
@@ -88,32 +82,14 @@ final class FriendMenu {
 
     // region Friends
     void open(Player player) {
-        open(player, 0);
-    }
-
-    /** @param page from 0 */
-    private void open(Player player, int page) {
         if (!this.control.isReady(player)) return;
         UUID id = player.getUniqueId();
         List<Person> friends = this.list.friendsOf(id);
+        // First, so they stay on the first page
         List<MenuEntry> buttons = new ArrayList<>();
         int waiting = this.book.requestsTo(id).size();
         if (waiting > 0 || !this.book.requestsOf(id).isEmpty()) {
             buttons.add(button("friend.menu.requests", Material.WRITABLE_BOOK, waiting, this::openRequests));
-        }
-        int last = Math.max(0, (friends.size() - 1) / PAGE_SIZE);
-        int shown = Math.min(page, last);
-        friends.stream()
-                .skip((long) shown * PAGE_SIZE)
-                .limit(PAGE_SIZE)
-                .map(friend -> MenuEntry.of(
-                        this.list.describe(friend), Material.PLAYER_HEAD, clicker -> this.openFriend(clicker, friend)))
-                .forEach(buttons::add);
-        if (shown > 0) {
-            buttons.add(button("friend.menu.previous", Material.ARROW, "", clicker -> this.open(clicker, shown - 1)));
-        }
-        if (shown < last) {
-            buttons.add(button("friend.menu.next", Material.ARROW, "", clicker -> this.open(clicker, shown + 1)));
         }
         buttons.add(button("friend.menu.add", Material.NAME_TAG, "", this::openAdd));
         if (player.hasPermission(PlayerSettings.PERMISSION)) {
@@ -123,9 +99,21 @@ final class FriendMenu {
                     "",
                     clicker -> this.settings.open(clicker, this::open)));
         }
-        Menu.Builder menu = Menu.list(this.messages.text("friend.menu.title")).buttons(buttons);
+        friends.stream()
+                .map(friend -> MenuEntry.of(
+                        this.list.describe(friend), Material.PLAYER_HEAD, clicker -> this.openFriend(clicker, friend)))
+                .forEach(buttons::add);
+        Menu.Builder menu = Menu.list(title(friends)).buttons(buttons).searchable();
         if (friends.isEmpty()) menu.text(this.messages.text("friend.list.none"));
         this.menus.show(player, menu.build());
+    }
+
+    private Component title(List<Person> friends) {
+        if (friends.isEmpty()) return this.messages.text("friend.menu.title");
+        long online = friends.stream()
+                .filter(friend -> this.view.serverOf(friend.id()).isPresent())
+                .count();
+        return this.messages.text("friend.list.title", friends.size(), online);
     }
 
     private void openFriend(Player player, Person friend) {
@@ -152,10 +140,11 @@ final class FriendMenu {
     // endregion
 
     // region Requests
-    private void openRequests(Player player) {
+    void openRequests(Player player) {
+        if (!this.control.isReady(player)) return;
         UUID id = player.getUniqueId();
         List<MenuEntry> buttons = new ArrayList<>();
-        this.book.requestsTo(id).stream().limit(MAX_REQUESTS).forEach(requester -> {
+        this.book.requestsTo(id).forEach(requester -> {
             Component name = this.view.name(requester);
             buttons.add(action("friend.menu.accept", Material.LIME_DYE, name, clicker -> {
                 return this.control.run(clicker, requester, this.actions::accept);
@@ -165,7 +154,6 @@ final class FriendMenu {
             }));
         });
         this.book.requestsOf(id).stream()
-                .limit(MAX_REQUESTS)
                 .map(target -> action("friend.menu.cancel", Material.GRAY_DYE, this.view.name(target), clicker -> {
                     return this.control.run(clicker, target, this.actions::cancel);
                 }))

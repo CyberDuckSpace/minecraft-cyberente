@@ -51,11 +51,13 @@ Java geht zurzeit vor, Bedrock immer mitdenken: Alles muss dort bedienbar bleibe
 - **Befehle** über Paper-Brigadier (ADR-021): neue Befehle in `registerCommands()`, bei festen Werten `TreeCommand`.
   `args[x]` zuerst einer benannten Variable zuweisen. Befehle **und** ihre Kurzformen nur englisch, keine deutschen Namen
   (User, 2026-12-28). Missionen nur `/mission` und `/miss`. Befehle von Minecraft und dem Server nicht überschreiben (Ausnahme
-  `/tp`, `/help`), sondern ergänzen (`BrigadierCommands.extend`, z. B. `/give`, `/summon cyberente:moon_cow`) oder einen freien Namen nehmen; Wichtiges bekommt einen eigenen Befehl (`/update`), der Rest steht unter `/cyberente`.
+  `/tp`, `/help`, `/whitelist`), sondern ergänzen (`BrigadierCommands.extend`, z. B. `/give`, `/summon cyberente:moon_cow`) oder einen freien Namen nehmen; Wichtiges bekommt einen eigenen Befehl (`/update`), der Rest steht unter `/cyberente`.
   Neue Befehle in `help.json` einer Gruppe zuordnen (`group`, `commands`).
 - **Texte** in `src/main/resources/storage/messages.json` (MiniMessage), im Code
   `this.messages.send(spieler, "bereich.name", werte…)` (ADR-022). Spielereingaben nur als Platzhalter `{0}`.
-- **Listen im Chat** sehen überall gleich aus (User, 2026-12-28): `messages/ChatList` von Core – Überschrift zwischen Linien, `›` vor allem
+- **Menüs und Listen zum Anklicken** beschreibt man mit `Menus` von Core, auch wenn man sie im Chat liest (Vertrag:
+  [Menüs](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/menus.md)).
+- **Listen im Chat**, also Berichte und Ausgaben, sehen überall gleich aus (User, 2026-12-28): `messages/ChatList` von Core – Überschrift zwischen Linien, `›` vor allem
   Anklickbaren, ◀ ▶ zum Blättern. Aktionen als `[Knopf]`, was der Klick tut, steht im Hover. Bedrock kann im Chat nicht klicken: dort Formular
   oder ausgeschriebener Befehl.
 - **Kein Thema vor der Nachricht** (User, 2026-12-28): nicht „Lobby » Willkommen …“, nur „Willkommen in der Hauptstation!“. Namen nur in

@@ -24,16 +24,17 @@
 package de.datenente.cyberente.quickmenu;
 
 import de.datenente.cyberente.commands.SignCommand;
-import de.datenente.cyberente.menu.MenuDialogs;
+import de.datenente.cyberente.menu.Menu;
+import de.datenente.cyberente.menu.MenuAnswers;
+import de.datenente.cyberente.menu.MenuEntry;
+import de.datenente.cyberente.menu.MenuInput;
+import de.datenente.cyberente.menu.Menus;
 import de.datenente.cyberente.messages.Messages;
-import io.papermc.paper.dialog.DialogResponseView;
-import io.papermc.paper.registry.data.dialog.ActionButton;
-import io.papermc.paper.registry.data.dialog.body.DialogBody;
-import io.papermc.paper.registry.data.dialog.input.DialogInput;
-import io.papermc.paper.registry.data.dialog.input.SingleOptionDialogInput;
-import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
+import java.util.function.BiConsumer;
 import java.util.function.Consumer;
+import java.util.stream.IntStream;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Material;
@@ -45,15 +46,19 @@ final class SignMenu {
     /** Number of sign lines. */
     static final int SIGN_LINES = 4;
 
-    final MenuDialogs dialogs;
-    final Messages messages;
-    final SignCommand signCommand;
+    private static final String LINE = "line";
+    private static final String FROM = "from";
+    private static final String TO = "to";
+
+    private final Menus menus;
+    private final Messages messages;
+    private final SignCommand signCommand;
 
     /** Opens the main menu. */
-    final Consumer<Player> back;
+    private final Consumer<Player> back;
 
-    SignMenu(MenuDialogs dialogs, Messages messages, SignCommand signCommand, Consumer<Player> back) {
-        this.dialogs = dialogs;
+    SignMenu(Menus menus, Messages messages, SignCommand signCommand, Consumer<Player> back) {
+        this.menus = menus;
         this.messages = messages;
         this.signCommand = signCommand;
         this.back = back;
@@ -63,89 +68,77 @@ final class SignMenu {
         // Reads the looked-at sign here, on the player's thread; null = message already sent
         List<String> lines = this.signCommand.editableLines(player);
         if (lines == null) return;
-        List<DialogInput> inputs = new ArrayList<>();
+        Menu.Builder menu = Menu.list(this.messages.text("menu.sign.title"))
+                .text(this.messages.text("menu.sign.hint"))
+                .back(this.back);
         for (int i = 0; i < SIGN_LINES; i++) {
-            inputs.add(DialogInput.text("line" + i, this.messages.text("menu.sign.line", i + 1))
-                    .width(MenuDialogs.INPUT_WIDTH)
-                    .maxLength(SignCommand.MAX_LINE_LENGTH)
-                    .initial(i < lines.size() ? fit(lines.get(i)) : "")
-                    .build());
+            menu.input(new MenuInput.Text(
+                    LINE + i,
+                    this.messages.text("menu.sign.line", i + 1),
+                    i < lines.size() ? lines.get(i) : "",
+                    SignCommand.MAX_LINE_LENGTH));
         }
         // Every button but paste takes over the typed text first: on Bedrock the buttons are a choice
         // in the same form as the inputs, the text would otherwise be lost
-        List<ActionButton> buttons = List.of(
-                this.dialogs.button(this.messages.text("menu.sign.save"), Material.LIME_DYE, this::saveSign),
-                this.dialogs.button(
-                        this.messages.text("menu.sign.gradient"),
+        menu.button(button(
+                        "menu.sign.save",
+                        Material.LIME_DYE,
+                        (clicker, answers) -> this.signCommand.setLines(clicker, typedLines(answers))))
+                .button(button(
+                        "menu.sign.gradient",
                         Material.MAGENTA_DYE,
-                        (clicker, view) -> gradientMenu(clicker, typedLines(view))),
-                this.dialogs.button(
-                        this.messages.text("menu.sign.clear"),
+                        (clicker, answers) -> gradientMenu(clicker, typedLines(answers))))
+                .button(button(
+                        "menu.sign.clear",
                         Material.SHEARS,
-                        (clicker, view) -> typedThen(clicker, view, "sign clear")),
-                this.dialogs.button(
-                        this.messages.text("menu.sign.copy"),
+                        (clicker, answers) -> typedThen(clicker, typedLines(answers), "sign clear")))
+                .button(button(
+                        "menu.sign.copy",
                         Material.WRITABLE_BOOK,
-                        (clicker, view) -> typedThen(clicker, view, "sign copy")),
-                this.dialogs.button(
-                        this.messages.text("menu.sign.paste"),
-                        Material.BOOK,
-                        (clicker, view) -> this.dialogs.run(clicker, "sign paste")));
-        List<DialogBody> body = List.of(DialogBody.plainMessage(this.messages.text("menu.sign.hint")));
-        this.dialogs.showSubmenu(player, "menu.sign.title", body, inputs, buttons, MenuDialogs.COLUMNS, this.back);
+                        (clicker, answers) -> typedThen(clicker, typedLines(answers), "sign copy")))
+                .button(button(
+                        "menu.sign.paste", Material.BOOK, (clicker, answers) -> clicker.performCommand("sign paste")));
+        this.menus.show(player, menu.build());
     }
 
-    /** Text inputs reject initial values longer than their limit. */
-    static String fit(String line) {
-        return line.length() > SignCommand.MAX_LINE_LENGTH ? line.substring(0, SignCommand.MAX_LINE_LENGTH) : line;
-    }
-
-    void saveSign(Player player, DialogResponseView view) {
-        this.signCommand.setLines(player, typedLines(view));
+    private MenuEntry button(String key, Material icon, BiConsumer<Player, MenuAnswers> onClick) {
+        return MenuEntry.withAnswers(this.messages.text(key), icon, onClick);
     }
 
     /** The four sign lines as typed in the sign menu. */
-    static List<String> typedLines(DialogResponseView view) {
-        List<String> lines = new ArrayList<>(SIGN_LINES);
-        for (int i = 0; i < SIGN_LINES; i++) {
-            String line = view.getText("line" + i);
-            lines.add(line == null ? "" : line);
-        }
-        return lines;
+    static List<String> typedLines(MenuAnswers answers) {
+        return IntStream.range(0, SIGN_LINES)
+                .mapToObj(line -> answers.text(LINE + line).orElse(""))
+                .toList();
     }
 
     /** Writes the typed lines to the sign, then runs the command on it. */
-    void typedThen(Player player, DialogResponseView view, String command) {
-        if (this.signCommand.prepareLines(player, typedLines(view))) this.dialogs.run(player, command);
+    private void typedThen(Player player, List<String> lines, String command) {
+        if (this.signCommand.prepareLines(player, lines)) player.performCommand(command);
     }
 
     /** @param lines the text typed in the sign menu, the gradient goes over it */
-    void gradientMenu(Player player, List<String> lines) {
-        List<String> colors = NamedTextColor.NAMES.keys().stream().sorted().toList();
-        List<DialogInput> inputs = List.of(
-                colorInput("from", this.messages.text("menu.sign.from"), colors),
-                colorInput("to", this.messages.text("menu.sign.to"), colors));
-        List<ActionButton> buttons = List.of(this.dialogs.button(
-                this.messages.text("menu.sign.apply"), Material.LIME_DYE, (clicker, view) -> {
-                    String from = view.getText("from");
-                    String to = view.getText("to");
-                    if (from == null || to == null) return;
-                    if (this.signCommand.prepareLines(clicker, lines))
-                        this.dialogs.run(clicker, "sign gradient " + from + " " + to);
-                }));
-        this.dialogs.showSubmenu(
-                player, "menu.sign.gradient", List.of(), inputs, buttons, MenuDialogs.COLUMNS, this.back);
+    private void gradientMenu(Player player, List<String> lines) {
+        this.menus.show(
+                player,
+                Menu.list(this.messages.text("menu.sign.gradient"))
+                        .input(colorInput(FROM, this.messages.text("menu.sign.from")))
+                        .input(colorInput(TO, this.messages.text("menu.sign.to")))
+                        .button(button("menu.sign.apply", Material.LIME_DYE, (clicker, answers) -> {
+                            Optional<String> from = answers.text(FROM);
+                            Optional<String> to = answers.text(TO);
+                            if (from.isEmpty() || to.isEmpty()) return;
+                            typedThen(clicker, lines, "sign gradient " + from.get() + " " + to.get());
+                        }))
+                        .back(this.back)
+                        .build());
     }
 
-    static DialogInput colorInput(String key, Component label, List<String> colors) {
-        List<SingleOptionDialogInput.OptionEntry> entries = new ArrayList<>();
-        for (String color : colors) {
-            NamedTextColor textColor = NamedTextColor.NAMES.value(color);
-            Component display = Component.text(color, textColor);
-            entries.add(SingleOptionDialogInput.OptionEntry.create(color, display, entries.isEmpty()));
-        }
-        return DialogInput.singleOption(key, label, entries)
-                .width(MenuDialogs.INPUT_WIDTH)
-                .build();
+    private static MenuInput colorInput(String key, Component label) {
+        List<MenuInput.Option> colors = NamedTextColor.NAMES.keys().stream()
+                .sorted()
+                .map(color -> new MenuInput.Option(color, Component.text(color, NamedTextColor.NAMES.value(color))))
+                .toList();
+        return new MenuInput.Choice(key, label, colors, colors.getFirst().id());
     }
 }

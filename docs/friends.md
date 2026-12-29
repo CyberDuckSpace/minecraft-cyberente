@@ -17,8 +17,8 @@ Permission für alles: `cyberente.friends` (Standard: jeder).
 | `/friend accept [spieler]`, `deny [spieler]` | nimmt an oder lehnt ab, ohne Namen die neueste Anfrage |
 | `/friend cancel <spieler>` | zieht die eigene Anfrage zurück |
 | `/friend remove <spieler>` | beendet die Freundschaft, der andere bekommt keine Meldung |
-| `/friend list [seite]` | Freunde mit Server, wer online ist zuerst |
-| `/friend requests [seite]` | offene Anfragen in beide Richtungen |
+| `/friend list` | dasselbe wie `/friend`: Freunde mit Server, wer online ist zuerst |
+| `/friend requests` | Menü: offene Anfragen in beide Richtungen |
 | `/friend jump <spieler>` | wechselt auf den Server des Freundes, auch ohne `cyberente.server`. Zum Spieler selbst geht es mit `/tpa` |
 | `/friend toggle [<einstellung>]` | schaltet eine Einstellung um, ohne Namen kommt `/settings` |
 

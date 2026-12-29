@@ -115,11 +115,11 @@ public final class Friends {
         FriendLookup lookup = new FriendLookup(this.book, whereabouts, databases.getPlayerDatabase());
         FriendControl control =
                 new FriendControl(this, this.book, this.actions, lookup, view, network, scheduler, messages);
-        FriendList list = new FriendList(this.book, view, control, bedrockPlayers, messages);
+        FriendList list = new FriendList(this.book, view, control, messages);
         FriendMenu menu = new FriendMenu(
                 this.book, this.actions, control, list, view, whereabouts, playerSettings, menus, messages);
         this.settings = new FriendSettings(this.book, control, messages);
-        this.commands = List.of(new FriendCommand(this.book, control, list, menu, view, playerSettings, messages));
+        this.commands = List.of(new FriendCommand(this.book, control, menu, view, playerSettings, messages));
     }
 
     // region Lifecycle

@@ -47,7 +47,7 @@ Anschlüsse in CyberEnte, zu nutzen im `onEnable` von Space über `JavaPlugin.ge
 | Hilfe-Themen, Befehlsliste | `getHelpTopics().add(…)`, `getHelp().addCommands(…)` |
 | Abschaltbares | `WorldTypes#offerWhile`, `HelpTopics#showWhile`, `MenuButton#shown` |
 | Eigene Tabellen | `getDatabases().openFor(plugin, Entity.class, …)`, Tabellennamen mit `space_` beginnen, im `onDisable` schließen (ADR-053) |
-| Knöpfe im Schnellmenü | `getQuickMenu().addButton(…)`, eigene Dialoge über `MenuDialogs` |
+| Knöpfe im Schnellmenü | `getQuickMenu().addButton(…)`, eigene Menüs über `Menus` |
 
 ## Reihenfolge
 

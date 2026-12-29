@@ -24,15 +24,12 @@
 package de.datenente.cyberente.quickmenu;
 
 import de.datenente.cyberente.hibernate.database.HomeDatabase;
-import de.datenente.cyberente.menu.MenuDialogs;
+import de.datenente.cyberente.menu.Menu;
+import de.datenente.cyberente.menu.MenuAnswers;
+import de.datenente.cyberente.menu.MenuEntry;
+import de.datenente.cyberente.menu.MenuInput;
+import de.datenente.cyberente.menu.Menus;
 import de.datenente.cyberente.messages.Messages;
-import io.papermc.paper.dialog.DialogResponseView;
-import io.papermc.paper.registry.data.dialog.ActionButton;
-import io.papermc.paper.registry.data.dialog.DialogBase;
-import io.papermc.paper.registry.data.dialog.body.DialogBody;
-import io.papermc.paper.registry.data.dialog.input.DialogInput;
-import io.papermc.paper.registry.data.dialog.type.DialogType;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 import net.kyori.adventure.text.Component;
@@ -45,111 +42,89 @@ final class HomesMenu {
     /** Same limit as the home names of {@code /home}. */
     static final int HOME_NAME_LENGTH = 32;
 
-    final MenuDialogs dialogs;
-    final Messages messages;
-    final HomeDatabase homeDatabase;
+    private static final String NAME = "name";
+
+    private final Menus menus;
+    private final Messages messages;
+    private final HomeDatabase homeDatabase;
 
     /** Opens the main menu. */
-    final Consumer<Player> back;
+    private final Consumer<Player> back;
 
-    HomesMenu(MenuDialogs dialogs, Messages messages, HomeDatabase homeDatabase, Consumer<Player> back) {
-        this.dialogs = dialogs;
+    HomesMenu(Menus menus, Messages messages, HomeDatabase homeDatabase, Consumer<Player> back) {
+        this.menus = menus;
         this.messages = messages;
         this.homeDatabase = homeDatabase;
         this.back = back;
     }
 
-    /**
-     * Homes as buttons (click = teleport), plus setting and deleting. Only buttons, no inputs: Geyser
-     * shows dialogs with inputs and several buttons as a form with a drop-down for the action.
-     */
+    /** Homes as buttons (click = teleport), plus setting and deleting. */
     void homesMenu(Player player) {
-        List<ActionButton> buttons = new ArrayList<>();
         List<String> homes = cachedHomes(player);
+        Menu.Builder menu =
+                Menu.list(this.messages.text("menu.homes.title")).searchable().back(this.back);
+        if (homes.isEmpty()) menu.text(this.messages.text("menu.homes.none"));
         for (String home : homes) {
-            buttons.add(this.dialogs.button(
-                    Component.text(home),
-                    Material.OAK_DOOR,
-                    (clicker, view) -> this.dialogs.run(clicker, "home " + home)));
+            menu.button(MenuEntry.of(
+                    Component.text(home), Material.OAK_DOOR, clicker -> clicker.performCommand("home " + home)));
         }
-        buttons.add(this.dialogs.button(
-                this.messages.text("menu.homes.new"), Material.LIME_DYE, (clicker, view) -> setHomeMenu(clicker)));
+        menu.button(MenuEntry.of(this.messages.text("menu.homes.new"), Material.LIME_DYE, this::setHomeMenu));
         if (!homes.isEmpty()) {
-            buttons.add(this.dialogs.button(
-                    this.messages.text("menu.homes.delete"),
-                    Material.LAVA_BUCKET,
-                    (clicker, view) -> deleteHomeMenu(clicker)));
+            menu.button(
+                    MenuEntry.of(this.messages.text("menu.homes.delete"), Material.LAVA_BUCKET, this::deleteHomeMenu));
         }
-        List<DialogBody> body =
-                homes.isEmpty() ? List.of(DialogBody.plainMessage(this.messages.text("menu.homes.none"))) : List.of();
-        this.dialogs.showSubmenu(player, "menu.homes.title", body, List.of(), buttons, MenuDialogs.COLUMNS, this.back);
+        this.menus.show(player, menu.build());
     }
 
-    /** Cached per player (refreshed on join and after set/delete), no DB query in a dialog. */
-    List<String> cachedHomes(Player player) {
+    /** Cached per player (refreshed on join and after set/delete), no DB query in a menu. */
+    private List<String> cachedHomes(Player player) {
         return this.homeDatabase.getCachedHomeNames(player.getUniqueId());
     }
 
-    /**
-     * Name input with a single button: a notice dialog, on Bedrock a form with only the submit
-     * button. Closing it runs the button as well (notice behaviour); without a name that is "back".
-     */
-    void setHomeMenu(Player player) {
-        DialogInput name = DialogInput.text("name", this.messages.text("menu.homes.name"))
-                .width(MenuDialogs.INPUT_WIDTH)
-                .maxLength(HOME_NAME_LENGTH)
-                .build();
-        ActionButton set = this.dialogs.button(this.messages.text("menu.homes.set"), Material.LIME_DYE, this::setHome);
-        List<DialogBody> body = List.of(DialogBody.plainMessage(this.messages.text("menu.homes.set.hint")));
-        DialogBase base = DialogBase.builder(this.messages.text("menu.homes.set.title"))
-                .body(body)
-                .inputs(List.of(name))
-                .build();
-        this.dialogs.showDialog(player, base, DialogType.notice(set));
-    }
-
-    void setHome(Player player, DialogResponseView view) {
-        String name = view.getText("name");
-        if (name == null || name.isBlank()) {
-            homesMenu(player);
-            return;
-        }
-        this.dialogs.run(player, "home set " + name.strip());
-    }
-
-    void deleteHomeMenu(Player player) {
-        List<ActionButton> buttons = new ArrayList<>();
-        for (String home : cachedHomes(player)) {
-            buttons.add(this.dialogs.button(
-                    Component.text(home), Material.OAK_DOOR, (clicker, view) -> confirmDeleteHome(clicker, home)));
-        }
-        if (buttons.isEmpty()) {
-            homesMenu(player);
-            return;
-        }
-        ActionButton back = this.dialogs.button(
-                this.messages.text("menu.back"), Material.ARROW, (clicker, view) -> homesMenu(clicker));
-        this.dialogs.show(
+    /** Closing it counts as a click; without a name that is "back". */
+    private void setHomeMenu(Player player) {
+        this.menus.show(
                 player,
-                this.messages.text("menu.homes.delete.title"),
-                List.of(),
-                List.of(),
-                buttons,
-                MenuDialogs.COLUMNS,
-                back);
+                Menu.page(
+                        this.messages.text("menu.homes.set.title"),
+                        List.of(this.messages.text("menu.homes.set.hint")),
+                        List.of(new MenuInput.Text(NAME, this.messages.text("menu.homes.name"), HOME_NAME_LENGTH)),
+                        MenuEntry.withAnswers(this.messages.text("menu.homes.set"), Material.LIME_DYE, this::setHome)));
     }
 
-    void confirmDeleteHome(Player player, String home) {
-        ActionButton yes = this.dialogs.button(
-                this.messages.text("menu.homes.delete.yes"),
-                Material.LAVA_BUCKET,
-                (clicker, view) -> this.dialogs.run(clicker, "home delete " + home));
-        ActionButton no = this.dialogs.button(
-                this.messages.text("menu.homes.delete.no"), Material.ARROW, (clicker, view) -> deleteHomeMenu(clicker));
-        List<DialogBody> body = List.of(DialogBody.plainMessage(this.messages.text("menu.homes.delete.confirm", home)));
-        DialogBase base = DialogBase.builder(this.messages.text("menu.homes.delete.title"))
-                .body(body)
-                .build();
-        this.dialogs.showDialog(player, base, DialogType.confirmation(yes, no));
+    private void setHome(Player player, MenuAnswers answers) {
+        String name = answers.text(NAME).orElse("").strip();
+        if (name.isEmpty()) homesMenu(player);
+        else player.performCommand("home set " + name);
+    }
+
+    private void deleteHomeMenu(Player player) {
+        List<String> homes = cachedHomes(player);
+        if (homes.isEmpty()) {
+            homesMenu(player);
+            return;
+        }
+        Menu.Builder menu = Menu.list(this.messages.text("menu.homes.delete.title"))
+                .searchable()
+                .back(this::homesMenu);
+        for (String home : homes) {
+            menu.button(
+                    MenuEntry.of(Component.text(home), Material.OAK_DOOR, clicker -> confirmDeleteHome(clicker, home)));
+        }
+        this.menus.show(player, menu.build());
+    }
+
+    private void confirmDeleteHome(Player player, String home) {
+        this.menus.show(
+                player,
+                Menu.question(
+                        this.messages.text("menu.homes.delete.title"),
+                        List.of(this.messages.text("menu.homes.delete.confirm", home)),
+                        MenuEntry.of(
+                                this.messages.text("menu.homes.delete.yes"),
+                                Material.LAVA_BUCKET,
+                                clicker -> clicker.performCommand("home delete " + home)),
+                        MenuEntry.of(
+                                this.messages.text("menu.homes.delete.no"), Material.ARROW, this::deleteHomeMenu)));
     }
 }

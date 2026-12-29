@@ -23,55 +23,44 @@
  */
 package de.datenente.cyberente.warps;
 
-import de.datenente.cyberente.menu.MenuDialogs;
+import de.datenente.cyberente.menu.Menu;
+import de.datenente.cyberente.menu.MenuEntry;
+import de.datenente.cyberente.menu.Menus;
 import de.datenente.cyberente.messages.Messages;
-import io.papermc.paper.registry.data.dialog.ActionButton;
 import java.util.List;
 import java.util.function.Consumer;
 import org.bukkit.entity.Player;
+import org.jspecify.annotations.Nullable;
 
-/** All warps as buttons, as form or chest. On the player's thread. */
+/** All warps as buttons. On the player's thread. */
 public final class WarpMenu {
 
-    private final MenuDialogs dialogs;
+    private final Menus menus;
     private final Messages messages;
     private final Warps warps;
 
-    public WarpMenu(MenuDialogs dialogs, Messages messages, Warps warps) {
-        this.dialogs = dialogs;
+    public WarpMenu(Menus menus, Messages messages, Warps warps) {
+        this.menus = menus;
         this.messages = messages;
         this.warps = warps;
     }
 
     void open(Player player) {
-        List<ActionButton> buttons = buttons(player);
-        if (buttons.isEmpty()) return;
-        ActionButton close =
-                ActionButton.builder(this.messages.text("menu.close")).build();
-        this.dialogs.show(
-                player,
-                this.messages.text("menu.warps.title"),
-                List.of(),
-                List.of(),
-                buttons,
-                MenuDialogs.COLUMNS,
-                close);
+        open(player, null);
     }
 
-    /** @param back opens the menu this one was opened from */
-    public void open(Player player, Consumer<Player> back) {
-        List<ActionButton> buttons = buttons(player);
-        if (buttons.isEmpty()) return;
-        this.dialogs.showSubmenu(player, "menu.warps.title", List.of(), List.of(), buttons, MenuDialogs.COLUMNS, back);
-    }
-
-    /** Tells the player if there are none. */
-    private List<ActionButton> buttons(Player player) {
+    /** @param back opens the menu this one was opened from, null for none */
+    public void open(Player player, @Nullable Consumer<Player> back) {
         List<Warp> all = this.warps.all();
-        if (all.isEmpty()) this.messages.send(player, "warp.none");
-        return all.stream()
-                .map(warp -> this.dialogs.button(
-                        warp.name(), warp.icon(), (clicker, view) -> this.dialogs.run(clicker, "warp " + warp.id())))
-                .toList();
+        if (all.isEmpty()) {
+            this.messages.send(player, "warp.none");
+            return;
+        }
+        Menu.Builder menu = Menu.list(this.messages.text("menu.warps.title")).searchable();
+        for (Warp warp : all) {
+            menu.button(MenuEntry.of(warp.name(), warp.icon(), clicker -> clicker.performCommand("warp " + warp.id())));
+        }
+        if (back != null) menu.back(back);
+        this.menus.show(player, menu.build());
     }
 }

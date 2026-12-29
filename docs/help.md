@@ -1,13 +1,9 @@
 # ❓ Hilfe für Spieler
 
-Im Spiel zeigt **`/cyberente help`** (kurz `/ce`) nur das, worauf du Zugriff hast: alle Befehle, die du benutzen darfst – ein Klick
-auf einen Befehl schreibt ihn in den Chat, der Hover zeigt die Benutzung. OPs sehen dort auch
-`/update`, `/update server`, `/cyberente restart` und `/cyberente features`. Ist eine Funktion ausgeschaltet, fehlen
-ihre Befehle, Themen und Zeilen. Darunter stehen die
-Themen dieser Seite zum Anklicken – Themen wie Schilder nur mit der passenden
-Berechtigung. Die Themen heißen englisch wie die Befehle, die deutschen
-Namen (z. B. `schilder`) gehen auch. Bedrock-Spieler (Geyser) bekommen die Hilfe als Formular:
-Knöpfe für die Befehlsliste und jedes Thema, ohne Klicks im Chat. Die Texte nennen deshalb
+Im Spiel öffnet **`/cyberente help`** (kurz `/ce`) ein Menü mit allem, worauf du Zugriff hast, mit Suche: Gruppen, darin die
+Anleitungen dieser Seite und die Befehle. Ein Klick auf einen Befehl zeigt im Chat, wie man ihn tippt. Wer lieber im Chat liest,
+stellt das in `/settings` ein (Bereich „Hilfe“). Ist eine Funktion ausgeschaltet, fehlen ihre Befehle, Themen und Zeilen.
+Die Themen heißen englisch wie die Befehle, die deutschen Namen (z. B. `schilder`) gehen auch. Die Texte gelten für Java und Bedrock und nennen
 Aktionen statt Java-Tasten (Schleichen statt Shift, „Rechtsklick bzw. Benutzen“). Die Übersicht aller Befehle mit Berechtigungen steht in
 [commands.md](commands.md). Geld, Server wechseln und Updates stehen in der
 [Hilfe von Core](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/help.md), Flaggen, Fahrzeuge und alles
@@ -65,8 +61,7 @@ Weitere in der [Hilfe von Space](https://github.com/keksgauner/minecraft-cyberen
 - `/friend` öffnet das Menü: wer online ist und auf welchem Server, Anfragen und neue Freunde.
 - `/friend add <spieler>` schickt eine Anfrage, auch wenn der Spieler offline oder auf einem anderen Server ist. Mit
   `/friend cancel` ziehst du sie zurück.
-- Beantworten: anklicken oder `/friend accept` und `/friend deny`. Offene Anfragen zeigt `/friend requests`, deine Freunde
-  `/friend list`.
+- Beantworten: anklicken oder `/friend accept` und `/friend deny`. Offene Anfragen öffnet `/friend requests`.
 - `/friend jump <spieler>` bringt dich auf den Server eines Freundes. Direkt zum Spieler geht es dann mit `/tpa`.
 - In `/settings` oder mit `/friend toggle` stellst du ein: Anfragen bekommen, nachspringen erlauben, Online-Status zeigen,
   Meldungen im Chat. Das gilt auf allen Servern.

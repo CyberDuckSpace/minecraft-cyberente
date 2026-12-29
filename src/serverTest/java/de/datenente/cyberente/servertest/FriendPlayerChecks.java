@@ -102,7 +102,7 @@ final class FriendPlayerChecks {
         this.checks.execute(lea, "add", "FARAWAY");
         answers(lea, "Deine Anfrage an FarAway ist verschickt");
         this.checks.execute(lea, "requests");
-        answers(lea, "An Oldie [Zurückziehen]");
+        answers(lea, "Zurückziehen: Oldie");
         this.checks.execute(lea, "cancel", "Oldie");
         answers(lea, "zurückgezogen");
     }
@@ -143,7 +143,7 @@ final class FriendPlayerChecks {
         this.checks.execute(lea);
         CyberEnteServerTest.isTrue(lea.dialogs() == 1, "no form on Bedrock");
         this.checks.execute(lea, "list");
-        answers(lea, "MiaStyle \u00B7 offline");
+        CyberEnteServerTest.isTrue(lea.dialogs() == 2, "the list is no form on Bedrock");
     }
 
     private void switchesInTheSettings() throws Exception {
@@ -175,7 +175,9 @@ final class FriendPlayerChecks {
                         .anyMatch(server -> server.name().equals(OTHER)),
                 "no other server");
         this.checks.execute(lea, "list");
-        answers(lea, "\u25CF MiaJump \u00B7 Friendland [Hinterher]");
+        answers(lea, "\u25CF MiaJump \u00B7 Friendland");
+        lea.click(lea.line("MiaJump"));
+        answers(lea, "Auf diesen Server wechseln");
         this.checks.execute(lea, "jump", "miajump");
         answers(lea, "Friendland ist voll");
         CyberEnteServerTest.await(this.actions.set(mia, FriendSetting.JUMP, false));

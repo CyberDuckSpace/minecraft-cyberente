@@ -54,7 +54,6 @@ final class FriendCommand extends Command implements TreeCommand {
     private static final String JUMP = "jump";
     private static final String TOGGLE = "toggle";
     private static final List<String> WITH_NAME = List.of(ADD, ACCEPT, DENY, CANCEL, REMOVE, JUMP);
-    private static final int MAX_PAGE = 1000;
 
     private final FriendBook book;
     private final FriendControl control;
@@ -69,7 +68,6 @@ final class FriendCommand extends Command implements TreeCommand {
     FriendCommand(
             FriendBook book,
             FriendControl control,
-            FriendList list,
             FriendMenu menu,
             FriendView view,
             PlayerSettings settings,
@@ -87,15 +85,24 @@ final class FriendCommand extends Command implements TreeCommand {
         this.settings = settings;
         this.messages = messages;
         this.subcommands = Map.of(
-                ADD, withName(control::add),
-                ACCEPT, (player, words) -> control.accept(player, first(words)),
-                DENY, (player, words) -> control.deny(player, first(words)),
-                CANCEL, withName(control::cancel),
-                REMOVE, withName(control::remove),
-                LIST, withPage(list::showFriends),
-                REQUESTS, withPage(list::showRequests),
-                JUMP, withName(control::jump),
-                TOGGLE, this::toggle);
+                ADD,
+                withName(control::add),
+                ACCEPT,
+                (player, words) -> control.accept(player, first(words)),
+                DENY,
+                (player, words) -> control.deny(player, first(words)),
+                CANCEL,
+                withName(control::cancel),
+                REMOVE,
+                withName(control::remove),
+                LIST,
+                (player, words) -> menu.open(player),
+                REQUESTS,
+                (player, words) -> menu.openRequests(player),
+                JUMP,
+                withName(control::jump),
+                TOGGLE,
+                this::toggle);
     }
 
     @Override
@@ -134,20 +141,6 @@ final class FriendCommand extends Command implements TreeCommand {
         return words.isEmpty() ? null : words.getFirst();
     }
 
-    private BiConsumer<Player, List<String>> withPage(BiConsumer<Player, Integer> action) {
-        return (player, words) -> {
-            if (words.isEmpty()) {
-                action.accept(player, 1);
-                return;
-            }
-            try {
-                action.accept(player, Integer.parseInt(words.getFirst()));
-            } catch (NumberFormatException ex) {
-                usage(player);
-            }
-        };
-    }
-
     private void toggle(Player player, List<String> words) {
         if (words.isEmpty()) {
             this.settings.open(player);
@@ -162,9 +155,7 @@ final class FriendCommand extends Command implements TreeCommand {
     @Override
     public void arguments(LiteralArgumentBuilder<CommandSourceStack> root, Nodes nodes) {
         for (String name : WITH_NAME) root.then(nodes.literal(name).then(nodes.rest("spieler")));
-        for (String name : List.of(LIST, REQUESTS)) {
-            root.then(nodes.literal(name).then(nodes.integer("seite", 1, MAX_PAGE)));
-        }
+        for (String name : List.of(LIST, REQUESTS)) root.then(nodes.literal(name));
         root.then(nodes.choices(nodes.literal(TOGGLE), FriendSetting.words(), null));
     }
 

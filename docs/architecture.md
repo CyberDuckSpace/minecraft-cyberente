@@ -179,15 +179,15 @@ sicheren Platz.
 
 ## Menüs und Einstellungen (Core `menu/`, `settings/`)
 
-- **`MenuDialogs`** ist der eine Baustein für Menüs aller Plugins: einmal beschreiben (Titel, Infos, Knöpfe mit Item), gezeigt wird es, wie
-  der Spieler es will (`MenuStyle`, im PDC des Spielers): Formular, Inventar (`ChestMenu`) oder Chat (`ChatMenu`). Mit Eingabefeldern oder
-  zu vielen Knöpfen bleibt es ein Formular, ebenso Chat auf Bedrock. Die Regeln und ein Beispiel stehen im Javadoc.
+- **`Menus`** ist der eine Baustein für Menüs aller Plugins: einmal beschreiben, gezeigt wird es, wie der Spieler es will (Formular, Inventar oder
+  Chat). Regeln und Beispiel: [Menüs in Core](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/menus.md). CyberEnte hat den Bereich `help` und benutzt
+  `people` (Freunde) und `travel` (Homes, Warps, `/tpa`).
 - **`PlayerSettings`** (`core.getPlayerSettings()`) ist `/settings`. Andere Plugins melden Punkte mit `add(new PlayerSetting(…))` an:
   Name, Item, aktueller Wert, für wen sichtbar und was der Klick macht.
 
 ## Schnellmenü (`quickmenu/`)
 
-- `QuickMenu` (Hauptmenü und kleine Untermenüs; Homes und Schild in `HomesMenu`, `SignMenu`) baut über `MenuDialogs` bei jedem Öffnen Menüs (Paper-Dialoge mit `Dialog.create`, kein Registry-Eintrag) mit Knöpfen, die nur mit der Permission ihres Befehls erscheinen. Knöpfe sind Server-Callbacks (`DialogAction.customClick`, einmal nutzbar, 10 Minuten gültig); sie führen den Befehl per `performCommand` im Thread des Spielers aus, Eingaben laufen so durch dieselben Prüfungen wie im Chat. Ausnahme Schild: `SignCommand#setLines` setzt alle Zeilen auf einmal.
+- `QuickMenu` (Hauptmenü und kleine Untermenüs; Homes und Schild in `HomesMenu`, `SignMenu`) baut über `Menus` bei jedem Öffnen Menüs mit Knöpfen, die nur mit der Permission ihres Befehls erscheinen. Knöpfe führen den Befehl per `performCommand` im Thread des Spielers aus, Eingaben laufen so durch dieselben Prüfungen wie im Chat. Ausnahme Schild: `SignCommand#setLines` setzt alle Zeilen auf einmal.
 - `QuickActionsDatapack` schreibt ein Datapack mit einem Dialog im Tag `minecraft:quick_actions`; dessen Knopf sendet die Custom-Click-ID `cyberente:menu`, `listeners/QuickMenuListener` öffnet dann das Menü (ADR-023).
 - Bedrock: Geyser übersetzt Dialoge in Formulare, kein Floodgate-Code nötig.
 
@@ -200,7 +200,7 @@ sicheren Platz.
 - **Auswahl:** `UpdateCandidates.select` (gleiche Hauptversion installierbar, höhere nur melden – mit `Installed#majorUpdates` (Schalter `majorUpdates`, Standard an) auch höhere installierbar, unlesbare installierte Version nur melden); `Version` liest streng (eigene Plugins, SemVer) oder locker (Fremd-Plugins: führende Zahlen + Build-Nummer).
 - **`FileInstaller`** (ohne Bukkit-API): Download in temporäre Datei neben dem Ziel, alle erwarteten Hashes prüfen (`Checksums`), Backup nach `plugins/CyberEnte-Core/backup/` (`UpdateFiles`), atomares Verschieben; nach `stop()` wird nichts mehr verschoben.
 - **`Backups`** (ohne Bukkit-API, ADR-033): Backup-Ordner – `cleanUp(frist, jetzt)` löscht Kopien älter als `backupRetentionDays`, außer der jüngsten je Datei (`group`: Name bis zur Version + Endung), `summary(dateien)` für `info`; die Zeit kommt als Parameter (Tests mit fester Zeit).
-- **`/update info`** (ADR-033): `UpdaterConfig#entrySettings` (über `configuration/EntrySettingsReader`) liest einen Eintrag als `EntrySettings` (Schalter mit `Toggle` = Unterbefehl, Quelle), `UpdaterModule#info` ergänzt asynchron (`EntryInfoReader`) Prüfstand (`Updater#status`), Backups (`UpdateTarget#backupFiles`) und letzte Prüfung zu `EntryInfo`; `EntryInfoView` baut die Zeilen (Klick auf einen Schalter führt den Schalter-Befehl aus) bzw. die Knöpfe für das Bedrock-Formular (`menu/HelpMenu#commandPage`).
+- **`/update info`** (ADR-033): `UpdaterConfig#entrySettings` (über `configuration/EntrySettingsReader`) liest einen Eintrag als `EntrySettings` (Schalter mit `Toggle` = Unterbefehl, Quelle), `UpdaterModule#info` ergänzt asynchron (`EntryInfoReader`) Prüfstand (`Updater#status`), Backups (`UpdateTarget#backupFiles`) und letzte Prüfung zu `EntryInfo`; `EntryInfoView` baut die Zeilen, `EntryInfoMenu` daraus das Menü mit einem Knopf je Schalter (führt den Schalter-Befehl aus).
 - **Server-Software** (`updater/server/`, ADR-034), nur per Befehl: `ServerPlatform` (Paper/Folia, Minecraft-Version,
   Build aus `ServerBuildInfo`), `FillApi` (PaperMC-Download-API Fill v3: Versionen eines Projekts, Builds je Version
   mit `ServerChannel` und SHA-256), `ServerUpdates` (ohne Bukkit-API: Prüfen = Patch + neuere Versionen als

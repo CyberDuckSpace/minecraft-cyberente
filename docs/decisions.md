@@ -1082,5 +1082,6 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
   - Party, Geld, NPCs und `/give` haben ihren Code weiter in Core, weil Space ihn mitbenutzt. CyberEnte meldet die Befehle an.
   - Core hebt `friends` und `blindness` in seiner `config.json` auf, bis CyberEnte sie übernommen hat, und gibt ihm geänderte Texte (`MovedTexts`).
 - **Konsequenzen:** Core, CyberEnte und Space müssen im selben Neustart aktualisiert werden. Core allein hat kein `/party` und kein `/coins`.
-- **Annahmen, nicht bestätigt:** `/cyberente give` und `/cyberente whitelist` bleiben.
+- **Nachtrag (User, 2026-12-29):** `/cyberente give` entfällt, `/give` kann dasselbe. `/cyberente whitelist` ist jetzt `/whitelist` und ersetzt den
+  Befehl von Minecraft: Die Datenbank füllt die Whitelist des Servers beim Start und im Betrieb. Ohne Datenbank kommen nur OPs hinein.
 - **Status:** umgesetzt, noch nicht installiert
