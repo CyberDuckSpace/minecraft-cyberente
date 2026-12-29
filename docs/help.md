@@ -57,6 +57,20 @@ Weitere in der [Hilfe von Space](https://github.com/keksgauner/minecraft-cyberen
   `/tpdeny`. Die Anfrage gilt eine Minute.
 - Nach dem Annehmen läuft ein kurzer Countdown: stehen bleiben – wer geht oder Schaden nimmt, bricht den Teleport ab.
 - Du landest immer sicher neben dem anderen, fliegt er, auf dem Boden unter ihm. Gibt es keinen sicheren Platz, bleibst du, wo du bist.
+- Beim Teleportieren und beim Reisen mit einem Raumschiff wird es kurz dunkel, bei Befehlen schon kurz vorher. Das schaltest du in
+  `/settings` mit „Kurz blind beim Reisen“ ab.
+
+## 👋 Freunde – `/cyberente help friends` (oder `friend`, `freunde`)
+
+- `/friend` öffnet das Menü: wer online ist und auf welchem Server, Anfragen und neue Freunde.
+- `/friend add <spieler>` schickt eine Anfrage, auch wenn der Spieler offline oder auf einem anderen Server ist. Mit
+  `/friend cancel` ziehst du sie zurück.
+- Beantworten: anklicken oder `/friend accept` und `/friend deny`. Offene Anfragen zeigt `/friend requests`, deine Freunde
+  `/friend list`.
+- `/friend jump <spieler>` bringt dich auf den Server eines Freundes. Direkt zum Spieler geht es dann mit `/tpa`.
+- In `/settings` oder mit `/friend toggle` stellst du ein: Anfragen bekommen, nachspringen erlauben, Online-Status zeigen,
+  Meldungen im Chat. Das gilt auf allen Servern.
+- `/friend remove <spieler>` beendet eine Freundschaft.
 
 ## 🛡️ OP-Werkzeuge (nur OPs) – `/cyberente help staff` (oder `op`)
 

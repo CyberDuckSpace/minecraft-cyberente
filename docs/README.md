@@ -10,6 +10,8 @@
 | [recipes.md](recipes.md) | Alle Rezepte mit Bild |
 | [configuration.md](configuration.md) | Konfigurationsdateien und eigene Welten |
 | [commands.md](commands.md) | Befehle und Berechtigungen |
+| [friends.md](friends.md) | Freunde auf allen Servern |
+| [travel.md](travel.md) | Kurz blind beim Reisen |
 | [help.md](help.md) | Hilfe für Spieler (wie `/cyberente help`) |
 
 ## Für Entwickler-Agenten
