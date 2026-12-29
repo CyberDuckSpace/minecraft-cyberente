@@ -83,7 +83,6 @@ Agenten setzen um, höchstens 4 gleichzeitig (User, 2026-12-29), ein Koordinator
   Space baut damit, Unit-Tests grün. Das Pack sammelt sich auf `work/stage-1` (Vega und 16 Farben, ohne neue Version).
   Bauen: `~/.cache/cyberente-agents/space-build.sh <Ordner>`. In Arbeit:
   - `feat/verdania` (Space, Pack `work/verdania`): Verdania, dazu das Aussehen von Gaia
-  - `feat/planes` (Space, Pack `work/planes`): Flugzeuge
 - Eigene Belegung je Spieler (Space): in `master`, noch ohne Release, Hilfe und Doku. Das Release 1.4.0 kommt nach dem gemeinsamen Test.
 - **Umfang** (User, 2026-12-29): alles aus dem Plan. **Reihenfolge nach Aufwand,** klein zuerst (User, 2026-12-29), nach den drei laufenden Zweigen:
   - Mittel: Geyser-Versuch für Bedrock (Menüs und ein Auto)
@@ -154,6 +153,8 @@ Nach der Installation mit dem User durchgehen. Umgesetzt ist jeweils die Empfehl
 | Rennen: Alle fahren denselben Sportwagen mit 80 km/h? | ja |
 | Rennen: Raus nach 60 s ohne Tor, 60 s Restzeit nach dem Ersten, Warteraum schließt nach 10 min? | ja |
 | Bedrock: dunkle Formulare und Kampfauto aus dem Addon erst nach einem Test auf einem echten Gerät einschalten, danach die anderen Fahrzeuge? | ja |
+| Flugzeuge: Voreinstellung „wie das UFO“, die Wahl gilt nur für Flugzeuge, nicht für Raumschiffe? | ja |
+| Flugzeuge: Verkauf nur bei Nova auf dem Mond, Frachtflugzeug ohne Laser, Motorgeräusch aus Minecraft? | ja |
 | Ein hellgraues UFO sieht ohne Pack aus wie das ungefärbte | so gelassen |
 
 **Entschieden** (User, 2026-12-29): Raider selten auch auf dem Mond. In Schutzzonen ist jeder Schaden aus. Die Party darf mit einem Fahrzeug alles wie der Besitzer. Frei wird es 30 Minuten
