@@ -8,7 +8,7 @@ fortgesetzt werden. Pfade relativ zu `src/main/java/de/datenente/cyberente/`.
 Auf die Frage „Was sind die nächsten Punkte?“ gilt diese Liste, in dieser Reihenfolge. Erledigte
 Punkte entfernen und den Stand anpassen.
 
-1. **3D-Modelle** (User, 2026-12-29), in Arbeit: Laser Gun, Lasergewehr, Gravitationslaser, Bohrer und Mining-Laser im Stil der Raumschiffe, bisher flache Bilder. Lasergeschosse werden
+1. **3D-Modelle** (User, 2026-12-29), Modelle fertig (Pack 5.1.0), fliegende Bolzen gebaut (Space 2.5.0): Laser Gun, Lasergewehr, Gravitationslaser, Bohrer und Mining-Laser im Stil der Raumschiffe, bisher flache Bilder. Lasergeschosse werden
    fliegende Bolzen, Treffer und Schaden bleiben. Erst nur Java.
 2. **Abnutzung** (User, 2026-12-29), noch nicht begonnen: Lasergun, Lasergewehr, Bohrer, Mining-Laser und ähnliche Geräte nutzen sich ab und lassen sich reparieren,
    aufladen oder beides. Auch das Jetpack nutzt die Rüstung ab. Vorher mit dem User klären, was repariert und was geladen wird, wo und womit.
@@ -23,12 +23,14 @@ Punkte entfernen und den Stand anpassen.
 
 ## Stand
 
-Veröffentlicht: CyberEnte **5.1.1**, Core **5.3.0**, Space **2.4.0**, Resource Pack **5.0.0** (wie 4.3.0, nur mit der Hauptversion von CyberEnte), Java-Addon **2.3.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
+Veröffentlicht: CyberEnte **5.1.1**, Core **5.3.0**, Space **2.4.0**, Resource Pack **5.1.0** (3D-Modelle), Java-Addon **2.3.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
 Offene Prüfungen zu Fahrzeugen, Mond, UFO, Missionen, Hühnern und Zufallsrezepten:
 `docs/next-steps.md` in CyberEnte-Space. Was das Plugin kann, steht in [features.md](features.md), die Entscheidungen in
 [decisions.md](decisions.md).
 
 ## Übergabe (2026-12-29)
+
+**Zu mergen, in dieser Reihenfolge:** Core 5.4.0 und Space 2.5.0, dann CyberEnte 5.2.0 (`/invclear`, [ADR-072](decisions.md); braucht das Release von Core 5.4.0, vorher schlägt der Build fehl). Danach die Referenzen der Submodule.
 
 **Offen:** Core 5.3.0 und Space 2.4.0 (Upgrade-Bank) sind noch auf keinem Server installiert, beide im selben Neustart.
 
@@ -124,6 +126,11 @@ Bedrock), Folia, Quick Actions nach dem Neustart, Schild-Farben beim Umschalten.
 Geprüft auf Paper 26.2 mit MariaDB und simulierten Spielern: Nehmen, Ablegen, Teilen, Shift-Klick, gleichzeitige
 Änderung, Endertruhe, andere Weltgruppe, offline bearbeiten und beitreten, nur ansehen, Datenbank-Ausfall,
 Absturz und Stopp mitten in einer Änderung. Offen: echte Clients (Java und Bedrock), Aussehen des Fensters, Folia.
+
+## Zu prüfen: `/invclear` (ADR-072)
+
+Geprüft auf Paper und Folia mit MariaDB und simulierten Spielern: Rückfrage, alle, einzelne, tot, offline mit späterem Join, kein zweites Leeren. Offen: echte
+Clients, andere Weltgruppen auf einem echten Server (nur Unit-Tests).
 
 ## Arbeitsweise im Repo
 
