@@ -88,8 +88,8 @@ public class WelcomeListener implements Listener {
 
     private void suggestMod(Player player) {
         if (this.bedrockPlayers.isBedrock(player)) {
-            this.newestAddon.find(newest ->
-                    this.scheduler.runOn(player, () -> this.messages.send(player, "welcome.addon-short", newest), null));
+            this.newestAddon.find(newest -> this.scheduler.runOn(
+                    player, () -> this.messages.send(player, "welcome.addon-short", newest), null));
             return;
         }
         Set<String> channels = player.getListeningPluginChannels();
