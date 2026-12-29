@@ -77,6 +77,8 @@ brauchen `Nodes.acceptOwnIds` (Core).
 - Space-Server: beim nächsten Update `recipes` in `vehicle.json` auf `true`, damit Spieler Fahrzeuge craften können (vom User freigegeben, 2026-12-29).
 - Beide Server: `/cyberente enable blindness` einmal ausführen und neu starten (User, 2026-12-29: bei jedem Weltwechsel). Der neue Standard ist an, in den vorhandenen
   Configs steht noch `false`.
+- Space-Server: In `shop.json` muss die Gravity Gun stehen (User, 2026-12-29: kaufbar), `{ "item": "gravity_laser", "price": 150 }`. Neue Einträge kommen nicht von selbst in
+  eine vorhandene Datei.
 - Space-Server: Welten neu erstellen, wenn sich an ihnen etwas geändert hat (User, 2026-12-28), zusammen mit dem Release, das die Änderung bringt. Gemeint sind
   Mond, Mars und Lobby, nie `world` (Annahme). Vorher Backup im Panel, danach ohne weitere Rückfrage (User, 2026-12-28) und dem User berichten: Bauten und Kisten darin gehen verloren.
   Nötig wird es wohl mit Lufterzeuger, größerer Hauptbasis und kleinen Basen.

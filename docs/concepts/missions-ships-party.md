@@ -591,6 +591,9 @@ Vom User am 2026-12-29:
 - **Kurz blind beim Reisen:** soll bei jedem Weltwechsel kommen. Heute ist es anfangs aus und lässt Portale aus. Annahme: Portale zählen künftig mit.
 - **Geschützte Stationen:** Komposter und die übrigen Arbeitsblöcke wie Kessel sollen sich dort benutzen lassen.
 - **Krankenstation in der Lobby:** kein rotes Kreuz mehr und eleganter eingebaut, ohne rotes Schild und rote Linie. Man wacht dort weiter nach dem Tod auf.
+- **Geliehenes** wie die Gravity Gun verschwindet nicht mehr, wenn man aus Versehen Q drückt. Es bleibt im Inventar, solange die Mission läuft.
+- **Strahl der Gravity Gun:** geht von der Hand zur Kiste, nicht mehr schräg an der Hand vorbei.
+- **Schaden der Laser Gun** (User, 2026-12-29): soll Schaden machen. Im Code sind es 6 bei Monstern und Spielern; offen ist, bei welchem Ziel er im Spiel fehlte.
 - **Rechtsklick im Fahrzeug:** Die Bilder der Slotleiste bleiben stehen, statt kurz das echte Item in der Hand zu zeigen.
 
 ## Eigene Menüs in Mod und Addon
