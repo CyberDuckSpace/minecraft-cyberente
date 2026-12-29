@@ -116,6 +116,9 @@ Annahmen für den Rest:
   zurück. Annahmen: Eine Box mit Auftrag ist versiegelt, der Fahrer kommt nicht an den Inhalt. So ist immer alles da, was zurückgeht. Es gilt die Frist von heute (2 Stunden, einstellbar).
 - Keine Box in einer Box, keine Shulkerkisten und Rucksäcke darin.
 
+**Weiter weg** (User, 2026-12-29): Ein Teil der Aufgaben liegt nicht so nah an der Basis, damit sich die Schiffe lohnen; das Tempo der Schiffe bleibt. Annahme: Die Entfernung steht je Mission
+in `missions.json`, die ersten Stufen bleiben nah und zu Fuß erreichbar, spätere liegen 300 bis 1000 Blöcke weit weg.
+
 ## API für Missionen
 
 **Wunsch** (User, 2026-12-28): Missionen gehen auch über eine API, und was sich vereinheitlichen lässt, wird einheitlich.

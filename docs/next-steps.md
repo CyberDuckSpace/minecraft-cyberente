@@ -85,7 +85,7 @@ Agenten setzen um, höchstens 4 gleichzeitig (User, 2026-12-29), ein Koordinator
   - `feat/station-chest` (Space): Stationskiste, Lagerräume, Menüs von Lager, Auktionshaus und Aufträgen
 - Eigene Belegung je Spieler (Space): in `master`, noch ohne Release, Hilfe und Doku. Das Release 1.4.0 kommt nach dem gemeinsamen Test.
 - **Umfang** (User, 2026-12-29): alles aus dem Plan. **Reihenfolge nach Aufwand,** klein zuerst (User, 2026-12-29), nach den drei laufenden Zweigen:
-  - Klein: NPCs mit wählbarem Angebot, Preise und Tageslimit abstimmen → Coin-Item als Bonus der letzten Missionsstufe → restliche Menüs in Space auf die gemeinsame API
+  - Klein: Missionsziele teilweise weiter weg von der Basis → NPCs mit wählbarem Angebot, Preise und Tageslimit abstimmen → Coin-Item als Bonus der letzten Missionsstufe → restliche Menüs in Space auf die gemeinsame API
   - Mittel: Wachen → Kampf-Sachen → Panzerwagen → Geyser-Versuch für Bedrock (Menüs und ein Auto)
   - Groß: [Frachtboxen](concepts/missions-ships-party.md#frachtboxen) → Kampfanzug → Waffen und Strahlen aufrüsten (braucht beide davor) → Mod-Fenster → Flugzeuge
   - Sehr groß: Basen in `earth`, `nether`, `end` → Verdania → Rennstrecken
@@ -110,17 +110,14 @@ Nach der Installation mit dem User durchgehen. Umgesetzt ist jeweils die Empfehl
 | Frage | So umgesetzt |
 |---|---|
 | Ankaufspreis höher als der Kaufpreis: nicht ankaufen oder nur warnen? | nicht ankaufen und warnen |
-| Im Kreativmodus verkaufen? | nein |
-| Was nicht ins Inventar passt oder beim Tod im Verkaufsfenster lag | wartet am Spieler, kommt nach dem Respawn zurück |
 | Ohne je `/whitelist on` oder `off` bleibt die Whitelist an oder aus wie bisher? | ja |
 | Ein hellgraues UFO sieht ohne Pack aus wie das ungefärbte | so gelassen |
-| Wachen greifen Wither und Wärter nicht an? | nein |
-| Aus der Schutzzone heraus unverletzt auf Monster draußen schießen? | erlaubt |
-| Ein Schalter `guards` für Wachen und Schadensschutz? | ja |
 
 **Entschieden** (User, 2026-12-29): Raider selten auch auf dem Mond. In Schutzzonen ist jeder Schaden aus. Die Party darf mit einem Fahrzeug alles wie der Besitzer. Frei wird es 30 Minuten
 nach dem Verlassen. Menüs einheitlich, je Bereich einstellbar. `/update`, `/coins history`, `/server list`, `/party list` und `/home list` werden auch Menüs. Drei getrennte Schalter beim
-Verkaufen. Die alten Whitelists werden übernommen.
+Verkaufen. Die alten Whitelists werden übernommen. Im Kreativmodus kann man weder kaufen noch verkaufen. Aus der Schutzzone darf man nach
+draußen schießen. Wachen greifen auch Wither und Wärter an (den Enderdrachen nicht, Annahme). Wachen (`guards`) und Schutz vor Schaden (`safe_zones`) sind zwei Features. Sachen im
+Verkaufsfenster fallen normal zu Boden oder kommen beim Tod in den Kopf. Missionen liegen teilweise weiter weg von der Basis, das Tempo der Schiffe bleibt.
 
 ### Testlücken (gelesen am 2026-12-29, für Etappe 2)
 
