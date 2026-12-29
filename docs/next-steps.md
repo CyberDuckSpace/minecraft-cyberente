@@ -95,6 +95,7 @@ brauchen `Nodes.acceptOwnIds` (Core).
   - Mittel: Wachen → Kampf-Sachen → Panzerwagen → Geyser-Versuch für Bedrock (Menüs und ein Auto)
   - Groß: [Frachtboxen](concepts/missions-ships-party.md#frachtboxen) → Kampfanzug → Waffen und Strahlen aufrüsten (braucht beide davor) → Mod-Fenster → Flugzeuge
   - Sehr groß: Basen in `earth`, `nether`, `end` → Verdania → Rennstrecken
+  - **Pause nach „Mittel“** (User, 2026-12-29): bis einschließlich Geyser-Versuch bauen, dann anhalten. Groß und Sehr groß erst, wenn der User es sagt.
 
 ### Testlücken (gelesen am 2026-12-29, für Etappe 2)
 
