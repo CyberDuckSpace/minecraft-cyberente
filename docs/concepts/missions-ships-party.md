@@ -343,7 +343,7 @@ So bestätigt:
 | Helm | Nachtsicht, Scanner (Erze in der Nähe leuchten kurz), mehr Luft |
 | Brust | Rucksack (9, 18, 27 Plätze), Jetpack, Schild |
 | Hose | schneller laufen, schneller abbauen |
-| Stiefel | schneller laufen (User, 2026-12-29), Sprungdüsen, weiche Landung, Magnet für Items |
+| Stiefel | Sprungdüsen, weiche Landung, Magnet für Items |
 
 - Stufe und Inhalt stehen im Item. Module lassen sich wieder ausbauen. Der Rucksack ist am Rücken zu sehen.
 
@@ -357,8 +357,6 @@ So bestätigt:
   und Marserz, und **Module** in den Steckplätzen. Normale Verzauberungen gehen wie bisher zusätzlich.
 - **Sechs Materialien:** Leder, Kette, Kupfer, Eisen, Diamant, Netherit. Bis Kupfer und Eisen kommt man schnell, Diamant und Netherit dauern deutlich länger und sind dafür stark.
 - **Material zählt doppelt:** Es bestimmt, wie stark Module und Verbesserungen wirken und wie viele hineinpassen. In Netherit passen alle Module des Teils, darunter weniger.
-- **Schneller laufen in Hose und Stiefeln** (Annahme): Beides zusammen zählt nicht doppelt, es gilt die höhere Stufe. Stiefel haben damit vier Module, in Netherit bekommen
-  sie einen vierten Platz.
 - **Annahmen** (aus 25/50/75/100 % für vier Materialien übertragen), in derselben Reihenfolge: Wirkung 15, 30, 45, 60, 80, 100 %; Steckplätze je Teil 1, 1, 1, 2, 2, 3; Shop, ganzer
   Anzug: 60, 100, 150, 300, 700, 1200 Coins. Vorhandene Anzüge verlieren keine eingebauten Module.
 
