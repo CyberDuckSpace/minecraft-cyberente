@@ -39,7 +39,7 @@ Noch nicht im Spiel gesehen. Der User schaut es sich nebenbei an und meldet, was
 
 - Fliegt die Hupe mit, und klingen die Motorgeräusche angenehm?
 - Bleibt das Triebwerksfeuer hinter dem Schiff, auch bei schnellen Flugzeugen? Der Ausgleich ist gerechnet (`ShipEffects.SEEN_LATER_TICKS`).
-- Anzugbank, Rucksack, Laderaum, Frachtbox und Verladekiste im Stil der Java-Mod.
+- Upgrade-Bank, Rucksack, Laderaum, Frachtbox und Verladekiste im Stil der Java-Mod.
 - Alles auf Bedrock.
 
 Auf dem Space-Server darf der Agent jederzeit aktualisieren, neu starten und Welten neu erstellen, auch wenn Spieler online sind; auf dem CyberEnte-Server nur,

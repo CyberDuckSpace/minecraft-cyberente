@@ -27,7 +27,7 @@ Während des Baus vom User dazugewünscht (2026-12-29):
 | Neue Waffe | Schweres Lasergewehr: mehr Schaden und Reichweite als die Laser Gun, längere Pause |
 | Mining | Bohrer als günstiger Einstieg, Mining-Laser als teures Gerät |
 | Anzug | Verbesserungen: Leder bis Stufe 3, Diamant bis 5, Netherit bis 7 |
-| Module | Ein eingebautes Modul wird an der Anzugbank mit Coins besser und bleibt im Anzug. Ins Inventar kommt nur ein zusätzlich gekauftes |
+| Module | Ein eingebautes Modul wird an der Upgrade-Bank mit Coins besser und bleibt im Anzug. Ins Inventar kommt nur ein zusätzlich gekauftes |
 | Panzerwagen | zielt rundum, der Turm dreht sich sichtbar mit |
 | Frachtauftrag | Wer zahlt, wählt das Zeitlimit. Zu jeder Zeit gehört ein Mindestlohn: mehr Zeit, weniger Kosten. Mehr bieten geht immer |
 | Tageslimit | 30 % vom teuersten Item im Shop, jetzt 3000 Coins |

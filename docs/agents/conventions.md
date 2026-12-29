@@ -20,7 +20,8 @@ Aussehen darf einfacher sein. Die Mods sind optional.
 - **Nachrichten kurz:** höchstens zwei bis drei kurze Zeilen, kein Fließtext, kein Thema davor („Willkommen …“, nicht „Lobby » Willkommen …“). Tasten als
   „**Taste** Wirkung · **Taste** Wirkung“, Einzelheiten in die Hilfe. Namen nur in Überschriften und bei sprechenden NPCs.
 - **Menüs und Items nicht überladen:** nur zeigen, was gerade geht, wenige Knöpfe, Seltenes eine Ebene tiefer.
-- **Wörter:** Die Lobby-Welt heißt „Hauptstation“, Autos, Boote und alles Weitere „Fahrzeug“.
+- **Wörter:** Die Lobby-Welt heißt „Hauptstation“, Autos, Boote und alles Weitere „Fahrzeug“, die Bank in den Stationen „Upgrade-Bank“.
+- **Welches Menü kommt,** entscheidet nur die Einstellung des Spielers, nie der Spielmodus (User, 2026-12-29).
 - **Befehle nur englisch,** auch Kurzformen. Befehle von Minecraft ergänzen (`BrigadierCommands.extend`), nicht überschreiben; Ausnahmen `/tp`, `/help`, `/whitelist`.
   Wichtiges bekommt einen eigenen Befehl, der Rest steht unter `/cyberente`. Missionen nur `/mission` und `/miss`, Fahrzeuge `/vehicle`.
 - **Listen im Chat** über `messages/ChatList` von Core: Überschrift zwischen Linien, `›` vor Anklickbarem, ◀ ▶ zum Blättern, Aktionen als `[Knopf]` mit Hover.
