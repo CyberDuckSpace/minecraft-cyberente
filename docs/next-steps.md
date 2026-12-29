@@ -58,7 +58,7 @@ brauchen `Nodes.acceptOwnIds` (Core).
 - Fertig, warten auf ihre Servertests und den Merge, vom User freigegeben: Core 4.3.0 (PR 28: Resource Pack zweiter Versuch, Link im Chat), Space 1.3.0 (PR 37: gemeinsame
   Bedienung), CyberEnte 4.0.1 (PR 102: kurze Hinweise). Core 4.2.0 und Space 1.2.0 sind veröffentlicht, noch nicht auf den Servern.
 - Space `feat/own-controls` (1.4.0, auf PR 37): eigene Belegung je Spieler, gebaut mit Unit-Tests, noch ohne Servertest.
-- **Umfang** (User, 2026-12-29): alles aus dem Plan. Reihenfolge: Anzeige je Bereich → Bordmenü → alle Menüs auf die gemeinsame API → Verkaufen im Shop → Kampfanzug →
+- **Umfang** (User, 2026-12-29): alles aus dem Plan. Reihenfolge: gemeinsame Verträge mit Anzeige je Bereich → Bordmenü → alle Menüs auf die gemeinsame API → Verkaufen im Shop → Kampfanzug →
   Mod-Fenster und Geyser-Versuch → Kampf-Sachen → Flugzeuge → Basen in `earth`, `nether`, `end` → Verdania → Wachen → Rennstrecken.
 
 ### Testlücken (gelesen am 2026-12-29, für Etappe 2)

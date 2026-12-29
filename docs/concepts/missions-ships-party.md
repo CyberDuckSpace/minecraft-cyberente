@@ -354,10 +354,16 @@ nur die Anzeige.
 
 Entschieden (User, 2026-12-28):
 
+- **Überall fliegen** (User, 2026-12-29), auch auf Mond und Mars, aber nicht zwischen den Planeten.
 - **Mehrere Modelle** wie bei den Raumschiffen: ein schnelles, eins mit mehreren Sitzen, eins für Fracht und Missionen, ein Kampfflugzeug.
 - **Steuerung umstellbar:** In `/settings` wählt jeder Spieler zwischen Start und Landung mit Anlauf oder einfach wie beim UFO. Das gilt für die Fahrzeuge,
   die beides können. Das UFO fliegt immer wie bisher.
 - **Waffen** treffen alle, nur keine Spieler in geschützten Zonen. Blöcke bleiben ganz (Annahme).
+
+## Verdania
+
+**Umfang** (User, 2026-12-29): Station mit eigenem Missionsleiter, Landeplatz und Shop; Missionen, in denen man seltene Tiere vor Wilderern rettet; eigene Tiere mit eigenem
+Aussehen, auch auf Bedrock; leuchtende Pflanzen und ein eigener Rohstoff zum Verkaufen und für Anzug-Module.
 
 ## Wachen an den Basen
 
@@ -446,7 +452,8 @@ für alles, was nicht eigens gesetzt ist.
 
 - Core bekommt **Bereiche** für Menüs. Ein Plugin meldet einen Bereich an (Name, Symbol), der Spieler wählt „Standard“, Formular, Inventar oder Chat. Bereiche mit eigener
   Art, wie die Leiste der Fahrzeuge, bieten sie zusätzlich an.
-- Vorschlag für die Bereiche: Fahrzeug-Bedienung, Reiseziele, Shop und Handel, Missionen, Party und Freunde, alles andere.
+- Vorschlag für die Bereiche: Fahrzeug-Bedienung, Reiseziele, Warps, Shop und Handel, Missionen, Party und Freunde, alles andere. Warps folgen wie alle dem Standard
+  (User, 2026-12-29).
 - Ein Menü wird nur einmal beschrieben (`menu/Menus` in Core), wie es aussieht, entscheidet allein Core. Nach dem Bordmenü stellen alle Projekte ihre alten Menüs darauf um
   (User, 2026-12-29); `MenuDialogs` fällt danach weg.
 
@@ -501,6 +508,30 @@ den Reiter „CyberEnte-Server“ im Kreativinventar. Offen: mit einem echten Cl
 - Rückfall (User, 2026-12-28): Geht die eigene Entity nicht, kommt das Modell aus dem Resource Pack, ohne Pack das einfachste, das darf dann schlicht aussehen.
 - Offen: Sitz, Lenkung und Räder auf einem echten Bedrock-Gerät.
 
+## Gemeinsame Verträge für alle drei Plugins
+
+**Wunsch** (User, 2026-12-29): Core, CyberEnte und Space sind gleich aufgebaut und fühlen sich im Spiel gleich an. Was einmal beschrieben ist, erscheint als Mod-Fenster,
+Formular, Inventar und Chat, und steht von selbst als „nicht eingestellt“ in `/settings`.
+
+**`/settings`** (User, 2026-12-29): erste Seite die globalen Einstellungen, dahinter ein Menü mit mehreren Seiten für gezielte: Bereich anklicken, dann wählen, was gelten soll,
+auch die Tastenbelegung je Fahrzeugart. Dort wechselt man auch zwischen den Plugins.
+
+Plan nach der Prüfung des Codes, in dieser Reihenfolge:
+
+| Vertrag | Was | Größe |
+|---|---|---|
+| Menü | `Menus` in Core bekommt Seiten, die Marke „gewählt“ und Suche. Zurück und Schließen kommen immer von Core und stehen immer unten. Die Art `mod` kommt später dazu, ohne Umbau der Plugins | L |
+| Bereich | einmal anmelden, erscheint in `/settings`; Zwischenstand liegt in `feat/menu-areas` | M |
+| Einstellung | ein Weg zum Speichern, mit „nicht eingestellt“. Annahme: in der gemeinsamen Datenbank, gilt also auf beiden Servern; bisherige Werte werden übernommen | M |
+| Schalter | `Switches` zieht von CyberEnte nach Core, alle drei nutzen dasselbe Menü | M |
+| Datei | Laden mit Vorlage und eine Regel für falsche Werte, statt fünfmal derselbe Block in Space | S |
+| Modul | sicheres Beenden wie in Core: Ein Fehler überspringt nicht den Rest | S |
+
+- **Neue Funktionen** sind überall erst aus (User, 2026-12-29). Was heute an ist, bleibt an.
+- **Core-Schalter** (User überlässt es der Abwägung, 2026-12-29): wirken weiter nach einem Neustart. Umschalten im Betrieb hieße, Datenbank und Befehle im Lauf ab- und anzumelden;
+  das bringt selten etwas und viele Fehlerquellen. Der Schalter zeigt, ob er sofort oder nach dem Neustart wirkt, so kann ein Modul später einzeln nachziehen.
+- **Bewusst nicht vereinheitlicht:** Fenster mit echten Items (Lager, Rucksack, Laderaum, `/invsee`), Datenbankklassen, Missions- und Shop-Dateien.
+
 ## Eigene Menüs in Mod und Addon
 
 Wunsch (User, 2026-12-28): Menüs im eigenen Aussehen. Wer die Mod oder das Addon hat, bekommt sie von selbst, alle anderen das Formular. Umstellen geht weiter
@@ -508,6 +539,8 @@ in `/settings`. Kommt erst nach der Pause.
 
 **Grundlage:** Alle Menüs laufen schon über Core (`MenuDialogs`, `MenuStyle` mit `dialog`, `chest`, `chat`). Eine vierte Art `mod` gilt damit für alle Menüs von
 CyberEnte, Core und Space, ohne sie einzeln umzubauen.
+
+**Aussehen:** Zuerst zwei Entwürfe als Bild (dunkel mit Türkis, nah an Minecraft), dann entscheidet der User (2026-12-29).
 
 | Schritt | Was | Aufwand |
 |---|---|---|
@@ -535,12 +568,12 @@ Sie haben eigene Fähigkeiten. Wer sie nicht im Shop kauft, wertet an der Werkba
 |---|---|---|
 | Energieklinge | Eisenschwert | stößt Gegner weg |
 | Energieschild | Schild | hält auch Laser auf |
-| Kampfpanzer | Eisenrüstung | weniger Schaden durch Laser und Raketen |
 | Laser Gun | gibt es schon | ersetzt Bogen und Pfeile |
 | Weltraum-Ration | Steak | sättigt länger |
 | Med-Kit | goldener Apfel | heilt sofort, mit Wartezeit |
 
-Offen: genaue Werte, Preise und Rezepte. Auf Bedrock wirken die Fähigkeiten über das Plugin, die Bilder kommen aus dem Pack.
+**Entschieden** (User, 2026-12-29): so bauen, ohne Kampfpanzer, den ersetzt der Kampfanzug. Schutz gegen Laser wird eine seiner Verbesserungen. Werte und Preise setzt der Agent
+ausgewogen, änderbar in einer Datei. Auf Bedrock wirken die Fähigkeiten über das Plugin, die Bilder kommen aus dem Pack.
 
 ## Reihenfolge
 
