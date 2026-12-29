@@ -462,15 +462,15 @@ Annahmen:
 Wunsch für ganz am Ende (User, 2026-12-28):
 
 - **Auf beiden Servern gleich:** Wer auf einem Server hinzugefügt oder entfernt wird, ist es auch auf dem anderen. Man kann sie auch je Server trennen.
-- **Eigene Whitelist in der Datenbank,** nicht die von Minecraft.
+- **Die Datenbank führt,** die Whitelist von Minecraft wird daraus gefüllt (User, 2026-12-29; vorher war eine ganz eigene geplant).
 - **Später über eine Webseite:** Die Daten und die Schnittstelle dafür gleich so anlegen, dass die Webseite sie benutzen kann.
 
 **Entschieden** (User, 2026-12-28): Antwortet die Datenbank nicht, kommen nur Admins (OPs) hinein. Beim Einschalten werden die Whitelists von Minecraft beider
 Server einmal übernommen.
 
 **`/whitelist` statt `/cyberente whitelist`** (User, 2026-12-29): Unser Befehl ersetzt `/whitelist` von Minecraft, der Zusatz `/cyberente` entfällt. Benutzt wird die Whitelist des Servers
-selbst: Beim Start füllt sie sich aus der Datenbank. Annahmen: Änderungen gehen in die Datenbank und kommen im Betrieb auch auf den anderen Servern an. Ist die Datenbank beim Start nicht
-erreichbar, gilt die letzte bekannte Liste weiter, niemand wird ausgesperrt. Was heute nur in der `whitelist.json` steht, wird einmal übernommen. Unterbefehle wie in Minecraft
+selbst: Beim Start füllt sie sich aus der Datenbank. Annahmen: Änderungen gehen in die Datenbank und kommen im Betrieb auch auf den anderen Servern an. Ohne Datenbank
+kommen weiter nur Admins hinein, wie oben entschieden. Unterbefehle wie in Minecraft
 (`add`, `remove`, `list`, `on`, `off`, `reload`), auch aus der Konsole.
 
 ## Missionen für Admins
