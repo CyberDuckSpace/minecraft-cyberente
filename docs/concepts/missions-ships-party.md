@@ -302,7 +302,7 @@ So bestätigt:
 | Helm | Nachtsicht, Scanner (Erze in der Nähe leuchten kurz), mehr Luft |
 | Brust | Rucksack (9, 18, 27 Plätze), Jetpack, Schild |
 | Hose | schneller laufen, schneller abbauen |
-| Stiefel | Sprungdüsen, weiche Landung, Magnet für Items |
+| Stiefel | schneller laufen (User, 2026-12-29), Sprungdüsen, weiche Landung, Magnet für Items |
 
 - Stufe und Inhalt stehen im Item. Module lassen sich wieder ausbauen. Der Rucksack ist am Rücken zu sehen.
 
@@ -316,6 +316,8 @@ So bestätigt:
   und Marserz, und **Module** in den Steckplätzen. Normale Verzauberungen gehen wie bisher zusätzlich.
 - **Sechs Materialien:** Leder, Kette, Kupfer, Eisen, Diamant, Netherit. Bis Kupfer und Eisen kommt man schnell, Diamant und Netherit dauern deutlich länger und sind dafür stark.
 - **Material zählt doppelt:** Es bestimmt, wie stark Module und Verbesserungen wirken und wie viele hineinpassen. In Netherit passen alle Module des Teils, darunter weniger.
+- **Schneller laufen in Hose und Stiefeln** (Annahme): Beides zusammen zählt nicht doppelt, es gilt die höhere Stufe. Stiefel haben damit vier Module, in Netherit bekommen
+  sie einen vierten Platz.
 - **Annahmen** (aus 25/50/75/100 % für vier Materialien übertragen), in derselben Reihenfolge: Wirkung 15, 30, 45, 60, 80, 100 %; Steckplätze je Teil 1, 1, 1, 2, 2, 3; Shop, ganzer
   Anzug: 60, 100, 150, 300, 700, 1200 Coins. Vorhandene Anzüge verlieren keine eingebauten Module.
 
@@ -460,6 +462,10 @@ Bestätigt (User, 2026-12-28):
 - Baut auf dem Menü auf, das Schiffe schon mit F öffnen (Reiseziele und Tiere).
 - **Kompassnadel** (User, 2026-12-29): Der Kompass „Reiseziel“ in Leiste und Menü der Schiffe und Flugzeuge zeigt immer dorthin, wohin gerade geflogen wird. Annahme: Gibt es ein Ziel
   in derselben Welt (Mission, Basis), zeigt er dorthin, sonst in Flugrichtung. Im Mod-Fenster, in der Leiste und im Inventar dreht sich die Nadel, Formular und Chat nennen die Richtung.
+- **Ein Ziel für alles** (User, 2026-12-29): Mit `/bases` wählt man auch im Fahrzeug eine Basis, die Nadel zeigt dann dorthin. Dieselbe Auswahl steht im Bordmenü unter „Reiseziel“.
+  Basen, Missionen und später Weiteres benutzen denselben Baustein (`compass/Destination`). Annahmen: Es gibt immer nur ein Ziel, das zuletzt gewählte; im Fahrzeug zeigt es
+  die Nadel an Bord, zu Fuß der Kompass im Inventar, und beim Ein- und Aussteigen geht es nahtlos weiter. Liegt die Basis auf einem anderen Planeten, bietet ein Raumschiff die
+  Reise dorthin an und zeigt nach der Ankunft zur Basis.
 - **Nicht überladen** (User, 2026-12-29): wenige Knöpfe, Seltenes eine Ebene tiefer. Die Actionbar zeigt Tempo, beim Fliegen auch die Höhe (User, 2026-12-29).
 
 ### Anzeige je Bereich
@@ -583,7 +589,9 @@ Vom User am 2026-12-29:
 
 - **Lufterzeuger:** kürzerer Text beim Rechtsklick, nur „Der Lufterzeuger läuft.“ Türen bleiben dicht, durch Kupfergitter (Luftleitung) geht die Luft, das passt so.
 - **Kurz blind beim Reisen:** soll bei jedem Weltwechsel kommen. Heute ist es anfangs aus und lässt Portale aus. Annahme: Portale zählen künftig mit.
+- **Geschützte Stationen:** Komposter und die übrigen Arbeitsblöcke wie Kessel sollen sich dort benutzen lassen.
 - **Krankenstation in der Lobby:** kein rotes Kreuz mehr und eleganter eingebaut, ohne rotes Schild und rote Linie. Man wacht dort weiter nach dem Tod auf.
+- **Rechtsklick im Fahrzeug:** Die Bilder der Slotleiste bleiben stehen, statt kurz das echte Item in der Hand zu zeigen.
 
 ## Eigene Menüs in Mod und Addon
 
