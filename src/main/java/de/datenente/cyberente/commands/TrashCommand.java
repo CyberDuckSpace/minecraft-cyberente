@@ -26,10 +26,10 @@ package de.datenente.cyberente.commands;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import de.datenente.cyberente.commands.brigadier.Nodes;
 import de.datenente.cyberente.commands.brigadier.TreeCommand;
+import de.datenente.cyberente.menu.OwnWindow;
 import de.datenente.cyberente.messages.Messages;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.util.List;
-import org.bukkit.Bukkit;
 import org.bukkit.Sound;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
@@ -55,7 +55,7 @@ public class TrashCommand extends Command implements TreeCommand {
             @NotNull CommandSender sender, @NotNull String commandLabel, @NotNull String @NotNull [] args) {
         if (!this.testPermission(sender)) return true;
         if (sender instanceof Player player) {
-            Inventory inventory = Bukkit.createInventory(null, SIZE, this.messages.text("trash.title"));
+            Inventory inventory = OwnWindow.create(null, SIZE, this.messages.text("trash.title"));
             player.openInventory(inventory);
             player.playSound(player.getLocation(), Sound.BLOCK_CHEST_OPEN, 1, 1);
             return true;
