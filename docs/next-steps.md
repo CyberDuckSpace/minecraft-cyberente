@@ -8,34 +8,46 @@ fortgesetzt werden. Pfade relativ zu `src/main/java/de/datenente/cyberente/`.
 Auf die Frage „Was sind die nächsten Punkte?“ gilt diese Liste, in dieser Reihenfolge. Erledigte
 Punkte entfernen und den Stand anpassen.
 
-1. **[Geräte, Stufen und Nachbesserungen](concepts/gear-upgrades.md):** **im Bau** (2026-12-29), das Update auf den Servern macht der User selbst. Der
-   [Plan davor](concepts/missions-ships-party.md#reihenfolge) ist gebaut, veröffentlicht und auf beiden Servern installiert.
-2. Weitere Planeten nach Verdania: [concepts/space.md](concepts/space.md).
-3. **Flaggen Phase 3** – Wind-Richtung pro Welt, evtl. Rezept für das Flaggen-Item.
-4. Zurückgestellt: InfoWorld, New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
+1. **Im Bau** (User, 2026-12-29), danach aktualisiert der User die Server:
+   - Doku aufräumen: nach Themen aufteilen, umgesetzte Pläne ins Archiv, Listen kürzen.
+   - `/invsee`, `/trash` und der Todeskopf im Stil der Java-Mod (`OwnWindow.create`).
+   - Flaggen-Shop, siehe unten.
+   - `CyberEnteSpace.java` aufteilen, nach dem Flaggen-Shop.
+2. **Flaggen-Shop** (User, 2026-12-29). Flaggen gibt es nur zu kaufen, ein Rezept bekommen sie nicht.
+   - Eigener Verkäufer in der Hauptstation mit eigenem Fenster, Admins können ihn auch woanders aufstellen.
+   - Klein, mittel, groß für 150, 300, 600 Coins.
+   - Alle Flaggen aus der `flags.json`, auch eigene der Admins, mit Suche.
+3. Weitere Planeten nach Verdania: [concepts/space.md](concepts/space.md).
+4. Hinten angestellt (User, 2026-12-29):
+   - Panzerwagen auf Bedrock: Der Turm dreht sich im Modell nicht mit, nur der Schuss folgt.
+   - Fällt ein harter Absturz genau auf eine Missionsabgabe, kann die Belohnung fehlen. Ein eben hingestelltes Schiff kann weg sein, seine Boxen holt man nach 24 Stunden zurück.
+5. Zurückgestellt: New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
 
 ## Stand
 
-Veröffentlicht: CyberEnte **5.0.0**, Core **5.0.0**, Space **2.0.0**, Resource Pack **4.2.0**, Java-Addon **2.1.0**, Bedrock-Addon **2.0.0** (Minecraft 26.3).
+Veröffentlicht: CyberEnte **5.0.0**, Core **5.1.0**, Space **2.1.0**, Resource Pack **4.3.0**, Java-Addon **2.2.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
 Offene Prüfungen zu Fahrzeugen, Mond, UFO, Missionen, Hühnern und Zufallsrezepten:
 `docs/next-steps.md` in CyberEnte-Space. Was das Plugin kann, steht in [features.md](features.md), die Entscheidungen in
 [decisions.md](decisions.md).
 
 ## Übergabe (2026-12-29)
 
-Alle Veröffentlichungen von oben laufen auf beiden Servern, je mit Backup im Panel davor („vor Space 2.0.0“, „vor CyberEnte 5.0.0“).
+Auf beiden Servern läuft noch der Stand davor (Core 5.0.0, Space 2.0.0, Pack 4.2.0). Das Update macht der User selbst: Backup im Panel, dann Pack, Core und Space, alle im
+selben Neustart. Was neu ist, steht im [Plan](concepts/gear-upgrades.md#umgesetzt).
 
 - Space-Server: Mond und Mars neu, `earth`, `nether`, `end` und `verdania` an, neue `shop.json` (alte als Kopie daneben), Coins in `missions.json` und Preis der
   Lagerseite angehoben, `recipes` in `vehicle.json` an. Blindheit bei Reisen ist auf beiden Servern an.
 - Die übrigen neuen Funktionen sind noch **aus**, der User schaltet sie selbst ein (User, 2026-12-28): `/space features`.
-- Eine vorhandene `suit.json` und die alten Einträge in `missions.json` bekommen Neues nicht von selbst: Leuchtharz bei den Modulen und `coinItem`.
+- Vorhandene `suit.json`, `upgrades.json`, `shop.json` und `missions.json` bekommen Neues ab Space 2.1.0 von selbst, eigene Werte bleiben.
 
-Getestet: Unit-Tests, Servertests auf Paper 26.3, 26.2 und Folia, simulierte Spieler mit harten Abstürzen und zwei Servern, Update von Space 1.1.0 und 1.3.0, Java-Addon mit
-echtem Client. Offen sind Aussehen, Klang, Fahrgefühl und Bedrock auf einem echten Gerät. Die Spieltests liegen nur lokal unter `~/.cache/cyberente-agents/probe-items`.
+Getestet: Unit-Tests und ein Servertest auf Paper 26.3. Auf 26.2 und Folia lief der endgültige Stand nicht (User, 2026-12-29: nur einmal testen).
 
-Bekannt, nur bei hartem Absturz: Fällt er genau auf eine Missionsabgabe, kann die Belohnung fehlen. Ein eben hingestelltes Schiff kann weg sein, seine Boxen holt man nach 24 Stunden zurück.
+Noch nicht im Spiel gesehen. Der User schaut es sich nebenbei an und meldet, was nicht passt:
 
-Offen aus dem Plan: `CyberEnteSpace.java` aufteilen.
+- Fliegt die Hupe mit, und klingen die Motorgeräusche angenehm?
+- Bleibt das Triebwerksfeuer hinter dem Schiff, auch bei schnellen Flugzeugen? Der Ausgleich ist gerechnet (`ShipEffects.SEEN_LATER_TICKS`).
+- Anzugbank, Rucksack, Laderaum, Frachtbox und Verladekiste im Stil der Java-Mod.
+- Alles auf Bedrock.
 
 Auf dem Space-Server darf der Agent jederzeit aktualisieren, neu starten und Welten neu erstellen, auch wenn Spieler online sind; auf dem CyberEnte-Server nur,
 wenn niemand online ist (User, 2026-12-28). `world` bleibt immer unberührt.
@@ -52,9 +64,9 @@ brauchen `Nodes.acceptOwnIds` (Core).
 
 ## Geyser
 
-- Der Versuch ist aus: Formular-Pack `bedrock-forms/` (in keinem Release) und Schalter `bedrock_cars` mit `CyberEnte-Space-Geyser.jar`, im Bedrock-Addon der Zweig
-  `feat/geyser-trial`. Core hängt das Zeichen `§o§l§k§l§o` noch nicht an den Titel (`DialogMenu.title`, nur Bedrock, hinter einem Schalter). Der User will es ohne
-  vorherigen Gerätetest auf dem Space-Server einschalten (2026-12-29), siehe [Plan](concepts/gear-upgrades.md#10-bedrock).
+- Dunkle Formulare: Schalter `bedrockForms` in Core, Pack ab 4.3.0. Kampfauto mit eigenem Modell: `bedrock_cars` in Space, dazu `CyberEnte-Space-Geyser.jar` von Hand nach
+  `plugins/Geyser-Spigot/extensions/`, der Updater kennt sie nicht. Beides ist auf keinem Gerät getestet, der User schaltet es auf dem Space-Server ein (2026-12-29).
+- Geyser 2.13.0 ist für Minecraft 26.4: Auf 26.3 braucht es ein aktuelles ViaVersion, sonst kommen Bedrock-Spieler wohl nicht herein.
 - Geyser 2.12.2 nutzt standardmäßig NetherNet statt RakNet. Auf beiden Servern aktualisiert der Updater Geyser automatisch: nach einem Neustart die Bedrock-Verbindung prüfen.
 
 ## Regeln für diesen Plan
