@@ -119,7 +119,6 @@ Hex-Farben und Verläufe auf die nächste Bedrock-Farbe gerundet. Bedrock-Spiele
 ## Zusammenspiel mit vorhandenen Features
 
 - `StairSittingListener` nutzt Schilder als Armlehnen – ändert sich nichts.
-- Später nutzbar für Info-Schilder in der geplanten InfoWorld.
 
 ## Klassen
 

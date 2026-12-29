@@ -35,8 +35,7 @@
 | [concepts/death-messages.md](concepts/death-messages.md) | Zufällige Todesnachrichten | umgesetzt |
 | [concepts/quick-menu.md](concepts/quick-menu.md) | Schnellmenü `/menu` (Dialog) für Java und Bedrock, Quick Actions | umgesetzt |
 | [concepts/space.md](concepts/space.md) | Eigenes Plugin für Planeten, Raumschiffe und Missionen | in Arbeit |
-| [concepts/gear-upgrades.md](concepts/gear-upgrades.md) | Kampf-, Mining- und Transport-Geräte mit Stufen, Anzugstufen, Nachbesserungen in Space | in Arbeit |
-| [concepts/info-world.md](concepts/info-world.md) | Hub-Welt mit Wegpunkten und Infotafeln | zurückgestellt |
+| [concepts/gear-upgrades.md](concepts/gear-upgrades.md) | Kampf-, Mining- und Transport-Geräte mit Stufen, Anzugstufen, Nachbesserungen in Space | umgesetzt |
 
 Pfadangaben sind, wenn nicht anders angegeben, relativ zu
 `src/main/java/de/datenente/cyberente/`.
