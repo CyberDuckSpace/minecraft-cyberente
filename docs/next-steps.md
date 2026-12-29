@@ -81,11 +81,11 @@ Agenten setzen um, höchstens 4 gleichzeitig (User, 2026-12-29), ein Koordinator
   Bauen: `~/.cache/cyberente-agents/space-build.sh <Ordner>`. In Arbeit:
   - `feat/combat` (Space, Pack `work/combat`): Kampf-Sachen und Panzerwagen
   - `feat/lists-coins` (Core, CyberEnte): die fünf Listen als Menüs
-  - `feat/planet-life` (Space, Pack `work/planet-life`): [Leben auf Mond und Mars](concepts/missions-ships-party.md#leben-auf-mond-und-mars)
+  - `feat/far-missions` (Space): Missionsziele teilweise weiter weg, Coin-Item als Bonus der letzten Stufe, Menüs von Missionen, Anzug, Flaggen und Welten auf die gemeinsame API
   - `feat/station-chest` (Space): Stationskiste, Lagerräume, Menüs von Lager, Auktionshaus und Aufträgen
 - Eigene Belegung je Spieler (Space): in `master`, noch ohne Release, Hilfe und Doku. Das Release 1.4.0 kommt nach dem gemeinsamen Test.
 - **Umfang** (User, 2026-12-29): alles aus dem Plan. **Reihenfolge nach Aufwand,** klein zuerst (User, 2026-12-29), nach den drei laufenden Zweigen:
-  - Klein: Missionsziele teilweise weiter weg von der Basis → NPCs mit wählbarem Angebot, Preise und Tageslimit abstimmen → Coin-Item als Bonus der letzten Missionsstufe → restliche Menüs in Space auf die gemeinsame API
+  - Klein: NPCs mit wählbarem Angebot, Preise und Tageslimit abstimmen
   - Mittel: Wachen → Kampf-Sachen → Panzerwagen → Geyser-Versuch für Bedrock (Menüs und ein Auto)
   - Groß: [Frachtboxen](concepts/missions-ships-party.md#frachtboxen) → Kampfanzug → Waffen und Strahlen aufrüsten (braucht beide davor) → Mod-Fenster → Flugzeuge
   - Sehr groß: Basen in `earth`, `nether`, `end` → Verdania → Rennstrecken
@@ -111,6 +111,9 @@ Nach der Installation mit dem User durchgehen. Umgesetzt ist jeweils die Empfehl
 |---|---|
 | Ankaufspreis höher als der Kaufpreis: nicht ankaufen oder nur warnen? | nicht ankaufen und warnen |
 | Ohne je `/whitelist on` oder `off` bleibt die Whitelist an oder aus wie bisher? | ja |
+| Mondkühe: eigene Textur geht nicht sauber (ohne Pack fehlte sie), stattdessen Raumanzug mit Antenne. Reicht das? | ja |
+| Raider: Chance je Minute 25 % auf dem Mars, 3 % auf dem Mond, Beute für 25 Monster je Stunde (`life.json`)? | ja |
+| Ist `moon_monsters` aus, bleiben die normalen Monster auf dem Mond? | ja |
 | Ein hellgraues UFO sieht ohne Pack aus wie das ungefärbte | so gelassen |
 
 **Entschieden** (User, 2026-12-29): Raider selten auch auf dem Mond. In Schutzzonen ist jeder Schaden aus. Die Party darf mit einem Fahrzeug alles wie der Besitzer. Frei wird es 30 Minuten
