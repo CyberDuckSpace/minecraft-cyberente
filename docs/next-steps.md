@@ -83,7 +83,6 @@ Agenten setzen um, höchstens 5 gleichzeitig (User, 2026-12-29), ein Koordinator
   - Möglicher Fehler auf Folia: Stoppt der Server, während jemand im Fenster etwas an der Maus hält, kommt der Stapel vielleicht doppelt zurück. Kein Hindernis, live laufen nur
     Paper-Server (User, 2026-12-29); ein einfacher Schutz kommt trotzdem dazu.
   - Live `shop.json`: Autos und Boote (`vehicle:…`) nachtragen, die Eisenrüstung entfernen.
-  - Novas und Vegas in anderen Welten zählen als `other` und bieten mit `station_shops` nichts an. Offen: Sollen sie alles führen?
 - **Weiter seit 2026-12-29** (User). Alle drei Agenten sind fertig, die Zweige sind auf `feat/stage-1` je Repo zusammengeführt;
   Space baut damit, Unit-Tests grün. Bauen: `~/.cache/cyberente-agents/space-build.sh <Ordner>`. In Arbeit:
   - `feat/menus-whitelist` (Core, CyberEnte): Menüs auf die gemeinsame API, `/whitelist`, Nadel in `MenuIcon`
@@ -92,13 +91,14 @@ Agenten setzen um, höchstens 5 gleichzeitig (User, 2026-12-29), ein Koordinator
   - `feat/station-chest` (Space): Stationskiste, Lagerräume, Menüs von Lager, Auktionshaus und Aufträgen
 - Eigene Belegung je Spieler (Space): in `master`, noch ohne Release, Hilfe und Doku. Das Release 1.4.0 kommt nach dem gemeinsamen Test.
 - **Umfang** (User, 2026-12-29): alles aus dem Plan. **Reihenfolge nach Aufwand,** klein zuerst (User, 2026-12-29), nach den drei laufenden Zweigen:
-  - Klein: Coin-Item als Bonus der letzten Missionsstufe → restliche Menüs in Space auf die gemeinsame API
+  - Klein: NPCs mit wählbarem Angebot, Preise und Tageslimit abstimmen → Coin-Item als Bonus der letzten Missionsstufe → restliche Menüs in Space auf die gemeinsame API
   - Mittel: Wachen → Kampf-Sachen → Panzerwagen → Geyser-Versuch für Bedrock (Menüs und ein Auto)
   - Groß: [Frachtboxen](concepts/missions-ships-party.md#frachtboxen) → Kampfanzug → Waffen und Strahlen aufrüsten (braucht beide davor) → Mod-Fenster → Flugzeuge
   - Sehr groß: Basen in `earth`, `nether`, `end` → Verdania → Rennstrecken
   - **Etappenweise veröffentlichen** (User, 2026-12-29), ohne Pause dazwischen, so weit es geht: Etappe A = alles Gebaute, die laufenden Zweige und „Klein“; B = „Mittel“;
     danach je großer Punkt eine. Vor jedem Release laufen Unit- und Servertests. **Der User aktualisiert die Server selbst,** der Agent installiert nichts. Zu jedem Release
     gehört eine kurze Liste: Backup, was in Configs zu ändern ist, was man einschaltet.
+  - Mond und Mars dürfen auf dem Space-Server bei jeder Etappe neu erstellt werden, dort ist noch nichts gebaut (User, 2026-12-29). `world` bleibt unberührt.
   - **Der große Gesamttest** kommt am Ende, wenn alle Punkte umgesetzt sind; der Agent macht ihn allein (User, 2026-12-29).
 
 ### Testlücken (gelesen am 2026-12-29, für Etappe 2)

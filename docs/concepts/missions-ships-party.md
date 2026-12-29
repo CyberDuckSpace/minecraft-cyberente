@@ -199,7 +199,8 @@ Die alten bleiben bestehen, man erreicht sie nur mit `/worlds tp`. Jede neue Wel
 | Nether | abgekapselt, wie ein Schloss | Portal auf der Erde |
 | End | Glaskuppel | Raumschiff |
 
-Alle drei Welten sind ganz geschützt, auch außerhalb der Basis (User, 2026-12-28). Die alte Welt `world` hat damit nichts zu tun, dort baut
+Alle drei Welten sind ganz geschützt, auch außerhalb der Basis (User, 2026-12-28). Die Erde bekommt eine normale Landschaft, einen eigenen Missionsleiter, Shop und ein paar Missionen
+(User, 2026-12-29). Die alte Welt `world` hat damit nichts zu tun, dort baut
 weiter jeder.
 
 Die Welten heißen `earth`, `nether` und `end`. Die Basis im End steht auf der Hauptinsel beim Drachen (User, 2026-12-28), abseits des Portals in der Mitte.
@@ -269,6 +270,9 @@ kann man alles wieder herausnehmen.
 - **Preise** (User, 2026-12-29), alle in `shop.json` änderbar: Eisen 1, Gold 2, Smaragd 4, Diamant 8, Mondkristall 5, Marserz 6; je 1 für 4 Kohle, 4 Redstone oder
   8 Weizen. Grenze 200 am Tag.
 
+**Preise und Tageslimit** (User, 2026-12-29): Mehr als 200 Coins am Tag sollen gehen. Der Agent stimmt Verkauf, Missionslohn und alle Preise so ab, dass Verdienen und Kaufen
+zusammenpassen; seine Werte gelten, der User ändert später nur einzelne.
+
 ### Jede Station hat ihren eigenen Shop
 
 **Wunsch** (User, 2026-12-29): Kaufen und Verkaufen verteilt sich auf die Stationen, damit nicht alles an einer Basis zu haben ist. Dasselbe gilt für die Missionen: Verschiedene
@@ -283,6 +287,8 @@ Basen haben verschiedene, die auch dort spielen. So gibt es einen Grund, herumzu
 | Mond | Werkzeug, Gravity Gun, alle Schiffe | Mondkristalle, Eisen, Gold |
 | Mars | Laser Gun, Kampf-Sachen, Raketen | Marserz, Diamant, Smaragd |
 
+- **NPC mit Auswahl** (User, 2026-12-29): Beim Aufstellen wählt der Admin, welches Angebot Nova oder Vega führt: alles, eine Station (Hauptstation, Mond, Mars) oder eine bestimmte
+  Basis wie Mondbasis 2. Annahmen: Ohne Angabe gilt die Station, in der sie stehen, woanders „alles“; später änderbar.
 - Annahmen: `/shop` zeigt unterwegs, was es wo gibt, kaufen geht nur bei Nova und verkaufen nur bei Vega in der Station. Verdania und Nebenbasen bekommen später eigene Waren und Missionen.
 
 ### Ausrüstung für Missionen selbst besorgen
@@ -442,6 +448,8 @@ Entschieden (User, 2026-12-28):
 
 **Umfang** (User, 2026-12-29): Station mit eigenem Missionsleiter, Landeplatz und Shop; Missionen, in denen man seltene Tiere vor Wilderern rettet; eigene Tiere mit eigenem
 Aussehen, auch auf Bedrock; leuchtende Pflanzen und ein eigener Rohstoff zum Verkaufen und für Anzug-Module.
+
+**Tiere** (User, 2026-12-29): Leuchtpanda, Kristallhirsch, Glühpapagei und Nebelkatze.
 
 ## Wachen an den Basen
 
@@ -720,8 +728,7 @@ Fenster. Sie entsteht aus `MenuDialogs` und `MenuEntry` und gehört zu Schritt 1
 
 **Reihenfolge** (User, 2026-12-28): Schritt 1, dann das Bordmenü (Nr. 23) darauf, danach 2 und 3 für Java, dann 5, Bedrock zuletzt.
 
-**Vorher mit dem User klären:** Aussehen (Vorschau zeigen), ob auch das Inventar-Menü ein eigenes Aussehen bekommt, und ob auf Bedrock alle mit dem Pack das neue
-Aussehen bekommen.
+**Bedrock** (User, 2026-12-29): Klappt der Versuch, bekommen alle mit dem Pack das neue Aussehen von selbst. Annahme: Das Inventar-Menü behält das Aussehen von Minecraft.
 
 ## Kampf-Sachen für den Weltraum
 

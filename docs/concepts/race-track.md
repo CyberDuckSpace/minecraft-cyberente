@@ -49,5 +49,5 @@ Paket `race/` in Space, eine Aufgabe pro Klasse:
 - Höchstens 8 Spieler in einem Rennen.
 - Jeder zahlt vor dem Start denselben Einsatz. Den Topf teilen sich nur die ersten drei nach Prozent.
 
-Vorschlag: 50, 30 und 20 %, bei zwei Fahrern 70 und 30 %. Den Einsatz legt der Ersteller fest, 0 ist erlaubt. Wird das Rennen vor dem Start abgesagt, bekommt
+Der Topf geht zu 60, 30 und 10 % an die ersten drei (User, 2026-12-29). Vorschlag für den Rest: bei zwei Fahrern 70 und 30 %. Den Einsatz legt der Ersteller fest, 0 ist erlaubt. Wird das Rennen vor dem Start abgesagt, bekommt
 jeder seinen Einsatz zurück. Allein auf Zeit kostet nichts und gibt kein Geld, nur einen Platz in der Bestenliste.
