@@ -104,7 +104,22 @@ Agenten setzen um, höchstens 4 gleichzeitig (User, 2026-12-29), ein Koordinator
     das Pack kommt zuerst.
   - Mit Etappe B: Preise noch einmal gegen die Beute auf dem Mars rechnen. Trümmer, Raider und Meteoroiden dürfen Fahrzeuge nicht zerstören (Annahme). Wachen gelten auch für die
     Stationen auf Verdania, Erde, Nether und End (Annahme).
+  - **Keine Rückfragen bis nach dem Gesamttest** (User, 2026-12-29): Bei Fragen gilt die Empfehlung des Agenten, die Frage kommt in die Liste „Fragen für den Schluss“. Harte Regeln
+    (Produktives, Geheimnisse, `world`) gelten weiter.
   - **Der große Gesamttest** kommt am Ende, wenn alle Punkte umgesetzt sind; der Agent macht ihn allein (User, 2026-12-29).
+
+### Fragen für den Schluss
+
+Nach dem Gesamttest mit dem User durchgehen. Umgesetzt ist jeweils die Empfehlung.
+
+| Frage | So umgesetzt |
+|---|---|
+| Verkaufen: drei Schalter (`selling`, `station_shops`, `own_gear`) statt einem? | drei |
+| Ankaufspreis höher als der Kaufpreis: nicht ankaufen oder nur warnen? | nicht ankaufen und warnen |
+| Im Kreativmodus verkaufen? | nein |
+| Was nicht ins Inventar passt oder beim Tod im Verkaufsfenster lag | wartet am Spieler, kommt nach dem Respawn zurück |
+| Raider nur auf dem Mars oder auch auf dem Mond? | nur Mars |
+| Kein Schaden in Schutzzonen: auch Stürze und PvP? | ja, jeder Schaden an Spielern, Tieren und Dorfbewohnern |
 
 ### Testlücken (gelesen am 2026-12-29, für Etappe 2)
 
