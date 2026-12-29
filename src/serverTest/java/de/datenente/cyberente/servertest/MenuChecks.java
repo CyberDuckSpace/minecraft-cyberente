@@ -25,6 +25,7 @@ package de.datenente.cyberente.servertest;
 
 import de.datenente.cyberente.CyberEnteServices;
 import de.datenente.cyberente.menu.MenuStyle;
+import java.util.List;
 import org.bukkit.command.Command;
 
 /** The quick menu and the switches in all styles, with a player without a client. */
@@ -32,6 +33,7 @@ final class MenuChecks {
 
     private static final String SETTINGS = "Einstellungen";
     private static final String SWITCH = "trash";
+    private static final String BLINDNESS = "Kurz blind beim Reisen";
 
     /** Many switches come in groups. */
     private static final String GROUP = "Spieler";
@@ -48,6 +50,7 @@ final class MenuChecks {
         this.test.check("the quick menu is a dialog, a chest or in the chat", this::showsTheQuickMenu);
         this.test.check("the homes are a menu and lead back", this::showsTheHomes);
         this.test.check("the settings are in the quick menu and lead back", this::opensTheSettings);
+        this.test.check("the blindness of travels can be switched off", this::switchesBlindness);
         this.test.check("the help is a menu and shows what to type", this::showsTheHelp);
         this.test.check("the switches come again after a click in the chat", this::switchesInTheChat);
         this.test.check("the switches come again after a click in a chest", this::switchesInAChest);
@@ -103,6 +106,35 @@ final class MenuChecks {
         CyberEnteServerTest.eventually(() -> player.lastMessage().contains("Art der Menüs: Chat"), "no settings");
         player.click(player.line("Zurück"));
         CyberEnteServerTest.eventually(() -> player.lastMessage().contains("Homes"), "no way back");
+    }
+
+    /** Only while the admin has it on. */
+    private void switchesBlindness() throws Exception {
+        FakePlayer player = player(MenuStyle.CHAT);
+        openSettings(player);
+        CyberEnteServerTest.isTrue(!player.lastMessage().contains(BLINDNESS), "there without the feature");
+        this.test.answer("cyberente features enable blindness");
+        try {
+            openSettings(player);
+            CyberEnteServerTest.isTrue(
+                    player.lastMessage().contains(BLINDNESS + ": nicht eingestellt"), player.lastMessage());
+            for (String choice : List.of("aus", "an")) {
+                player.click(player.line(BLINDNESS));
+                CyberEnteServerTest.eventually(() -> !player.lastMessage().contains(BLINDNESS + ": "), "no choice");
+                // Behind the picture; "an" alone is also in "Standard"
+                player.click(player.line("] " + choice));
+                CyberEnteServerTest.eventually(
+                        () -> player.lastMessage().contains(BLINDNESS + ": " + choice), "not " + choice);
+            }
+        } finally {
+            this.test.answer("cyberente features disable blindness");
+        }
+    }
+
+    private void openSettings(FakePlayer player) throws Exception {
+        menu(player);
+        player.click(player.line(SETTINGS));
+        CyberEnteServerTest.eventually(() -> player.lastMessage().contains("Art der Menüs: Chat"), "no settings");
     }
 
     private void showsTheHelp() throws Exception {

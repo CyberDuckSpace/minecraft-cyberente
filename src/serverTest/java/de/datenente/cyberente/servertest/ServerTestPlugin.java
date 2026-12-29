@@ -79,6 +79,10 @@ public abstract class ServerTestPlugin extends JavaPlugin {
     private void runChecks() {
         try {
             checks();
+        } catch (Throwable failure) {
+            // Outside of a check: without this the checks after it would be missing and nobody would notice
+            getLogger().log(Level.WARNING, "The checks stopped", failure);
+            this.results.add("FAIL the checks stopped: " + failure);
         } finally {
             write();
             getServer().getGlobalRegionScheduler().execute(this, getServer()::shutdown);
@@ -122,7 +126,7 @@ public abstract class ServerTestPlugin extends JavaPlugin {
         getServer().getGlobalRegionScheduler().execute(this, () -> {
             try {
                 result.complete(action.call());
-            } catch (Exception | LinkageError failure) {
+            } catch (Exception | LinkageError | AssertionError failure) {
                 result.completeExceptionally(failure);
             }
         });
