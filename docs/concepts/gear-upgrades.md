@@ -1,10 +1,23 @@
 # Konzept: Geräte, Stufen und Nachbesserungen
 
-Status: **im Bau** (User, 2026-12-29: „Fang an“). Was unter „Entschieden“ steht, kommt vom User. Zahlen und alles unter
-„Vorschlag“ sind Annahmen.
+Status: **umgesetzt** (2026-12-29) mit Core 5.1.0, Space 2.1.0, Pack 4.3.0, Java-Addon 2.2.0 und Bedrock-Addon 2.1.0. Was unter „Entschieden“ steht, kommt vom User.
+Zahlen und alles unter „Vorschlag“ waren Annahmen; es gelten die Werte in der Doku von Space.
 
-**Ablauf, nur für diesen Plan** (User, 2026-12-29): alles bauen, testen, committen und mit neuem Tag auf `master` pushen, **mehr nicht**. Keine Installation, kein Neustart, keine
-Änderung auf den Servern: Das Update macht der User selbst. Am Ende ist die Doku in allen Repos geprüft, berichtigt und mit auf `master` gepusht.
+## Umgesetzt
+
+Anders als im Vorschlag:
+
+- **Mining-Geräte:** Fläche (600, 1800) und Glück (350, 900, 1800) kosten mehr, weil sie viel mehr bringen.
+- **Panzerung am Anzug:** Minecraft zählt nur 30 Rüstungspunkte. Was darüber geht, wird zu Härte.
+
+Während des Baus vom User dazugewünscht (2026-12-29):
+
+- Raumanzüge im Shop nach Material, mit Modulplätzen, Wirkung und Gesamtpreis.
+- Stationskiste mit 324 Plätzen, kostenlos und fest, mit Schrift darüber und Menü. Einzahlen gibt es dort nicht mehr.
+- Laser aller Fahrzeuge in geschützten Gebieten aus, mit rotem X wie die Raketen.
+- Leise Motorgeräusche, jeder kann sie für sich ausschalten. Hupe und Motor bewegen sich mit.
+- Triebwerksfeuer hinter dem Schiff statt im Sichtfeld.
+- Inventare mit Items im Stil der Java-Mod.
 
 ## Entschieden
 
