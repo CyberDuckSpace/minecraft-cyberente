@@ -9,7 +9,7 @@ Auf die Frage „Was sind die nächsten Punkte?“ gilt diese Liste, in dieser R
 Punkte entfernen und den Stand anpassen.
 
 1. **Der Plan in Stufen** (User, 2026-12-28), in Arbeit: [concepts/missions-ships-party.md](concepts/missions-ships-party.md#reihenfolge),
-   bis Verdania, Flugzeuge, [Rennstrecken](concepts/race-track.md) und Wachen. In Etappen testen, mergen, veröffentlichen und auf beide Server laden, vorher Backup im Panel. Nur für diesen
+   bis Verdania, Flugzeuge, [Rennstrecken](concepts/race-track.md) und Wachen. Erst alles umsetzen, dann testen, veröffentlichen und auf beiden Servern installieren (siehe „Ablauf“). Nur für diesen
    Plan darf der Agent selbst mergen und Releases erstellen (User, 2026-12-28).
 2. Weitere Planeten nach Verdania: [concepts/space.md](concepts/space.md).
 3. **Flaggen Phase 3** – Wind-Richtung pro Welt, evtl. Rezept für das Flaggen-Item.
@@ -85,7 +85,6 @@ Agenten setzen um, höchstens 4 gleichzeitig (User, 2026-12-29), ein Koordinator
   - Live `shop.json`: Autos und Boote (`vehicle:…`) nachtragen, die Eisenrüstung entfernen.
 - **Weiter seit 2026-12-29** (User). Alle drei Agenten sind fertig, die Zweige sind auf `feat/stage-1` je Repo zusammengeführt;
   Space baut damit, Unit-Tests grün. Bauen: `~/.cache/cyberente-agents/space-build.sh <Ordner>`. In Arbeit:
-  - `feat/menus-whitelist` (Core, CyberEnte): Menüs auf die gemeinsame API, `/whitelist`, Nadel in `MenuIcon`
   - `feat/vehicle-owners` (Space): Besitzer, 16 Farben, Blindheit bei Schiffen und Lobby, Missionsziele auf anderen Planeten
   - `feat/guards` (Space): Wachen an den Basen
   - `feat/planet-life` (Space, Pack `work/planet-life`): [Leben auf Mond und Mars](concepts/missions-ships-party.md#leben-auf-mond-und-mars)
@@ -103,7 +102,7 @@ Agenten setzen um, höchstens 4 gleichzeitig (User, 2026-12-29), ein Koordinator
     4. Auf beiden Servern, vom User freigegeben: Backup im Panel, Update-Befehl, Live-Configs anpassen, neu starten. CyberEnte-Server nur, wenn niemand online ist.
     5. Der User schaut es sich an, danach kommen die Fragen für den Schluss.
   - Mond und Mars dürfen auf dem Space-Server beim Installieren neu erstellt werden, dort ist noch nichts gebaut (User, 2026-12-29). `world` bleibt unberührt.
-  - Außerdem: `DropChestListener` auf doppelte Items prüfen und Unit-Tests von Core bei Pull Requests (Testlücken 1 und 2). Beim Installieren alle drei Plugins im selben Neustart.
+  - Beim Installieren alle drei Plugins im selben Neustart.
   - Nach dem Leben auf dem Mars: Preise noch einmal gegen die Beute auf dem Mars rechnen. Trümmer, Raider und Meteoroiden dürfen Fahrzeuge nicht zerstören (Annahme). Wachen gelten auch für die
     Stationen auf Verdania, Erde, Nether und End (Annahme).
   - **Keine Rückfragen bis nach dem Gesamttest** (User, 2026-12-29): Bei Fragen gilt die Empfehlung des Agenten, die Frage kommt in die Liste „Fragen für den Schluss“. Harte Regeln
@@ -119,13 +118,17 @@ Nach der Installation mit dem User durchgehen. Umgesetzt ist jeweils die Empfehl
 | Ankaufspreis höher als der Kaufpreis: nicht ankaufen oder nur warnen? | nicht ankaufen und warnen |
 | Im Kreativmodus verkaufen? | nein |
 | Was nicht ins Inventar passt oder beim Tod im Verkaufsfenster lag | wartet am Spieler, kommt nach dem Respawn zurück |
+| Hilfe, Freundeslisten und Warps öffnen auf Java das normale Menü statt Chat oder Kiste, umstellbar in `/settings`? | ja |
+| `/whitelist`: Jeder Server bringt seine alte Liste beim ersten Start ein, danach zählt nur die Datenbank. Spätere Einträge über das alte `/whitelist` verschwinden | ja |
+| Ohne je `/whitelist on` oder `off` bleibt die Whitelist an oder aus wie bisher? | ja |
+| `/update`, `/coins history`, `/server list`, `/party list`, `/home list` auch als Menü? | nein, bleiben Berichte im Chat |
 | Raider nur auf dem Mars oder auch auf dem Mond? | nur Mars |
 | Kein Schaden in Schutzzonen: auch Stürze und PvP? | ja, jeder Schaden an Spielern, Tieren und Dorfbewohnern |
 
 ### Testlücken (gelesen am 2026-12-29, für Etappe 2)
 
-1. Core führt seine Unit-Tests bei Pull Requests nicht aus (`ci.yaml`), nur beim Release. Folia läuft in keiner CI.
-2. `DropChestListener` (CyberEnte): Verdacht auf doppelte Items, wenn ein anderes Plugin den Wurf abbricht (Fahrzeug, Inventarsperre, Missions-Items).
+1. Folia läuft in keiner CI.
+2. Erledigt (2026-12-29): doppelte Items bei `DropChestListener`, Unit-Tests von Core bei Pull Requests.
 3. Space hat keinen simulierten Spieler im Servertest: Kein Menü wird geöffnet, die Fahrzeugleiste nur mit Mocks geprüft. Grundlage für vieles Weitere.
 4. Nur gegen Ersatz statt MariaDB geprüft: Inventare je Weltgruppe, Stationslager, Belohnung genau einmal, Fahrzeug-Belegung.
 5. Items und Geld zusammen: Rucksack und Module bei Tod und Stopp, Kauf bei Datenbank-Ausfall, Laderaum, `/invsee`-Fenster, Truhen im Vanish, Kopf nach dem Tod.
