@@ -62,6 +62,9 @@ brauchen `Nodes.acceptOwnIds` (Core).
   CyberEnte und Space) das Bordmenü (`feat/onboard-menu` in Space)
   und das Verkaufen mit Shops je Station (`feat/selling` in Space). Nach dem Zusammenführen: Schiffe und Lobby an die
   Blindheit vor der Reise anschließen (Dienst in CyberEnte).
+- **Pause** (User, 2026-12-29): keine neuen Agenten starten. Was läuft (Befehle, Bordmenü, Verkaufen), wird fertig gebaut; danach geht es erst auf Zuruf weiter.
+  Dann als Erstes: Berichte der drei Agenten prüfen, ihre Zweige mit `fix/small` (Space) und `feat/contracts` (Core) zusammenführen und bauen, die Blindheit vor der Reise an Schiffe und
+  Lobby anschließen, dann weiter in der Reihenfolge unter „Umfang“. Servertests, Release und Installation kommen in Etappe 2.
 - Eigene Belegung je Spieler (Space): in `master`, noch ohne Release, Hilfe und Doku. Das Release 1.4.0 kommt nach dem gemeinsamen Test.
 - **Umfang** (User, 2026-12-29): alles aus dem Plan. Reihenfolge: kleine Korrekturen → gemeinsame Verträge mit Anzeige je Bereich → Befehle neu ordnen → Bordmenü → alle Menüs auf die gemeinsame API → Verkaufen im Shop, mit Shops je Station und selbst besorgter Ausrüstung → Stationskiste und Lagerräume → [Frachtboxen](concepts/missions-ships-party.md#frachtboxen) → Kampfanzug →
   Mod-Fenster und Geyser-Versuch → Kampf-Sachen mit Panzerwagen → Wachen → Flugzeuge → Basen in `earth`, `nether`, `end` → Verdania → Rennstrecken.
