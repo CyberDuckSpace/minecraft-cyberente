@@ -707,6 +707,9 @@ Sie haben eigene Fähigkeiten. Wer sie nicht im Shop kauft, wertet an der Werkba
 **Entschieden** (User, 2026-12-29): so bauen, ohne Kampfpanzer, den ersetzt der Kampfanzug. Schutz gegen Laser wird eine seiner Verbesserungen. Werte und Preise setzt der Agent
 ausgewogen, änderbar in einer Datei. Auf Bedrock wirken die Fähigkeiten über das Plugin, die Bilder kommen aus dem Pack.
 
+**Nichts aus Eisen bei „Kampf“** (User, 2026-12-29): Die Eisenrüstung ist aus der Vorlage der `shop.json` entfernt. Eisenschwert, Schild, Bogen, Pfeile, Steak und goldener Apfel
+gehen, sobald ihr Ersatz da ist. Auf den Servern bleibt die vorhandene `shop.json`, dort sind die Einträge beim Installieren zu entfernen.
+
 ### Panzerwagen
 
 **Wunsch** (User, 2026-12-29): ein gepanzerter Wagen, zum Beispiel für den Mond, der dieselben Raketen schießt wie der Jäger. Den Jäger gibt es für die Luft, den Panzerwagen für den Boden.
