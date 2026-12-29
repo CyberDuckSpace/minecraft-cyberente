@@ -85,6 +85,19 @@ Wunsch vom 2026-12-28: Schwere Objekte bewegt man mit einem Laser, nicht mit dem
 - Den Laser leiht der Leiter für die Mission aus, einen eigenen gibt es im Shop. In der Party tragen mehrere große Objekte gemeinsam.
 - **Aufträge** (User, 2026-12-28) kommen von NPCs, Admins und Spielern. Gelieferte Fracht landet im [Stationslager](#stationslager-und-auktionshaus).
 
+### Frachtboxen
+
+**Wunsch** (User, 2026-12-29): Boxen mit eigenem Stauraum, in die man Sachen legt. Der Frachter lädt nur noch solche Boxen, keine einzelnen Items mehr. Die Boxen kann man kaufen.
+
+Annahmen für den Rest:
+
+- **Frachtbox:** sieht aus wie der Container, 27 Plätze, bei Nova zu kaufen. Hinstellen, Rechtsklick öffnet sie, bewegen geht mit der Gravity Gun. Der Inhalt bleibt immer in der Box.
+- **Zugriff:** nur der Besitzer und seine Party. Leer lässt sie sich wieder als Item einpacken.
+- **Frachter:** Platz für 4 Boxen. Einladen wie schwere Fracht: Box hinten anhalten. Der Laderaum im Bordmenü zeigt die Boxen, ein Klick öffnet eine oder lädt sie aus.
+- **Was heute lose im Laderaum liegt,** geht nicht verloren: Man kann es herausnehmen, aber nichts Neues dazulegen.
+- **Abholaufträge** benutzen später dieselbe Box statt der Verladekiste.
+- Keine Box in einer Box, keine Shulkerkisten und Rucksäcke darin.
+
 ## API für Missionen
 
 **Wunsch** (User, 2026-12-28): Missionen gehen auch über eine API, und was sich vereinheitlichen lässt, wird einheitlich.
@@ -187,7 +200,7 @@ eingepackt. Fahrzeug heißt es für Spieler weiter.
 | UFO | `ufo` | 4 | 100 % | Blitz, Traktorstrahl | 300 |
 | Erkunder | `ship_scout` | 1 | 180 % | klein und schnell | 400 |
 | Rettungsschiff | `ship_rescue` | 6 | 90 % | vier Boxen: Rechtsklick lädt Tiere und Gerettete darunter ein und aus | 500 |
-| Frachter | `ship_freighter` | 2 | 60 % | Laderaum mit 54 Plätzen, bleibt im Item und im Schiff gespeichert | 600 |
+| Frachter | `ship_freighter` | 2 | 60 % | Laderaum mit 54 Plätzen, künftig nur für [Frachtboxen](#frachtboxen) | 600 |
 | Kampfschiff | `ship_fighter` | 2 | 130 % | Laser: Linksklick trifft Gegner vor dem Schiff | 800 |
 
 Werte und Preise sind Vorschläge und werden erst nach dem Spielen angepasst (User, 2026-12-28). Das gilt auch für Level und
