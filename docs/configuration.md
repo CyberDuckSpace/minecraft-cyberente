@@ -313,8 +313,7 @@ Vorabversionen gibt es erst mit Arten in `preReleases`, z. B. `["beta", "rc"]`.
 - `autoUpdate` (an jedem Eintrag, Standard `true`) – nach einer Prüfung (automatisch oder `/update check`) **ohne Install-Befehl** installieren;
   `false` = nur per `/update install`. Es gelten
   dieselben Regeln wie beim Befehl (Prüfsumme, gleiche Hauptversion). Plugins werden erst nach dem Neustart aktiv
-  (Neustart-Hinweis, mit `autoRestart` automatisch). Der Hover der Kopfzeile von `/update` (bzw. der Zeile
-  „alles aktuell“) zeigt, was automatisch installiert wird und ob automatisch neu gestartet wird.
+  (Neustart-Hinweis, mit `autoRestart` automatisch). Der Hover von „Jetzt prüfen“ in `/update` zeigt, was automatisch installiert wird und ob automatisch neu gestartet wird.
 - `preReleases` (an jedem Eintrag, Standard `[]` = nur stabile Releases) – Liste der Vorabversions-Arten, die
   zusätzlich angeboten und installiert werden: `alpha`, `beta`, `rc`, `snapshot`, dazu `any` (jede Vorabversion).
   Bei `github` zählt das Suffix im Tag (`v3.3.0-alpha.1`, `-beta…`, `-rc…`, `-SNAPSHOT`, Groß-/Kleinschreibung
