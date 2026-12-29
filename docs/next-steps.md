@@ -10,23 +10,27 @@ Punkte entfernen und den Stand anpassen.
 
 1. **Abnutzung** (User, 2026-12-29), noch nicht begonnen: Lasergun, Lasergewehr, Bohrer, Mining-Laser und ähnliche Geräte nutzen sich ab und lassen sich reparieren,
    aufladen oder beides. Auch das Jetpack nutzt die Rüstung ab. Vorher mit dem User klären, was repariert und was geladen wird, wo und womit.
-2. Weitere Planeten nach Verdania: [concepts/space.md](concepts/space.md).
-3. Hinten angestellt (User, 2026-12-29):
+2. **3D-Modelle** (User, 2026-12-29), noch nicht begonnen: Waffen (Laser Gun, Lasergewehr, Gravitationslaser), Lasergeschosse und Miner bekommen 3D-Modelle, bisher sind die Items flache
+   Bilder. Annahme: Mit „Miner“ sind Bohrer und Mining-Laser gemeint.
+3. Weitere Planeten nach Verdania: [concepts/space.md](concepts/space.md).
+4. Hinten angestellt (User, 2026-12-29):
    - Panzerwagen auf Bedrock: Der Turm dreht sich im Modell nicht mit, nur der Schuss folgt.
    - Fällt ein harter Absturz genau auf eine Missionsabgabe, kann die Belohnung fehlen. Ein eben hingestelltes Schiff kann weg sein, seine Boxen holt man nach 24 Stunden zurück.
    - Flaggen-Shop: eigener Skin für Iris (trägt den von Gaia). In der Auswahl fehlt das Muster der Flagge, `MenuIcon` in Core kopiert keine Banner-Muster.
-4. Zurückgestellt: New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
+5. Zurückgestellt: New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
 
 ## Stand
 
-Veröffentlicht: CyberEnte **5.1.1**, Core **5.2.0**, Space **2.3.0**, Resource Pack **5.0.0** (wie 4.3.0, nur mit der Hauptversion von CyberEnte), Java-Addon **2.3.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
+Veröffentlicht: CyberEnte **5.1.1**, Core **5.3.0**, Space **2.4.0**, Resource Pack **5.0.0** (wie 4.3.0, nur mit der Hauptversion von CyberEnte), Java-Addon **2.3.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
 Offene Prüfungen zu Fahrzeugen, Mond, UFO, Missionen, Hühnern und Zufallsrezepten:
 `docs/next-steps.md` in CyberEnte-Space. Was das Plugin kann, steht in [features.md](features.md), die Entscheidungen in
 [decisions.md](decisions.md).
 
 ## Übergabe (2026-12-29)
 
-Beide Server sind auf diesem Stand (2026-12-29, Backups „vor Space 2.2.0“ und „vor CyberEnte 5.1.0“ im Panel). Was neu ist, steht im [Plan](concepts/gear-upgrades.md#umgesetzt).
+**Offen:** Core 5.3.0 und Space 2.4.0 (Upgrade-Bank) sind noch auf keinem Server installiert, beide im selben Neustart.
+
+Beide Server sind sonst auf diesem Stand (2026-12-29, Backups „vor Space 2.2.0“ und „vor CyberEnte 5.1.0“ im Panel). Was neu ist, steht im [Plan](concepts/gear-upgrades.md#umgesetzt).
 
 - Space-Server: Mond und Mars neu, `earth`, `nether`, `end` und `verdania` an, neue `shop.json` (alte als Kopie daneben), Coins in `missions.json` und Preis der
   Lagerseite angehoben, `recipes` in `vehicle.json` an. Blindheit bei Reisen ist auf beiden Servern an.
@@ -39,7 +43,7 @@ Noch nicht im Spiel gesehen. Der User schaut es sich nebenbei an und meldet, was
 
 - Fliegt die Hupe mit, und klingen die Motorgeräusche angenehm?
 - Bleibt das Triebwerksfeuer hinter dem Schiff, auch bei schnellen Flugzeugen? Der Ausgleich ist gerechnet (`ShipEffects.SEEN_LATER_TICKS`).
-- Anzugbank, Rucksack, Laderaum, Frachtbox und Verladekiste im Stil der Java-Mod.
+- Upgrade-Bank, Rucksack, Laderaum, Frachtbox und Verladekiste im Stil der Java-Mod.
 - Alles auf Bedrock.
 
 Auf dem Space-Server darf der Agent jederzeit aktualisieren, neu starten und Welten neu erstellen, auch wenn Spieler online sind; auf dem CyberEnte-Server nur,
