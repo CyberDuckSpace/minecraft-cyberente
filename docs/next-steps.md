@@ -80,7 +80,7 @@ Agenten setzen um, höchstens 4 gleichzeitig (User, 2026-12-29), ein Koordinator
   Space baut damit, Unit-Tests grün. Das Pack sammelt sich auf `work/stage-1` (Vega und 16 Farben, ohne neue Version).
   Bauen: `~/.cache/cyberente-agents/space-build.sh <Ordner>`. In Arbeit:
   - `feat/combat` (Space, Pack `work/combat`): Kampf-Sachen und Panzerwagen
-  - `feat/lists-coins` (Core, CyberEnte): die fünf Listen als Menüs
+  - `feat/mod-menus` (Core, Java-Addon): Mod-Fenster, Schritte 2, 3 und 5 aus [Eigene Menüs](concepts/missions-ships-party.md#eigene-menüs-in-mod-und-addon)
   - `feat/far-missions` (Space): Missionsziele teilweise weiter weg, Coin-Item als Bonus der letzten Stufe, Menüs von Missionen, Anzug, Flaggen und Welten auf die gemeinsame API
   - `feat/station-chest` (Space): Stationskiste, Lagerräume, Menüs von Lager, Auktionshaus und Aufträgen
 - Eigene Belegung je Spieler (Space): in `master`, noch ohne Release, Hilfe und Doku. Das Release 1.4.0 kommt nach dem gemeinsamen Test.
@@ -114,6 +114,8 @@ Nach der Installation mit dem User durchgehen. Umgesetzt ist jeweils die Empfehl
 | Mondkühe: eigene Textur geht nicht sauber (ohne Pack fehlte sie), stattdessen Raumanzug mit Antenne. Reicht das? | ja |
 | Raider: Chance je Minute 25 % auf dem Mars, 3 % auf dem Mond, Beute für 25 Monster je Stunde (`life.json`)? | ja |
 | Ist `moon_monsters` aus, bleiben die normalen Monster auf dem Mond? | ja |
+| Eigener Bereich „Updates“ in `/settings`, nur für Admins sichtbar? | ja |
+| `/update check` antwortet im Chat, statt danach das Menü zu öffnen? | ja |
 | Ein hellgraues UFO sieht ohne Pack aus wie das ungefärbte | so gelassen |
 
 **Entschieden** (User, 2026-12-29): Raider selten auch auf dem Mond. In Schutzzonen ist jeder Schaden aus. Die Party darf mit einem Fahrzeug alles wie der Besitzer. Frei wird es 30 Minuten
