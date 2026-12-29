@@ -17,15 +17,14 @@ Punkte entfernen und den Stand anpassen.
 
 ## Stand
 
-Veröffentlicht: CyberEnte **5.1.0**, Core **5.1.0**, Space **2.2.0**, Resource Pack **4.3.0**, Java-Addon **2.2.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
+Veröffentlicht: CyberEnte **5.1.0**, Core **5.1.0**, Space **2.2.0**, Resource Pack **5.0.0** (wie 4.3.0, nur mit der Hauptversion von CyberEnte), Java-Addon **2.2.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
 Offene Prüfungen zu Fahrzeugen, Mond, UFO, Missionen, Hühnern und Zufallsrezepten:
 `docs/next-steps.md` in CyberEnte-Space. Was das Plugin kann, steht in [features.md](features.md), die Entscheidungen in
 [decisions.md](decisions.md).
 
 ## Übergabe (2026-12-29)
 
-Auf beiden Servern läuft noch der Stand davor (Core 5.0.0, Space 2.0.0, Pack 4.2.0). Das Update macht der User selbst: Backup im Panel, dann Pack, Core und Space, alle im
-selben Neustart. Was neu ist, steht im [Plan](concepts/gear-upgrades.md#umgesetzt).
+Beide Server sind auf diesem Stand (2026-12-29, Backups „vor Space 2.2.0“ und „vor CyberEnte 5.1.0“ im Panel). Was neu ist, steht im [Plan](concepts/gear-upgrades.md#umgesetzt).
 
 - Space-Server: Mond und Mars neu, `earth`, `nether`, `end` und `verdania` an, neue `shop.json` (alte als Kopie daneben), Coins in `missions.json` und Preis der
   Lagerseite angehoben, `recipes` in `vehicle.json` an. Blindheit bei Reisen ist auf beiden Servern an.

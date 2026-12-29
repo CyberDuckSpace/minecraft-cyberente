@@ -9,6 +9,7 @@ Gilt für dieses Repo und alle Submodule (`other/*`).
   oder Datenbank.
 - **Version** (`gradle.properties`, in Pack und Bedrock-Addon `package.json`): Der Agent hebt sie selbst an, passend zur Änderung Patch, Minor oder
   Major (User, 2026-12-28). Ein Merge mit neuer Version erstellt automatisch Tag und Release, also erst nach bestandenen Tests.
+  Das Resource Pack braucht mindestens die Hauptversion von CyberEnte, sonst bietet Core es nicht an.
 - **Backups der Live-Server:** über die Backup-Funktion im Panel, nicht als Datei im Server-Ordner. Ist das Limit erreicht,
   das älteste nicht gesperrte Backup löschen und ein neues anlegen.
 - **Ehrlich berichten:** sagen, was gebaut, getestet und nur im Quellcode geändert ist; Tests nie überspringen.
