@@ -528,7 +528,9 @@ Plan nach der Prüfung des Codes, in dieser Reihenfolge:
 | Modul | sicheres Beenden wie in Core: Ein Fehler überspringt nicht den Rest | S |
 
 - **Neue Funktionen** sind überall erst aus (User, 2026-12-29). Was heute an ist, bleibt an.
-- **Core-Schalter** (User überlässt es der Abwägung, 2026-12-29): wirken weiter nach einem Neustart. Umschalten im Betrieb hieße, Datenbank und Befehle im Lauf ab- und anzumelden;
+- **Umbauen lohnt sich** (User, 2026-12-29), wo Code die API nicht nutzt oder eine fehlt. Core gibt deshalb seinen eigenen Schalter-Code (`CoreFeature`, `SwitchSubcommand`) für
+  `Switches` auf.
+- **Core-Schalter** (Abwägung des Agenten, 2026-12-29): wirken weiter nach einem Neustart. Umschalten im Betrieb hieße, Datenbank und Befehle im Lauf ab- und anzumelden;
   das bringt selten etwas und viele Fehlerquellen. Der Schalter zeigt, ob er sofort oder nach dem Neustart wirkt, so kann ein Modul später einzeln nachziehen.
 - **Bewusst nicht vereinheitlicht:** Fenster mit echten Items (Lager, Rucksack, Laderaum, `/invsee`), Datenbankklassen, Missions- und Shop-Dateien.
 
