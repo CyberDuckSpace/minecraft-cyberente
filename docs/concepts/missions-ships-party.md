@@ -400,6 +400,8 @@ Entschieden (User, 2026-12-28):
 | Stationskiste | Redstone-Truhe | gemeinsam für alle in dieser Station, zum Tauschen: Jeder legt hinein und nimmt heraus | Lagerraum |
 | Alle Stationen | Endertruhe | deine Lager in allen Stationen auf allen Planeten (User, 2026-12-29), Menü zur Auswahl, neue Stationen erscheinen von selbst | am anderen Ende der Station |
 
+- **Normale Kisten bleiben normal** (User, 2026-12-29): Die drei Kisten oben gibt es nur in Stationen und Basen, dort nur die eingebauten. Was Spieler selbst aufstellen, auch Redstone-Truhen,
+  ist wie in Minecraft. Endertruhen außerhalb der Basen auch.
 - **Erweitern in zwei Schritten** (User, 2026-12-29), beides mit Space Coins: im Lager weitere Plätze freischalten und dazu weitere große Lager kaufen. Vorerst **höchstens 2 Seiten**
   zu je 54 Plätzen. Preise und Grenze stehen in der `config.json` von Space, `storage.json` entfällt dafür (User, 2026-12-29); vorhandene Werte werden einmal übernommen. Annahmen: Ein Lager beginnt mit 27 Plätzen und wächst reihenweise um 9 bis 54, danach gibt es die zweite Seite; das gilt je
   Station und auch für die Stationskiste. Wer schon mehr hat, behält es.
