@@ -65,6 +65,7 @@ import de.datenente.cyberente.staff.marks.MarkView;
 import de.datenente.cyberente.staff.marks.StaffMarks;
 import de.datenente.cyberente.tablist.TabList;
 import de.datenente.cyberente.travel.TravelBlindness;
+import de.datenente.cyberente.travel.TravelFade;
 import de.datenente.cyberente.updater.JavaUpdateHttp;
 import de.datenente.cyberente.warps.Warps;
 import de.datenente.cyberente.welcome.NewestMod;
@@ -137,6 +138,9 @@ public final class CyberEnteServices {
 
     @Getter(AccessLevel.NONE)
     private @Nullable Friends friends;
+
+    /** For everything that takes a player far away, also of other plugins. */
+    private TravelFade travelFade;
 
     @Getter(AccessLevel.NONE)
     private final InvseeListener invseeListener = new InvseeListener();
@@ -325,6 +329,7 @@ public final class CyberEnteServices {
         if (this.taskScheduler != null) safely("scheduler shutdown", this.taskScheduler::shutdown);
 
         // 2. Entity / player state cleanup
+        if (this.travelFade != null) safely("departures", this.travelFade::stop);
         if (this.friends != null) safely("friends", this.friends::stop);
         if (this.core.getPlatform().supportsWorldEntityIteration()) {
             safely("invsee", this.invseeListener::stop);
@@ -432,6 +437,8 @@ public final class CyberEnteServices {
         TravelBlindness blindness = new TravelBlindness(this.features.when(Feature.BLINDNESS));
         blindness.addTo(this.core.getSettingStore(), this.core.getPlayerSettings(), this.messages);
         listen(blindness);
+        this.travelFade = new TravelFade(this.taskScheduler, blindness);
+        listen(this.travelFade);
         registerStaffListeners();
     }
 

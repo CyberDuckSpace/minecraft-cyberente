@@ -115,7 +115,7 @@ final class CommandSetup {
 
     Result register() {
         List<Command> commands = new ArrayList<>();
-        Teleports teleports = new Teleports();
+        Teleports teleports = new Teleports(this.services.getTravelFade());
         this.services.listen(teleports);
         commands.addAll(chatCommands());
         commands.addAll(statsCommands());
