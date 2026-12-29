@@ -51,7 +51,7 @@ import org.jetbrains.annotations.Nullable;
  * ☾ 21:15 Uhr · Tag in 3:05
  * </pre>
  *
- * <p>Other plugins can show their own bar at some places, e.g. on the moon ({@link #addSky}).
+ * <p>In the Nether and the End there is no day, so the bar only says where the player is. Other plugins can show their own bar at some places, e.g. on the moon ({@link #addSky}).
  */
 public class DayNight {
 
@@ -69,6 +69,9 @@ public class DayNight {
 
     volatile BossBar bossBar;
 
+    /** For the worlds without a day; they never change. */
+    private final Map<World.Environment, BossBar> timeless;
+
     /** Own bars of other plugins for a place, or null. */
     private final List<Function<Location, @Nullable BossBar>> skies = new CopyOnWriteArrayList<>();
 
@@ -84,6 +87,13 @@ public class DayNight {
     public DayNight(TaskScheduler scheduler, Messages messages) {
         this.scheduler = scheduler;
         this.messages = messages;
+        this.timeless = Map.of(
+                World.Environment.NETHER, timeless("daynight.nether"),
+                World.Environment.THE_END, timeless("daynight.end"));
+    }
+
+    private BossBar timeless(String key) {
+        return BossBar.bossBar(this.messages.text(key), 1f, BossBar.Color.WHITE, BossBar.Overlay.PROGRESS);
     }
 
     /** @param sky the bar to show at a place instead of the time, or null; asked on the player's thread */
@@ -159,7 +169,7 @@ public class DayNight {
                 .map(sky -> sky.apply(place))
                 .filter(Objects::nonNull)
                 .findFirst()
-                .orElse(time);
+                .orElseGet(() -> this.timeless.getOrDefault(place.getWorld().getEnvironment(), time));
         BossBar before = this.shown.put(player.getUniqueId(), wanted);
         if (before == wanted) return;
         if (before != null) player.hideBossBar(before);

@@ -100,6 +100,8 @@
   "common.inventory-load-failed": "<red>Das Inventar konnte nicht geladen werden!</red>",
   "common.player-left": "<red>Der Spieler {0} ist nicht mehr online.</red>",
   "daynight.day": "<gold>\u2600</gold> <yellow>{0} Uhr</yellow> <dark_gray>\u00B7</dark_gray> <gray>Nacht in</gray> <white>{1}</white>",
+  "daynight.end": "<white>End</white> <dark_gray>\u00B7</dark_gray> <gray>hier gibt es weder Tag noch Nacht</gray>",
+  "daynight.nether": "<white>Nether</white> <dark_gray>\u00B7</dark_gray> <gray>hier gibt es weder Tag noch Nacht</gray>",
   "daynight.night": "<aqua>\u263E</aqua> <light_purple>{0} Uhr</light_purple> <dark_gray>\u00B7</dark_gray> <gray>Tag in</gray> <white>{1}</white>",
   "death.location": "<gray>Du bist bei <white>X: {0} Y: {1} Z: {2}</white> gestorben.</gray>",
   "death.never": "<yellow>{0}</yellow> <gray>ist noch nie gestorben.</gray>",
