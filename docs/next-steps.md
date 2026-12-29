@@ -85,10 +85,7 @@ Agenten setzen um, höchstens 4 gleichzeitig (User, 2026-12-29), ein Koordinator
   - Servertests: CyberEnte auf Paper 26.3 bestanden (93). Core (in `feat/stage-1`) und Space (`fix/server-tests`) werden repariert, danach 26.2 und Folia
   - Alles aus dem Plan ist gebaut und in `feat/stage-1` (Pack `work/stage-1`) zusammengeführt. Es fehlen die Tests, siehe „Testlücken“.
 - Eigene Belegung je Spieler (Space): in `master`, noch ohne Release, Hilfe und Doku. Das Release 1.4.0 kommt nach dem gemeinsamen Test.
-- **Umfang** (User, 2026-12-29): alles aus dem Plan. **Reihenfolge nach Aufwand,** klein zuerst (User, 2026-12-29), nach den drei laufenden Zweigen:
-  - Mittel: Geyser-Versuch für Bedrock (Menüs und ein Auto)
-  - Groß: [Frachtboxen](concepts/missions-ships-party.md#frachtboxen) → Kampfanzug → Waffen und Strahlen aufrüsten (braucht beide davor) → Mod-Fenster → Flugzeuge
-  - Sehr groß: Basen in `earth`, `nether`, `end` → Verdania → Rennstrecken
+- **Umfang** (User, 2026-12-29): alles aus dem Plan, gebaut am 2026-12-29.
   - **Ablauf** (User, 2026-12-29, ersetzt das etappenweise Veröffentlichen):
     1. Alles umsetzen, alle Punkte bis zu den Rennstrecken.
     2. Alle Tests lokal: Unit- und Servertests (26.2, 26.3, Folia), Update von den alten Versionen, simulierte Spieler. Fehler beheben.
