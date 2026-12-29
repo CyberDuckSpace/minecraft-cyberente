@@ -45,6 +45,7 @@ Weitere in der [Hilfe von Space](https://github.com/keksgauner/minecraft-cyberen
 
 - `/spawn` bringt dich aus jeder Welt nach kurzem Countdown zum Spawn des Servers (nicht bewegen).
 - `/warp` zeigt alle Warps, `/warp <name>` bringt dich direkt hin, auch mit Countdown.
+- `/home list` zeigt deine Homes: Ein Klick bringt dich hin, dort setzt und löschst du sie auch. `/home <name>` geht direkt.
 - `/back` bringt dich zurück an den Ort vor deinem letzten Teleport, auch mit Countdown.
 - Nach einem Tod bringt dich `/back` an den Ort, an dem du gestorben bist, auch mit Countdown.
 - `/tpa <spieler>` fragt, ob du dich zu ihm teleportieren darfst, `/tpahere <spieler>`, ob er zu dir kommt. Ohne

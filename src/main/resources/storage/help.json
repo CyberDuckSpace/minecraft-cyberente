@@ -79,6 +79,7 @@
       "lines": [
         { "feature": "spawn", "text": "<yellow>/spawn</yellow> bringt dich aus jeder Welt nach kurzem Countdown zum Spawn des Servers (nicht bewegen)." },
         { "feature": "warps", "text": "<yellow>/warp</yellow> zeigt alle Warps, <yellow>/warp \\<name></yellow> bringt dich direkt hin, auch mit Countdown." },
+        { "feature": "homes", "text": "<yellow>/home list</yellow> zeigt deine Homes: Ein Klick bringt dich hin, dort setzt und löschst du sie auch. <yellow>/home \\<name></yellow> geht direkt." },
         { "feature": "backTeleport", "text": "<yellow>/back</yellow> bringt dich zurück an den Ort vor deinem letzten Teleport, auch mit Countdown." },
         { "feature": "backDeath", "text": "Nach einem Tod bringt dich <yellow>/back</yellow> an den Ort, an dem du gestorben bist, auch mit Countdown." },
         { "feature": "tpa", "text": "<yellow>/tpa \\<spieler></yellow> fragt, ob du dich zu ihm teleportieren darfst, <yellow>/tpahere \\<spieler></yellow>, ob er zu dir kommt. Ohne Namen wählst du den Spieler aus einer Liste." },

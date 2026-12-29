@@ -27,7 +27,6 @@ import de.datenente.cyberente.commands.HelpSubcommand;
 import de.datenente.cyberente.commands.SignCommand;
 import de.datenente.cyberente.features.Feature;
 import de.datenente.cyberente.features.Switches;
-import de.datenente.cyberente.hibernate.database.HomeDatabase;
 import de.datenente.cyberente.menu.Menu;
 import de.datenente.cyberente.menu.MenuButton;
 import de.datenente.cyberente.menu.MenuEntry;
@@ -122,18 +121,12 @@ public final class QuickMenu {
     /** Buttons of other plugins and for places. */
     private final List<MenuButton> added = new CopyOnWriteArrayList<>();
 
-    /** @param travelMenus for the homes */
     public QuickMenu(
-            Menus menus,
-            Menus travelMenus,
-            Messages messages,
-            HomeDatabase homeDatabase,
-            SignCommand signCommand,
-            Switches<Feature> features) {
+            Menus menus, Messages messages, HomesMenu homes, SignCommand signCommand, Switches<Feature> features) {
         this.features = features;
         this.menus = menus;
         this.messages = messages;
-        this.homes = new HomesMenu(travelMenus, messages, homeDatabase, this::open);
+        this.homes = homes;
         this.sign = new SignMenu(menus, messages, signCommand, this::open);
     }
 
@@ -187,7 +180,7 @@ public final class QuickMenu {
 
     void select(Player player, Entry entry) {
         switch (entry) {
-            case HOMES -> this.homes.homesMenu(player);
+            case HOMES -> this.homes.open(player, this::open);
             case AFK -> player.performCommand("afk");
             case TRASH -> player.performCommand("trash");
             case DEATH_MESSAGES -> player.performCommand("deathmessages");
