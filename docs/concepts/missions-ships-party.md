@@ -340,7 +340,7 @@ Entschieden (User, 2026-12-28):
 | Alle Stationen | Endertruhe | deine Lager in allen Stationen, Menü zur Auswahl, neue Stationen erscheinen von selbst | am anderen Ende der Station |
 
 - **Erweitern in zwei Schritten** (User, 2026-12-29), beides mit Space Coins: im Lager weitere Plätze freischalten und dazu weitere große Lager kaufen. Vorerst **höchstens 2 Seiten**
-  zu je 54 Plätzen, die Grenze steht in `storage.json`. Annahmen: Ein Lager beginnt mit 27 Plätzen und wächst reihenweise um 9 bis 54, danach gibt es die zweite Seite; das gilt je
+  zu je 54 Plätzen. Preise und Grenze stehen in der `config.json` von Space, `storage.json` entfällt dafür (User, 2026-12-29); vorhandene Werte werden einmal übernommen. Annahmen: Ein Lager beginnt mit 27 Plätzen und wächst reihenweise um 9 bis 54, danach gibt es die zweite Seite; das gilt je
   Station und auch für die Stationskiste. Wer schon mehr hat, behält es.
 - **Stationskiste:** beginnt mit 27 Plätzen. Alle zahlen Coins ein, bis die nächste Reihe oder Seite frei wird. Ein Verlauf zeigt, wer was hineingelegt und genommen hat. Mehrere Spieler
   haben sie gleichzeitig offen, auch auf zwei Servern darf nichts doppelt entstehen.
@@ -539,7 +539,7 @@ Plan nach der Prüfung des Codes, in dieser Reihenfolge:
 | Bereich | einmal anmelden, erscheint in `/settings`; Zwischenstand liegt in `feat/menu-areas` | M |
 | Einstellung | ein Weg zum Speichern, mit „nicht eingestellt“. Annahme: in der gemeinsamen Datenbank, gilt also auf beiden Servern; bisherige Werte werden übernommen | M |
 | Schalter | `Switches` zieht von CyberEnte nach Core, alle drei nutzen dasselbe Menü | M |
-| Datei | Laden mit Vorlage und eine Regel für falsche Werte, statt fünfmal derselbe Block in Space | S |
+| Datei | Einzelne Einstellungen gehören in die `config.json`, eigene Dateien nur für lange Listen (Shop, Missionen). Laden mit Vorlage und eine Regel für falsche Werte, statt fünfmal derselbe Block in Space | S |
 | Modul | sicheres Beenden wie in Core: Ein Fehler überspringt nicht den Rest | S |
 
 - **Hilfen in Inventaren** (User, 2026-12-29), überall gleich und über die API in Core: ein **i-Symbol** in der Ecke, das beim Drüberfahren (Bedrock: Antippen) kurz sagt, wofür das
