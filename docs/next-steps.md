@@ -53,7 +53,7 @@ brauchen `Nodes.acceptOwnIds` (Core).
 
 ## In Arbeit
 
-Agenten setzen um, höchstens 5 gleichzeitig (User, 2026-12-29), ein Koordinator führt zusammen. Veröffentlicht wird etappenweise, siehe „Reihenfolge nach Aufwand“ unten.
+Agenten setzen um, höchstens 4 gleichzeitig (User, 2026-12-29), ein Koordinator führt zusammen. Veröffentlicht wird etappenweise, siehe „Reihenfolge nach Aufwand“ unten.
 
 - Core 4.3.0, Space 1.3.0 und CyberEnte 4.0.1 sind veröffentlicht. Auf den Servern läuft noch der alte Stand.
 - **Umsetzung freigegeben** (User, 2026-12-29). Zweige: `feat/stage-1` in CyberEnte, `feat/contracts` und `fix/small` in Core, `fix/small` in Space;
