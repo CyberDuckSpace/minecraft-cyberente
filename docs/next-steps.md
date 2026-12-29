@@ -83,7 +83,7 @@ Agenten setzen um, höchstens 4 gleichzeitig (User, 2026-12-29), ein Koordinator
   - `feat/worlds` (Space): Basen in `earth`, `nether`, `end`
   - `feat/races` (Space): [Rennstrecken](concepts/race-track.md)
   - `feat/geyser-trial` (Space, Pack `work/geyser-trial`, Bedrock-Addon): Versuch mit Formularen im eigenen Aussehen und einem Auto
-  - `feat/cargo-boxes` (Space, Pack `work/cargo-boxes`): Frachtboxen und Traktorstrahl
+  - `feat/upgrades` (Space, Pack `work/upgrades`): Laser Gun, Gravity Gun und Traktorstrahl aufrüsten
 - Eigene Belegung je Spieler (Space): in `master`, noch ohne Release, Hilfe und Doku. Das Release 1.4.0 kommt nach dem gemeinsamen Test.
 - **Umfang** (User, 2026-12-29): alles aus dem Plan. **Reihenfolge nach Aufwand,** klein zuerst (User, 2026-12-29), nach den drei laufenden Zweigen:
   - Mittel: Geyser-Versuch für Bedrock (Menüs und ein Auto)
@@ -96,7 +96,7 @@ Agenten setzen um, höchstens 4 gleichzeitig (User, 2026-12-29), ein Koordinator
     4. Auf beiden Servern, vom User freigegeben: Backup im Panel, Update-Befehl, Live-Configs anpassen, neu starten. CyberEnte-Server nur, wenn niemand online ist.
     5. Der User schaut es sich an, danach kommen die Fragen für den Schluss.
   - Mond und Mars dürfen auf dem Space-Server beim Installieren neu erstellt werden, dort ist noch nichts gebaut (User, 2026-12-29). `world` bleibt unberührt.
-  - `MenuDialogs` in Core löschen: CyberEnte, Core und Space nutzen es nicht mehr. Nach `feat/cargo-boxes`.
+  - Zuerst testen: `CargoChecks` (Frachtboxen, zwei Server, Umstellung alter Kisten), `FreightChecks` und die Stationskiste. Deren SQL lief noch nie gegen eine echte Datenbank.
   - Das Java-Addon mit den Menüfenstern liegt auf `feat/mod-menus`, noch ohne neue Version. In Etappe „Tests“ mit echtem Server und Mod zusammen prüfen.
   - Beim Installieren alle drei Plugins im selben Neustart.
   - Nach dem Leben auf dem Mars: Preise noch einmal gegen die Beute auf dem Mars rechnen. Trümmer, Raider und Meteoroiden dürfen Fahrzeuge nicht zerstören (Annahme). Wachen gelten auch für die
@@ -132,6 +132,11 @@ Nach der Installation mit dem User durchgehen. Umgesetzt ist jeweils die Empfehl
 | Kampfanzug: Verbesserungen bleiben am Teil, nur Diamant zu Netherit nimmt sie mit; Farbe kostenlos? | ja |
 | Kampfanzug: alle elf Verbesserungen zusammen 17050 Coins, mehr als der Jäger? | ja, Langzeitziel |
 | Anzüge aus Leder und Diamant gibt es im Shop schon mit `suit_modules`, auch ohne `combat_suit`? | ja |
+| In eine Frachtbox schaut immer nur einer, höchstens 12 Boxen je Spieler, nicht in der Lobby? | ja |
+| Auftrag mit Frachtbox scheitert nach Zeitablauf auch ungeladen; gibt der Fahrer vorher auf, ist er wieder offen? | ja |
+| Boxen aus einem verlorenen Schiff holt man nach 24 Stunden zurück, die Liste steht nur unter `/auction orders`? | ja |
+| Für Frachtboxen gibt es kein Rezept, und Verladekisten sind nicht mehr craftbar, solange sie an sind? | ja |
+| Mit `tractor_beam` teilen sich Tiere und Mitfahrer die Plätze (Rettungsschiff 8, Frachter 12)? | ja |
 | Ein hellgraues UFO sieht ohne Pack aus wie das ungefärbte | so gelassen |
 
 **Entschieden** (User, 2026-12-29): Raider selten auch auf dem Mond. In Schutzzonen ist jeder Schaden aus. Die Party darf mit einem Fahrzeug alles wie der Besitzer. Frei wird es 30 Minuten
