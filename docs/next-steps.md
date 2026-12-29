@@ -65,16 +65,11 @@ Agenten setzen um, höchstens 4 gleichzeitig (User, 2026-12-29), ein Koordinator
 - **„Befehle neu ordnen“ ist gebaut** (2026-12-29, `feat/commands` in Core, CyberEnte und Space; Unit-Tests grün, Servertests nur kompiliert). Beim Zusammenführen:
   - Alle drei Plugins im selben Neustart aktualisieren. In `build.gradle` von CyberEnte die Core-Version anheben, bis dahin baut es nur mit `-PcoreJar`.
   - `Feature.groupKey()` in Space: Funktionen aus anderen Zweigen brauchen dort eine Gruppe, sonst kompiliert es nicht.
-  - Blindheit vor der Reise für Schiffe und Lobby: `services.getTravelFade().depart(player, target, () -> …)`.
-  - `/item` steht noch in Kommentaren von `CarGarage` und `ShipKind`.
   - Steht live `blindness: false` in der Core-Config, einmal `/cyberente features enable blindness` (ersetzt den Befehl von oben).
   - Gebaut: `/whitelist` und der Wegfall von `/cyberente give`. Die Meldung „hat nicht geklappt“ bei zwei schnellen Teleports bleibt (User, 2026-12-29).
 - **Das Bordmenü ist gebaut** (2026-12-29, `feat/onboard-menu` in Space; Unit-Tests grün, `OnboardChecks` nur kompiliert). Beim Zusammenführen:
   - Mit `feat/commands` gibt es Textkonflikte in `docs/commands.md` und `docs/features.md`. Danach `/item` in den Texten des Bordmenüs durch `/give` ersetzen.
-  - Missionen setzen ihr Ziel nur in derselben Welt, das soll auch über Planeten gehen (Reise anbieten wie bei `/bases`).
   - Autos und Boote kommen mit `feat/selling` in den Shop, sonst bekommt man keine mehr. In der live `shop.json` beim Installieren nachtragen.
-  - Entschieden (User, 2026-12-29), noch zu bauen: Besitzer mit Ablauf, `/vehicle color` entfällt, vier neue Farben
-    ([Konzept](concepts/missions-ships-party.md#gemeinsame-api-für-fahrzeuge)).
 - **Das Verkaufen ist gebaut** (2026-12-29, `feat/selling` in Space; Unit-Tests grün, Servertests nur kompiliert). Schalter `selling`, `station_shops`, `own_gear`, alle aus.
   - Das Aussehen von Vega ist gezeichnet (Pack, Zweig `work/vega`, ohne neue Version). Erst dieses Pack veröffentlichen, dann `selling` einschalten, sonst fehlt die Textur.
   - In Etappe 2 mit simulierten Spielern prüfen: Verkaufsfenster bei Schließen, Tod, Weltwechsel, Absturz, vollem Inventar, Bedrock. Tageslimit mit zwei Servern.
@@ -82,8 +77,9 @@ Agenten setzen um, höchstens 4 gleichzeitig (User, 2026-12-29), ein Koordinator
     Paper-Server (User, 2026-12-29); ein einfacher Schutz kommt trotzdem dazu.
   - Live `shop.json`: Autos und Boote (`vehicle:…`) nachtragen, die Eisenrüstung entfernen.
 - **Weiter seit 2026-12-29** (User). Alle drei Agenten sind fertig, die Zweige sind auf `feat/stage-1` je Repo zusammengeführt;
-  Space baut damit, Unit-Tests grün. Bauen: `~/.cache/cyberente-agents/space-build.sh <Ordner>`. In Arbeit:
-  - `feat/vehicle-owners` (Space): Besitzer, 16 Farben, Blindheit bei Schiffen und Lobby, Missionsziele auf anderen Planeten
+  Space baut damit, Unit-Tests grün. Das Pack sammelt sich auf `work/stage-1` (Vega und 16 Farben, ohne neue Version).
+  Bauen: `~/.cache/cyberente-agents/space-build.sh <Ordner>`. In Arbeit:
+  - `feat/combat` (Space, Pack `work/combat`): Kampf-Sachen und Panzerwagen
   - `feat/guards` (Space): Wachen an den Basen
   - `feat/planet-life` (Space, Pack `work/planet-life`): [Leben auf Mond und Mars](concepts/missions-ships-party.md#leben-auf-mond-und-mars)
   - `feat/station-chest` (Space): Stationskiste, Lagerräume, Menüs von Lager, Auktionshaus und Aufträgen
@@ -100,6 +96,7 @@ Agenten setzen um, höchstens 4 gleichzeitig (User, 2026-12-29), ein Koordinator
     4. Auf beiden Servern, vom User freigegeben: Backup im Panel, Update-Befehl, Live-Configs anpassen, neu starten. CyberEnte-Server nur, wenn niemand online ist.
     5. Der User schaut es sich an, danach kommen die Fragen für den Schluss.
   - Mond und Mars dürfen auf dem Space-Server beim Installieren neu erstellt werden, dort ist noch nichts gebaut (User, 2026-12-29). `world` bleibt unberührt.
+  - Nach `feat/station-chest`: `FreightTrips.load` nur den eigenen Frachter beladen lassen, `freighters.near(crate, LOADING_DISTANCE, List.of(player))`.
   - Beim Installieren alle drei Plugins im selben Neustart.
   - Nach dem Leben auf dem Mars: Preise noch einmal gegen die Beute auf dem Mars rechnen. Trümmer, Raider und Meteoroiden dürfen Fahrzeuge nicht zerstören (Annahme). Wachen gelten auch für die
     Stationen auf Verdania, Erde, Nether und End (Annahme).
@@ -120,6 +117,10 @@ Nach der Installation mit dem User durchgehen. Umgesetzt ist jeweils die Empfehl
 | `/whitelist`: Jeder Server bringt seine alte Liste beim ersten Start ein, danach zählt nur die Datenbank. Spätere Einträge über das alte `/whitelist` verschwinden | ja |
 | Ohne je `/whitelist on` oder `off` bleibt die Whitelist an oder aus wie bisher? | ja |
 | `/update`, `/coins history`, `/server list`, `/party list`, `/home list` auch als Menü? | nein, bleiben Berichte im Chat |
+| Fahrzeuge: Die Party darf mitfahren und Missionsfracht einladen, aber nicht fliegen und nicht an den Laderaum? | ja |
+| Fahrzeug wird 5 Minuten nach dem Verlassen des Besitzers frei? Nach einem Neustart beginnt die Frist neu | ja, einstellbar |
+| Nur der Besitzer färbt, nicht mehr der letzte Fahrer? | ja |
+| Ein hellgraues UFO sieht ohne Pack aus wie das ungefärbte | so gelassen |
 | Raider nur auf dem Mars oder auch auf dem Mond? | nur Mars |
 | Kein Schaden in Schutzzonen: auch Stürze und PvP? | ja, jeder Schaden an Spielern, Tieren und Dorfbewohnern |
 
