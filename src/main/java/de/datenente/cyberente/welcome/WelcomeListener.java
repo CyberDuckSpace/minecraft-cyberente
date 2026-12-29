@@ -88,20 +88,20 @@ public class WelcomeListener implements Listener {
 
     private void suggestMod(Player player) {
         if (this.bedrockPlayers.isBedrock(player)) {
-            this.newestAddon.find(newest ->
-                    this.scheduler.runOn(player, () -> this.messages.send(player, "welcome.addon-tip", newest), null));
+            this.newestAddon.find(newest -> this.scheduler.runOn(
+                    player, () -> this.messages.send(player, "welcome.addon-short", newest), null));
             return;
         }
         Set<String> channels = player.getListeningPluginChannels();
         if (!channels.contains(MOD_CHANNEL)) {
-            this.messages.send(player, "welcome.mod-tip");
+            this.messages.send(player, "welcome.mod-missing");
             return;
         }
         Optional<Version> installed = versionOf(channels);
         this.newestMod.find(newest -> {
             // Mods that do not tell their version are older than the first one that does
             if (installed.isPresent() && !newest.isNewerThan(installed.get())) return;
-            this.scheduler.runOn(player, () -> this.messages.send(player, "welcome.mod-old", newest), null);
+            this.scheduler.runOn(player, () -> this.messages.send(player, "welcome.mod-update", newest), null);
         });
     }
 

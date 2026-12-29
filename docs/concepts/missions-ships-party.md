@@ -42,6 +42,9 @@ geschafft sind: Level 2 nach 3, danach nach 7, 12, 18, 25, 33, 42, 52, 63 (Vorsc
 **Freischalten:** Eine Mission kann ein Level ihres Typs oder eine andere Mission mehrmals verlangen, zum Beispiel dreimal Kühe retten.
 Der Leiter zeigt auch Gesperrtes, mit dem, was fehlt.
 
+**Weg zum Ziel** (User, 2026-12-28): Die Seitenleiste zeigt die eigenen Koordinaten und hinter denen des Ziels den Abstand in Klammern (plus/minus), keine
+Abgabe, wenn man am Ziel fertig wird. Wer sie nicht nutzen möchte, holt sich bei `/mission` einen Kompass mit Metern, denselben wie bei `/bases`.
+
 **Mehrere annehmen, eine verfolgen** (User, 2026-12-28): Nur die verfolgte Mission zählt und steht in der Seitenleiste, die anderen ruhen und
 behalten ihren Fortschritt. `/mission` und jeder Leiter zeigen alle angenommenen (Formular, Inventar oder Chat) mit „Verfolgen“ und
 „Abbrechen“. Beides ist kostenlos und ohne Pause. Höchstens 5 gleichzeitig (User, 2026-12-28).
@@ -221,6 +224,18 @@ kennt: Paper trennt sonst die Verbindung (gemeldet 2026-12-28, behoben in 1.0.6)
 - Gruppen: Raumschiffe, Missionen (Leine, Weizen, Spitzhacke, Abwehr-Laser …), Ausrüstung.
 - Reicht das Geld nicht oder ist das Inventar voll, wird nichts abgebucht.
 
+### Verkaufen im Shop
+
+**Wunsch** (User, 2026-12-28): Im Shop öffnet man ein Inventar und legt hinein, was man verkaufen will. Beim Drüberfahren sieht man den Preis jedes Items. Bis zum Verkauf
+kann man alles wieder herausnehmen.
+
+- **Ankaufsliste** in `shop.json` mit festem Preis je Item (User, 2026-12-28): Erze, Mondkristalle, Marserz, Ernte, Beute. Was nicht darin steht, nimmt Nova nicht an.
+- **Tagesgrenze** je Spieler, einstellbar (User, 2026-12-28), zum Beispiel 200 Space Coins.
+- Annahmen: Ein Knopf zeigt die Summe und verkauft; wer das Fenster schließt, bekommt alles zurück. Items mit Verzauberung, eigenem Namen oder Inhalt und Sachen aus
+  Missionen nimmt Nova nicht an. Ein Ankaufspreis liegt immer unter dem, was Item oder Zutaten im Shop kosten, sonst entsteht Geld aus dem Nichts.
+- **Preise** (User, 2026-12-29), alle in `shop.json` änderbar: Eisen 1, Gold 2, Smaragd 4, Diamant 8, Mondkristall 5, Marserz 6; je 1 für 4 Kohle, 4 Redstone oder
+  8 Weizen. Grenze 200 am Tag.
+
 ## Party
 
 - **Rollen:** Leiter, Co-Leiter, Mitglied. Höchstens 8 (Vorschlag). Eine Einladung gilt 60 Sekunden (Vorschlag).
@@ -291,6 +306,19 @@ So bestätigt:
 
 - Stufe und Inhalt stehen im Item. Module lassen sich wieder ausbauen. Der Rucksack ist am Rücken zu sehen.
 
+### Kampfanzug
+
+**Entschieden** (User, 2026-12-29):
+
+- **Aussehen:** ein ganzer Kampfanzug, eher ein älterer, mit sichtbaren Platten: **Variante A** aus dem Entwurf (wuchtige Platten, schmales Visier).
+  Die gewählte Farbe bekommen die Akzente und das Visierglas.
+- **Zwei Wege zum Aufrüsten,** beide an der Anzugbank: **eigene Verbesserungen** in Stufen (Tempo, Schutz, Sprungkraft …, je Teil passende), bezahlt mit Coins, Mondkristallen
+  und Marserz, und **Module** in den Steckplätzen. Normale Verzauberungen gehen wie bisher zusätzlich.
+- **Sechs Materialien:** Leder, Kette, Kupfer, Eisen, Diamant, Netherit. Bis Kupfer und Eisen kommt man schnell, Diamant und Netherit dauern deutlich länger und sind dafür stark.
+- **Material zählt doppelt:** Es bestimmt, wie stark Module und Verbesserungen wirken und wie viele hineinpassen. In Netherit passen alle Module des Teils, darunter weniger.
+- **Annahmen** (aus 25/50/75/100 % für vier Materialien übertragen), in derselben Reihenfolge: Wirkung 15, 30, 45, 60, 80, 100 %; Steckplätze je Teil 1, 1, 1, 2, 2, 3; Shop, ganzer
+  Anzug: 60, 100, 150, 300, 700, 1200 Coins. Vorhandene Anzüge verlieren keine eingebauten Module.
+
 ## Stationslager und Auktionshaus
 
 Entschieden (User, 2026-12-28):
@@ -302,6 +330,21 @@ Entschieden (User, 2026-12-28):
 - **Abholauftrag:** Spieler stellen eine **Verladekiste** an ihren Abbauort. Ein anderer holt die Ware mit dem Frachter ab und bringt sie zur
   Station, dort landet sie im Lager des Auftraggebers. Der Lohn wird vorher hinterlegt.
 - **Auktionshaus:** `/auction` und ein NPC, nur Festpreise, keine Gebote. Verkauftes und Abgelaufenes landet im Lager.
+
+**Drei Kisten** (User, 2026-12-29). Die ersten beiden sind gebaut (Schalter `storage`), die Stationskiste und die Räume sind neu:
+
+| Kiste | Block | Inhalt | Ort |
+|---|---|---|---|
+| Dein Lager | Truhe | nur deins, nur diese Station, Fächer erweiterbar | Lagerraum nah am Eingang |
+| Stationskiste | Redstone-Truhe | gemeinsam für alle in dieser Station, zum Tauschen: Jeder legt hinein und nimmt heraus | Lagerraum |
+| Alle Stationen | Endertruhe | deine Lager in allen Stationen auf allen Planeten (User, 2026-12-29), Menü zur Auswahl, neue Stationen erscheinen von selbst | am anderen Ende der Station |
+
+- **Erweitern in zwei Schritten** (User, 2026-12-29), beides mit Space Coins: im Lager weitere Plätze freischalten und dazu weitere große Lager kaufen. Vorerst **höchstens 2 Seiten**
+  zu je 54 Plätzen. Preise und Grenze stehen in der `config.json` von Space, `storage.json` entfällt dafür (User, 2026-12-29); vorhandene Werte werden einmal übernommen. Annahmen: Ein Lager beginnt mit 27 Plätzen und wächst reihenweise um 9 bis 54, danach gibt es die zweite Seite; das gilt je
+  Station und auch für die Stationskiste. Wer schon mehr hat, behält es.
+- **Stationskiste:** beginnt mit 27 Plätzen. Alle zahlen Coins ein, bis die nächste Reihe oder Seite frei wird. Ein Verlauf zeigt, wer was hineingelegt und genommen hat. Mehrere Spieler
+  haben sie gleichzeitig offen, auch auf zwei Servern darf nichts doppelt entstehen.
+- Für die neuen Räume werden Mond und Mars neu erstellt, vorher Backup im Panel.
 
 Das Stationslager ersetzt das früher geplante Space-Lager, das überall denselben Inhalt hatte (User, 2026-12-28).
 
@@ -326,10 +369,16 @@ nur die Anzeige.
 
 Entschieden (User, 2026-12-28):
 
+- **Überall fliegen** (User, 2026-12-29), auch auf Mond und Mars, aber nicht zwischen den Planeten.
 - **Mehrere Modelle** wie bei den Raumschiffen: ein schnelles, eins mit mehreren Sitzen, eins für Fracht und Missionen, ein Kampfflugzeug.
 - **Steuerung umstellbar:** In `/settings` wählt jeder Spieler zwischen Start und Landung mit Anlauf oder einfach wie beim UFO. Das gilt für die Fahrzeuge,
   die beides können. Das UFO fliegt immer wie bisher.
 - **Waffen** treffen alle, nur keine Spieler in geschützten Zonen. Blöcke bleiben ganz (Annahme).
+
+## Verdania
+
+**Umfang** (User, 2026-12-29): Station mit eigenem Missionsleiter, Landeplatz und Shop; Missionen, in denen man seltene Tiere vor Wilderern rettet; eigene Tiere mit eigenem
+Aussehen, auch auf Bedrock; leuchtende Pflanzen und ein eigener Rohstoff zum Verkaufen und für Anzug-Module.
 
 ## Wachen an den Basen
 
@@ -383,23 +432,55 @@ wohl eine neue Welt.
 
 ## Bordmenü für Fahrzeuge
 
-**Entschieden** (User, 2026-12-28), gilt für alle Fahrzeuge, auch Autos. Jeder wählt in `/settings`, wie er sein Fahrzeug bedient:
+**Entschieden** (User, 2026-12-28), gilt für alle Fahrzeuge, auch Autos. Jeder wählt in `/settings`, wie er sein Fahrzeug bedient
+([Anzeige je Bereich](#anzeige-je-bereich)):
 
 1. **Slotleiste**, bevorzugt und der Standard: Der gewählte Platz sagt, was Rechts- und Linksklick tun, zum Beispiel 1 Strahl, 2 Tiere absetzen, 3 Hupe.
 2. **Menü-Item:** Ein Item in der Leiste öffnet immer ein Inventar, in dem man die Aktion wählt.
 3. **Formular:** dasselbe als Fenster mit Knöpfen.
 
 - **Belegung selbst wählen:** Welche Aktion auf welchem Platz und welcher Taste liegt, stellt jeder für sich ein. Sie gilt auf allen Servern.
+  Es gibt eine Belegung je Fahrzeugart (Auto, Boot, Raumschiff, später Flugzeug); was ein Modell nicht kann, wird übersprungen.
+- **Alles ist belegbar:** Leertaste, F, Links- und Rechtsklick und die Plätze der Leiste. Zur Wahl stehen die Aktionen des Fahrzeugs, dazu „Funktionen
+  durchschalten“ und „Menü öffnen“. Tasten, mit denen das Fahrzeug lenkt, sind dort nicht frei (im Raumschiff Springen und Sprinten).
+- **F öffnet das Bordmenü** in jedem Fahrzeug, solange man es nicht anders belegt. Auf Bedrock ist es ein Platz in der Leiste.
 - **Passt zur Art der Menüs in `/settings`:** Wer dort Inventare gewählt hat, bekommt nur Inventare, wer Formulare gewählt hat, nur Formulare.
 - **Kampfauto:** Beißen hupt nicht mehr. Die Hupe ist eine eigene Aktion (bisher macht die Leertaste beides).
 - **Ein Platz bleibt frei** (User, 2026-12-28): Auf Platz 9 liegt das eigene Item, zum Beispiel Essen, und funktioniert ganz normal.
 
-Ganz am Ende der Liste, die Einzelheiten werden vorher gemeinsam geplant (User, 2026-12-28). Vorschlag für das Menü:
+Bestätigt (User, 2026-12-28):
+
+- **Anfangsbelegung Auto und Boot:** Leertaste hupt, im Kampfauto beißt sie und die Hupe liegt auf einem Platz.
+- **Schutz vor dem Aussperren:** Liegt das Menü auf keiner Taste, geht es weiter mit `/vehicle`. Dazu ein Knopf „Zurücksetzen“ je Fahrzeugart.
 
 - **Im Menü:** Reiseziel, Tiere, Boxen und Laderaum, Licht, Hupe, Farbe, Mitflieger, Einpacken. Es zeigt nur, was das Fahrzeug kann.
 - **Direkt auf den Tasten bleiben** Fliegen, Schießen und der Strahl: Bei offenem Menü kommen keine Bewegungstasten an, das Schiff würde stehen.
-- **Öffnen:** im Schiff mit F (Bedrock: Platz in der Leiste), von außen mit Schleichen und Rechtsklick. Rechtsklick allein steigt weiter ein.
+- **Von außen öffnen:** Schleichen und Rechtsklick. Rechtsklick allein steigt weiter ein. Einpacken und Laderaum, die heute dort liegen, stehen dann im Menü;
+  zweimal schlagen packt weiter ein.
 - Baut auf dem Menü auf, das Schiffe schon mit F öffnen (Reiseziele und Tiere).
+- **Nicht überladen** (User, 2026-12-29): wenige Knöpfe, Seltenes eine Ebene tiefer. Die Actionbar zeigt Tempo, beim Fliegen auch die Höhe (User, 2026-12-29).
+
+### Anzeige je Bereich
+
+**Wunsch** (User, 2026-12-29): In `/settings` wählt man für jeden Bereich, wie er erscheint, zum Beispiel Fahrzeuge mit der Leiste, Reiseziele als Formular. Dazu ein Standard
+für alles, was nicht eigens gesetzt ist.
+
+- Core bekommt **Bereiche** für Menüs. Ein Plugin meldet einen Bereich an (Name, Symbol), der Spieler wählt „Standard“, Formular, Inventar oder Chat. Bereiche mit eigener
+  Art, wie die Leiste der Fahrzeuge, bieten sie zusätzlich an.
+- Vorschlag für die Bereiche: Fahrzeug-Bedienung, Reiseziele, Warps, Shop und Handel, Missionen, Party und Freunde, alles andere. Warps folgen wie alle dem Standard
+  (User, 2026-12-29).
+- Ein Menü wird nur einmal beschrieben (`menu/Menus` in Core), wie es aussieht, entscheidet allein Core. Nach dem Bordmenü stellen alle Projekte ihre alten Menüs darauf um
+  (User, 2026-12-29); `MenuDialogs` fällt danach weg.
+
+**Zuerst eine gemeinsame API** (User, 2026-12-28): Ein Fahrzeug sagt nur, was es kann (Aktion, Name, Icon, Zustand). Wie man sie auslöst, ist davon getrennt und für alle
+Fahrzeuge gleich: Slotleiste, Menü-Item, Formular, Tasten. Erst danach werden Autos, Boote und Schiffe darauf umgebaut.
+
+**Virtuelle Leiste** (User, 2026-12-28):
+
+- Im Fahrzeug liegt über dem Inventar eine Leiste mit Icons, an denen man erkennt, was auf welchem Platz liegt. Java wählt mit dem Mausrad und klickt rechts, Bedrock tippt
+  den Platz an.
+- Nur die Anzeige ändert sich, das echte Inventar bleibt unberührt. Nach dem Aussteigen und auch nach einem Absturz ist es deshalb wie vorher.
+- In der Actionbar steht nur noch das Tempo, nicht mehr die Werkzeuge.
 
 ## Raketen für den Jäger
 
@@ -431,6 +512,47 @@ Raumschiffe, die Schutzzonen auf Mond und Mars und ein echter Client.
 **Wunsch** (User, 2026-12-28): Auch mit der Java-Mod soll man auf dem Server an die eigenen Items kommen. Dafür gibt es seit Java-Addon 1.0.6
 den Reiter „CyberEnte-Server“ im Kreativinventar. Offen: mit einem echten Client auf unseren Servern prüfen, danach nachbessern.
 
+## Addon-Fahrzeuge über Geyser
+
+**Wunsch** (User, 2026-12-28): Bedrock-Spieler sehen auf dem Server die Fahrzeuge des Addons, ohne etwas herunterzuladen. Verhaltenspakete verschickt Geyser
+[nicht](https://geysermc.org/wiki/geyser/packs/), eigene Entities gehen aber über seine [API](https://geysermc.org/wiki/geyser/custom-entities) (ab 2.11.0, experimentell).
+
+- Aussehen, Animationen und Töne kommen aus dem Addon ins Bedrock-Pack, das Verhalten bleibt beim Plugin, dazwischen eine kleine Geyser-Erweiterung.
+- Zuerst ein Versuch mit einem Auto auf dem Space-Server, das jetzige Modell bleibt als Rückfall. Danach Autos, Boote und Schiffe.
+- Was dafür nötig ist, steht in [cars.md von Space](https://github.com/keksgauner/minecraft-cyberente-space/blob/master/docs/concepts/cars.md#bedrock).
+- Rückfall (User, 2026-12-28): Geht die eigene Entity nicht, kommt das Modell aus dem Resource Pack, ohne Pack das einfachste, das darf dann schlicht aussehen.
+- Offen: Sitz, Lenkung und Räder auf einem echten Bedrock-Gerät.
+
+## Gemeinsame Verträge für alle drei Plugins
+
+**Wunsch** (User, 2026-12-29): Core, CyberEnte und Space sind gleich aufgebaut und fühlen sich im Spiel gleich an. Was einmal beschrieben ist, erscheint als Mod-Fenster,
+Formular, Inventar und Chat, und steht von selbst als „nicht eingestellt“ in `/settings`.
+
+**`/settings`** (User, 2026-12-29): erste Seite die globalen Einstellungen, dahinter ein Menü mit mehreren Seiten für gezielte: Bereich anklicken, dann wählen, was gelten soll,
+auch die Tastenbelegung je Fahrzeugart. Dort wechselt man auch zwischen den Plugins.
+
+Plan nach der Prüfung des Codes, in dieser Reihenfolge:
+
+| Vertrag | Was | Größe |
+|---|---|---|
+| Menü | `Menus` in Core bekommt Seiten, die Marke „gewählt“ und Suche. Zurück und Schließen kommen immer von Core und stehen immer unten. Die Art `mod` kommt später dazu, ohne Umbau der Plugins | L |
+| Bereich | einmal anmelden, erscheint in `/settings`; Zwischenstand liegt in `feat/menu-areas` | M |
+| Einstellung | ein Weg zum Speichern, mit „nicht eingestellt“. Annahme: in der gemeinsamen Datenbank, gilt also auf beiden Servern; bisherige Werte werden übernommen | M |
+| Schalter | `Switches` zieht von CyberEnte nach Core, alle drei nutzen dasselbe Menü | M |
+| Datei | Einzelne Einstellungen gehören in die `config.json`, eigene Dateien nur für lange Listen (Shop, Missionen). Laden mit Vorlage und eine Regel für falsche Werte, statt fünfmal derselbe Block in Space | S |
+| Modul | sicheres Beenden wie in Core: Ein Fehler überspringt nicht den Rest | S |
+
+- **Hilfen in Inventaren** (User, 2026-12-29), überall gleich und über die API in Core: ein **i-Symbol** in der Ecke, das beim Drüberfahren (Bedrock: Antippen) kurz sagt, wofür das
+  Inventar da ist, und **blasse, wechselnde Bilder in leeren Plätzen** wie am Schmiedetisch, die zeigen, was hineingehört. Sie sind nur Bilder: Niemand kann sie herausnehmen.
+  Annahmen: Die blassen Bilder gibt es nur, wo ein Platz etwas Bestimmtes erwartet (Anzugbank, Verkaufen), nicht im Lager. Sind alle 54 Plätze für Items da (Lager,
+  Stationskiste), steht das i im Menü davor.
+- **Neue Funktionen** sind überall erst aus (User, 2026-12-29). Was heute an ist, bleibt an.
+- **Umbauen lohnt sich** (User, 2026-12-29), wo Code die API nicht nutzt oder eine fehlt. Core gibt deshalb seinen eigenen Schalter-Code (`CoreFeature`, `SwitchSubcommand`) für
+  `Switches` auf.
+- **Core-Schalter** (Abwägung des Agenten, 2026-12-29): wirken weiter nach einem Neustart. Umschalten im Betrieb hieße, Datenbank und Befehle im Lauf ab- und anzumelden;
+  das bringt selten etwas und viele Fehlerquellen. Der Schalter zeigt, ob er sofort oder nach dem Neustart wirkt, so kann ein Modul später einzeln nachziehen.
+- **Bewusst nicht vereinheitlicht:** Fenster mit echten Items (Lager, Rucksack, Laderaum, `/invsee`), Datenbankklassen, Missions- und Shop-Dateien.
+
 ## Eigene Menüs in Mod und Addon
 
 Wunsch (User, 2026-12-28): Menüs im eigenen Aussehen. Wer die Mod oder das Addon hat, bekommt sie von selbst, alle anderen das Formular. Umstellen geht weiter
@@ -438,6 +560,8 @@ in `/settings`. Kommt erst nach der Pause.
 
 **Grundlage:** Alle Menüs laufen schon über Core (`MenuDialogs`, `MenuStyle` mit `dialog`, `chest`, `chat`). Eine vierte Art `mod` gilt damit für alle Menüs von
 CyberEnte, Core und Space, ohne sie einzeln umzubauen.
+
+**Aussehen** (User, 2026-12-29): **dunkel mit Türkis**, ein Raumschiff-Bildschirm in den Farben des Logos (Entwurf A).
 
 | Schritt | Was | Aufwand |
 |---|---|---|
@@ -451,7 +575,7 @@ CyberEnte, Core und Space, ohne sie einzeln umzubauen.
 als Mod-Fenster, Formular, Inventar oder Chat gezeigt. CyberEnte, Core, Space, das Bordmenü (Nr. 23) und andere Plugins benutzen nur diese API, keins baut eigene
 Fenster. Sie entsteht aus `MenuDialogs` und `MenuEntry` und gehört zu Schritt 1.
 
-Reihenfolge: 1 bis 3 für Java, dann 5, Bedrock zuletzt. Das Bordmenü (Nr. 23) nutzt dieselben Menüs, darum vor Nr. 23 entscheiden, was zuerst kommt.
+**Reihenfolge** (User, 2026-12-28): Schritt 1, dann das Bordmenü (Nr. 23) darauf, danach 2 und 3 für Java, dann 5, Bedrock zuletzt.
 
 **Vorher mit dem User klären:** Aussehen (Vorschau zeigen), ob auch das Inventar-Menü ein eigenes Aussehen bekommt, und ob auf Bedrock alle mit dem Pack das neue
 Aussehen bekommen.
@@ -465,19 +589,19 @@ Sie haben eigene Fähigkeiten. Wer sie nicht im Shop kauft, wertet an der Werkba
 |---|---|---|
 | Energieklinge | Eisenschwert | stößt Gegner weg |
 | Energieschild | Schild | hält auch Laser auf |
-| Kampfpanzer | Eisenrüstung | weniger Schaden durch Laser und Raketen |
 | Laser Gun | gibt es schon | ersetzt Bogen und Pfeile |
 | Weltraum-Ration | Steak | sättigt länger |
 | Med-Kit | goldener Apfel | heilt sofort, mit Wartezeit |
 
-Offen: genaue Werte, Preise und Rezepte. Auf Bedrock wirken die Fähigkeiten über das Plugin, die Bilder kommen aus dem Pack.
+**Entschieden** (User, 2026-12-29): so bauen, ohne Kampfpanzer, den ersetzt der Kampfanzug. Schutz gegen Laser wird eine seiner Verbesserungen. Werte und Preise setzt der Agent
+ausgewogen, änderbar in einer Datei. Auf Bedrock wirken die Fähigkeiten über das Plugin, die Bilder kommen aus dem Pack.
 
 ## Reihenfolge
 
 Vom Kleinen zum Großen (User, 2026-12-28), aber nie vor dem, was gebraucht wird. Alles umsetzen, am Ende testen, dann auf die Server laden. Was nicht
 voneinander abhängt, geht mit mehreren Agenten gleichzeitig.
 
-**Stand:** Nr. 1 bis 22 und 29 sind veröffentlicht und auf beiden Servern installiert (2026-12-28). Weiter geht es nach der Pause mit Nr. 23, wenn der User es sagt.
+**Stand:** Nr. 1 bis 22 und 29 sind veröffentlicht und auf beiden Servern installiert (2026-12-28). Als Nächstes kommt die Menü-API (Nr. 30, Schritt 1), dann Nr. 23.
 
 **Geplant**
 
@@ -506,14 +630,16 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig.
 | 21 | [Raketen für den Jäger](#raketen-für-den-jäger) | mittel | Space, Pack | 4, 20 |
 | 22 | [Landeplätze und Startbahn an den Basen](#landeplätze-startbahn-und-bases) | mittel | Space | 7; Startbahn für 24 |
 | | **Großes Release:** Gesamttest, Update-Test, neue Hauptversionen, Backup, Installation | | alle | 1–22 |
-| 23 | [Bordmenü für Fahrzeuge](#bordmenü-für-fahrzeuge): Bedienung und Belegung wählbar | groß | Space | 20; Belegung vorher mit dem User planen |
+| 23 | [Bordmenü für Fahrzeuge](#bordmenü-für-fahrzeuge): Bedienung und Belegung wählbar | groß | Space, Core | 20 und Schritt 1 von 30 |
+| 32 | [Verkaufen im Shop](#verkaufen-im-shop) (User, 2026-12-28: direkt nach dem Bordmenü) | mittel | Space | 23 |
 | 24 | [Flugzeuge](#flugzeuge) | groß | Space, Pack, Java-Addon | 20, 22 |
 | 25 | `earth`, `nether`, `end` mit eigener Basis | sehr groß | Space | 7 |
 | 26 | Verdania mit eigenem Leiter | sehr groß | Space, Pack | 7 |
 | 27 | [Wachen an den Basen](#wachen-an-den-basen) | mittel | Space | 7, 17, bewusst spät |
 | 28 | [Rennstrecken](race-track.md) | sehr groß | Space | Party |
 | 29 | Keine Plünderer-Patrouillen und fahrenden Händler auf den eigenen Welten, per Gamerule; `world` bleibt, wie sie ist (User, 2026-12-28) | klein | Core | fertig |
-| 30 | [Eigene Menüs in Mod und Addon](#eigene-menüs-in-mod-und-addon), Standard für alle, die sie haben | groß | Core, Java-Addon, Pack, Bedrock-Addon | erst nach der Pause; besser vor 23 planen |
+| 30 | [Eigene Menüs in Mod und Addon](#eigene-menüs-in-mod-und-addon), Standard für alle, die sie haben | groß | Core, Java-Addon, Pack, Bedrock-Addon | Schritt 1 vor 23, der Rest danach |
+| 33 | [Addon-Fahrzeuge über Geyser](#addon-fahrzeuge-über-geyser), Versuch mit einem Auto | mittel | Space, Pack, Bedrock-Addon | nach 32, zusammen mit 30 |
 | 31 | [Kampf-Sachen für den Weltraum](#kampf-sachen-für-den-weltraum) | mittel | Space, Pack | erst nach der Pause; Werte vorher mit dem User |
 
 Ab Nr. 8 neu vom Kleinen zum Großen sortiert (User, 2026-12-28). Danach kommen die Wachen und ganz zum Schluss die Rennstrecken, wie gewünscht.

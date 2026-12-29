@@ -58,7 +58,7 @@ class WelcomeListenerTest {
     void withoutTheModThereIsAHint() {
         join(false, Set.of("minecraft:brand"));
         verify(this.messages).send(this.player, "welcome.line");
-        verify(this.messages).send(this.player, "welcome.mod-tip");
+        verify(this.messages).send(this.player, "welcome.mod-missing");
     }
 
     @Test
@@ -73,28 +73,28 @@ class WelcomeListenerTest {
     void withTheModThereIsNone() {
         join(false, Set.of("minecraft:brand", WelcomeListener.MOD_CHANNEL));
         verify(this.messages).send(this.player, "welcome.line");
-        verify(this.messages, never()).send(this.player, "welcome.mod-tip");
+        verify(this.messages, never()).send(this.player, "welcome.mod-missing");
     }
 
     @Test
     void anOldModIsNamed() {
         newest("1.0.6");
         join(false, Set.of(WelcomeListener.MOD_CHANNEL, WelcomeListener.VERSION_CHANNEL + "1.0.5"));
-        verify(this.messages).send(this.player, "welcome.mod-old", Version.of(1, 0, 6));
+        verify(this.messages).send(this.player, "welcome.mod-update", Version.of(1, 0, 6));
     }
 
     @Test
     void aModThatDoesNotTellItsVersionIsOld() {
         newest("1.0.6");
         join(false, Set.of(WelcomeListener.MOD_CHANNEL));
-        verify(this.messages).send(this.player, "welcome.mod-old", Version.of(1, 0, 6));
+        verify(this.messages).send(this.player, "welcome.mod-update", Version.of(1, 0, 6));
     }
 
     @Test
     void theNewestModIsFine() {
         newest("1.0.6");
         join(false, Set.of(WelcomeListener.MOD_CHANNEL, WelcomeListener.VERSION_CHANNEL + "1.0.6"));
-        verify(this.messages, never()).send(eq(this.player), eq("welcome.mod-old"), any());
+        verify(this.messages, never()).send(eq(this.player), eq("welcome.mod-update"), any());
     }
 
     @Test
@@ -135,8 +135,8 @@ class WelcomeListenerTest {
         newest(this.newestAddon, "0.1.6");
         join(true, Set.of());
         verify(this.messages).send(this.player, "welcome.line");
-        verify(this.messages, never()).send(this.player, "welcome.mod-tip");
-        verify(this.messages).send(this.player, "welcome.addon-tip", Version.of(0, 1, 6));
+        verify(this.messages, never()).send(this.player, "welcome.mod-missing");
+        verify(this.messages).send(this.player, "welcome.addon-short", Version.of(0, 1, 6));
     }
 
     private void join(boolean bedrock, Set<String> channels) {

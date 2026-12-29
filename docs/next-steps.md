@@ -1,6 +1,6 @@
 # Weitermachen – Stand und nächste Schritte
 
-Stand: 2026-12-28. Diese Datei ist die Übergabe: Mit Verweis auf sie kann die Arbeit direkt
+Stand: 2026-12-29. Diese Datei ist die Übergabe: Mit Verweis auf sie kann die Arbeit direkt
 fortgesetzt werden. Pfade relativ zu `src/main/java/de/datenente/cyberente/`.
 
 ## Nächste Punkte
@@ -17,7 +17,7 @@ Punkte entfernen und den Stand anpassen.
 
 ## Stand
 
-Veröffentlicht: CyberEnte **4.0.0**, Core **4.1.0**, Space **1.1.0**, Resource Pack **4.1.0**, Java-Addon **2.0.0**, Bedrock-Addon **2.0.0** (Minecraft 26.3).
+Veröffentlicht: CyberEnte **4.0.0**, Core **4.3.0**, Space **1.3.0**, Resource Pack **4.1.1**, Java-Addon **2.0.0**, Bedrock-Addon **2.0.0** (Minecraft 26.3).
 Offene Prüfungen zu Fahrzeugen, Mond, UFO, Missionen, Hühnern und Zufallsrezepten:
 `docs/next-steps.md` in CyberEnte-Space. Was das Plugin kann, steht in [features.md](features.md), die Entscheidungen in
 [decisions.md](decisions.md).
@@ -25,20 +25,16 @@ Offene Prüfungen zu Fahrzeugen, Mond, UFO, Missionen, Hühnern und Zufallsrezep
 ## Übergabe (2026-12-28)
 
 Das große Release ist veröffentlicht und auf beiden Servern installiert, der Plan bis Nr. 22 und Nr. 29 ist damit fertig. Auf dem Space-Server ist `bases` an, Mond und
-Mars sind neu erstellt. Die Pause ist vorbei (User, 2026-12-28), nach den Menü-Bildern kommt Nr. 23.
+Mars sind neu erstellt. Die Pause ist vorbei (User, 2026-12-28), als Nächstes kommen die Menü-API (Nr. 30, Schritt 1) und das Bordmenü (Nr. 23).
 
-**In Arbeit: eigene Bilder in den Menüs.** Der Code ist fertig und mit Servertests auf 26.3, 26.2 und Folia getestet; Pack 4.1.0, Core 4.1.0 und Space 1.1.0 sind veröffentlicht.
-Es fehlt noch, in dieser Reihenfolge:
-
-1. Neues Backup, falls die vom 2026-12-28 („vor Core 4.1.0“, „vor Space 1.1.0“) zu alt sind, dann auf beide Server.
-2. `shop.json` auf dem Space-Server erst mit Space 1.1.0 anpassen, die alte Version kennt unsere Items nicht als Symbol. Vom User freigegeben: Symbole
-   `ship_scout`, `laser_gun` und `suit_helmet`; dazu Gravitationslaser (150, Missionen), Laser Gun (200) und 8 Raketen (20, beide Kampf).
+Core 4.1.0 und Space 1.1.0 (eigene Bilder in den Menüs) laufen seit 2026-12-28 auf beiden Servern, die `shop.json` auf dem Space-Server ist angepasst.
+Offen: die Bilder mit echten Clients ansehen, Java mit und ohne Pack.
 
 Getestet mit Servertests auf Paper 26.2, 26.3 und Folia, einem Update von den alten Versionen (auch mit neu erstelltem Mond und Mars) und einzeln mit simulierten Spielern,
 nicht mit echten Clients. Die Spieltests liegen nur lokal unter `~/.cache/cyberente-agents/probe-*`.
 
 Alle anderen neuen Funktionen sind auf den Servern noch **aus**, der User schaltet sie selbst ein (User, 2026-12-28): `/cyberente enable <funktion>` und
-`/space enable <funktion>`. In vorhandenen `shop.json` fehlen Gravitationslaser, Raketen und Laser Gun, siehe Konfiguration von Space.
+`/space enable <funktion>`.
 
 Offen aus dem Plan: Coin-Item als Bonus für die letzte Stufe einer Mission (`coins.give` mit Schlüssel). `CyberEnteSpace.java` aufteilen.
 
@@ -48,20 +44,36 @@ wenn niemand online ist (User, 2026-12-28). `world` bleibt immer unberührt.
 **`send-namespaced: false`** in `spigot.yml` hält Wörter mit Doppelpunkt von den Clients fern, richtige Befehle würden rot. Neue Befehle mit solchen Wörtern
 brauchen `Nodes.acceptOwnIds` (Core).
 
-## Zu prüfen: Lichter auf Bedrock
+## Zu prüfen: Fahrzeuge auf Bedrock
 
-Nur in gerenderten Vorschauen und mit simulierten Spielern geprüft, nicht im Spiel. Auf dem Server (Geyser), am besten nachts:
+- **Stehen Autos, Boote und Schiffe mit Pack 4.1.1 wieder richtig?** Vorher steckten sie im Boden, weil Bedrock nur den ersten Render-Controller auf den Kopf
+  des Rüstungsständers setzt (User, 2026-12-28, Foto). Ursache aus dem Foto geschlossen, die Lösung ist noch nicht im Spiel gesehen.
+- Die Lichter im Pack sind dafür aus. Zurück kommen sie nur mit einem Weg, der mit einem Controller auskommt, oder über das Addon.
+- Im Addon: Helligkeit der Lichtkegel, Bremslichter, Auspuff, Lenkrad.
 
-- **Gehen Lichtkegel, Bremslichter und Auspuff überhaupt an?** Space schreibt den Zustand (fährt, dunkel, bremst) in das linke Bein des Rüstungsständers
-  (`BedrockSignal`), Geyser macht daraus `q.skin_id`. Dass ein Modell am Kopf das lesen kann, ist nirgends beschrieben. Sonst sieht alles aus wie vorher.
-- Kommt das Triebwerksfeuer im Flug (`q.ground_speed`), die kleine Flamme mit Pilot, und geht nach dem Aussteigen alles aus?
-- Richtung und Helligkeit der Kegel, grüner Schein unter dem UFO, Felgen von außen (waren falsch herum), nichts verschwindet am Bildrand.
+## In Arbeit
 
-Im Addon: Helligkeit der Lichtkegel, Bremslichter, Auspuff, Lenkrad.
+**Zwei Etappen** (User, 2026-12-29): erst alles umsetzen, mit Agenten und einem Koordinator, dann prüft ein Agent alles zusammen und behebt Fehler. Danach mergen.
+
+- Core 4.3.0 und Space 1.3.0 sind veröffentlicht, CyberEnte 4.0.1 folgt mit dem Merge von PR 102. Auf den Servern läuft noch der alte Stand.
+- **Umsetzung noch nicht freigegeben** (User, 2026-12-29): erst fertig planen, dann auf sauberem Stand beginnen, ohne offene Branches und Pull Requests.
+- Anzeige je Bereich in Core: ungeprüfter Zwischenstand, nur lokal als `~/.cache/cyberente-agents/parked/core-menu-areas.patch`.
+- Eigene Belegung je Spieler (Space): in `master`, noch ohne Release, Hilfe und Doku. Das Release 1.4.0 kommt nach dem gemeinsamen Test.
+- **Umfang** (User, 2026-12-29): alles aus dem Plan. Reihenfolge: gemeinsame Verträge mit Anzeige je Bereich → Bordmenü → alle Menüs auf die gemeinsame API → Verkaufen im Shop → Stationskiste und Lagerräume → Kampfanzug →
+  Mod-Fenster und Geyser-Versuch → Kampf-Sachen → Flugzeuge → Basen in `earth`, `nether`, `end` → Verdania → Wachen → Rennstrecken.
+
+### Testlücken (gelesen am 2026-12-29, für Etappe 2)
+
+1. Core führt seine Unit-Tests bei Pull Requests nicht aus (`ci.yaml`), nur beim Release. Folia läuft in keiner CI.
+2. `DropChestListener` (CyberEnte): Verdacht auf doppelte Items, wenn ein anderes Plugin den Wurf abbricht (Fahrzeug, Inventarsperre, Missions-Items).
+3. Space hat keinen simulierten Spieler im Servertest: Kein Menü wird geöffnet, die Fahrzeugleiste nur mit Mocks geprüft. Grundlage für vieles Weitere.
+4. Nur gegen Ersatz statt MariaDB geprüft: Inventare je Weltgruppe, Stationslager, Belohnung genau einmal, Fahrzeug-Belegung.
+5. Items und Geld zusammen: Rucksack und Module bei Tod und Stopp, Kauf bei Datenbank-Ausfall, Laderaum, `/invsee`-Fenster, Truhen im Vanish, Kopf nach dem Tod.
+6. Ohne Recht abgelehnt: kaum geprüft. Bedrock-Zweige in Space und CyberEnte: gar nicht.
 
 ## Später auf dem Live-Server umstellen
 
-- Space-Server: `recipes` in `vehicle.json` auf `true`, damit Spieler Fahrzeuge craften können (User, 2026-12-28: später). Vorher Freigabe holen.
+- Space-Server: beim nächsten Update `recipes` in `vehicle.json` auf `true`, damit Spieler Fahrzeuge craften können (vom User freigegeben, 2026-12-29).
 - Space-Server: Welten neu erstellen, wenn sich an ihnen etwas geändert hat (User, 2026-12-28), zusammen mit dem Release, das die Änderung bringt. Gemeint sind
   Mond, Mars und Lobby, nie `world` (Annahme). Vorher Backup im Panel, danach ohne weitere Rückfrage (User, 2026-12-28) und dem User berichten: Bauten und Kisten darin gehen verloren.
   Nötig wird es wohl mit Lufterzeuger, größerer Hauptbasis und kleinen Basen.
