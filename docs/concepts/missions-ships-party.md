@@ -657,6 +657,8 @@ Vom User am 2026-12-29:
 - **Geliehenes** wie die Gravity Gun verschwindet nicht mehr, wenn man aus Versehen Q drückt. Es bleibt im Inventar, solange die Mission läuft.
 - **Schwere Fracht in Schutzzonen:** Container dürfen hinein (User, 2026-12-29), Monster bleiben draußen.
 - **Rettungsschiff und Frachter** schießen mit Linksklick einen schwachen Laser (User, 2026-12-29), 1,5 statt 4 Herzen Schaden.
+- **Flaggen in Schutzzonen** (User, 2026-12-29): aufhängen und abnehmen nur im Baumodus (`/build`).
+- **`/give` mit falschem Item** (User, 2026-12-29): nur der kurze Fehler, keine Liste mit allem, was möglich ist.
 - **Gravity Gun ohne Ziel:** Rechtsklick schickt nur einen kurzen Strahl los, ohne Text.
 - **Strahl der Gravity Gun:** geht von der Hand zur Kiste, nicht mehr schräg an der Hand vorbei.
 - **Laser Gun:** macht auch bei wilden Tieren Schaden, zum Beispiel bei Mondkühen (User, 2026-12-29). Annahme: nicht bei gezähmten Tieren und Dorfbewohnern.
