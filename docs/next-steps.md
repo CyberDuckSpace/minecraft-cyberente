@@ -75,18 +75,18 @@ Agenten setzen um, höchstens 4 gleichzeitig (User, 2026-12-29), ein Koordinator
   - In Etappe 2 mit simulierten Spielern prüfen: Verkaufsfenster bei Schließen, Tod, Weltwechsel, Absturz, vollem Inventar, Bedrock. Tageslimit mit zwei Servern.
   - Möglicher Fehler auf Folia: Stoppt der Server, während jemand im Fenster etwas an der Maus hält, kommt der Stapel vielleicht doppelt zurück. Kein Hindernis, live laufen nur
     Paper-Server (User, 2026-12-29); ein einfacher Schutz kommt trotzdem dazu.
-  - Live `shop.json`: Autos und Boote (`vehicle:…`) nachtragen, die Eisenrüstung entfernen.
+  - Live `shop.json` am besten ganz neu aus der Vorlage, mit den Kampf-Sachen und neuen Preisen. Sonst einzeln: Autos und Boote (`vehicle:…`) nachtragen, die Eisenrüstung entfernen.
 - **Weiter seit 2026-12-29** (User). Alle drei Agenten sind fertig, die Zweige sind auf `feat/stage-1` je Repo zusammengeführt;
   Space baut damit, Unit-Tests grün. Das Pack sammelt sich auf `work/stage-1` (Vega und 16 Farben, ohne neue Version).
   Bauen: `~/.cache/cyberente-agents/space-build.sh <Ordner>`. In Arbeit:
-  - `feat/combat` (Space, Pack `work/combat`): Kampf-Sachen und Panzerwagen
   - `feat/mod-menus` (Core, Java-Addon): Mod-Fenster, Schritte 2, 3 und 5 aus [Eigene Menüs](concepts/missions-ships-party.md#eigene-menüs-in-mod-und-addon)
   - `feat/far-missions` (Space): Missionsziele teilweise weiter weg, Coin-Item als Bonus der letzten Stufe, Menüs von Missionen, Anzug, Flaggen und Welten auf die gemeinsame API
-  - `feat/station-chest` (Space): Stationskiste, Lagerräume, Menüs von Lager, Auktionshaus und Aufträgen
+  - `feat/economy` (Space): NPCs mit wählbarem Angebot, Preise und Tageslimit abstimmen
+  - `feat/cargo-boxes` (Space, Pack `work/cargo-boxes`): Frachtboxen und Traktorstrahl
 - Eigene Belegung je Spieler (Space): in `master`, noch ohne Release, Hilfe und Doku. Das Release 1.4.0 kommt nach dem gemeinsamen Test.
 - **Umfang** (User, 2026-12-29): alles aus dem Plan. **Reihenfolge nach Aufwand,** klein zuerst (User, 2026-12-29), nach den drei laufenden Zweigen:
   - Klein: NPCs mit wählbarem Angebot, Preise und Tageslimit abstimmen
-  - Mittel: Wachen → Kampf-Sachen → Panzerwagen → Geyser-Versuch für Bedrock (Menüs und ein Auto)
+  - Mittel: Geyser-Versuch für Bedrock (Menüs und ein Auto)
   - Groß: [Frachtboxen](concepts/missions-ships-party.md#frachtboxen) → Kampfanzug → Waffen und Strahlen aufrüsten (braucht beide davor) → Mod-Fenster → Flugzeuge
   - Sehr groß: Basen in `earth`, `nether`, `end` → Verdania → Rennstrecken
   - **Ablauf** (User, 2026-12-29, ersetzt das etappenweise Veröffentlichen):
@@ -96,7 +96,6 @@ Agenten setzen um, höchstens 4 gleichzeitig (User, 2026-12-29), ein Koordinator
     4. Auf beiden Servern, vom User freigegeben: Backup im Panel, Update-Befehl, Live-Configs anpassen, neu starten. CyberEnte-Server nur, wenn niemand online ist.
     5. Der User schaut es sich an, danach kommen die Fragen für den Schluss.
   - Mond und Mars dürfen auf dem Space-Server beim Installieren neu erstellt werden, dort ist noch nichts gebaut (User, 2026-12-29). `world` bleibt unberührt.
-  - Nach `feat/station-chest`: `FreightTrips.load` nur den eigenen Frachter beladen lassen, `freighters.near(crate, LOADING_DISTANCE, List.of(player))`.
   - Beim Installieren alle drei Plugins im selben Neustart.
   - Nach dem Leben auf dem Mars: Preise noch einmal gegen die Beute auf dem Mars rechnen. Trümmer, Raider und Meteoroiden dürfen Fahrzeuge nicht zerstören (Annahme). Wachen gelten auch für die
     Stationen auf Verdania, Erde, Nether und End (Annahme).
@@ -116,6 +115,12 @@ Nach der Installation mit dem User durchgehen. Umgesetzt ist jeweils die Empfehl
 | Ist `moon_monsters` aus, bleiben die normalen Monster auf dem Mond? | ja |
 | Eigener Bereich „Updates“ in `/settings`, nur für Admins sichtbar? | ja |
 | `/update check` antwortet im Chat, statt danach das Menü zu öffnen? | ja |
+| Stationskiste: Reihen 250/500/750, Seite 2 1000; eigenes Lager 25/50/75, Seite 2 100 Coins? | ja, Teil der Preisabstimmung |
+| Stationskiste: Klick verschiebt den Stapel, Rechtsklick die Hälfte, kein Ziehen mit der Maus? | ja |
+| Alter Verlauf der Stationskiste wird nie gelöscht, gezeigt werden 200 Einträge? | ja |
+| Jedes Rezept der Kampf-Sachen braucht einen Mondkristall? | ja |
+| `rockets` hängt an `vehicle` statt an `ships`, weil auch der Panzerwagen Raketen hat? | ja |
+| Der Panzerwagen zielt höchstens 60° zur Seite, der Turm dreht sich nicht mit? | ja |
 | Ein hellgraues UFO sieht ohne Pack aus wie das ungefärbte | so gelassen |
 
 **Entschieden** (User, 2026-12-29): Raider selten auch auf dem Mond. In Schutzzonen ist jeder Schaden aus. Die Party darf mit einem Fahrzeug alles wie der Besitzer. Frei wird es 30 Minuten
