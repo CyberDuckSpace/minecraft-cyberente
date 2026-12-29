@@ -75,12 +75,14 @@ Agenten setzen um, höchstens 4 gleichzeitig (User, 2026-12-29), ein Koordinator
   - In Etappe 2 mit simulierten Spielern prüfen: Verkaufsfenster bei Schließen, Tod, Weltwechsel, Absturz, vollem Inventar, Bedrock. Tageslimit mit zwei Servern.
   - Möglicher Fehler auf Folia: Stoppt der Server, während jemand im Fenster etwas an der Maus hält, kommt der Stapel vielleicht doppelt zurück. Kein Hindernis, live laufen nur
     Paper-Server (User, 2026-12-29); ein einfacher Schutz kommt trotzdem dazu.
+  - `earth`, `nether`, `end` und später `verdania` auf dem Space-Server einschalten. Vorher prüfen, dass es dort keine Welten oder Ordner mit diesen Namen gibt. Das Anlegen hält den
+    Server kurz an, die Dauer steht im Log.
   - Live auf dem Space-Server: `/shop reset confirm` (legt eine Kopie der alten Datei an), in `missions.json` die Coins von `moon_crystal` 25/50/100, `mars_ore` 35/65/120 und
     `two_planets` 60/120/230, Lagerpreise in `config.json`, falls `storage` dort schon steht.
 - **Weiter seit 2026-12-29** (User). Alle drei Agenten sind fertig, die Zweige sind auf `feat/stage-1` je Repo zusammengeführt;
   Space baut damit, Unit-Tests grün. Das Pack sammelt sich auf `work/stage-1` (Vega und 16 Farben, ohne neue Version).
   Bauen: `~/.cache/cyberente-agents/space-build.sh <Ordner>`. In Arbeit:
-  - `feat/worlds` (Space): Basen in `earth`, `nether`, `end`
+  - `feat/verdania` (Space, Pack `work/verdania`): Verdania, dazu das Aussehen von Gaia
   - `feat/races` (Space): [Rennstrecken](concepts/race-track.md)
   - `feat/geyser-trial` (Space, Pack `work/geyser-trial`, Bedrock-Addon): Versuch mit Formularen im eigenen Aussehen und einem Auto
   - `feat/planes` (Space, Pack `work/planes`): Flugzeuge
@@ -139,6 +141,11 @@ Nach der Installation mit dem User durchgehen. Umgesetzt ist jeweils die Empfehl
 | Mit `tractor_beam` teilen sich Tiere und Mitfahrer die Plätze (Rettungsschiff 8, Frachter 12)? | ja |
 | Aufrüsten: Werte in `upgrades.json` (Stufe 3: Laser Gun 4,5 Herzen und 50 Blöcke, Gravity Gun 15 Blöcke, Strahl 56 Blöcke)? Eine Stufe verbessert alles zusammen? | ja |
 | Aufrüsten: Plätze im Schiff und Schleuderkraft der Gravity Gun bleiben gleich, geliehene Missionswaffen bekommen keine Stufe? | ja |
+| Die Missionsleitung der Erde heißt Gaia und trägt Gelb? | ja |
+| Nether und End ohne Missionsleitung und Missionen, das Schloss im Nether ohne Ausgang? | ja |
+| Angebot: Erde Grundausstattung und Fahrzeuge, Nether Grundausstattung und Kampf, End Grundausstattung? | ja |
+| Rahmen in den neuen Endstädten sind geschützt, dort gibt es also keine Elytren? | ja |
+| Nach dem Ausschalten bleiben `earth`, `nether` und `end` geschützt bestehen, mit `world_warps` weiter per `/warp` erreichbar? | ja |
 | Ein hellgraues UFO sieht ohne Pack aus wie das ungefärbte | so gelassen |
 
 **Entschieden** (User, 2026-12-29): Raider selten auch auf dem Mond. In Schutzzonen ist jeder Schaden aus. Die Party darf mit einem Fahrzeug alles wie der Besitzer. Frei wird es 30 Minuten
