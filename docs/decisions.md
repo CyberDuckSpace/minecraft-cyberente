@@ -1163,3 +1163,15 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
 - **Nachtrag (User, 2026-12-29):** `/cyberente give` entfällt, `/give` kann dasselbe. `/cyberente whitelist` ist jetzt `/whitelist` und ersetzt den
   Befehl von Minecraft: Die Datenbank füllt die Whitelist des Servers beim Start und im Betrieb. Ohne Datenbank kommen nur OPs hinein.
 - **Status:** umgesetzt, noch nicht installiert
+
+## ADR-072: `/invclear` leert Inventare endgültig
+
+- **Entscheidung (User, 2026-12-29):** Ein Befehl leert Inventar, Rüstung, Endertruhe und XP in allen Weltgruppen, für alle oder einen Spieler. Konto, Lager
+  und Auktionshaus bleiben.
+- **Umsetzung:** Core löscht nichts, sondern merkt sich den Zeitpunkt (`inventory/wipes.json`). Items, Gruppen, Kopien und offene Änderungen von vorher zählen
+  ab dann als leer, auch aus dem Journal und ohne Datenbank. Wer online ist, wird sofort geleert, alle anderen beim nächsten Join. Erledigt steht im PDC, also in
+  derselben Datei wie die Items.
+- **Konsequenzen:** Gilt je Server. Alte Zeilen bleiben in der Datenbank, bis die Gruppe neu gespeichert wird. Beschädigte Einträge bleiben beschädigt. Ist
+  `wipes.json` kaputt, wird niemand geleert.
+- **Annahmen, nicht bestätigt:** Nur OPs und die Konsole, Rückfrage mit `confirm`, Standard aus.
+- **Status:** umgesetzt, noch nicht installiert

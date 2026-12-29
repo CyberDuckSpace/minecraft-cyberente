@@ -24,6 +24,7 @@ Jede Funktion lässt sich einzeln [an- und ausschalten](configuration.md#funktio
 | 🌱 Replanter | Automatisches Nachpflanzen | Ernten | – |
 | 🎚️ Schalter | Funktionen im laufenden Betrieb an- und ausschalten, ohne Neustart, in einem Fenster für alle drei Plugins | `/cyberente features`, `/core features`, `/space features` | `features` |
 | 📊 Spieler-Statistik | Spielzeit, zuletzt gesehen und Tode werden in der Datenbank erfasst und angezeigt; Bestenlisten und Werte anderer für OPs; Inventare und Endertruhen ansehen und bearbeiten für OPs, auch offline, mit Protokoll | `/seen`, `/playtime`, `/death`, `/info`, `/invsee` | – |
+| 🧹 Inventare leeren | Inventar, Endertruhe und XP aller oder einzelner Spieler auf einmal leeren, auch offline (nur OPs, mit Rückfrage). Standard aus | `/invclear` | `features.invclear` |
 | 🖼️ Bilder im Chat | Zeigt ein Bild aus dem Internet im Chat | `/ci` | – |
 | 🎮 Spielmodus | Spielmodus für sich oder andere ändern (nur OPs) | `/gm <modus> [spieler]` | – |
 | 🧭 Teleport | `/spawn` aus jeder Welt zum Hauptspawn des Servers (Countdown), `/tpa`/`/tpahere` als Anfrage mit Annehmen/Ablehnen (Klick im Chat, Bedrock-Formular, Spielerwahl ohne Namen), Countdown mit Abbruch beim Gehen; für OPs `/tp` über Welten hinweg und `/setspawn` | `/spawn`, `/tpa`, `/tpahere`, `/tpaccept`, `/tpdeny`, `/tp`, `/setspawn` | `config.json` (`teleport`) |

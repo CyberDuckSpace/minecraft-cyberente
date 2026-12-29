@@ -73,7 +73,8 @@ public final class CyberEnteServerTest extends ServerTestPlugin {
             Map.entry(Feature.HEAL, List.of("heal", "feed")),
             Map.entry(Feature.GOD, List.of("god")),
             Map.entry(Feature.VANISH, List.of("vanish")),
-            Map.entry(Feature.INVSEE, List.of("invsee")));
+            Map.entry(Feature.INVSEE, List.of("invsee")),
+            Map.entry(Feature.INVCLEAR, List.of("invclear")));
 
     @Override
     protected void checks() {
@@ -140,6 +141,7 @@ public final class CyberEnteServerTest extends ServerTestPlugin {
         check("/spawn takes no world", this::spawnTakesNoWorld);
         check("the main spawn is in the home world and moves", () -> movesSpawn(services.getMainSpawn()));
         check("a fixed warp comes and goes and cannot be deleted", () -> fixedWarp(services.getWarps()));
+        new InventoryChecks(this, services).run();
         if (!DATABASE) {
             check("friends without a database", () -> FriendChecks.failsWithoutDatabase(this, services));
             return;

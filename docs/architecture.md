@@ -170,6 +170,7 @@ sicheren Platz.
 
 - **`PlayerStatsCommand`**: gemeinsame Basis für `/seen`, `/playtime`, `/death` – eigene Werte für alle, andere Spieler und `top` mit `cyberente.stats.others`; Abfrage über `utils/PlayerLookup` (online per UUID, sonst Name), Antwort per `runOn(player)` bzw. `runGlobal`.
 - **`InfoCommand`**: Server-Info bzw. Spieler-Info; Daten eines Online-Spielers werden auf dessen Thread gelesen (`runOn(target)`), Folia-TPS über `getRegionTPS`.
+- **`InvclearCommand`** (ADR-072) fragt nach und ruft `GroupInventories.empty`; der Rest liegt in Core (`InventoryWipes`).
 - **`InvseeCommand`** liegt in `invsee/`, siehe [unten](#invsee-invsee-adr-051).
 - Zeiten über `utils/TimeFormat` (Europe/Berlin).
 

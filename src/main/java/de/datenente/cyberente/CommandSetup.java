@@ -51,6 +51,7 @@ import de.datenente.cyberente.features.Feature;
 import de.datenente.cyberente.features.SwitchedCommand;
 import de.datenente.cyberente.features.Switches;
 import de.datenente.cyberente.hibernate.database.PlayerDatabase;
+import de.datenente.cyberente.invsee.InvclearCommand;
 import de.datenente.cyberente.invsee.InvseeCommand;
 import de.datenente.cyberente.listeners.*;
 import de.datenente.cyberente.menu.MenuArea;
@@ -282,7 +283,14 @@ final class CommandSetup {
                                 this.core.getDatabases().getPlayerDatabase(),
                                 this.core.getGroupInventories().access(),
                                 this.taskScheduler,
-                                this.messages)));
+                                this.messages)),
+                switched(
+                        Feature.INVCLEAR,
+                        new InvclearCommand(
+                                this.core.getDatabases().getPlayerDatabase(),
+                                this.core.getGroupInventories(),
+                                this.messages,
+                                this.plugin.getLogger())));
     }
 
     private QuickMenu quickMenu(HomesMenu homes, SignCommand signCommand) {

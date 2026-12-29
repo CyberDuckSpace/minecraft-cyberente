@@ -79,6 +79,9 @@ permissions:
   cyberente.invsee.modify:
     description: /invsee darf fremde Inventare und Endertruhen bearbeiten.
     default: op
+  cyberente.invclear:
+    description: Erlaubt /invclear - Inventar, Endertruhe und XP aller oder einzelner Spieler endgültig leeren.
+    default: op
   cyberente.deathmessages:
     description: Erlaubt /deathmessages - Todesnachrichten für die eigenen Tode an- oder abschalten.
     default: true

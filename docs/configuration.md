@@ -143,6 +143,7 @@ brauchen einen Neustart, und gespeichert. Änderungen in der Datei gelten ab dem
 | `vanish` | `/vanish` fehlt, alle sind sichtbar. Beim Einschalten sind dieselben Spieler wieder unsichtbar (mit Hinweis) |
 | `staffMarks` | Standard. Keine Zeichen am Namen. **Eingeschaltet** steht hinter dem Namen `[God]` für alle, die `/god` oder `/vanish` benutzen dürfen, und `[Vanish]` für alle, die selbst unsichtbar sind |
 | `invsee` | `/invsee` fehlt, offene Fenster bleiben bis zum Schließen |
+| `invclear` | Standard. `/invclear` fehlt. **Eingeschaltet** leeren OPs damit Inventar, Endertruhe und XP von Spielern endgültig |
 | `cheatBlock` | Standard. **Eingeschaltet** verhindert sie für alle Spieler Spielmodus-Wechsel außer zu Survival, Gamerule-Änderungen und Teleports per Befehl. Kollidiert mit Creative-Welten und mit `/gm` |
 
 Befehle, Hilfe-Themen und Menüknöpfe verschwinden mit ihrer Funktion. Nicht schaltbar sind Hilfe, Updater, Neustart und die Inventare
@@ -213,6 +214,7 @@ Sie liegen in der Tabelle `group_inventories`, je Spieler und Gruppe eine Zeile.
 |---|---|
 | `journal/<uuid>.<version>.<gruppe>.json` | noch nicht in der Datenbank; wird beim nächsten Join nachgeholt. **Nie löschen** |
 | `owed/<uuid>.<nummer>.json` | Item aus einer unterbrochenen Änderung mit `/invsee`; der Bearbeiter bekommt es beim nächsten Join. **Nie löschen** |
+| `wipes.json` | Wann `/invclear` zuletzt alle oder einen Spieler geleert hat; alles Ältere zählt nicht mehr. **Nie löschen**, sonst kommen alte Items zurück |
 | `conflicts/…` | Kopien, die durch neuere Items ersetzt wurden; nur zum Nachsehen |
 | `<gruppe>_<uuid>.json.imported` | alte Datei, schon übernommen |
 | `database-used` | die Datenbank wurde benutzt: antwortet sie nicht, wartet der Wechsel. Ohne diese Datei gelten nur die lokalen Dateien, ein Server ohne Datenbank wechselt also weiter |

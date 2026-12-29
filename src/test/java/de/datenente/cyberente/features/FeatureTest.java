@@ -51,6 +51,7 @@ class FeatureTest {
             Feature.BACK_TELEPORT,
             Feature.BACK_DEATH,
             Feature.STAFF_MARKS,
+            Feature.INVCLEAR,
             Feature.FRIENDS);
 
     @TempDir
