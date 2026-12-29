@@ -30,6 +30,7 @@ NAMES = {
     "GOLD_INGOT": "Goldbarren", "COPPER_INGOT": "Kupferbarren", "QUARTZ": "Quarz", "CHEST": "Truhe",
     "IRON_SWORD": "Eisenschwert", "BARREL": "Fass", "OAK_BOAT": "Eichenboot",
     "WHITE_WOOL": "Weiße Wolle", "crystal": "Mondkristall", "SLIME_BALL": "Schleimball", "NETHERITE_HELMET": "Netherithelm",
+    "REDSTONE": "Redstone", "SHIELD": "Schild", "COOKED_BEEF": "Steak", "GOLDEN_APPLE": "Goldener Apfel",
     "NETHERITE_CHESTPLATE": "Netheritharnisch", "NETHERITE_LEGGINGS": "Netheritbeinschutz", "NETHERITE_BOOTS": "Netheritstiefel",
 }
 
@@ -102,6 +103,23 @@ ICONS = {
     "BREAD": bread(38),
     "halfBread": bread(26),
     "quarterBread": bread(16),
+    "REDSTONE": '<path d="M5 36 14 25 22 22 32 26 43 36Z" fill="#e0190c"/><path d="M5 36H43L33 31H15Z" fill="#8f0c04"/>'
+                '<circle cx="21" cy="27" r="2" fill="#ff7a66"/>',
+    "SHIELD": '<path d="M9 7H39V28L24 43 9 28Z" fill="#8a5f34"/><path d="M9 7H39V28L24 43 9 28Z" fill="none" stroke="#b9c2cc" '
+              'stroke-width="4"/><circle cx="24" cy="22" r="5" fill="#d7dde2"/>',
+    "COOKED_BEEF": '<path d="M8 18C14 6 36 6 42 20 44 32 32 42 20 40 8 38 4 28 8 18Z" fill="#7a3f22"/>'
+                   '<path d="M13 20C18 12 32 12 37 21 38 29 30 35 21 34 13 33 10 27 13 20Z" fill="#a8623a"/>'
+                   '<circle cx="24" cy="23" r="4" fill="#efe3cf"/>',
+    "GOLDEN_APPLE": '<path d="M24 15C34 8 43 16 40 28 37 40 29 43 24 40 19 43 11 40 8 28 5 16 14 8 24 15Z" fill="#f2c21a"/>'
+                    '<path d="M23 15 26 5" stroke="#6b3f1f" stroke-width="3"/><ellipse cx="16" cy="22" rx="3" ry="5" fill="#fff2a8"/>',
+    "energy_blade": '<path d="M43 5 41 14 21 34 14 27 34 7Z" fill="#1fa8c8"/><path d="M41 7 19 29" stroke="#dcfbff" stroke-width="4"/>'
+                    '<path d="M10 24 24 38 20 41 7 28Z" fill="#3a4152"/><path d="M12 33 15 36 8 43 5 40Z" fill="#555e73"/>',
+    "energy_shield": '<path d="M9 7H39V28L24 43 9 28Z" fill="#1fa8c8"/><path d="M9 7H39V28L24 43 9 28Z" fill="none" stroke="#555e73" '
+                     'stroke-width="4"/><path d="M24 13V33M16 20H32" stroke="#dcfbff" stroke-width="4"/>',
+    "space_ration": '<path d="M9 6H39L36 12V36L39 42H9L12 36V12Z" fill="#d5dbe2"/><rect x="15" y="15" width="18" height="18" fill="#1fa8c8"/>'
+                    '<path d="M18 22C21 17 29 18 30 23 30 29 22 31 19 28 17 26 17 24 18 22Z" fill="#a8623a"/>',
+    "med_kit": '<rect x="17" y="6" width="14" height="8" rx="2" fill="#3a4152"/><rect x="5" y="11" width="38" height="29" rx="3" fill="#f4f6f8"/>'
+               '<path d="M21 16H27V22H33V28H27V34H21V28H15V22H21Z" fill="#e0363c"/>',
     "WHITE_WOOL": block("#ffffff", "#dfe3e6", "#c6ccd1"),
     "crystal": '<path d="M24 4 34 16 30 42H18L14 16Z" fill="#7fd8ff"/><path d="M24 4 24 42H18L14 16Z" fill="#c9f1ff"/>',
     "SLIME_BALL": '<circle cx="24" cy="25" r="14" fill="#7cc65c"/><circle cx="20" cy="20" r="4" fill="#b9ec9f"/>',
@@ -137,7 +155,7 @@ def recipes(file):
     text = file.read_text(encoding="utf-8")
     for part in text.split("CustomShapedRecipe.of()")[1:]:
         key = re.search(r'\.key\("(\w+)"', part).group(1).rstrip("_")
-        rows = re.findall(r'"([^"]{3})"', re.search(r"\.shape\(([^)]*)\)", part).group(1))
+        rows = [row.center(3) for row in re.findall(r'"([^"]{1,3})"', re.search(r"\.shape\(([^)]*)\)", part).group(1))]
         ingredients = {}
         for letter, value in re.findall(r"\.ingredient\(\s*'(.)',\s*([\w.]+(?:\(Material\.\w+)?)", part):
             material = re.search(r"Material\.(\w+)", value)
@@ -215,6 +233,9 @@ PICTURES = [
     (SPACE, f"{JAVA}/space/freight/CrateItem.java", {"loading_crate": "Verladekiste"}),
     (SPACE, f"{JAVA}/space/moon/air/AirItems.java", {"air_generator": "Lufterzeuger", "air_duct": "Luftleitung (8 Stück)"}),
     (SPACE, f"{JAVA}/space/combat/RocketItem.java", {"ship_rocket": "Rakete (4 Stück)"}),
+    (SPACE, f"{JAVA}/space/combat/gear/CombatItems.java", {
+        "energy_blade": "Energieklinge", "energy_shield": "Energieschild", "space_ration": "Weltraum-Ration (8 Stück)",
+        "med_kit": "Med-Kit"}),
     (ROOT, f"{JAVA}/recipes/BreadRecipe.java", {
         "half_bread": "half bread", "quarter_bread": "quarter bread", "rett_bread": "rett bread",
         "drill_bread": "drill", "bire_bread": "bire bread"}),
