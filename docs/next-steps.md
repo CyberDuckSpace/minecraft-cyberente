@@ -8,8 +8,8 @@ fortgesetzt werden. Pfade relativ zu `src/main/java/de/datenente/cyberente/`.
 Auf die Frage „Was sind die nächsten Punkte?“ gilt diese Liste, in dieser Reihenfolge. Erledigte
 Punkte entfernen und den Stand anpassen.
 
-1. **Fragen für den Schluss** mit dem User durchgehen (unten), sobald er sich alles angesehen hat. Der [Plan](concepts/missions-ships-party.md#reihenfolge) ist
-   gebaut, veröffentlicht und auf beiden Servern installiert (2026-12-29).
+1. **[Geräte, Stufen und Nachbesserungen](concepts/gear-upgrades.md):** fertig geplant, **Pause**, Beginn erst auf Zuruf des Users (2026-12-29). Der
+   [Plan davor](concepts/missions-ships-party.md#reihenfolge) ist gebaut, veröffentlicht und auf beiden Servern installiert.
 2. Weitere Planeten nach Verdania: [concepts/space.md](concepts/space.md).
 3. **Flaggen Phase 3** – Wind-Richtung pro Welt, evtl. Rezept für das Flaggen-Item.
 4. Zurückgestellt: InfoWorld, New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
@@ -53,71 +53,18 @@ brauchen `Nodes.acceptOwnIds` (Core).
 ## Geyser
 
 - Der Versuch ist aus: Formular-Pack `bedrock-forms/` (in keinem Release) und Schalter `bedrock_cars` mit `CyberEnte-Space-Geyser.jar`, im Bedrock-Addon der Zweig
-  `feat/geyser-trial`. Core hängt das Zeichen `§o§l§k§l§o` noch nicht an den Titel (`DialogMenu.title`, nur Bedrock, hinter einem Schalter). Einschalten erst nach dem Test
-  auf einem echten Bedrock-Gerät.
+  `feat/geyser-trial`. Core hängt das Zeichen `§o§l§k§l§o` noch nicht an den Titel (`DialogMenu.title`, nur Bedrock, hinter einem Schalter). Der User will es ohne
+  vorherigen Gerätetest auf dem Space-Server einschalten (2026-12-29), siehe [Plan](concepts/gear-upgrades.md#10-bedrock).
 - Geyser 2.12.2 nutzt standardmäßig NetherNet statt RakNet. Auf beiden Servern aktualisiert der Updater Geyser automatisch: nach einem Neustart die Bedrock-Verbindung prüfen.
 
 ## Regeln für diesen Plan
 
 Höchstens 4 Agenten gleichzeitig (User, 2026-12-29). Alle drei Plugins im selben Neustart aktualisieren.
 
-### Fragen für den Schluss
+### Antworten des Users
 
-Nach der Installation mit dem User durchgehen. Umgesetzt ist jeweils die Empfehlung.
-
-| Frage | So umgesetzt |
-|---|---|
-| Ankaufspreis höher als der Kaufpreis: nicht ankaufen oder nur warnen? | nicht ankaufen und warnen |
-| Ohne je `/whitelist on` oder `off` bleibt die Whitelist an oder aus wie bisher? | ja |
-| Mondkühe: eigene Textur geht nicht sauber (ohne Pack fehlte sie), stattdessen Raumanzug mit Antenne. Reicht das? | ja |
-| Raider: Chance je Minute 25 % auf dem Mars, 3 % auf dem Mond, Beute für 25 Monster je Stunde (`life.json`)? | ja |
-| Ist `moon_monsters` aus, bleiben die normalen Monster auf dem Mond? | ja |
-| Eigener Bereich „Updates“ in `/settings`, nur für Admins sichtbar? | ja |
-| `/update check` antwortet im Chat, statt danach das Menü zu öffnen? | ja |
-| Stationskiste: Klick verschiebt den Stapel, Rechtsklick die Hälfte, kein Ziehen mit der Maus? | ja |
-| Alter Verlauf der Stationskiste wird nie gelöscht, gezeigt werden 200 Einträge? | ja |
-| Jedes Rezept der Kampf-Sachen braucht einen Mondkristall? | ja |
-| `rockets` hängt an `vehicle` statt an `ships`, weil auch der Panzerwagen Raketen hat? | ja |
-| Der Panzerwagen zielt höchstens 60° zur Seite, der Turm dreht sich nicht mit? | ja |
-| Coin-Item bei jeder Wiederholung der letzten Stufe, halbe Coins der Stufe (30 bis 80)? | ja, jedes Mal |
-| Vorhandene `missions.json` bekommen die Entfernungen einmal automatisch? | ja, nur unveränderte Missionen |
-| Missionsziel weicht aus, wenn dort mehr als 32 gebaute Säulen im Chunk stehen; kleinere Bauten zählen nicht? | ja |
-| Preise: `docs/economy.md` in Space (Auto ab 350, Jäger 10000, Netherit-Anzug 4000, Tageslimit 500, Smaragd 2)? | ja, einzelne ändert der User |
-| Das gewählte Angebot eines NPCs wirkt nur mit `station_shops`? | ja |
-| Mod-Fenster: Esc geht ein Menü zurück, E schließt alles? | ja |
-| Wer Inventar oder Chat gewählt hat, bekommt für Eingaben das Formular statt des Mod-Fensters? | ja |
-| Kampfanzug: Verbesserungen bleiben am Teil, nur Diamant zu Netherit nimmt sie mit; Farbe kostenlos? | ja |
-| Kampfanzug: alle elf Verbesserungen zusammen 17050 Coins, mehr als der Jäger? | ja, Langzeitziel |
-| Anzüge aus Leder und Diamant gibt es im Shop schon mit `suit_modules`, auch ohne `combat_suit`? | ja |
-| In eine Frachtbox schaut immer nur einer, höchstens 12 Boxen je Spieler, nicht in der Lobby? | ja |
-| Auftrag mit Frachtbox scheitert nach Zeitablauf auch ungeladen; gibt der Fahrer vorher auf, ist er wieder offen? | ja |
-| Boxen aus einem verlorenen Schiff holt man nach 24 Stunden zurück, die Liste steht nur unter `/auction orders`? | ja |
-| Für Frachtboxen gibt es kein Rezept, und Verladekisten sind nicht mehr craftbar, solange sie an sind? | ja |
-| Mit `tractor_beam` teilen sich Tiere und Mitfahrer die Plätze (Rettungsschiff 8, Frachter 12)? | ja |
-| Aufrüsten: Werte in `upgrades.json` (Stufe 3: Laser Gun 4,5 Herzen und 50 Blöcke, Gravity Gun 15 Blöcke, Strahl 56 Blöcke)? Eine Stufe verbessert alles zusammen? | ja |
-| Aufrüsten: Plätze im Schiff und Schleuderkraft der Gravity Gun bleiben gleich, geliehene Missionswaffen bekommen keine Stufe? | ja |
-| Die Missionsleitung der Erde heißt Gaia und trägt Gelb? | ja |
-| Nether und End ohne Missionsleitung und Missionen, das Schloss im Nether ohne Ausgang? | ja |
-| Angebot: Erde Grundausstattung und Fahrzeuge, Nether Grundausstattung und Kampf, End Grundausstattung? | ja |
-| Rahmen in den neuen Endstädten sind geschützt, dort gibt es also keine Elytren? | ja |
-| Nach dem Ausschalten bleiben `earth`, `nether` und `end` geschützt bestehen, mit `world_warps` weiter per `/warp` erreichbar? | ja |
-| Rennen: Wer nach dem Start aussteigt, verliert den Einsatz; stürzt der Server ab, gibt es alle Einsätze zurück? | ja |
-| Rennen: Party-Mitglieder sind nur ohne Einsatz automatisch dabei, sonst werden sie eingeladen? | ja |
-| Rennen: Preisgeld 1 Coin je 50 Blöcke, höchstens 100 für alle zusammen, erst ab zwei Fahrern im Ziel? | ja |
-| Rennen: Die Bestenliste zählt die beste Runde, gemeinsam für beide Server? | ja |
-| Rennen: Alle fahren denselben Sportwagen mit 80 km/h? | ja |
-| Rennen: Raus nach 60 s ohne Tor, 60 s Restzeit nach dem Ersten, Warteraum schließt nach 10 min? | ja |
-| Bedrock: dunkle Formulare und Kampfauto aus dem Addon erst nach einem Test auf einem echten Gerät einschalten, danach die anderen Fahrzeuge? | ja |
-| Flugzeuge: Voreinstellung „wie das UFO“, die Wahl gilt nur für Flugzeuge, nicht für Raumschiffe? | ja |
-| Flugzeuge: Verkauf nur bei Nova auf dem Mond, Frachtflugzeug ohne Laser, Motorgeräusch aus Minecraft? | ja |
-| Verdania: überall Luft und normale Schwerkraft, nur die Station ist geschützt, draußen darf jeder bauen? | ja |
-| Verdania: keine Monster von selbst, Portale führen dort nirgendwohin? | ja |
-| Verdania: Die Leitung heißt Silva, der Rohstoff Leuchtharz und bringt 6 Coins? | ja |
-| Verdania: Der Kristallhirsch lässt sich nicht reiten oder zähmen, die Tiere geben keine eigene Beute? | ja |
-| Mod-Fenster: Nach dem Einzahlen in der Bank bleibt der Betrag stehen? | ja |
-| Mod-Fenster: Die Anzugbank bleibt ohne eigene Wahl ein Inventar? | ja |
-| Alte Missionen auf dem Space-Server auch mit Coin-Item (`coinItem`), Module mit Leuchtharz in `suit.json`? | noch nicht |
-| Ein hellgraues UFO sieht ohne Pack aus wie das ungefärbte | so gelassen |
+Alle Fragen zum installierten Plan sind durchgesprochen (User, 2026-12-29). Es bleibt, wie es gebaut ist, außer dem, was in
+[gear-upgrades.md](concepts/gear-upgrades.md#entschieden) steht.
 
 **Entschieden** (User, 2026-12-29): Raider selten auch auf dem Mond. In Schutzzonen ist jeder Schaden aus. Die Party darf mit einem Fahrzeug alles wie der Besitzer. Frei wird es 30 Minuten
 nach dem Verlassen. Menüs einheitlich, je Bereich einstellbar. `/update`, `/coins history`, `/server list`, `/party list` und `/home list` werden auch Menüs. Drei getrennte Schalter beim
