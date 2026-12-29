@@ -534,11 +534,10 @@ wohl eine neue Welt.
   Slotleiste, Menü, Formular, Bedrock und `/vehicle` entstehen daraus von selbst.
 - **Grundlage ist da:** Raumschiffe haben das schon (`ShipAbility`, `ShipTool`), Autos und Boote haben ihre Tasten fest eingebaut. Die Schnittstelle wird für
   alle Fahrzeuge gleich, das Verhalten ändert sich dabei noch nicht.
-- **Besitzer** (User, 2026-12-29): Ein Fahrzeug gehört dem, der es hinstellt. Nur er fliegt es, färbt es und baut es ab. Übergeben heißt: abbauen, droppen, der andere hebt es auf und
+- **Besitzer** (User, 2026-12-29): Ein Fahrzeug gehört dem, der es hinstellt. Nur er und seine Party fliegen und färben es, bauen es ab und öffnen den Laderaum. Übergeben heißt: abbauen, droppen, der andere hebt es auf und
   stellt es hin.
-  - **Frei für alle** wird es, wenn der Besitzer den Server verlässt oder 30 Minuten nicht mehr darin saß. Beides ist in der `config.json` einstellbar.
-  - Annahmen: Das gilt für alle Fahrzeuge. Mitfliegen darf jeder, den der Besitzer an Bord hat, die Party auch ohne ihn. Ein freies Fahrzeug gehört dem Nächsten, der es fliegt. Bei einem
-    Verbindungsabbruch bleiben 5 Minuten zum Wiederkommen. Fremde sehen beim Klick, wem es gehört und wann es frei wird. Admins dürfen immer. Heute stehende Fahrzeuge ohne Besitzer
+  - **Frei für alle** wird es, wenn der Besitzer seit 30 Minuten vom Server weg ist oder 30 Minuten nicht mehr darin saß. Beides ist in der `config.json` einstellbar.
+  - Annahmen: Das gilt für alle Fahrzeuge. Mitfliegen darf jeder, den der Besitzer an Bord hat. Ein freies Fahrzeug gehört dem Nächsten, der es fliegt. Fremde sehen beim Klick, wem es gehört und wann es frei wird. Admins dürfen immer. Heute stehende Fahrzeuge ohne Besitzer
     sind frei. Laderaum und Boxen eines Schiffs mit Besitzer bleiben für Fremde zu.
 - **Färben** (User, 2026-12-29): Gefärbt wird mit Farbstoff, `/vehicle color` entfällt ganz. Admins holen sich ein Fahrzeug in einer bestimmten Farbe mit `/give` oder aus dem Kreativ-Inventar
   der Mod. Alle 16 Farben von Minecraft gehen, Braun, Hellgrau, Hellgrün und Magenta kommen
