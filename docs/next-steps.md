@@ -78,7 +78,7 @@ brauchen `Nodes.acceptOwnIds` (Core).
   - Im Inventar-Menü dreht sich die Nadel noch nicht: `MenuIcon` in Core muss `LODESTONE_TRACKER` übernehmen.
   - Missionen setzen ihr Ziel nur in derselben Welt, das soll auch über Planeten gehen (Reise anbieten wie bei `/bases`).
   - Autos und Boote kommen mit `feat/selling` in den Shop, sonst bekommt man keine mehr. In der live `shop.json` beim Installieren nachtragen.
-  - Entschieden (User, 2026-12-29), noch zu bauen: Besitzer mit Ablauf, `/vehicle color` nur für Admins, vier neue Farben
+  - Entschieden (User, 2026-12-29), noch zu bauen: Besitzer mit Ablauf, `/vehicle color` entfällt, vier neue Farben
     ([Konzept](concepts/missions-ships-party.md#gemeinsame-api-für-fahrzeuge)).
 - Eigene Belegung je Spieler (Space): in `master`, noch ohne Release, Hilfe und Doku. Das Release 1.4.0 kommt nach dem gemeinsamen Test.
 - **Umfang** (User, 2026-12-29): alles aus dem Plan. Reihenfolge: kleine Korrekturen → gemeinsame Verträge mit Anzeige je Bereich → Befehle neu ordnen → Bordmenü → alle Menüs auf die gemeinsame API → Verkaufen im Shop, mit Shops je Station und selbst besorgter Ausrüstung → Stationskiste und Lagerräume → [Frachtboxen](concepts/missions-ships-party.md#frachtboxen) → Kampfanzug →

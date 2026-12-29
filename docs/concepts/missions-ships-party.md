@@ -510,11 +510,12 @@ wohl eine neue Welt.
   - Annahmen: Das gilt für alle Fahrzeuge. Mitfliegen darf jeder, den der Besitzer an Bord hat, die Party auch ohne ihn. Ein freies Fahrzeug gehört dem Nächsten, der es fliegt. Bei einem
     Verbindungsabbruch bleiben 5 Minuten zum Wiederkommen. Fremde sehen beim Klick, wem es gehört und wann es frei wird. Admins dürfen immer. Heute stehende Fahrzeuge ohne Besitzer
     sind frei. Laderaum und Boxen eines Schiffs mit Besitzer bleiben für Fremde zu.
-- **Färben** (User, 2026-12-29): Spieler nehmen Farbstoff, `/vehicle color` ist nur noch für Admins. Alle 16 Farben von Minecraft gehen, Braun, Hellgrau, Hellgrün und Magenta kommen
+- **Färben** (User, 2026-12-29): Gefärbt wird mit Farbstoff, `/vehicle color` entfällt ganz. Admins holen sich ein Fahrzeug in einer bestimmten Farbe mit `/give` oder aus dem Kreativ-Inventar
+  der Mod. Alle 16 Farben von Minecraft gehen, Braun, Hellgrau, Hellgrün und Magenta kommen
   dazu, auch im Pack.
 - **Eigene Hupen je Fahrzeugart** (User, 2026-12-29): Auto, Bus, Boot, Raumschiff und Flugzeug haben jeweils eigene Hupen zur Auswahl. Annahmen: mindestens drei je Art, gewählt wird je
   Art einzeln; wer schon eine Hupe hat, behält sie.
-- **Hupe und Farbe bei jedem Fahrzeug** (User, 2026-12-28): einstellbar mit `/vehicle horn` und `/vehicle color`. Das gibt es schon, neue Fahrzeuge
+- **Hupe und Farbe bei jedem Fahrzeug** (User, 2026-12-28): einstellbar mit `/vehicle horn` und mit Farbstoff. Das gibt es schon, neue Fahrzeuge
   bekommen es über die API von selbst.
 - **Danach** nutzen sie Raketen, Bordmenü und Flugzeuge.
 
@@ -667,6 +668,8 @@ Plan nach der Prüfung des Codes, in dieser Reihenfolge:
 - **`/cyberente restart [sekunden|now|cancel]`** gibt es nur dort. `now` startet sofort neu, auch wenn schon ein Countdown läuft.
 - **`/item`** mit eigenen Items entfällt, `/give` kann dasselbe wie in Minecraft. Das `/item` von Minecraft bleibt. Texte, Hilfe und Knöpfe, die `/item` nennen, ziehen mit um.
 - **`/cyberente update`** entfällt, es gibt nur `/update`.
+- **Admin steht im Namen** (User, 2026-12-29): Was in einem Befehl für Spieler nur Admins dürfen, liegt unter `admin`, zum Beispiel `/vehicle admin …`. Reine Admin-Befehle wie `/npc`
+  bleiben, wie sie sind.
 - **Code am richtigen Ort** (User überlässt die Aufteilung dem Agenten): In Core bleibt, was Space oder mehrere Plugins brauchen: Geld, Party, NPCs, eigene Items, Namen, Inventare je
   Weltgruppe, Netzwerk, Datenbank, Updater. Zu CyberEnte zieht ganz um, was nur dort gebraucht wird: Freunde, `/invsee`, `/summon`, die Blindheit beim Reisen. Tabellen und
   Berechtigungen behalten ihre Namen, Spieler verlieren nichts.
