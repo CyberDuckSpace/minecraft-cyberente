@@ -122,7 +122,7 @@ Annahmen für den Rest:
 **Wunsch** (User, 2026-12-28): eine Laser Gun und eine Gravity Gun. Einzelheiten sind Vorschläge:
 
 - **Laser Gun:** Rechtsklick schießt einen Strahl in Blickrichtung, mit Schaden und Abkühlung. Der Leiter leiht sie für Kampfmissionen aus, eine eigene gibt
-  es im Shop. Sie trifft Monster und Spieler, aber nichts in geschützten Zonen und niemanden aus der eigenen Party, solange die das nicht anders einstellt (User, 2026-12-28).
+  es im Shop. Sie trifft Monster, wilde Tiere und Spieler, aber nichts in geschützten Zonen und niemanden aus der eigenen Party, solange die das nicht anders einstellt (User, 2026-12-28).
   Blöcke bleiben ganz. Die Wachen an den Basen benutzen sie später auch.
 - **Gravity Gun:** der [Gravitationslaser](#gravitationslaser-und-schwere-fracht), erweitert: Er packt auch Monster, und Linksklick schleudert weg, was er hält.
   Spieler packt er nicht.
@@ -609,8 +609,7 @@ Vom User am 2026-12-29:
 - **Krankenstation in der Lobby:** kein rotes Kreuz mehr und eleganter eingebaut, ohne rotes Schild und rote Linie. Man wacht dort weiter nach dem Tod auf.
 - **Geliehenes** wie die Gravity Gun verschwindet nicht mehr, wenn man aus Versehen Q drückt. Es bleibt im Inventar, solange die Mission läuft.
 - **Strahl der Gravity Gun:** geht von der Hand zur Kiste, nicht mehr schräg an der Hand vorbei.
-- **Schaden der Laser Gun** (User, 2026-12-29): soll Schaden machen. Gemeldet: kein Schaden bei einem Mob außerhalb der Schutzzone, Item aus dem
-  Kreativinventar. Im Code sind es 6 bei Monstern und Spielern, bei Tieren keiner. Mit genau diesem Item und einem Spieler im Kreativmodus nachstellen.
+- **Laser Gun:** macht auch bei wilden Tieren Schaden, zum Beispiel bei Mondkühen (User, 2026-12-29). Annahme: nicht bei gezähmten Tieren und Dorfbewohnern.
 - **Rechtsklick im Fahrzeug:** Die Bilder der Slotleiste bleiben stehen, statt kurz das echte Item in der Hand zu zeigen.
 
 ## Eigene Menüs in Mod und Addon
