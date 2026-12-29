@@ -8,35 +8,34 @@ fortgesetzt werden. Pfade relativ zu `src/main/java/de/datenente/cyberente/`.
 Auf die Frage „Was sind die nächsten Punkte?“ gilt diese Liste, in dieser Reihenfolge. Erledigte
 Punkte entfernen und den Stand anpassen.
 
-1. **Der Plan in Stufen** (User, 2026-12-28), in Arbeit: [concepts/missions-ships-party.md](concepts/missions-ships-party.md#reihenfolge),
-   bis Verdania, Flugzeuge, [Rennstrecken](concepts/race-track.md) und Wachen. Erst alles umsetzen, dann testen, veröffentlichen und auf beiden Servern installieren (siehe „Ablauf“). Nur für diesen
-   Plan darf der Agent selbst mergen und Releases erstellen (User, 2026-12-28).
+1. **Fragen für den Schluss** mit dem User durchgehen (unten), sobald er sich alles angesehen hat. Der [Plan](concepts/missions-ships-party.md#reihenfolge) ist
+   gebaut, veröffentlicht und auf beiden Servern installiert (2026-12-29).
 2. Weitere Planeten nach Verdania: [concepts/space.md](concepts/space.md).
 3. **Flaggen Phase 3** – Wind-Richtung pro Welt, evtl. Rezept für das Flaggen-Item.
 4. Zurückgestellt: InfoWorld, New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
 
 ## Stand
 
-Veröffentlicht: CyberEnte **4.0.1**, Core **4.3.0**, Space **1.3.0**, Resource Pack **4.1.1**, Java-Addon **2.0.0**, Bedrock-Addon **2.0.0** (Minecraft 26.3).
+Veröffentlicht: CyberEnte **5.0.0**, Core **5.0.0**, Space **2.0.0**, Resource Pack **4.2.0**, Java-Addon **2.1.0**, Bedrock-Addon **2.0.0** (Minecraft 26.3).
 Offene Prüfungen zu Fahrzeugen, Mond, UFO, Missionen, Hühnern und Zufallsrezepten:
 `docs/next-steps.md` in CyberEnte-Space. Was das Plugin kann, steht in [features.md](features.md), die Entscheidungen in
 [decisions.md](decisions.md).
 
-## Übergabe (2026-12-28)
+## Übergabe (2026-12-29)
 
-Das große Release ist veröffentlicht und auf beiden Servern installiert, der Plan bis Nr. 22 und Nr. 29 ist damit fertig. Auf dem Space-Server ist `bases` an, Mond und
-Mars sind neu erstellt. Die Pause ist vorbei (User, 2026-12-28), als Nächstes kommen die Menü-API (Nr. 30, Schritt 1) und das Bordmenü (Nr. 23).
+Alle Veröffentlichungen von oben laufen auf beiden Servern, je mit Backup im Panel davor („vor Space 2.0.0“, „vor CyberEnte 5.0.0“).
 
-Core 4.1.0 und Space 1.1.0 (eigene Bilder in den Menüs) laufen seit 2026-12-28 auf beiden Servern, die `shop.json` auf dem Space-Server ist angepasst.
-Offen: die Bilder mit echten Clients ansehen, Java mit und ohne Pack.
+- Space-Server: Mond und Mars neu, `earth`, `nether`, `end` und `verdania` an, neue `shop.json` (alte als Kopie daneben), Coins in `missions.json` und Preis der
+  Lagerseite angehoben, `recipes` in `vehicle.json` an. Blindheit bei Reisen ist auf beiden Servern an.
+- Die übrigen neuen Funktionen sind noch **aus**, der User schaltet sie selbst ein (User, 2026-12-28): `/space features`.
+- Eine vorhandene `suit.json` und die alten Einträge in `missions.json` bekommen Neues nicht von selbst: Leuchtharz bei den Modulen und `coinItem`.
 
-Getestet mit Servertests auf Paper 26.2, 26.3 und Folia, einem Update von den alten Versionen (auch mit neu erstelltem Mond und Mars) und einzeln mit simulierten Spielern,
-nicht mit echten Clients. Die Spieltests liegen nur lokal unter `~/.cache/cyberente-agents/probe-*`.
+Getestet: Unit-Tests, Servertests auf Paper 26.3, 26.2 und Folia, simulierte Spieler mit harten Abstürzen und zwei Servern, Update von Space 1.1.0 und 1.3.0, Java-Addon mit
+echtem Client. Offen sind Aussehen, Klang, Fahrgefühl und Bedrock auf einem echten Gerät. Die Spieltests liegen nur lokal unter `~/.cache/cyberente-agents/probe-items`.
 
-Alle anderen neuen Funktionen sind auf den Servern noch **aus**, der User schaltet sie selbst ein (User, 2026-12-28): `/cyberente features enable <funktion>`,
-`/core features enable <funktion>` und `/space features enable <funktion>`.
+Bekannt, nur bei hartem Absturz: Fällt er genau auf eine Missionsabgabe, kann die Belohnung fehlen. Ein eben hingestelltes Schiff kann weg sein, seine Boxen holt man nach 24 Stunden zurück.
 
-Offen aus dem Plan: Coin-Item als Bonus für die letzte Stufe einer Mission (`coins.give` mit Schlüssel). `CyberEnteSpace.java` aufteilen.
+Offen aus dem Plan: `CyberEnteSpace.java` aufteilen.
 
 Auf dem Space-Server darf der Agent jederzeit aktualisieren, neu starten und Welten neu erstellen, auch wenn Spieler online sind; auf dem CyberEnte-Server nur,
 wenn niemand online ist (User, 2026-12-28). `world` bleibt immer unberührt.
@@ -46,65 +45,21 @@ brauchen `Nodes.acceptOwnIds` (Core).
 
 ## Zu prüfen: Fahrzeuge auf Bedrock
 
-- **Stehen Autos, Boote und Schiffe mit Pack 4.1.1 wieder richtig?** Vorher steckten sie im Boden, weil Bedrock nur den ersten Render-Controller auf den Kopf
+- **Stehen Autos, Boote und Schiffe seit Pack 4.1.1 wieder richtig?** Vorher steckten sie im Boden, weil Bedrock nur den ersten Render-Controller auf den Kopf
   des Rüstungsständers setzt (User, 2026-12-28, Foto). Ursache aus dem Foto geschlossen, die Lösung ist noch nicht im Spiel gesehen.
 - Die Lichter im Pack sind dafür aus. Zurück kommen sie nur mit einem Weg, der mit einem Controller auskommt, oder über das Addon.
 - Im Addon: Helligkeit der Lichtkegel, Bremslichter, Auspuff, Lenkrad.
 
-## In Arbeit
+## Geyser
 
-Agenten setzen um, höchstens 4 gleichzeitig (User, 2026-12-29), ein Koordinator führt zusammen. Veröffentlicht wird alles zusammen am Ende, siehe „Ablauf“ unten.
+- Der Versuch ist aus: Formular-Pack `bedrock-forms/` (in keinem Release) und Schalter `bedrock_cars` mit `CyberEnte-Space-Geyser.jar`, im Bedrock-Addon der Zweig
+  `feat/geyser-trial`. Core hängt das Zeichen `§o§l§k§l§o` noch nicht an den Titel (`DialogMenu.title`, nur Bedrock, hinter einem Schalter). Einschalten erst nach dem Test
+  auf einem echten Bedrock-Gerät.
+- Geyser 2.12.2 nutzt standardmäßig NetherNet statt RakNet. Auf beiden Servern aktualisiert der Updater Geyser automatisch: nach einem Neustart die Bedrock-Verbindung prüfen.
 
-- Core 4.3.0, Space 1.3.0 und CyberEnte 4.0.1 sind veröffentlicht. Auf den Servern läuft noch der alte Stand.
-- **Umsetzung freigegeben** (User, 2026-12-29). Zweige: `feat/stage-1` in CyberEnte, `feat/contracts` und `fix/small` in Core, `fix/small` in Space;
-  Arbeitsordner unter `~/.cache/cyberente-agents/wt/`. Kleine Korrekturen und gemeinsame Verträge sind gebaut, mit Unit-Tests, ohne
-  Servertest. In Core liegt beides zusammen auf `feat/contracts`. Seit 2026-12-29 in Arbeit: „Befehle neu ordnen“ (`feat/commands` in Core,
-  CyberEnte und Space) das Bordmenü (`feat/onboard-menu` in Space)
-  und das Verkaufen mit Shops je Station (`feat/selling` in Space). Nach dem Zusammenführen: Schiffe und Lobby an die
-  Blindheit vor der Reise anschließen (Dienst in CyberEnte).
-- **„Befehle neu ordnen“ ist gebaut** (2026-12-29, `feat/commands` in Core, CyberEnte und Space; Unit-Tests grün, Servertests nur kompiliert). Beim Zusammenführen:
-  - Alle drei Plugins im selben Neustart aktualisieren. In `build.gradle` von CyberEnte die Core-Version anheben, bis dahin baut es nur mit `-PcoreJar`.
-  - `Feature.groupKey()` in Space: Funktionen aus anderen Zweigen brauchen dort eine Gruppe, sonst kompiliert es nicht.
-  - Steht live `blindness: false` in der Core-Config, einmal `/cyberente features enable blindness` (ersetzt den Befehl von oben).
-  - Gebaut: `/whitelist` und der Wegfall von `/cyberente give`. Die Meldung „hat nicht geklappt“ bei zwei schnellen Teleports bleibt (User, 2026-12-29).
-- **Das Bordmenü ist gebaut** (2026-12-29, `feat/onboard-menu` in Space; Unit-Tests grün, `OnboardChecks` nur kompiliert). Beim Zusammenführen:
-  - Mit `feat/commands` gibt es Textkonflikte in `docs/commands.md` und `docs/features.md`. Danach `/item` in den Texten des Bordmenüs durch `/give` ersetzen.
-  - Autos und Boote kommen mit `feat/selling` in den Shop, sonst bekommt man keine mehr. In der live `shop.json` beim Installieren nachtragen.
-- **Das Verkaufen ist gebaut** (2026-12-29, `feat/selling` in Space; Unit-Tests grün, Servertests nur kompiliert). Schalter `selling`, `station_shops`, `own_gear`, alle aus.
-  - Das Aussehen von Vega ist gezeichnet (Pack, Zweig `work/vega`, ohne neue Version). Erst dieses Pack veröffentlichen, dann `selling` einschalten, sonst fehlt die Textur.
-  - In Etappe 2 mit simulierten Spielern prüfen: Verkaufsfenster bei Schließen, Tod, Weltwechsel, Absturz, vollem Inventar, Bedrock. Tageslimit mit zwei Servern.
-  - Möglicher Fehler auf Folia: Stoppt der Server, während jemand im Fenster etwas an der Maus hält, kommt der Stapel vielleicht doppelt zurück. Kein Hindernis, live laufen nur
-    Paper-Server (User, 2026-12-29); ein einfacher Schutz kommt trotzdem dazu.
-  - `earth`, `nether`, `end` und später `verdania` auf dem Space-Server einschalten. Vorher prüfen, dass es dort keine Welten oder Ordner mit diesen Namen gibt. Das Anlegen hält den
-    Server kurz an, die Dauer steht im Log.
-  - Live auf dem Space-Server: `/shop reset confirm` (legt eine Kopie der alten Datei an), in `missions.json` die Coins von `moon_crystal` 25/50/100, `mars_ore` 35/65/120 und
-    `two_planets` 60/120/230, Lagerpreise in `config.json`, falls `storage` dort schon steht.
-- **Weiter seit 2026-12-29** (User). Alle drei Agenten sind fertig, die Zweige sind auf `feat/stage-1` je Repo zusammengeführt;
-  Space baut damit, Unit-Tests grün. Das Pack sammelt sich auf `work/stage-1` (Vega und 16 Farben, ohne neue Version).
-  Bauen: `~/.cache/cyberente-agents/space-build.sh <Ordner>`. In Arbeit:
-  - Servertests bestanden: Core (118 auf Paper 26.3 und 26.2, 116 auf Folia), CyberEnte (94, 94, 89), Space (260, 260, 187, ohne Datenbank 209).
-  - Java-Addon mit echtem Server und Client geprüft (`feat/mod-menus`), Bilder in `~/.cache/cyberente-agents/previews/mod-server/`.
-  - Läuft noch: simulierte Spieler für Items, Geld und das Update von den veröffentlichten Versionen, `fix/player-tests` (Space).
-  - Alles aus dem Plan ist gebaut und in `feat/stage-1` (Pack `work/stage-1`) zusammengeführt. Es fehlen die Tests, siehe „Testlücken“.
-- Eigene Belegung je Spieler (Space): in `master`, noch ohne Release, Hilfe und Doku. Das Release 1.4.0 kommt nach dem gemeinsamen Test.
-- **Umfang** (User, 2026-12-29): alles aus dem Plan, gebaut am 2026-12-29.
-  - **Ablauf** (User, 2026-12-29, ersetzt das etappenweise Veröffentlichen):
-    1. Alles umsetzen, alle Punkte bis zu den Rennstrecken.
-    2. Alle Tests lokal: Unit- und Servertests (26.2, 26.3, Folia), Update von den alten Versionen, simulierte Spieler. Fehler beheben.
-    3. Alles mergen und veröffentlichen, das Pack zuerst.
-    4. Auf beiden Servern, vom User freigegeben: Backup im Panel, Update-Befehl, Live-Configs anpassen, neu starten. CyberEnte-Server nur, wenn niemand online ist.
-    5. Der User schaut es sich an, danach kommen die Fragen für den Schluss.
-  - Mond und Mars dürfen auf dem Space-Server beim Installieren neu erstellt werden, dort ist noch nichts gebaut (User, 2026-12-29). `world` bleibt unberührt.
-  - Geyser-Versuch ist zusammengeführt und aus: Formular-Pack `bedrock-forms/` (in keinem Release) und Schalter `bedrock_cars` mit `CyberEnte-Space-Geyser.jar`. Core hängt das Zeichen
-    `§o§l§k§l§o` noch nicht an den Titel (`DialogMenu.title`, nur Bedrock, hinter einem Schalter). Einschalten erst nach dem Test auf einem echten Bedrock-Gerät.
-  - Vor einem Geyser-Update auf den Live-Servern prüfen: 2.12.2 nutzt standardmäßig NetherNet statt RakNet.
-  - Das SQL von Frachtboxen, Fracht, Shop und Stationskiste lief auf Paper 26.3 gegen eine echte Datenbank ohne Fehler. Offen ist es noch auf 26.2 und Folia.
-  - Das Java-Addon mit den Menüfenstern liegt auf `feat/mod-menus`, noch ohne neue Version. In Etappe „Tests“ mit echtem Server und Mod zusammen prüfen.
-  - Beim Installieren alle drei Plugins im selben Neustart.
-  - Nach dem Leben auf dem Mars: Preise noch einmal gegen die Beute auf dem Mars rechnen. Trümmer, Raider und Meteoroiden dürfen Fahrzeuge nicht zerstören (Annahme). Wachen gelten auch für die
-    Stationen auf Verdania, Erde, Nether und End (Annahme).
-  - **Keine Rückfragen bis nach dem Gesamttest** (User, 2026-12-29): Bei Fragen gilt die Empfehlung des Agenten, die Frage kommt in die Liste „Fragen für den Schluss“. Harte Regeln
-    (Produktives, Geheimnisse, `world`) gelten weiter.
+## Regeln für diesen Plan
+
+Höchstens 4 Agenten gleichzeitig (User, 2026-12-29). Alle drei Plugins im selben Neustart aktualisieren.
 
 ### Fragen für den Schluss
 
@@ -161,6 +116,7 @@ Nach der Installation mit dem User durchgehen. Umgesetzt ist jeweils die Empfehl
 | Verdania: Der Kristallhirsch lässt sich nicht reiten oder zähmen, die Tiere geben keine eigene Beute? | ja |
 | Mod-Fenster: Nach dem Einzahlen in der Bank bleibt der Betrag stehen? | ja |
 | Mod-Fenster: Die Anzugbank bleibt ohne eigene Wahl ein Inventar? | ja |
+| Alte Missionen auf dem Space-Server auch mit Coin-Item (`coinItem`), Module mit Leuchtharz in `suit.json`? | noch nicht |
 | Ein hellgraues UFO sieht ohne Pack aus wie das ungefärbte | so gelassen |
 
 **Entschieden** (User, 2026-12-29): Raider selten auch auf dem Mond. In Schutzzonen ist jeder Schaden aus. Die Party darf mit einem Fahrzeug alles wie der Besitzer. Frei wird es 30 Minuten
@@ -169,25 +125,16 @@ Verkaufen. Die alten Whitelists werden übernommen. Im Kreativmodus kann man wed
 draußen schießen. Wachen greifen auch Wither und Wärter an (den Enderdrachen nicht, Annahme). Wachen (`guards`) und Schutz vor Schaden (`safe_zones`) sind zwei Features. Sachen im
 Verkaufsfenster fallen normal zu Boden oder kommen beim Tod in den Kopf. Missionen liegen teilweise weiter weg von der Basis, das Tempo der Schiffe bleibt.
 
-### Testlücken (gelesen am 2026-12-29, für Etappe 2)
+### Testlücken
 
 1. Folia läuft in keiner CI.
-2. Erledigt (2026-12-29): doppelte Items bei `DropChestListener`, Unit-Tests von Core bei Pull Requests.
-3. Space hat keinen simulierten Spieler im Servertest: Kein Menü wird geöffnet, die Fahrzeugleiste nur mit Mocks geprüft. Grundlage für vieles Weitere.
-4. Nur gegen Ersatz statt MariaDB geprüft: Inventare je Weltgruppe, Stationslager, Belohnung genau einmal, Fahrzeug-Belegung.
-5. Items und Geld zusammen: Rucksack und Module bei Tod und Stopp, Kauf bei Datenbank-Ausfall, Laderaum, `/invsee`-Fenster, Truhen im Vanish, Kopf nach dem Tod.
-6. Ohne Recht abgelehnt: kaum geprüft. Bedrock-Zweige in Space und CyberEnte: gar nicht.
+2. Bedrock-Zweige in Space und CyberEnte sind gar nicht geprüft.
+3. Inventare je Weltgruppe, `/invsee`-Fenster, Truhen im Vanish und Kopf nach dem Tod laufen nicht mit simulierten Spielern.
 
 ## Später auf dem Live-Server umstellen
 
-- Space-Server: beim nächsten Update `recipes` in `vehicle.json` auf `true`, damit Spieler Fahrzeuge craften können (vom User freigegeben, 2026-12-29).
-- Beide Server: `/cyberente features enable blindness` einmal ausführen (User, 2026-12-29: bei jedem Weltwechsel). Der neue Standard ist an, in den vorhandenen
-  Configs steht noch `false`.
-- Space-Server: In `shop.json` muss die Gravity Gun stehen (User, 2026-12-29: kaufbar), `{ "item": "gravity_laser", "price": 150 }`. Neue Einträge kommen nicht von selbst in
-  eine vorhandene Datei.
 - Space-Server: Welten neu erstellen, wenn sich an ihnen etwas geändert hat (User, 2026-12-28), zusammen mit dem Release, das die Änderung bringt. Gemeint sind
   Mond, Mars und Lobby, nie `world` (Annahme). Vorher Backup im Panel, danach ohne weitere Rückfrage (User, 2026-12-28) und dem User berichten: Bauten und Kisten darin gehen verloren.
-  Nötig wird es wohl mit Lufterzeuger, größerer Hauptbasis und kleinen Basen.
 
 ## Zu prüfen: Flaggen in Space (ADR-069)
 
