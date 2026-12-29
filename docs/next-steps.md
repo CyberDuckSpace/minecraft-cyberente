@@ -62,7 +62,7 @@ brauchen `Nodes.acceptOwnIds` (Core).
   CyberEnte und Space) und das Bordmenü (`feat/onboard-menu` in Space).
 - Eigene Belegung je Spieler (Space): in `master`, noch ohne Release, Hilfe und Doku. Das Release 1.4.0 kommt nach dem gemeinsamen Test.
 - **Umfang** (User, 2026-12-29): alles aus dem Plan. Reihenfolge: kleine Korrekturen → gemeinsame Verträge mit Anzeige je Bereich → Befehle neu ordnen → Bordmenü → alle Menüs auf die gemeinsame API → Verkaufen im Shop, mit Shops je Station und selbst besorgter Ausrüstung → Stationskiste und Lagerräume → [Frachtboxen](concepts/missions-ships-party.md#frachtboxen) → Kampfanzug →
-  Mod-Fenster und Geyser-Versuch → Kampf-Sachen mit Panzerwagen → Flugzeuge → Basen in `earth`, `nether`, `end` → Verdania → Wachen → Rennstrecken.
+  Mod-Fenster und Geyser-Versuch → Kampf-Sachen mit Panzerwagen → Wachen → Flugzeuge → Basen in `earth`, `nether`, `end` → Verdania → Rennstrecken.
 
 ### Testlücken (gelesen am 2026-12-29, für Etappe 2)
 

@@ -13,7 +13,7 @@ Status: **in Arbeit** (User, 2026-12-27). Was entschieden ist, steht ohne Zusatz
 | Spawn, Warps, Lobby | CyberEnte, Space | Ein Hauptspawn, `/warp` zu den wichtigen Orten, Lobby statt Hauptwelt auf dem Space-Server |
 | Party | Core, danach Space | Gemeinsam den Server wechseln und dieselbe Mission machen |
 
-Danach: Flugzeuge, Verdania mit eigenem Leiter, Wachen an den Basen und ganz am Ende Rennstrecken.
+Danach: Wachen an den Basen, Flugzeuge, Verdania mit eigenem Leiter und ganz am Ende Rennstrecken.
 
 ## Einstellungen und Menüs
 
@@ -443,7 +443,17 @@ Aussehen, auch auf Bedrock; leuchtende Pflanzen und ein eigener Rohstoff zum Ver
 
 ## Wachen an den Basen
 
-Idee für ganz am Ende (User, 2026-12-28): Wachen mit Laserwaffen halten Zombies und andere Monster vom Tor der Basen fern.
+**Wunsch** (User, 2026-12-28 und 2026-12-29): Wachen mit Laserwaffen halten die geschützten Gebiete von Mond und Mars frei von Monstern. Spieler können dort nicht schießen, also übernehmen
+sie das. Es darf unrealistisch sein: Die Wachen kommen plötzlich aus dem Boden und schießen die Monster ab.
+
+Annahmen:
+
+- **Ablauf:** Betritt ein Monster die Zone, fährt in seiner Nähe eine Wache aus dem Boden, schießt mit sichtbarem Strahl und Ton und versinkt wieder, wenn alles ruhig ist. Höchstens 4 je
+  Station und nur, wenn ein Spieler in der Nähe ist.
+- **In der Zone entstehen keine Monster mehr**, die Wachen kümmern sich um alle, die von außen kommen.
+- **Verschont** werden Spieler, Tiere, Dorfbewohner, Gegner und Gerettete aus Missionen und Monster mit Namensschild oder Leine.
+- Erschossene Monster lassen nichts fallen, sonst wäre es eine Farm. Wachen sind unverwundbar, werden nie gespeichert und ändern keine Blöcke.
+- Eigener Schalter, zuerst aus. Gilt auch für Landeplätze und geschützte Nebenbasen.
 
 ## Gemeinsame Whitelist
 
@@ -767,14 +777,14 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig.
 | 24 | [Flugzeuge](#flugzeuge) | groß | Space, Pack, Java-Addon | 20, 22 |
 | 25 | `earth`, `nether`, `end` mit eigener Basis | sehr groß | Space | 7 |
 | 26 | Verdania mit eigenem Leiter | sehr groß | Space, Pack | 7 |
-| 27 | [Wachen an den Basen](#wachen-an-den-basen) | mittel | Space | 7, 17, bewusst spät |
+| 27 | [Wachen an den Basen](#wachen-an-den-basen) | mittel | Space | 7, 17; nach den Kampf-Sachen |
 | 28 | [Rennstrecken](race-track.md) | sehr groß | Space | Party |
 | 29 | Keine Plünderer-Patrouillen und fahrenden Händler auf den eigenen Welten, per Gamerule; `world` bleibt, wie sie ist (User, 2026-12-28) | klein | Core | fertig |
 | 30 | [Eigene Menüs in Mod und Addon](#eigene-menüs-in-mod-und-addon), Standard für alle, die sie haben | groß | Core, Java-Addon, Pack, Bedrock-Addon | Schritt 1 vor 23, der Rest danach |
 | 33 | [Addon-Fahrzeuge über Geyser](#addon-fahrzeuge-über-geyser), Versuch mit einem Auto | mittel | Space, Pack, Bedrock-Addon | nach 32, zusammen mit 30 |
 | 31 | [Kampf-Sachen für den Weltraum](#kampf-sachen-für-den-weltraum) | mittel | Space, Pack | erst nach der Pause; Werte vorher mit dem User |
 
-Ab Nr. 8 neu vom Kleinen zum Großen sortiert (User, 2026-12-28). Danach kommen die Wachen und ganz zum Schluss die Rennstrecken, wie gewünscht.
+Ab Nr. 8 neu vom Kleinen zum Großen sortiert (User, 2026-12-28). Ganz zum Schluss kommen die Rennstrecken, wie gewünscht; die Wachen sind vorgezogen (2026-12-29).
 
 **Umfang des großen Release** (User, 2026-12-28): alles bis Nr. 22, also auch alle kleinen und mittleren Punkte. Danach ist Pause, Nr. 23 bis 28 beginnen erst auf
 Zuruf des Users. Dann ist jede Nummer ein eigenes Update: bauen, testen, veröffentlichen, Backup, installieren.
