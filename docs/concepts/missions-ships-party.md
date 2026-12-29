@@ -806,7 +806,8 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig.
 | 33 | [Addon-Fahrzeuge über Geyser](#addon-fahrzeuge-über-geyser), Versuch mit einem Auto | mittel | Space, Pack, Bedrock-Addon | nach 32, zusammen mit 30 |
 | 31 | [Kampf-Sachen für den Weltraum](#kampf-sachen-für-den-weltraum) | mittel | Space, Pack | erst nach der Pause; Werte vorher mit dem User |
 
-Ab Nr. 8 neu vom Kleinen zum Großen sortiert (User, 2026-12-28). Ganz zum Schluss kommen die Rennstrecken, wie gewünscht; die Wachen sind vorgezogen (2026-12-29).
+Ab Nr. 8 neu vom Kleinen zum Großen sortiert (User, 2026-12-28). Ganz zum Schluss kommen die Rennstrecken, wie gewünscht; die Wachen sind vorgezogen (2026-12-29). Für alles, was noch
+offen ist, gilt die Reihenfolge in [next-steps.md](../next-steps.md#in-arbeit).
 
 **Umfang des großen Release** (User, 2026-12-28): alles bis Nr. 22, also auch alle kleinen und mittleren Punkte. Danach ist Pause, Nr. 23 bis 28 beginnen erst auf
 Zuruf des Users. Dann ist jede Nummer ein eigenes Update: bauen, testen, veröffentlichen, Backup, installieren.
