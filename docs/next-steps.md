@@ -83,7 +83,7 @@ Agenten setzen um, höchstens 4 gleichzeitig (User, 2026-12-29), ein Koordinator
   - `feat/worlds` (Space): Basen in `earth`, `nether`, `end`
   - `feat/races` (Space): [Rennstrecken](concepts/race-track.md)
   - `feat/geyser-trial` (Space, Pack `work/geyser-trial`, Bedrock-Addon): Versuch mit Formularen im eigenen Aussehen und einem Auto
-  - `feat/upgrades` (Space, Pack `work/upgrades`): Laser Gun, Gravity Gun und Traktorstrahl aufrüsten
+  - `feat/planes` (Space, Pack `work/planes`): Flugzeuge
 - Eigene Belegung je Spieler (Space): in `master`, noch ohne Release, Hilfe und Doku. Das Release 1.4.0 kommt nach dem gemeinsamen Test.
 - **Umfang** (User, 2026-12-29): alles aus dem Plan. **Reihenfolge nach Aufwand,** klein zuerst (User, 2026-12-29), nach den drei laufenden Zweigen:
   - Mittel: Geyser-Versuch für Bedrock (Menüs und ein Auto)
@@ -137,6 +137,8 @@ Nach der Installation mit dem User durchgehen. Umgesetzt ist jeweils die Empfehl
 | Boxen aus einem verlorenen Schiff holt man nach 24 Stunden zurück, die Liste steht nur unter `/auction orders`? | ja |
 | Für Frachtboxen gibt es kein Rezept, und Verladekisten sind nicht mehr craftbar, solange sie an sind? | ja |
 | Mit `tractor_beam` teilen sich Tiere und Mitfahrer die Plätze (Rettungsschiff 8, Frachter 12)? | ja |
+| Aufrüsten: Werte in `upgrades.json` (Stufe 3: Laser Gun 4,5 Herzen und 50 Blöcke, Gravity Gun 15 Blöcke, Strahl 56 Blöcke)? Eine Stufe verbessert alles zusammen? | ja |
+| Aufrüsten: Plätze im Schiff und Schleuderkraft der Gravity Gun bleiben gleich, geliehene Missionswaffen bekommen keine Stufe? | ja |
 | Ein hellgraues UFO sieht ohne Pack aus wie das ungefärbte | so gelassen |
 
 **Entschieden** (User, 2026-12-29): Raider selten auch auf dem Mond. In Schutzzonen ist jeder Schaden aus. Die Party darf mit einem Fahrzeug alles wie der Besitzer. Frei wird es 30 Minuten
