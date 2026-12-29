@@ -242,13 +242,15 @@ kennt: Paper trennt sonst die Verbindung (gemeldet 2026-12-28, behoben in 1.0.6)
 
 ### Verkaufen im Shop
 
-**Wunsch** (User, 2026-12-28): Im Shop öffnet man ein Inventar und legt hinein, was man verkaufen will. Beim Drüberfahren sieht man den Preis jedes Items. Bis zum Verkauf
+**Wunsch** (User, 2026-12-28): Man öffnet ein Inventar und legt hinein, was man verkaufen will. Beim Drüberfahren sieht man den Preis jedes Items. Bis zum Verkauf
 kann man alles wieder herausnehmen.
 
-- **Ankaufsliste** in `shop.json` mit festem Preis je Item (User, 2026-12-28): Erze, Mondkristalle, Marserz, Ernte, Beute. Was nicht darin steht, nimmt Nova nicht an.
+- **Eigener NPC zum Verkaufen** (User, 2026-12-29): Bei **Nova** kauft man, bei einem zweiten NPC daneben verkauft man. Vorschlag für den Namen: **Vega**, mit eigenem Aussehen
+  im Pack. Beide stehen in jeder Station mit Shop, aufstellen geht mit `/npc create shop` und `/npc create sell`. Rechtsklick auf Vega öffnet gleich das Verkaufsfenster.
+- **Ankaufsliste** in `shop.json` mit festem Preis je Item (User, 2026-12-28): Erze, Mondkristalle, Marserz, Ernte, Beute. Was nicht darin steht, nimmt Vega nicht an.
 - **Tagesgrenze** je Spieler, einstellbar (User, 2026-12-28), zum Beispiel 200 Space Coins.
 - Annahmen: Ein Knopf zeigt die Summe und verkauft; wer das Fenster schließt, bekommt alles zurück. Items mit Verzauberung, eigenem Namen oder Inhalt und Sachen aus
-  Missionen nimmt Nova nicht an. Ein Ankaufspreis liegt immer unter dem, was Item oder Zutaten im Shop kosten, sonst entsteht Geld aus dem Nichts.
+  Missionen nimmt Vega nicht an. Ein Ankaufspreis liegt immer unter dem, was Item oder Zutaten im Shop kosten, sonst entsteht Geld aus dem Nichts.
 - **Preise** (User, 2026-12-29), alle in `shop.json` änderbar: Eisen 1, Gold 2, Smaragd 4, Diamant 8, Mondkristall 5, Marserz 6; je 1 für 4 Kohle, 4 Redstone oder
   8 Weizen. Grenze 200 am Tag.
 
@@ -266,7 +268,7 @@ Basen haben verschiedene, die auch dort spielen. So gibt es einen Grund, herumzu
 | Mond | Werkzeug, Gravity Gun, Erkunder, Rettungsschiff, Frachter | Mondkristalle, Eisen, Gold |
 | Mars | Laser Gun, Kampf-Sachen, Raketen, Kampfschiff | Marserz, Diamant, Smaragd |
 
-- Annahmen: `/shop` zeigt unterwegs, was es wo gibt, kaufen geht nur bei Nova in der Station. Verdania und Nebenbasen bekommen später eigene Waren und Missionen.
+- Annahmen: `/shop` zeigt unterwegs, was es wo gibt, kaufen geht nur bei Nova und verkaufen nur bei Vega in der Station. Verdania und Nebenbasen bekommen später eigene Waren und Missionen.
 
 ### Ausrüstung für Missionen selbst besorgen
 
