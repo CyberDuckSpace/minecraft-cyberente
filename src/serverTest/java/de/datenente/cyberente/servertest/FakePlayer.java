@@ -40,6 +40,7 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.regex.MatchResult;
 import java.util.regex.Pattern;
+import java.util.Set;
 import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickCallback;
@@ -110,6 +111,9 @@ final class FakePlayer implements InvocationHandler {
             }
             case "getClientBrandName" -> {
                 return this.brand;
+            }
+            case "getListeningPluginChannels" -> {
+                return Set.of();
             }
             case "getPersistentDataContainer" -> {
                 return this.data;
