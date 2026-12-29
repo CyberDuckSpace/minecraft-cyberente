@@ -331,6 +331,18 @@ Entschieden (User, 2026-12-28):
   Station, dort landet sie im Lager des Auftraggebers. Der Lohn wird vorher hinterlegt.
 - **Auktionshaus:** `/auction` und ein NPC, nur Festpreise, keine Gebote. Verkauftes und Abgelaufenes landet im Lager.
 
+**Drei Kisten** (User, 2026-12-29). Die ersten beiden sind gebaut (Schalter `storage`), die Stationskiste und die Räume sind neu:
+
+| Kiste | Block | Inhalt | Ort |
+|---|---|---|---|
+| Dein Lager | Truhe | nur deins, nur diese Station, Fächer erweiterbar | Lagerraum nah am Eingang |
+| Stationskiste | Redstone-Truhe | gemeinsam für alle in dieser Station, zum Tauschen: Jeder legt hinein und nimmt heraus | Lagerraum |
+| Alle Stationen | Endertruhe | deine Lager in allen Stationen, Menü zur Auswahl, neue Stationen erscheinen von selbst | am anderen Ende der Station |
+
+- **Stationskiste:** beginnt mit 54 Plätzen. Alle zahlen Coins ein, bis das nächste Fach frei wird. Ein Verlauf zeigt, wer was hineingelegt und genommen hat. Mehrere Spieler
+  haben sie gleichzeitig offen, auch auf zwei Servern darf nichts doppelt entstehen.
+- Für die neuen Räume werden Mond und Mars neu erstellt, vorher Backup im Panel.
+
 Das Stationslager ersetzt das früher geplante Space-Lager, das überall denselben Inhalt hatte (User, 2026-12-28).
 
 ## Space Coins als Item

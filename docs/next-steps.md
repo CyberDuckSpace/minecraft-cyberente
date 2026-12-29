@@ -56,9 +56,10 @@ brauchen `Nodes.acceptOwnIds` (Core).
 **Zwei Etappen** (User, 2026-12-29): erst alles umsetzen, mit Agenten und einem Koordinator, dann prüft ein Agent alles zusammen und behebt Fehler. Danach mergen.
 
 - Core 4.3.0 und Space 1.3.0 sind veröffentlicht, CyberEnte 4.0.1 folgt mit dem Merge von PR 102. Auf den Servern läuft noch der alte Stand.
-- **Umsetzung noch nicht freigegeben** (User, 2026-12-29): erst weiter planen. Core `feat/menu-areas` enthält einen ungeprüften Zwischenstand.
-- Space `feat/own-controls` (1.4.0, auf PR 37): eigene Belegung je Spieler, gebaut mit Unit-Tests, noch ohne Servertest.
-- **Umfang** (User, 2026-12-29): alles aus dem Plan. Reihenfolge: gemeinsame Verträge mit Anzeige je Bereich → Bordmenü → alle Menüs auf die gemeinsame API → Verkaufen im Shop → Kampfanzug →
+- **Umsetzung noch nicht freigegeben** (User, 2026-12-29): erst fertig planen, dann auf sauberem Stand beginnen, ohne offene Branches und Pull Requests.
+- Anzeige je Bereich in Core: ungeprüfter Zwischenstand, nur lokal als `~/.cache/cyberente-agents/parked/core-menu-areas.patch`.
+- Eigene Belegung je Spieler (Space): in `master`, noch ohne Release, Hilfe und Doku. Das Release 1.4.0 kommt nach dem gemeinsamen Test.
+- **Umfang** (User, 2026-12-29): alles aus dem Plan. Reihenfolge: gemeinsame Verträge mit Anzeige je Bereich → Bordmenü → alle Menüs auf die gemeinsame API → Verkaufen im Shop → Stationskiste und Lagerräume → Kampfanzug →
   Mod-Fenster und Geyser-Versuch → Kampf-Sachen → Flugzeuge → Basen in `earth`, `nether`, `end` → Verdania → Wachen → Rennstrecken.
 
 ### Testlücken (gelesen am 2026-12-29, für Etappe 2)
