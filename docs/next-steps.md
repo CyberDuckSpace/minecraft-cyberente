@@ -78,7 +78,7 @@ brauchen `Nodes.acceptOwnIds` (Core).
   - Entschieden (User, 2026-12-29), noch zu bauen: Besitzer mit Ablauf, `/vehicle color` entfällt, vier neue Farben
     ([Konzept](concepts/missions-ships-party.md#gemeinsame-api-für-fahrzeuge)).
 - **Das Verkaufen ist gebaut** (2026-12-29, `feat/selling` in Space; Unit-Tests grün, Servertests nur kompiliert). Schalter `selling`, `station_shops`, `own_gear`, alle aus.
-  - Zuerst das Pack mit dem Aussehen von Vega (`assets/cyberente/textures/entity/npc/vega.png`), dann `selling` einschalten, sonst fehlt die Textur.
+  - Das Aussehen von Vega ist gezeichnet (Pack, Zweig `work/vega`, ohne neue Version). Erst dieses Pack veröffentlichen, dann `selling` einschalten, sonst fehlt die Textur.
   - In Etappe 2 mit simulierten Spielern prüfen: Verkaufsfenster bei Schließen, Tod, Weltwechsel, Absturz, vollem Inventar, Bedrock. Tageslimit mit zwei Servern.
   - Möglicher Fehler auf Folia: Stoppt der Server, während jemand im Fenster etwas an der Maus hält, kommt der Stapel vielleicht doppelt zurück. Kein Hindernis, live laufen nur
     Paper-Server (User, 2026-12-29); ein einfacher Schutz kommt trotzdem dazu.
@@ -91,7 +91,7 @@ brauchen `Nodes.acceptOwnIds` (Core).
   - `feat/station-chest` (Space): Stationskiste, Lagerräume, Menüs von Lager, Auktionshaus und Aufträgen
 - Eigene Belegung je Spieler (Space): in `master`, noch ohne Release, Hilfe und Doku. Das Release 1.4.0 kommt nach dem gemeinsamen Test.
 - **Umfang** (User, 2026-12-29): alles aus dem Plan. **Reihenfolge nach Aufwand,** klein zuerst (User, 2026-12-29), nach den drei laufenden Zweigen:
-  - Klein: Aussehen von Vega im Pack → Coin-Item als Bonus der letzten Missionsstufe → restliche Menüs in Space auf die gemeinsame API
+  - Klein: Coin-Item als Bonus der letzten Missionsstufe → restliche Menüs in Space auf die gemeinsame API
   - Mittel: Wachen → Kampf-Sachen → Panzerwagen → Geyser-Versuch für Bedrock (Menüs und ein Auto)
   - Groß: [Frachtboxen](concepts/missions-ships-party.md#frachtboxen) → Kampfanzug → Waffen und Strahlen aufrüsten (braucht beide davor) → Mod-Fenster → Flugzeuge
   - Sehr groß: Basen in `earth`, `nether`, `end` → Verdania → Rennstrecken
