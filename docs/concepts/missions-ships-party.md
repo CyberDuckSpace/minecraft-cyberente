@@ -82,7 +82,7 @@ Wunsch vom 2026-12-28: Schwere Objekte bewegt man mit einem Laser, nicht mit dem
 - **Aufgabe `haul`:** bei A abholen, bei B auf die markierte Fläche stellen, Belohnung beim Leiter. Weite Wege gehen im Frachter: Objekt an den
   Laderaum halten, am Ziel wieder herausziehen.
 - **Eigene Missionen:** Objekt, Orte und Belohnung stehen in `missions.json`, Typ Transport.
-- Den Laser leiht der Leiter für die Mission aus, einen eigenen gibt es im Shop. In der Party tragen mehrere große Objekte gemeinsam.
+- Den Laser kauft man im Shop ([Ausrüstung](#ausrüstung-für-missionen-selbst-besorgen)). In der Party tragen mehrere große Objekte gemeinsam.
 - **Aufträge** (User, 2026-12-28) kommen von NPCs, Admins und Spielern. Gelieferte Fracht landet im [Stationslager](#stationslager-und-auktionshaus).
 
 ### Frachtboxen
@@ -121,8 +121,8 @@ Annahmen für den Rest:
 
 **Wunsch** (User, 2026-12-28): eine Laser Gun und eine Gravity Gun. Einzelheiten sind Vorschläge:
 
-- **Laser Gun:** Rechtsklick schießt einen Strahl in Blickrichtung, mit Schaden und Abkühlung. Der Leiter leiht sie für Kampfmissionen aus, eine eigene gibt
-  es im Shop. Sie trifft Monster, wilde Tiere und Spieler, aber nichts in geschützten Zonen und niemanden aus der eigenen Party, solange die das nicht anders einstellt (User, 2026-12-28).
+- **Laser Gun:** Rechtsklick schießt einen Strahl in Blickrichtung, mit Schaden und Abkühlung. Man kauft sie
+  im Shop. Sie trifft Monster, wilde Tiere und Spieler, aber nichts in geschützten Zonen und niemanden aus der eigenen Party, solange die das nicht anders einstellt (User, 2026-12-28).
   Blöcke bleiben ganz. Die Wachen an den Basen benutzen sie später auch.
 - **Gravity Gun:** der [Gravitationslaser](#gravitationslaser-und-schwere-fracht), erweitert: Er packt auch Monster, und Linksklick schleudert weg, was er hält.
   Spieler packt er nicht.
@@ -251,6 +251,31 @@ kann man alles wieder herausnehmen.
   Missionen nimmt Nova nicht an. Ein Ankaufspreis liegt immer unter dem, was Item oder Zutaten im Shop kosten, sonst entsteht Geld aus dem Nichts.
 - **Preise** (User, 2026-12-29), alle in `shop.json` änderbar: Eisen 1, Gold 2, Smaragd 4, Diamant 8, Mondkristall 5, Marserz 6; je 1 für 4 Kohle, 4 Redstone oder
   8 Weizen. Grenze 200 am Tag.
+
+### Jede Station hat ihren eigenen Shop
+
+**Wunsch** (User, 2026-12-29): Kaufen und Verkaufen verteilt sich auf die Stationen, damit nicht alles an einer Basis zu haben ist. Dasselbe gilt für die Missionen: Verschiedene
+Basen haben verschiedene, die auch dort spielen. So gibt es einen Grund, herumzureisen.
+
+- `shop.json` bekommt je Gruppe die Stationen, an denen es sie gibt, für Angebot und Ankauf getrennt. Ohne Angabe gilt überall.
+- **Aufteilung** (Vorschlag):
+
+| Station | Verkauft | Kauft an |
+|---|---|---|
+| Hauptstation | Grundausstattung, Raumanzug, Frachtboxen | Ernte, Kohle, Redstone |
+| Mond | Werkzeug, Gravity Gun, Erkunder, Rettungsschiff, Frachter | Mondkristalle, Eisen, Gold |
+| Mars | Laser Gun, Kampf-Sachen, Raketen, Kampfschiff | Marserz, Diamant, Smaragd |
+
+- Annahmen: `/shop` zeigt unterwegs, was es wo gibt, kaufen geht nur bei Nova in der Station. Verdania und Nebenbasen bekommen später eigene Waren und Missionen.
+
+### Ausrüstung für Missionen selbst besorgen
+
+**Entschieden** (User, 2026-12-29): Der Leiter verschenkt und verleiht keine Ausrüstung mehr. Er sagt beim Annehmen, was man braucht und wo man es bekommt.
+
+- Betrifft Gravity Gun, Laser Gun und Weizen. Was nur zur Mission gehört (Paket, Datenspeicher), gibt es weiter von ihr.
+- Hinweis kurz, zum Beispiel: „Du brauchst: Gravity Gun · Shop in der Mondstation, 150 Coins“. Er kommt nur, wenn man sie nicht dabei hat, und steht auch in `/mission`.
+- Annahme: Ist der Shop aus oder verkauft er das Teil nicht, leiht der Leiter es weiter aus, sonst wäre die Mission nicht zu schaffen.
+- Kommt zusammen mit den Shops je Station.
 
 ## Party
 
@@ -608,6 +633,8 @@ Vom User am 2026-12-29:
 - **Geschützte Stationen:** Komposter und die übrigen Arbeitsblöcke wie Kessel sollen sich dort benutzen lassen.
 - **Krankenstation in der Lobby:** kein rotes Kreuz mehr und eleganter eingebaut, ohne rotes Schild und rote Linie. Man wacht dort weiter nach dem Tod auf.
 - **Geliehenes** wie die Gravity Gun verschwindet nicht mehr, wenn man aus Versehen Q drückt. Es bleibt im Inventar, solange die Mission läuft.
+- **Schwere Fracht in Schutzzonen:** Container dürfen hinein (User, 2026-12-29), Monster bleiben draußen.
+- **Gravity Gun ohne Ziel:** Rechtsklick schickt nur einen kurzen Strahl los, ohne Text.
 - **Strahl der Gravity Gun:** geht von der Hand zur Kiste, nicht mehr schräg an der Hand vorbei.
 - **Laser Gun:** macht auch bei wilden Tieren Schaden, zum Beispiel bei Mondkühen (User, 2026-12-29). Annahme: nicht bei gezähmten Tieren und Dorfbewohnern.
 - **Rechtsklick im Fahrzeug:** Die Bilder der Slotleiste bleiben stehen, statt kurz das echte Item in der Hand zu zeigen.
