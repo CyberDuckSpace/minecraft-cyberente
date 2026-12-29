@@ -84,7 +84,11 @@ brauchen `Nodes.acceptOwnIds` (Core).
     Paper-Server (User, 2026-12-29); ein einfacher Schutz kommt trotzdem dazu.
   - Live `shop.json`: Autos und Boote (`vehicle:…`) nachtragen, die Eisenrüstung entfernen.
   - Novas und Vegas in anderen Welten zählen als `other` und bieten mit `station_shops` nichts an. Offen: Sollen sie alles führen?
-- **Weiter seit 2026-12-29** (User). Alle drei Agenten sind fertig, die Zweige werden auf `feat/stage-1` je Repo zusammengeführt.
+- **Weiter seit 2026-12-29** (User). Alle drei Agenten sind fertig, die Zweige sind auf `feat/stage-1` je Repo zusammengeführt;
+  Space baut damit, Unit-Tests grün. Bauen: `~/.cache/cyberente-agents/space-build.sh <Ordner>`. In Arbeit:
+  - `feat/menus-whitelist` (Core, CyberEnte): Menüs auf die gemeinsame API, `/whitelist`, Nadel in `MenuIcon`
+  - `feat/vehicle-owners` (Space): Besitzer, 16 Farben, Blindheit bei Schiffen und Lobby, Missionsziele auf anderen Planeten
+  - `feat/station-chest` (Space): Stationskiste, Lagerräume, Menüs von Lager, Auktionshaus und Aufträgen
 - Eigene Belegung je Spieler (Space): in `master`, noch ohne Release, Hilfe und Doku. Das Release 1.4.0 kommt nach dem gemeinsamen Test.
 - **Umfang** (User, 2026-12-29): alles aus dem Plan. Reihenfolge: kleine Korrekturen → gemeinsame Verträge mit Anzeige je Bereich → Befehle neu ordnen → Bordmenü → alle Menüs auf die gemeinsame API → Verkaufen im Shop, mit Shops je Station und selbst besorgter Ausrüstung → Stationskiste und Lagerräume → [Frachtboxen](concepts/missions-ships-party.md#frachtboxen) → Kampfanzug →
   Mod-Fenster und Geyser-Versuch → Kampf-Sachen mit Panzerwagen → Wachen → Flugzeuge → Basen in `earth`, `nether`, `end` → Verdania → Rennstrecken.
