@@ -83,7 +83,6 @@ Agenten setzen um, höchstens 4 gleichzeitig (User, 2026-12-29), ein Koordinator
   Space baut damit, Unit-Tests grün. Das Pack sammelt sich auf `work/stage-1` (Vega und 16 Farben, ohne neue Version).
   Bauen: `~/.cache/cyberente-agents/space-build.sh <Ordner>`. In Arbeit:
   - `feat/verdania` (Space, Pack `work/verdania`): Verdania, dazu das Aussehen von Gaia
-  - `feat/geyser-trial` (Space, Pack `work/geyser-trial`, Bedrock-Addon): Versuch mit Formularen im eigenen Aussehen und einem Auto
   - `feat/planes` (Space, Pack `work/planes`): Flugzeuge
 - Eigene Belegung je Spieler (Space): in `master`, noch ohne Release, Hilfe und Doku. Das Release 1.4.0 kommt nach dem gemeinsamen Test.
 - **Umfang** (User, 2026-12-29): alles aus dem Plan. **Reihenfolge nach Aufwand,** klein zuerst (User, 2026-12-29), nach den drei laufenden Zweigen:
@@ -97,6 +96,9 @@ Agenten setzen um, höchstens 4 gleichzeitig (User, 2026-12-29), ein Koordinator
     4. Auf beiden Servern, vom User freigegeben: Backup im Panel, Update-Befehl, Live-Configs anpassen, neu starten. CyberEnte-Server nur, wenn niemand online ist.
     5. Der User schaut es sich an, danach kommen die Fragen für den Schluss.
   - Mond und Mars dürfen auf dem Space-Server beim Installieren neu erstellt werden, dort ist noch nichts gebaut (User, 2026-12-29). `world` bleibt unberührt.
+  - Geyser-Versuch ist zusammengeführt und aus: Formular-Pack `bedrock-forms/` (in keinem Release) und Schalter `bedrock_cars` mit `CyberEnte-Space-Geyser.jar`. Core hängt das Zeichen
+    `§o§l§k§l§o` noch nicht an den Titel (`DialogMenu.title`, nur Bedrock, hinter einem Schalter). Einschalten erst nach dem Test auf einem echten Bedrock-Gerät.
+  - Vor einem Geyser-Update auf den Live-Servern prüfen: 2.12.2 nutzt standardmäßig NetherNet statt RakNet.
   - Zuerst testen: `CargoChecks` (Frachtboxen, zwei Server, Umstellung alter Kisten), `FreightChecks` und die Stationskiste. Deren SQL lief noch nie gegen eine echte Datenbank.
   - Das Java-Addon mit den Menüfenstern liegt auf `feat/mod-menus`, noch ohne neue Version. In Etappe „Tests“ mit echtem Server und Mod zusammen prüfen.
   - Beim Installieren alle drei Plugins im selben Neustart.
@@ -151,6 +153,7 @@ Nach der Installation mit dem User durchgehen. Umgesetzt ist jeweils die Empfehl
 | Rennen: Die Bestenliste zählt die beste Runde, gemeinsam für beide Server? | ja |
 | Rennen: Alle fahren denselben Sportwagen mit 80 km/h? | ja |
 | Rennen: Raus nach 60 s ohne Tor, 60 s Restzeit nach dem Ersten, Warteraum schließt nach 10 min? | ja |
+| Bedrock: dunkle Formulare und Kampfauto aus dem Addon erst nach einem Test auf einem echten Gerät einschalten, danach die anderen Fahrzeuge? | ja |
 | Ein hellgraues UFO sieht ohne Pack aus wie das ungefärbte | so gelassen |
 
 **Entschieden** (User, 2026-12-29): Raider selten auch auf dem Mond. In Schutzzonen ist jeder Schaden aus. Die Party darf mit einem Fahrzeug alles wie der Besitzer. Frei wird es 30 Minuten
