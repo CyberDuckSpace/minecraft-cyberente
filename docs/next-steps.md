@@ -8,16 +8,18 @@ fortgesetzt werden. Pfade relativ zu `src/main/java/de/datenente/cyberente/`.
 Auf die Frage „Was sind die nächsten Punkte?“ gilt diese Liste, in dieser Reihenfolge. Erledigte
 Punkte entfernen und den Stand anpassen.
 
-1. Weitere Planeten nach Verdania: [concepts/space.md](concepts/space.md).
-2. Hinten angestellt (User, 2026-12-29):
+1. **Abnutzung** (User, 2026-12-29), noch nicht begonnen: Lasergun, Lasergewehr, Bohrer, Mining-Laser und ähnliche Geräte nutzen sich ab und lassen sich reparieren,
+   aufladen oder beides. Auch das Jetpack nutzt die Rüstung ab. Vorher mit dem User klären, was repariert und was geladen wird, wo und womit.
+2. Weitere Planeten nach Verdania: [concepts/space.md](concepts/space.md).
+3. Hinten angestellt (User, 2026-12-29):
    - Panzerwagen auf Bedrock: Der Turm dreht sich im Modell nicht mit, nur der Schuss folgt.
    - Fällt ein harter Absturz genau auf eine Missionsabgabe, kann die Belohnung fehlen. Ein eben hingestelltes Schiff kann weg sein, seine Boxen holt man nach 24 Stunden zurück.
    - Flaggen-Shop: eigener Skin für Iris (trägt den von Gaia). In der Auswahl fehlt das Muster der Flagge, `MenuIcon` in Core kopiert keine Banner-Muster.
-3. Zurückgestellt: New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
+4. Zurückgestellt: New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
 
 ## Stand
 
-Veröffentlicht: CyberEnte **5.1.0**, Core **5.1.0**, Space **2.2.0**, Resource Pack **5.0.0** (wie 4.3.0, nur mit der Hauptversion von CyberEnte), Java-Addon **2.2.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
+Veröffentlicht: CyberEnte **5.1.1**, Core **5.2.0**, Space **2.3.0**, Resource Pack **5.0.0** (wie 4.3.0, nur mit der Hauptversion von CyberEnte), Java-Addon **2.3.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
 Offene Prüfungen zu Fahrzeugen, Mond, UFO, Missionen, Hühnern und Zufallsrezepten:
 `docs/next-steps.md` in CyberEnte-Space. Was das Plugin kann, steht in [features.md](features.md), die Entscheidungen in
 [decisions.md](decisions.md).

@@ -40,6 +40,7 @@ import java.util.UUID;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.regex.Pattern;
+import net.kyori.adventure.bossbar.BossBar;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -118,6 +119,7 @@ public final class CyberEnteServerTest extends ServerTestPlugin {
             check("feature " + feature.id() + " is switched", () -> isSwitched(feature));
         }
         check("without teleport /tp is the command of Minecraft", this::forwardsTeleport);
+        check("the bar at the top knows no time in the Nether and the End", () -> showsPlaces(services));
         new MenuChecks(this, services).run();
         new MarkChecks(this, services).run();
         check("the list names every feature", () -> {
@@ -167,6 +169,31 @@ public final class CyberEnteServerTest extends ServerTestPlugin {
         List<String> words = onServer(
                 () -> getServer().getCommandMap().tabComplete(getServer().getConsoleSender(), line));
         return words == null ? List.of() : words;
+    }
+
+    private void showsPlaces(CyberEnteServices services) throws Exception {
+        for (World.Environment place :
+                List.of(World.Environment.NORMAL, World.Environment.NETHER, World.Environment.THE_END)) {
+            World world = getServer().getWorlds().stream()
+                    .filter(one -> one.getEnvironment() == place)
+                    .findFirst()
+                    .orElseThrow(() -> new AssertionError("no world for " + place));
+            AtomicReference<String> bar = new AtomicReference<>();
+            FakePlayer player = new FakePlayer(this);
+            player.answer("getLocation", args -> world.getSpawnLocation());
+            player.answer("hideBossBar", args -> null);
+            player.answer("showBossBar", args -> {
+                bar.set(FakePlayer.plain(((BossBar) args[0]).name()));
+                return null;
+            });
+            onServer(() -> {
+                services.getDayNight().addPlayer(player.player());
+                return null;
+            });
+            eventually(() -> bar.get() != null, "no bar for " + place);
+            isTrue(bar.get().contains("Uhr") == (place == World.Environment.NORMAL), place + ": " + bar);
+            services.getDayNight().removePlayer(player.player());
+        }
     }
 
     private void forwardsTeleport() throws Exception {
