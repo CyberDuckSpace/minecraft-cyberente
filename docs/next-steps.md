@@ -82,7 +82,8 @@ Agenten setzen um, höchstens 4 gleichzeitig (User, 2026-12-29), ein Koordinator
 - **Weiter seit 2026-12-29** (User). Alle drei Agenten sind fertig, die Zweige sind auf `feat/stage-1` je Repo zusammengeführt;
   Space baut damit, Unit-Tests grün. Das Pack sammelt sich auf `work/stage-1` (Vega und 16 Farben, ohne neue Version).
   Bauen: `~/.cache/cyberente-agents/space-build.sh <Ordner>`. In Arbeit:
-  - Servertests: CyberEnte auf Paper 26.3 bestanden (93). Core (in `feat/stage-1`) und Space (`fix/server-tests`) werden repariert, danach 26.2 und Folia
+  - Servertests bestanden: Core (118 auf Paper 26.3 und 26.2, 116 auf Folia), CyberEnte (94, 94, 89). Space läuft (`fix/server-tests`).
+  - Simulierte Spieler für Items, Geld und das Update von den veröffentlichten Versionen: `fix/player-tests` (Space). Java-Addon mit echtem Server: `feat/mod-menus`.
   - Alles aus dem Plan ist gebaut und in `feat/stage-1` (Pack `work/stage-1`) zusammengeführt. Es fehlen die Tests, siehe „Testlücken“.
 - Eigene Belegung je Spieler (Space): in `master`, noch ohne Release, Hilfe und Doku. Das Release 1.4.0 kommt nach dem gemeinsamen Test.
 - **Umfang** (User, 2026-12-29): alles aus dem Plan, gebaut am 2026-12-29.
