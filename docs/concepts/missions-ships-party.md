@@ -274,7 +274,7 @@ kann man alles wieder herausnehmen.
   8 Weizen. Grenze 200 am Tag.
 
 **Preise und Tageslimit** (User, 2026-12-29): Mehr als 200 Coins am Tag sollen gehen. Der Agent stimmt Verkauf, Missionslohn und alle Preise so ab, dass Verdienen und Kaufen
-zusammenpassen; seine Werte gelten, der User ändert später nur einzelne.
+zusammenpassen; seine Werte gelten, der User ändert später nur einzelne. Gebaut: `docs/economy.md` in Space, diese Preise gelten vor allen anderen in diesem Konzept.
 
 ### Jede Station hat ihren eigenen Shop
 

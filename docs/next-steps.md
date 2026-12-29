@@ -75,17 +75,17 @@ Agenten setzen um, höchstens 4 gleichzeitig (User, 2026-12-29), ein Koordinator
   - In Etappe 2 mit simulierten Spielern prüfen: Verkaufsfenster bei Schließen, Tod, Weltwechsel, Absturz, vollem Inventar, Bedrock. Tageslimit mit zwei Servern.
   - Möglicher Fehler auf Folia: Stoppt der Server, während jemand im Fenster etwas an der Maus hält, kommt der Stapel vielleicht doppelt zurück. Kein Hindernis, live laufen nur
     Paper-Server (User, 2026-12-29); ein einfacher Schutz kommt trotzdem dazu.
-  - Live `shop.json` am besten ganz neu aus der Vorlage, mit den Kampf-Sachen und neuen Preisen. Sonst einzeln: Autos und Boote (`vehicle:…`) nachtragen, die Eisenrüstung entfernen.
+  - Live auf dem Space-Server: `/shop reset confirm` (legt eine Kopie der alten Datei an), in `missions.json` die Coins von `moon_crystal` 25/50/100, `mars_ore` 35/65/120 und
+    `two_planets` 60/120/230, Lagerpreise in `config.json`, falls `storage` dort schon steht.
 - **Weiter seit 2026-12-29** (User). Alle drei Agenten sind fertig, die Zweige sind auf `feat/stage-1` je Repo zusammengeführt;
   Space baut damit, Unit-Tests grün. Das Pack sammelt sich auf `work/stage-1` (Vega und 16 Farben, ohne neue Version).
   Bauen: `~/.cache/cyberente-agents/space-build.sh <Ordner>`. In Arbeit:
   - `feat/mod-menus` (Core, Java-Addon): Mod-Fenster, Schritte 2, 3 und 5 aus [Eigene Menüs](concepts/missions-ships-party.md#eigene-menüs-in-mod-und-addon)
   - `feat/combat-suit` (Space, Pack `work/combat-suit`): Kampfanzug
-  - `feat/economy` (Space): NPCs mit wählbarem Angebot, Preise und Tageslimit abstimmen
+  - `feat/geyser-trial` (Space, Pack `work/geyser-trial`, Bedrock-Addon): Versuch mit Formularen im eigenen Aussehen und einem Auto
   - `feat/cargo-boxes` (Space, Pack `work/cargo-boxes`): Frachtboxen und Traktorstrahl
 - Eigene Belegung je Spieler (Space): in `master`, noch ohne Release, Hilfe und Doku. Das Release 1.4.0 kommt nach dem gemeinsamen Test.
 - **Umfang** (User, 2026-12-29): alles aus dem Plan. **Reihenfolge nach Aufwand,** klein zuerst (User, 2026-12-29), nach den drei laufenden Zweigen:
-  - Klein: NPCs mit wählbarem Angebot, Preise und Tageslimit abstimmen
   - Mittel: Geyser-Versuch für Bedrock (Menüs und ein Auto)
   - Groß: [Frachtboxen](concepts/missions-ships-party.md#frachtboxen) → Kampfanzug → Waffen und Strahlen aufrüsten (braucht beide davor) → Mod-Fenster → Flugzeuge
   - Sehr groß: Basen in `earth`, `nether`, `end` → Verdania → Rennstrecken
@@ -116,7 +116,6 @@ Nach der Installation mit dem User durchgehen. Umgesetzt ist jeweils die Empfehl
 | Ist `moon_monsters` aus, bleiben die normalen Monster auf dem Mond? | ja |
 | Eigener Bereich „Updates“ in `/settings`, nur für Admins sichtbar? | ja |
 | `/update check` antwortet im Chat, statt danach das Menü zu öffnen? | ja |
-| Stationskiste: Reihen 250/500/750, Seite 2 1000; eigenes Lager 25/50/75, Seite 2 100 Coins? | ja, Teil der Preisabstimmung |
 | Stationskiste: Klick verschiebt den Stapel, Rechtsklick die Hälfte, kein Ziehen mit der Maus? | ja |
 | Alter Verlauf der Stationskiste wird nie gelöscht, gezeigt werden 200 Einträge? | ja |
 | Jedes Rezept der Kampf-Sachen braucht einen Mondkristall? | ja |
@@ -125,6 +124,8 @@ Nach der Installation mit dem User durchgehen. Umgesetzt ist jeweils die Empfehl
 | Coin-Item bei jeder Wiederholung der letzten Stufe, halbe Coins der Stufe (30 bis 80)? | ja, jedes Mal |
 | Vorhandene `missions.json` bekommen die Entfernungen einmal automatisch? | ja, nur unveränderte Missionen |
 | Missionsziel weicht aus, wenn dort mehr als 32 gebaute Säulen im Chunk stehen; kleinere Bauten zählen nicht? | ja |
+| Preise: `docs/economy.md` in Space (Auto ab 350, Jäger 10000, Netherit-Anzug 4000, Tageslimit 500, Smaragd 2)? | ja, einzelne ändert der User |
+| Das gewählte Angebot eines NPCs wirkt nur mit `station_shops`? | ja |
 | Ein hellgraues UFO sieht ohne Pack aus wie das ungefärbte | so gelassen |
 
 **Entschieden** (User, 2026-12-29): Raider selten auch auf dem Mond. In Schutzzonen ist jeder Schaden aus. Die Party darf mit einem Fahrzeug alles wie der Besitzer. Frei wird es 30 Minuten
