@@ -88,6 +88,7 @@ Agenten setzen um, höchstens 5 gleichzeitig (User, 2026-12-29), ein Koordinator
   - `feat/menus-whitelist` (Core, CyberEnte): Menüs auf die gemeinsame API, `/whitelist`, Nadel in `MenuIcon`
   - `feat/vehicle-owners` (Space): Besitzer, 16 Farben, Blindheit bei Schiffen und Lobby, Missionsziele auf anderen Planeten
   - `feat/guards` (Space): Wachen an den Basen
+  - `feat/planet-life` (Space, Pack `work/planet-life`): [Leben auf Mond und Mars](concepts/missions-ships-party.md#leben-auf-mond-und-mars), kommt mit Etappe B
   - `feat/station-chest` (Space): Stationskiste, Lagerräume, Menüs von Lager, Auktionshaus und Aufträgen
 - Eigene Belegung je Spieler (Space): in `master`, noch ohne Release, Hilfe und Doku. Das Release 1.4.0 kommt nach dem gemeinsamen Test.
 - **Umfang** (User, 2026-12-29): alles aus dem Plan. **Reihenfolge nach Aufwand,** klein zuerst (User, 2026-12-29), nach den drei laufenden Zweigen:

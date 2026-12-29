@@ -465,6 +465,23 @@ Annahmen:
 - Erschossene Monster lassen nichts fallen, sonst wäre es eine Farm. Wachen sind unverwundbar, werden nie gespeichert und ändern keine Blöcke.
 - Eigener Schalter, zuerst aus. Gilt auch für Landeplätze und geschützte Nebenbasen.
 
+## Leben auf Mond und Mars
+
+**Wunsch** (User, 2026-12-29):
+
+- **Mars ist sehr gefährlich,** dort geht es um Kampf: gefährliche Monster, vor allem **Plünderer (Raider)**, und weitere, die angreifen. Dazu normale Tiere, die es nur auf dem Mars gibt.
+- **Der Mond ist ungefährlicher,** was Monster angeht. Dafür sind die **Meteoroiden als Umgebung wesentlich gefährlicher** als heute.
+- **Mondkühe** sollen mehr nach Weltraum-Kühen aussehen, wenn das mit Texturen geht.
+
+Annahmen:
+
+- **Plünderer** kommen in Trupps von 3 bis 5 mit einem Anführer und Laserwaffen, nie in der Nähe geschützter Zonen. Weitere Monster: ein Staubläufer (schnell, im Rudel) und ein Felsbrocken
+  (langsam, stark). Nachts und weiter weg von der Station ist es schlimmer. Beute lohnt sich, mit Obergrenze gegen Farmen.
+- **Tiere auf dem Mars:** zwei friedliche Arten, züchtbar, mit eigener Beute.
+- **Meteoroiden auf dem Mond:** öfter, größer und mit mehr Schaden, dazu ab und zu ein angekündigter Schauer. Ein Schatten oder Ton warnt vorher, unter einem dichten Dach und in geschützten
+  Zonen ist man sicher. Gebautes von Spielern bleibt heil, außer die Einstellung von heute erlaubt es.
+- Der Mond behält wenige, schwache Monster. Werte stehen in einer Datei, eigene Schalter, zuerst aus. Sieht ohne Pack und auf Bedrock auch gut aus.
+
 ## Gemeinsame Whitelist
 
 Wunsch für ganz am Ende (User, 2026-12-28):
