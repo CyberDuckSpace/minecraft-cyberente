@@ -671,6 +671,8 @@ Vom User am 2026-12-29:
 - **`/give` mit falschem Item** (User, 2026-12-29): nur der kurze Fehler, keine Liste mit allem, was möglich ist.
 - **Rakete startet nicht** (User, 2026-12-29), etwa in Schutzzonen: Klickgeräusch und kurz ein rotes X vor dem Piloten, ohne lange Wartezeit. Der Text kommt nur ab und zu dazu.
 - **Mehr Reichweite** (User, 2026-12-29): Raketen 120 statt 60 Blöcke, Laser des Jägers 80 statt 40, von Rettungsschiff und Frachter 50 statt 30.
+- **Voreingestellt an** (User, 2026-12-29): Party am Namen, Grenze geschützter Zonen, kurz blind beim Reisen. Wer es selbst ausgeschaltet hat, behält das.
+- **Kurz blind beim Reisen** (User, 2026-12-29) beginnt schon etwas vor der Reise (Annahme: eine halbe Sekunde) und endet wie bisher. Gilt für Befehle, Schiffe und Lobby.
 - **Gravity Gun ohne Ziel:** Rechtsklick schickt nur einen kurzen Strahl los, ohne Text.
 - **Strahl der Gravity Gun:** geht von der Hand zur Kiste, nicht mehr schräg an der Hand vorbei.
 - **Laser Gun:** macht auch bei wilden Tieren Schaden, zum Beispiel bei Mondkühen (User, 2026-12-29). Annahme: nicht bei gezähmten Tieren und Dorfbewohnern.
