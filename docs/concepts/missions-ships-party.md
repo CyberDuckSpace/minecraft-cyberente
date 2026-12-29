@@ -98,7 +98,13 @@ Annahmen für den Rest:
   vier Plätze für Tiere und Gerettete) bekommen ihn: über der Box schweben, Rechtsklick halten zieht sie hinein, am Ziel setzt er sie wieder ab.
 - **Verwechslung vermeiden:** Beim Rettungsschiff heißen die Plätze für Tiere nicht mehr „Boxen“, das ist ab jetzt das Wort für Fracht.
 - **Was heute lose im Laderaum liegt,** geht nicht verloren: Man kann es herausnehmen, aber nichts Neues dazulegen.
-- **Abholaufträge** benutzen später dieselbe Box statt der Verladekiste.
+- **Verladekiste wird zur Frachtbox** (User, 2026-12-29): Sie verhält sich genauso, Rechtsklick öffnet gleich ihr Inventar. Einen Auftrag gibt man über einen Knopf darin auf.
+  Kisten, die schon stehen, behalten Inhalt und Auftrag.
+- **Verladen** (User, 2026-12-29): Boxen kommen durch die hintere Öffnung des Schiffs hinein. Danach wählt man die Basis, zu der sie sollen. Ohne Auftrag landet der Inhalt dort im
+  eigenen Lager.
+- **Auftrag eines Spielers** (User, 2026-12-29): Die Ware landet im Lager des Auftraggebers, dann bekommt der Fahrer den Lohn.
+- **Nicht geliefert** (User, 2026-12-29): Behält der Fahrer die Box oder läuft die Frist ab, scheitert der Auftrag. Die Box verschwindet beim Fahrer, der Auftraggeber bekommt Ware und Lohn
+  zurück. Annahmen: Eine Box mit Auftrag ist versiegelt, der Fahrer kommt nicht an den Inhalt. So ist immer alles da, was zurückgeht. Es gilt die Frist von heute (2 Stunden, einstellbar).
 - Keine Box in einer Box, keine Shulkerkisten und Rucksäcke darin.
 
 ## API für Missionen
@@ -499,7 +505,9 @@ Bestätigt (User, 2026-12-28):
 - **Anfangsbelegung Auto und Boot:** Leertaste hupt, im Kampfauto beißt sie und die Hupe liegt auf einem Platz.
 - **Schutz vor dem Aussperren:** Liegt das Menü auf keiner Taste, geht es weiter mit `/vehicle`. Dazu ein Knopf „Zurücksetzen“ je Fahrzeugart.
 
-- **Im Menü:** Reiseziel, Tiere, Boxen und Laderaum, Licht, Hupe, Farbe, Mitflieger, Einpacken. Es zeigt nur, was das Fahrzeug kann.
+- **Im Menü:** Reiseziel, Tiere, Boxen und Laderaum, Licht, Hupe, Mitflieger, Einpacken. Es zeigt nur, was das Fahrzeug kann.
+- **Ein Fahrzeug bleibt, was es ist** (User, 2026-12-29): „Modell wählen“, „Farbe wählen“ und „Fahrzeug holen“ gehören nicht ins Fahrzeugmenü und entfallen. Annahme: Das gilt auch für
+  das Menü zu Fuß. Fahrzeuge gibt es im Shop und an der Werkbank, umfärben geht mit Farbstoff, Admins nehmen `/item`.
 - **Direkt auf den Tasten bleiben** Fliegen, Schießen und der Strahl: Bei offenem Menü kommen keine Bewegungstasten an, das Schiff würde stehen.
 - **Von außen öffnen:** Schleichen und Rechtsklick. Rechtsklick allein steigt weiter ein. Einpacken und Laderaum, die heute dort liegen, stehen dann im Menü;
   zweimal schlagen packt weiter ein.
@@ -637,6 +645,7 @@ Vom User am 2026-12-29:
 - **Krankenstation in der Lobby:** kein rotes Kreuz mehr und eleganter eingebaut, ohne rotes Schild und rote Linie. Man wacht dort weiter nach dem Tod auf.
 - **Geliehenes** wie die Gravity Gun verschwindet nicht mehr, wenn man aus Versehen Q drückt. Es bleibt im Inventar, solange die Mission läuft.
 - **Schwere Fracht in Schutzzonen:** Container dürfen hinein (User, 2026-12-29), Monster bleiben draußen.
+- **Rettungsschiff und Frachter** schießen mit Linksklick einen schwachen Laser (User, 2026-12-29), 1,5 statt 4 Herzen Schaden.
 - **Gravity Gun ohne Ziel:** Rechtsklick schickt nur einen kurzen Strahl los, ohne Text.
 - **Strahl der Gravity Gun:** geht von der Hand zur Kiste, nicht mehr schräg an der Hand vorbei.
 - **Laser Gun:** macht auch bei wilden Tieren Schaden, zum Beispiel bei Mondkühen (User, 2026-12-29). Annahme: nicht bei gezähmten Tieren und Dorfbewohnern.
@@ -684,6 +693,13 @@ Sie haben eigene Fähigkeiten. Wer sie nicht im Shop kauft, wertet an der Werkba
 
 **Entschieden** (User, 2026-12-29): so bauen, ohne Kampfpanzer, den ersetzt der Kampfanzug. Schutz gegen Laser wird eine seiner Verbesserungen. Werte und Preise setzt der Agent
 ausgewogen, änderbar in einer Datei. Auf Bedrock wirken die Fähigkeiten über das Plugin, die Bilder kommen aus dem Pack.
+
+### Panzerwagen
+
+**Wunsch** (User, 2026-12-29): ein gepanzerter Wagen, zum Beispiel für den Mond, der dieselben Raketen schießt wie der Jäger. Den Jäger gibt es für die Luft, den Panzerwagen für den Boden.
+
+Annahmen: 2 Plätze, langsamer als andere Autos, hält mehr aus und schützt die Insassen vor einem Teil des Schadens. Rechtsklick schießt Raketen aus dem Inventar, Linksklick einen Laser,
+schwächer als beim Jäger. Es gelten dieselben Trefferregeln und Schutzzonen und der Schalter `rockets`. Verkauft wird er in der Marsstation. Kommt mit den Kampf-Sachen.
 
 ### Waffen und Strahlen aufrüsten
 
