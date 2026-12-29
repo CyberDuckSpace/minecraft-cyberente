@@ -29,7 +29,7 @@ import com.google.gson.JsonPrimitive;
 import de.datenente.cyberente.configuration.BoundedConfig;
 import de.datenente.cyberente.configuration.WorldsConfig;
 import de.datenente.cyberente.features.Feature;
-import de.datenente.cyberente.switches.SwitchStore;
+import de.datenente.cyberente.features.SwitchStore;
 import de.datenente.cyberente.utils.configuration.JsonFiles;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -170,21 +170,37 @@ public class PluginConfig extends BoundedConfig<PluginObject> implements SwitchS
      */
     @Override
     public void set(Feature feature, boolean on) {
-        this.getStorage().getFeatures().put(feature.id(), on);
+        save(feature.id(), on);
+    }
+
+    /**
+     * Switches of features that were in the core before, by their id.
+     *
+     * @return whether all are in the file
+     */
+    public boolean takeSwitches(Map<String, Boolean> switches) {
+        boolean saved = true;
+        for (Map.Entry<String, Boolean> entry : switches.entrySet()) saved &= save(entry.getKey(), entry.getValue());
+        return saved;
+    }
+
+    private boolean save(String id, boolean on) {
+        this.getStorage().getFeatures().put(id, on);
         Path path = this.getFile().toPath();
         if (Files.notExists(path)) {
             this.save();
-            return;
+            return true;
         }
         Optional<JsonObject> file = JsonFiles.file(path, this.getPluginLogger());
         if (file.isEmpty()) {
-            this.getPluginLogger().warning(FILE_NAME + " is broken, " + feature.id() + " is not saved");
-            return;
+            this.getPluginLogger().warning(FILE_NAME + " is broken, " + id + " is not saved");
+            return false;
         }
         JsonObject root = file.get();
         if (!(root.get("features") instanceof JsonObject)) root.add("features", new JsonObject());
-        root.getAsJsonObject("features").addProperty(feature.id(), on);
+        root.getAsJsonObject("features").addProperty(id, on);
         JsonFiles.write(path, root, this.getPluginLogger());
+        return true;
     }
     // endregion
 

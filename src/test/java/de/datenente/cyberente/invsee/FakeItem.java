@@ -21,12 +21,34 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-package de.datenente.cyberente.switches;
+package de.datenente.cyberente.invsee;
 
-/** Where the switches are saved: the config file of a plugin. */
-public interface SwitchStore<S> {
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
-    boolean isOn(S feature);
+import org.bukkit.inventory.ItemStack;
 
-    void set(S feature, boolean on);
+/** Item stacks without a server: a kind and an amount, 64 at most. Compare them with {@link #text}. */
+public final class FakeItem {
+
+    private FakeItem() {}
+
+    public static ItemStack of(String kind, int amount) {
+        ItemStack item = mock(ItemStack.class, amount + " " + kind);
+        when(item.getAmount()).thenReturn(amount);
+        when(item.getMaxStackSize()).thenReturn(64);
+        when(item.isSimilar(any())).thenAnswer(call -> {
+            ItemStack other = call.getArgument(0);
+            return other != null && other.toString().endsWith(" " + kind);
+        });
+        when(item.asQuantity(anyInt())).thenAnswer(call -> of(kind, call.getArgument(0)));
+        when(item.clone()).thenReturn(item);
+        return item;
+    }
+
+    public static String text(ItemStack item) {
+        return item == null ? "-" : item.toString();
+    }
 }

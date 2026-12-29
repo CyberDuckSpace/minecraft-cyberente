@@ -21,31 +21,18 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-package de.datenente.cyberente.switches;
+package de.datenente.cyberente.friends;
 
-import java.util.Locale;
-import java.util.Optional;
+import java.util.UUID;
 
-/**
- * Something a server admin can switch on and off while the server runs. An enum of the plugin lists them.
- *
- * @param <S> the enum
- */
-public interface Switch<S extends Switch<S>> {
+/** Two players, the same in both directions. The order is that of the database on every server. */
+record Pair(UUID first, UUID second) {
 
-    /** The name in the file. */
-    String id();
-
-    /** The name in commands: lower case, the client compares the letters. */
-    default String word() {
-        return id().toLowerCase(Locale.ROOT);
+    static Pair of(UUID one, UUID other) {
+        return one.toString().compareTo(other.toString()) <= 0 ? new Pair(one, other) : new Pair(other, one);
     }
 
-    /** The text that describes it to admins. */
-    String messageKey();
-
-    /** Without this one the switch does nothing, whatever it says itself. */
-    default Optional<S> parent() {
-        return Optional.empty();
+    UUID other(UUID player) {
+        return player.equals(this.first) ? this.second : this.first;
     }
 }

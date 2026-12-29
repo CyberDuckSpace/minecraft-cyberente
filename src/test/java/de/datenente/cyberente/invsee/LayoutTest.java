@@ -21,28 +21,36 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-package de.datenente.cyberente.switches;
+package de.datenente.cyberente.invsee;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.Mockito.mock;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
-import org.bukkit.inventory.Recipe;
+import de.datenente.cyberente.inventories.ItemContainer;
+import de.datenente.cyberente.invsee.Layout.Button;
+import java.util.Set;
+import java.util.TreeSet;
+import java.util.stream.IntStream;
 import org.junit.jupiter.api.Test;
 
-class SwitchedRecipeTest {
-
-    final Recipe own = mock(Recipe.class);
-    boolean enabled;
-    final SwitchedRecipe recipe = new SwitchedRecipe(used -> used == this.own, () -> this.enabled);
+class LayoutTest {
 
     @Test
-    void onlyTheOwnRecipeIsBlockedAndOnlyWhileOff() {
-        assertTrue(this.recipe.isBlocked(this.own));
-        assertFalse(this.recipe.isBlocked(mock(Recipe.class)));
-        assertFalse(this.recipe.isBlocked(null));
-
-        this.enabled = true;
-        assertFalse(this.recipe.isBlocked(this.own));
+    void everySlotIsShownOnceAndNotUnderAButton() {
+        for (ItemContainer container : ItemContainer.values()) {
+            Layout layout = Layout.of(container);
+            Set<Integer> slots = new TreeSet<>();
+            int places = 0;
+            for (int place = 0; place < Layout.WINDOW_SIZE; place++) {
+                Integer slot = layout.slotAt(place);
+                if (slot == null) continue;
+                places++;
+                slots.add(slot);
+                assertNull(Button.at(place), "button at " + place);
+            }
+            assertEquals(container.size(), places);
+            assertEquals(
+                    new TreeSet<>(IntStream.range(0, container.size()).boxed().toList()), slots);
+        }
     }
 }

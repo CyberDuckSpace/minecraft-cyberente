@@ -53,6 +53,9 @@ import org.jspecify.annotations.Nullable;
  */
 public final class HelpSubcommand implements RootPart {
 
+    /** For {@code /cyberente} and {@code /help}. */
+    public static final String PERMISSION = "cyberente.help";
+
     static final List<String> HELP = List.of("help");
     /** Tokens in messages.json for fixed names inside click arguments (placeholders do not work there). */
     static final String TOPIC_TOKEN = "%topic%";
@@ -67,21 +70,14 @@ public final class HelpSubcommand implements RootPart {
     private final HelpMenu helpMenu;
     private final BedrockPlayers bedrockPlayers;
     private final Messages messages;
-    private final RootCommand root;
     private final CommandList list;
 
     public HelpSubcommand(
-            HelpTopics topics,
-            HelpIndex index,
-            HelpMenu helpMenu,
-            BedrockPlayers bedrockPlayers,
-            RootCommand root,
-            Messages messages) {
+            HelpTopics topics, HelpIndex index, HelpMenu helpMenu, BedrockPlayers bedrockPlayers, Messages messages) {
         this.topics = topics;
         this.index = index;
         this.helpMenu = helpMenu;
         this.bedrockPlayers = bedrockPlayers;
-        this.root = root;
         this.messages = messages;
         this.list = new CommandList(messages, "/cyberente help");
     }
@@ -102,6 +98,11 @@ public final class HelpSubcommand implements RootPart {
         this.index.add(plugin, added);
     }
 
+    /** Lists the subcommands of the main command of a plugin, for example {@code /space features}. */
+    public void addRoot(HelpPlugin plugin, RootCommand root) {
+        this.index.addRoot(plugin, root);
+    }
+
     /** Those of Space: its versions up to 0.2.8 know no other method. */
     public void addCommands(List<Command> added) {
         addCommands(HelpPlugin.SPACE, added);
@@ -110,7 +111,7 @@ public final class HelpSubcommand implements RootPart {
     @Override
     public void execute(CommandSender sender, String[] args) {
         if (args.length > MAX_WORDS) {
-            this.messages.send(sender, "common.usage", this.root.getUsage());
+            this.messages.send(sender, "common.usage", this.messages.raw("command.cyberente.help.usage"));
             return;
         }
         Player bedrockPlayer = sender instanceof Player player && this.bedrockPlayers.isBedrock(player) ? player : null;

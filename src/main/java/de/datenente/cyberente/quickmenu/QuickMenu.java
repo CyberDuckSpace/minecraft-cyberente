@@ -23,14 +23,14 @@
  */
 package de.datenente.cyberente.quickmenu;
 
+import de.datenente.cyberente.commands.HelpSubcommand;
 import de.datenente.cyberente.commands.SignCommand;
 import de.datenente.cyberente.features.Feature;
+import de.datenente.cyberente.features.Switches;
 import de.datenente.cyberente.hibernate.database.HomeDatabase;
 import de.datenente.cyberente.menu.MenuButton;
 import de.datenente.cyberente.menu.MenuDialogs;
 import de.datenente.cyberente.messages.Messages;
-import de.datenente.cyberente.root.RootCommand;
-import de.datenente.cyberente.switches.Switches;
 import io.papermc.paper.registry.data.dialog.ActionButton;
 import java.util.ArrayList;
 import java.util.List;
@@ -72,7 +72,7 @@ public final class QuickMenu {
         STATS("menu.stats", "cyberente.playtime", Feature.STATS, Material.WRITABLE_BOOK),
         SIGN("menu.sign", "cyberente.sign.color", Feature.SIGNS, Material.OAK_SIGN),
         GAME_MODE("menu.gamemode", "cyberente.gamemode", Feature.GAME_MODE, Material.COMMAND_BLOCK),
-        HELP("menu.help", RootCommand.PERMISSION, null, Material.KNOWLEDGE_BOOK);
+        HELP("menu.help", HelpSubcommand.PERMISSION, null, Material.KNOWLEDGE_BOOK);
 
         final String key;
         final String permission;

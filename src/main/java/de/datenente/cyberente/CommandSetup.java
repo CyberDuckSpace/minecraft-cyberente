@@ -48,24 +48,29 @@ import de.datenente.cyberente.commands.teleport.TpaCommand;
 import de.datenente.cyberente.commands.teleport.TpaService;
 import de.datenente.cyberente.core.CyberEnteCore;
 import de.datenente.cyberente.features.Feature;
+import de.datenente.cyberente.features.SwitchedCommand;
+import de.datenente.cyberente.features.Switches;
 import de.datenente.cyberente.hibernate.database.PlayerDatabase;
+import de.datenente.cyberente.invsee.InvseeCommand;
 import de.datenente.cyberente.listeners.*;
 import de.datenente.cyberente.menu.MenuButton;
 import de.datenente.cyberente.menu.MenuDialogs;
+import de.datenente.cyberente.menu.MenuIcon;
 import de.datenente.cyberente.menu.MenuStyle;
+import de.datenente.cyberente.menu.PluginTab;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.places.Arrival;
 import de.datenente.cyberente.quickmenu.HelpMenu;
 import de.datenente.cyberente.quickmenu.MenuItem;
 import de.datenente.cyberente.quickmenu.QuickMenu;
+import de.datenente.cyberente.restart.RestartSubcommand;
+import de.datenente.cyberente.root.FeaturesSubcommand;
 import de.datenente.cyberente.root.RootCommand;
+import de.datenente.cyberente.root.VersionSubcommand;
 import de.datenente.cyberente.scheduler.TaskScheduler;
 import de.datenente.cyberente.settings.PlayerSettings;
 import de.datenente.cyberente.settings.PluginConfig;
-import de.datenente.cyberente.switches.SwitchCommands;
-import de.datenente.cyberente.switches.SwitchLinks;
-import de.datenente.cyberente.switches.SwitchedCommand;
-import de.datenente.cyberente.switches.Switches;
+import de.datenente.cyberente.summon.SummonCommand;
 import de.datenente.cyberente.warps.WarpCommand;
 import de.datenente.cyberente.warps.WarpCommands;
 import de.datenente.cyberente.warps.WarpMenu;
@@ -83,11 +88,11 @@ import org.bukkit.permissions.PermissionDefault;
 /** Creates all commands with what belongs to them (menu, help) and registers them; part of {@link CyberEnteServices}. */
 final class CommandSetup {
 
-    /** Section of the texts of {@code /cyberente features} in {@code messages.json}. */
-    static final String SWITCH_TEXTS = "features";
+    private static final String ROOT_NAME = "cyberente";
+    private static final String ROOT_PERMISSION = HelpSubcommand.PERMISSION;
 
     /** What other plugins add to. */
-    record Result(QuickMenu quickMenu, HelpTopics helpTopics, HelpSubcommand help) {}
+    record Result(RootCommand root, QuickMenu quickMenu, HelpTopics helpTopics, HelpSubcommand help) {}
 
     private final CyberEnte plugin;
     private final CyberEnteServices services;
@@ -148,38 +153,63 @@ final class CommandSetup {
         registered.add(teleport);
         commands.add(switched(Feature.TELEPORT, teleport));
 
+        // Their code is in the core or needs its services, in the game they are ours
+        List<Command> ofCore = new ArrayList<>(this.core.getCyberEnteCommands());
+        this.services.getFriends().ifPresent(friends -> ofCore.addAll(friends.getCommands()));
+        registered.addAll(ofCore);
+        commands.addAll(ofCore);
+        List<Command> extended = List.of(
+                this.core.getGiveCommand(),
+                new SummonCommand(this.core.getSummonables(), this.taskScheduler, this.messages));
+        commands.addAll(extended);
+
         // The help lists all commands above, so it is created last
         HelpTopics topics = HelpTopics.bundled(this.plugin.getLogger());
         for (Feature feature : Feature.values()) topics.feature(feature.id(), this.features.when(feature));
-        RootCommand root = this.core.getRootCommand();
-        HelpIndex index = new HelpIndex(topics, root::entries, CommandSetup::isForOperators);
+        HelpIndex index = new HelpIndex(topics, CommandSetup::isForOperators);
         HelpMenu helpMenu = new HelpMenu(dialogs, this.messages, topics, index);
-        HelpSubcommand help =
-                new HelpSubcommand(topics, index, helpMenu, this.core.getBedrockPlayers(), root, this.messages);
+        HelpSubcommand help = new HelpSubcommand(topics, index, helpMenu, this.core.getBedrockPlayers(), this.messages);
         Command pluginHelp = new PluginHelpCommand(index, helpMenu, this.core.getBedrockPlayers(), this.messages);
         registered.add(pluginHelp);
         commands.add(pluginHelp);
         help.addCommands(HelpPlugin.CYBERENTE, commands);
-        root.addStart(help);
-        root.add(new FeaturesSubcommand(
-                new SwitchCommands<>(
-                        this.features,
-                        this.taskScheduler,
-                        this.messages,
-                        this.plugin.getLogger(),
-                        SWITCH_TEXTS,
-                        this.services.getSwitchLinks(),
-                        new SwitchLinks.Link(
-                                "cyberente " + FeaturesSubcommand.NAME,
-                                FeaturesSubcommand.PERMISSION,
-                                this.plugin.getName())),
-                this.messages));
+        RootCommand root = root(help);
+        help.addRoot(HelpPlugin.CYBERENTE, root);
+        registered.add(root);
         // Brigadier: the client gets the whole command tree (Bedrock via Geyser as choice lists)
-        this.plugin
-                .getLifecycleManager()
-                .registerEventHandler(
-                        LifecycleEvents.COMMANDS, event -> BrigadierCommands.register(event.registrar(), registered));
-        return new Result(quickMenu, topics, help);
+        this.plugin.getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
+            BrigadierCommands.register(event.registrar(), registered);
+            // Minecraft has these, we only add something
+            for (Command command : extended) BrigadierCommands.extend(event.registrar(), command);
+        });
+        return new Result(root, quickMenu, topics, help);
+    }
+
+    /** {@code /cyberente} with its subcommands, some of them from the core. */
+    private RootCommand root(HelpSubcommand help) {
+        PluginTab tab = new PluginTab(ROOT_NAME, this.messages.text("plugin.cyberente"), MenuIcon.of(Material.EGG));
+        RootCommand root = new RootCommand(
+                        ROOT_NAME,
+                        List.of("ce"),
+                        ROOT_PERMISSION,
+                        this.messages.raw("command.cyberente.description"),
+                        tab.name(),
+                        this.messages)
+                .addStart(help)
+                .add(new FeaturesSubcommand(
+                        this.core
+                                .getSwitchBoard()
+                                .add(
+                                        tab,
+                                        CyberEnteCore.FEATURES_PERMISSION,
+                                        "/cyberente features",
+                                        this.features,
+                                        this.messages),
+                        this.messages))
+                .add(new RestartSubcommand(this.core.getServerRestart(), this.messages))
+                .add(new VersionSubcommand(ROOT_NAME, ROOT_PERMISSION, this.messages));
+        this.core.getCyberEnteParts().forEach(root::add);
+        return root;
     }
 
     private static boolean isForOperators(String permission) {
@@ -235,8 +265,13 @@ final class CommandSetup {
                 switched(
                         Feature.VANISH,
                         new VanishCommand(this.services.getVanish(), this.taskScheduler, this.messages)),
-                // Registered here: the core creates it too late for its own registration
-                switched(Feature.INVSEE, this.core.getInvseeCommand()));
+                switched(
+                        Feature.INVSEE,
+                        new InvseeCommand(
+                                this.core.getDatabases().getPlayerDatabase(),
+                                this.core.getGroupInventories().access(),
+                                this.taskScheduler,
+                                this.messages)));
     }
 
     private QuickMenu quickMenu(MenuDialogs dialogs, SignCommand signCommand) {

@@ -49,7 +49,7 @@ import org.bukkit.World;
 public final class CyberEnteServerTest extends ServerTestPlugin {
 
     private static final List<String> COMMANDS =
-            List.of("cyberente", "gm", "home", "menu", "invsee", "spawn", "tp", "tpa", "vanish", "warp");
+            List.of("cyberente", "friend", "gm", "home", "menu", "invsee", "spawn", "tp", "tpa", "vanish", "warp");
 
     /** Commands of a feature that do no harm from the console; the others only listen. */
     private static final Map<Feature, List<String>> FEATURE_COMMANDS = Map.ofEntries(
@@ -91,6 +91,26 @@ public final class CyberEnteServerTest extends ServerTestPlugin {
                 () -> isTrue(
                         onServer(() -> getServer().dispatchCommand(getServer().getConsoleSender(), "cyberente help")),
                         "command failed"));
+        for (String command : List.of("cyberente version", "cyberente restart cancel")) {
+            check("/" + command + " works", () -> isTrue(!answer(command).isBlank(), "no answer"));
+        }
+        check("/cyberente has no short switches and no update", () -> {
+            List<String> words = suggestions("cyberente ");
+            isTrue(words.containsAll(List.of("features", "give", "help", "restart", "version")), "only " + words);
+            isTrue(!words.contains("enable") && !words.contains("update"), "still there: " + words);
+        });
+        check(
+                "/summon and /give of Minecraft are still there",
+                () -> isTrue(
+                        suggestions("summon ").contains("minecraft:cow")
+                                && suggestions("give @a ").contains("minecraft:diamond"),
+                        "gone"));
+        check(
+                "friends and the blindness came from the core",
+                () -> isTrue(
+                        config().contains(entry(Feature.FRIENDS, true))
+                                && config().contains(entry(Feature.BLINDNESS, false)),
+                        config()));
         check(
                 "the tab list is on in a file that does not know it",
                 () -> isTrue(config().contains(entry(Feature.TAB_LIST, true)), config()));
@@ -118,7 +138,12 @@ public final class CyberEnteServerTest extends ServerTestPlugin {
         check("/spawn takes no world", this::spawnTakesNoWorld);
         check("the main spawn is in the home world and moves", () -> movesSpawn(services.getMainSpawn()));
         check("a fixed warp comes and goes and cannot be deleted", () -> fixedWarp(services.getWarps()));
-        if (DATABASE) check("a home is saved", () -> savesHome(services));
+        if (!DATABASE) {
+            check("friends without a database", () -> FriendChecks.failsWithoutDatabase(this, services));
+            return;
+        }
+        check("a home is saved", () -> savesHome(services));
+        new FriendChecks(this, services).run();
     }
 
     /** Off and on again through the command: at once and in the file. */
@@ -136,6 +161,12 @@ public final class CyberEnteServerTest extends ServerTestPlugin {
                 isTrue(listed == on, "/" + command + " in the help with the feature " + (on ? "on" : "off"));
             }
         }
+    }
+
+    private List<String> suggestions(String line) throws Exception {
+        List<String> words = onServer(
+                () -> getServer().getCommandMap().tabComplete(getServer().getConsoleSender(), line));
+        return words == null ? List.of() : words;
     }
 
     private void forwardsTeleport() throws Exception {
