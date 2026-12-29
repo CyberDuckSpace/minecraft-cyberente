@@ -81,7 +81,7 @@ Agenten setzen um, höchstens 4 gleichzeitig (User, 2026-12-29), ein Koordinator
   Space baut damit, Unit-Tests grün. Das Pack sammelt sich auf `work/stage-1` (Vega und 16 Farben, ohne neue Version).
   Bauen: `~/.cache/cyberente-agents/space-build.sh <Ordner>`. In Arbeit:
   - `feat/worlds` (Space): Basen in `earth`, `nether`, `end`
-  - `feat/combat-suit` (Space, Pack `work/combat-suit`): Kampfanzug
+  - `feat/races` (Space): [Rennstrecken](concepts/race-track.md)
   - `feat/geyser-trial` (Space, Pack `work/geyser-trial`, Bedrock-Addon): Versuch mit Formularen im eigenen Aussehen und einem Auto
   - `feat/cargo-boxes` (Space, Pack `work/cargo-boxes`): Frachtboxen und Traktorstrahl
 - Eigene Belegung je Spieler (Space): in `master`, noch ohne Release, Hilfe und Doku. Das Release 1.4.0 kommt nach dem gemeinsamen Test.
@@ -129,6 +129,9 @@ Nach der Installation mit dem User durchgehen. Umgesetzt ist jeweils die Empfehl
 | Das gewählte Angebot eines NPCs wirkt nur mit `station_shops`? | ja |
 | Mod-Fenster: Esc geht ein Menü zurück, E schließt alles? | ja |
 | Wer Inventar oder Chat gewählt hat, bekommt für Eingaben das Formular statt des Mod-Fensters? | ja |
+| Kampfanzug: Verbesserungen bleiben am Teil, nur Diamant zu Netherit nimmt sie mit; Farbe kostenlos? | ja |
+| Kampfanzug: alle elf Verbesserungen zusammen 17050 Coins, mehr als der Jäger? | ja, Langzeitziel |
+| Anzüge aus Leder und Diamant gibt es im Shop schon mit `suit_modules`, auch ohne `combat_suit`? | ja |
 | Ein hellgraues UFO sieht ohne Pack aus wie das ungefärbte | so gelassen |
 
 **Entschieden** (User, 2026-12-29): Raider selten auch auf dem Mond. In Schutzzonen ist jeder Schaden aus. Die Party darf mit einem Fahrzeug alles wie der Besitzer. Frei wird es 30 Minuten
