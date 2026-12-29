@@ -96,3 +96,14 @@ Zuerst: Mondkühe, Gefangene, Erze, Sonde und zwei weitere (Vorschlag: Tiere auf
 5. Saturn und Frachter
 6. Vulkanplanet und Kampfschiff
 7. Aquaria
+
+## Offen aus dem Plan bis 5.0.0
+
+Der [Plan](../../archive/2026-12-29/notes/missions-ships-party.md) für Missionen, Raumschiffe, Shop, Party und Einstellungen ist gebaut und installiert. Was gilt, steht in der Doku der Plugins. Übrig sind:
+
+- **Bedrock-Menüs** über das Pack gestalten (JSON-UI, erkannt am Titel): nur ein Versuch. Hält es über Geyser nicht auf allen Geräten, bleibt das Formular. Klappt es, bekommen alle mit dem Pack
+  das neue Aussehen von selbst (User, 2026-12-29).
+- **Whitelist über eine Webseite** verwalten (User, 2026-12-28): später, Daten und Schnittstelle sind darauf ausgelegt.
+- **Mit echtem Client prüfen:** Reiter „CyberEnte-Server“ im Kreativinventar der Java-Mod; Fahrzeuge ohne `/build` abbauen, auch UFO und Raumschiffe und in den Schutzzonen auf Mond und Mars.
+- **Bewusst nicht vereinheitlicht:** Fenster mit echten Items (Lager, Rucksack, Laderaum, `/invsee`), Datenbankklassen, Missions- und Shop-Dateien. Die Schalter von Core wirken erst nach einem
+  Neustart, weil sonst Datenbank und Befehle im Lauf ab- und angemeldet werden müssten.

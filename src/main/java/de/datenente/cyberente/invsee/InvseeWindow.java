@@ -31,6 +31,7 @@ import de.datenente.cyberente.inventories.ViewedItems.Answer;
 import de.datenente.cyberente.inventories.ViewedItems.Found;
 import de.datenente.cyberente.inventories.ViewedItems.Missing;
 import de.datenente.cyberente.invsee.Layout.Button;
+import de.datenente.cyberente.menu.OwnWindow;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.scheduler.TaskHandle;
 import de.datenente.cyberente.scheduler.TaskScheduler;
@@ -106,7 +107,7 @@ final class InvseeWindow implements InventoryHolder {
         this.scheduler = scheduler;
         this.messages = messages;
         this.inventory =
-                Bukkit.createInventory(this, Layout.WINDOW_SIZE, messages.text("invsee.window-title", target.name()));
+                OwnWindow.create(this, Layout.WINDOW_SIZE, messages.text("invsee.window-title", target.name()));
     }
 
     @Override

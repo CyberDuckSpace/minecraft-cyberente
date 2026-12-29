@@ -122,6 +122,16 @@ ICONS = {
                     '<path d="M18 22C21 17 29 18 30 23 30 29 22 31 19 28 17 26 17 24 18 22Z" fill="#a8623a"/>',
     "med_kit": '<rect x="17" y="6" width="14" height="8" rx="2" fill="#3a4152"/><rect x="5" y="11" width="38" height="29" rx="3" fill="#f4f6f8"/>'
                '<path d="M21 16H27V22H33V28H27V34H21V28H15V22H21Z" fill="#e0363c"/>',
+    "laser_rifle": '<path d="M44 3 46 6 30 22 26 18Z" fill="#555e73"/><path d="M43 1 47 5 43 9 39 5Z" fill="#4fe03c"/>'
+                   '<path d="M27 15 33 21 17 37 11 31Z" fill="#b4bcc8"/><path d="M27 18 29 20 17 32 15 30Z" fill="#4fe03c"/>'
+                   '<path d="M11 31 17 37 10 46 3 38Z" fill="#3a4152"/><path d="M22 32 26 36 23 42 18 37ZM12 21 21 12 25 15 16 24Z" fill="#555e73"/>'
+                   '<path d="M29 25 34 30 30 35 25 29Z" fill="#1e8c2a"/>',
+    "mining_drill": '<path d="M45 3 42 20 27 33 15 21 28 6Z" fill="#dfe5ea"/><path d="M36 5 41 21M28 8 35 26M21 14 29 31" stroke="#3a4152" '
+                    'stroke-width="3"/><path d="M15 19 29 33 25 37 11 23Z" fill="#3a4152"/><path d="M12 23 25 36 16 43 5 32Z" fill="#e8b924"/>'
+                    '<path d="M22 34H31V46H22Z" fill="#555e73"/>',
+    "mining_laser": '<path d="M36 5 43 12 33 22 26 15Z" fill="#555e73"/><path d="M27 12 36 21 18 41 6 30Z" fill="#e4e9ee"/>'
+                    '<path d="M20 21 27 28 21 34 14 27Z" fill="#ff8a1e"/><path d="M26 32H35V46H26Z" fill="#3a4152"/><circle cx="40" cy="8" r="6" fill="#ff8a1e"/>'
+                    '<circle cx="40" cy="8" r="3" fill="#ffe2a8"/>',
     "WHITE_WOOL": block("#ffffff", "#dfe3e6", "#c6ccd1"),
     "crystal": '<path d="M24 4 34 16 30 42H18L14 16Z" fill="#7fd8ff"/><path d="M24 4 24 42H18L14 16Z" fill="#c9f1ff"/>',
     "SLIME_BALL": '<circle cx="24" cy="25" r="14" fill="#7cc65c"/><circle cx="20" cy="20" r="4" fill="#b9ec9f"/>',
@@ -258,6 +268,8 @@ PICTURES = [
     (SPACE, f"{JAVA}/space/combat/gear/CombatItems.java", {
         "energy_blade": "Energieklinge", "energy_shield": "Energieschild", "space_ration": "Weltraum-Ration (8 Stück)",
         "med_kit": "Med-Kit"}),
+    (SPACE, f"{JAVA}/space/guns/LaserRifle.java", {"laser_rifle": "Lasergewehr"}),
+    (SPACE, f"{JAVA}/space/mining/MiningRecipes.java", {"mining_drill": "Bohrer", "mining_laser": "Mining-Laser"}),
     (ROOT, f"{JAVA}/recipes/BreadRecipe.java", {
         "half_bread": "half bread", "quarter_bread": "quarter bread", "rett_bread": "rett bread",
         "drill_bread": "drill", "bire_bread": "bire bread"}),

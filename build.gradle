@@ -13,7 +13,7 @@ version = project.property("version")
 // Versions shared by compileOnly and the test server (runServer/runFolia)
 def serverVersion = "26.2"
 // Release of CyberEnte-Core: the library and the plugin the test server downloads
-def coreVersion = "5.0.0"
+def coreVersion = "5.1.0"
 // A jar built locally instead of the release: ./gradlew build -PcoreJar=/path/CyberEnte-Core-paper.jar
 def localCore = providers.gradleProperty("coreJar").orNull
 def core = localCore ? files(localCore) : "de.datenente:CyberEnte-Core:${coreVersion}@jar"

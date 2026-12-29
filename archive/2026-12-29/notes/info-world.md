@@ -1,6 +1,6 @@
 # Konzept: InfoWorld (Hub-Welt)
 
-Status: **Entwurf, zurückgestellt** – wird später umgesetzt (Entscheidung). Entscheidungen eingetragen.
+Status: **verworfen** (User, 2026-12-29): Die Bilder auf der Webseite und in der Dokumentation reichen.
 Pfade relativ zu `src/main/java/de/datenente/cyberente/`.
 
 ## Ziel
@@ -36,7 +36,7 @@ Gebaut wird die Welt von OPs selbst; das Plugin liefert Welt, Schutz, Tafeln und
 - Config `hubOnJoin`: `never` / `firstJoin` / `always`. Standard **`firstJoin`** (entschieden):
   Neue Spieler starten im Hub, danach dort, wo sie aufgehört haben.
 - Name: `/hub` statt `/info`, weil `/info` schon als Befehl geplant ist
-  (siehe [player-commands.md](player-commands.md)).
+  (siehe [player-commands.md](../../../docs/concepts/player-commands.md)).
 
 ### 4. Wegpunkte („Koordinaten“)
 
@@ -69,7 +69,7 @@ Schwebende Texte in der Hub-Welt, die sich selbst aktualisieren.
 - **Bedrock** sieht keine Text-Displays (wie beim Auto). Fallback: Betritt ein
   Bedrock-Spieler den Umkreis einer Tafel, bekommt er den Inhalt einmal im Chat.
   Alternativ die Tafeln als Schilder bauen – mit den farbigen Schildern
-  ([colored-signs.md](colored-signs.md)) gehen auch dort Farben.
+  ([colored-signs.md](../../../docs/concepts/colored-signs.md)) gehen auch dort Farben.
 
 ### 6. Wege in andere Welten
 

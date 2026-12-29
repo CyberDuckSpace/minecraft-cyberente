@@ -101,7 +101,7 @@ hibernate/database/PlayerDatabase   + topByPlaytime(int), topByDeaths(int), coun
 
 - Spieler sehen nur ihre eigenen Werte; Werte anderer und Bestenlisten nur für OPs.
 - OPs dürfen fremde Inventare bearbeiten (Paper live, Folia nur ansehen).
-- `/info` bleibt dieser Befehl; die InfoWorld nutzt `/hub` (siehe [info-world.md](info-world.md)).
+- `/info` bleibt dieser Befehl.
 
 ## Umsetzung
 

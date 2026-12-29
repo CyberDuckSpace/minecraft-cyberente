@@ -25,6 +25,7 @@ package de.datenente.cyberente.listeners;
 
 import de.datenente.cyberente.configuration.FileConfig;
 import de.datenente.cyberente.configuration.mappings.PlayerInventoryObject;
+import de.datenente.cyberente.menu.OwnWindow;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.utils.Experience;
 import de.datenente.cyberente.utils.serialization.NbtInventory;
@@ -36,7 +37,6 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.BooleanSupplier;
 import java.util.logging.Level;
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
@@ -171,7 +171,7 @@ public class DeathSkullListener implements Listener {
         }
         if (contents == null) return;
 
-        Inventory deathInventory = Bukkit.createInventory(null, INVENTORY_SIZE, this.messages.text("deathskull.title"));
+        Inventory deathInventory = OwnWindow.create(null, INVENTORY_SIZE, this.messages.text("deathskull.title"));
         for (ItemStack item : contents) {
             if (item == null) continue;
             deathInventory.addItem(item);
