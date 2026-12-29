@@ -6,9 +6,8 @@
 ## 🐣 Features
 
 - [ ] **Zufallsrezepte-Welt, Phase 2** – Shift-Klick nachbauen, Konzept: [random-recipes.md](https://github.com/keksgauner/minecraft-cyberente-space/blob/master/docs/random-recipes.md) (CyberEnte-Space)
-- [ ] **Flaggen Phase 3** – Wind-Richtung pro Welt, evtl. Rezept für das Flaggen-Item
+- [ ] **Flaggen-Shop** – eigener Verkäufer, drei Größen, siehe [next-steps.md](docs/next-steps.md)
 - [ ] **New Dimensions** – weitere Planeten-Welten wie Mond und Mars
-- [ ] **InfoWorld** – Hub-Welt mit Infos, zurückgestellt – Konzept: [info-world.md](docs/concepts/info-world.md)
 
 ## 🧹 Technik
 

@@ -11,6 +11,26 @@ Jedes Plugin hat seinen eigenen Ordner. Die Dateien entstehen beim ersten Start 
 **Umzug:** Bis Core 3.1.0 lagen die Dateien von Core in `plugins/CyberEnte/`, seine `config.json` hieß `core.json` und seine Texte
 `core-messages.json`. Core verschiebt sie beim ersten Start. Wer zu einer älteren Version zurück will, muss sie zurücklegen.
 
+## Inhalt
+
+| Thema | Abschnitt | Inhalt |
+|---|---|---|
+| Grundlagen | [`mysql.json`](#mysqljson) | Verbindung zur Datenbank |
+|  | [`config.json` von Core](#configjson-von-core) | Neustart, Netzwerk und mehr |
+|  | [`config.json`](#configjson) | Werte von CyberEnte |
+|  | [Funktionen schalten](#funktionen-schalten) | jede Funktion einzeln an und aus, Umzug aus `storage.json` |
+| Orte und Welten | [`places.json`](#placesjson) | Hauptspawn und Warps |
+|  | [`worlds.json`](#worldsjson) | Welten und Welt-Gruppen |
+|  | [Inventare der Welt-Gruppen](#inventare-der-welt-gruppen) | Ablage und Umzug |
+|  | [Eigene Welten in der `bukkit.yml`](#eigene-welten-in-der-bukkityml) | Generatoren eintragen |
+| Updates | [`updater.json`](#updaterjson) | Plugins und Resource Pack |
+|  | [Server-Software (Paper/Folia)](#server-software-paperfolia) | Server-Jar per Befehl |
+|  | [`updater.secrets`](#updatersecrets) | Tokens für private Quellen |
+|  | [`updater-lock.json`](#updater-lockjson) | vom Plugin geschrieben |
+| Texte und Menü | [`messages.json`](#messagesjson) | alle Texte für Spieler |
+|  | [`death-messages.json`](#death-messagesjson) | Todesnachrichten |
+|  | [Datapack `cyberente-menu`](#datapack-cyberente-menu) | Schnellmenü in den Quick Actions |
+
 ## `mysql.json`
 
 Datenbank-Verbindung:
@@ -25,6 +45,18 @@ Datenbank-Verbindung:
   "showSql": false
 }
 ```
+
+## `config.json` von Core
+
+| Schlüssel | Standard | Werte | Wirkung |
+|---|---|---|---|
+| `restart.mode` | `stop` | `stop`, `auto`, `restart` | Wie `/cyberente restart` den Server beendet: `stop` = immer Stopp (das Panel startet den Server danach neu); `auto` = Neustart über das Restart-Skript, wenn in `spigot.yml` `settings.restart-script` gesetzt ist und die Datei existiert, sonst Stopp; `restart` = immer `Bukkit.restart()` (ohne Skript stoppt der Server). Unbekannte Werte → `stop` |
+| `restart.countdownSeconds` | `30` | 1–3600 | Countdown von `/cyberente restart` ohne Zahl |
+| `money` | an | – | [Geld](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/money.md#einstellungen) |
+| `network` | aus | – | [Server verbinden](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/network.md#einstellungen) |
+| `whitelist` | aus | – | [Whitelist für alle Server](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/whitelist.md) |
+| `party`, `names`, `npc`, `coins` | aus | – | [Party](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/party.md), [Namen](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/names.md), [NPCs](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/npc.md), [Geld als Item](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/money.md#geld-als-item). Schalten mit `/core features enable\|disable <funktion>`, gilt nach einem Neustart |
+| `bedrockForms` | aus | – | Dunkle Formulare für Bedrock-Spieler, die das Formular-Pack haben: [Bedrock](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/bedrock.md). Wirkt ohne Neustart |
 
 ## `config.json`
 
@@ -172,6 +204,42 @@ Welt-Gruppen (Daten, die das Plugin per Befehl selbst schreibt):
 
 Einstellungen stehen seit 3.8.0 in [`config.json`](#configjson); alte Schlüssel (auch der frühere Block `updater`) werden
 ignoriert und beim nächsten Speichern entfernt.
+
+### Inventare der Welt-Gruppen
+
+Sie liegen in der Tabelle `group_inventories`, je Spieler und Gruppe eine Zeile. Im Ordner `inventory/`:
+
+| Datei | Bedeutung |
+|---|---|
+| `journal/<uuid>.<version>.<gruppe>.json` | noch nicht in der Datenbank; wird beim nächsten Join nachgeholt. **Nie löschen** |
+| `owed/<uuid>.<nummer>.json` | Item aus einer unterbrochenen Änderung mit `/invsee`; der Bearbeiter bekommt es beim nächsten Join. **Nie löschen** |
+| `conflicts/…` | Kopien, die durch neuere Items ersetzt wurden; nur zum Nachsehen |
+| `<gruppe>_<uuid>.json.imported` | alte Datei, schon übernommen |
+| `database-used` | die Datenbank wurde benutzt: antwortet sie nicht, wartet der Wechsel. Ohne diese Datei gelten nur die lokalen Dateien, ein Server ohne Datenbank wechselt also weiter |
+
+Dazu kommen zwei Tabellen für `/invsee`: `inventory_copies` (Kopie der getragenen Items und der Endertruhe, maßgeblich
+bleibt die Spielerdatei) und `inventory_edits` (Protokoll; Zeilen mit `PENDING` folgen beim nächsten Join). Eine Kopie
+von Hand zu ändern bewirkt nichts.
+
+- **Datenbank weg:** Schon geladene Spieler wechseln normal. Sonst behält der Spieler seine Items, sie sind gesperrt, und
+  der Wechsel folgt, sobald die Daten da sind (neuer Versuch alle 30 s).
+- **Beschädigte Daten** werden nie überschrieben: Datei oder Zeile reparieren, dann muss der Spieler neu beitreten.
+- **Gruppe `?unknown`:** Items eines Spielers, dessen letzte Welt beim ersten Join nach dem Update fehlte (Warnung im
+  Log). Solange er offline ist, kann man `groupName` auf die richtige Gruppe ändern, wenn es dort noch keine Zeile gibt.
+- **Sicherungen:** Datenbank, Spielerdateien der Hauptwelt und `inventory/` immer zusammen sichern und zurückspielen.
+
+## Eigene Welten in der `bukkit.yml`
+
+Wenn eine eigene (Custom) Welt verwendet wird, muss die `bukkit.yml` entsprechend angepasst werden.
+Füge am Ende der Datei folgenden Abschnitt hinzu:
+
+```yaml
+worlds:
+  <name>:
+    generator: CyberEnte:LUCKY_BLOCK
+```
+
+Ersetze `<name>` durch den Namen der Welt und `LUCKY_BLOCK` durch den gewünschten Generator (`LUCKY_BLOCK`, `TEST`, mit CyberEnte-Space auch `MOON`, `MARS`). Unbekannte IDs: Fehler im Log, neue Chunks bekommen dann dauerhaft Vanilla-Gelände. Welten mit `MOON` oder `MARS` deshalb nie ohne CyberEnte-Space starten.
 
 ## `updater.json`
 
@@ -555,60 +623,6 @@ Plugins selbst, die neuesten nur per Anfrage. Löschen = kein Pack, bis es wiede
 
 Zusätzlich legt das Plugin Daten-Dateien an (Death-Skulls unter `deathskulls/`, Inventare unter `inventory/`). Diese müssen nicht bearbeitet werden.
 
-### Inventare der Welt-Gruppen
-
-Sie liegen in der Tabelle `group_inventories`, je Spieler und Gruppe eine Zeile. Im Ordner `inventory/`:
-
-| Datei | Bedeutung |
-|---|---|
-| `journal/<uuid>.<version>.<gruppe>.json` | noch nicht in der Datenbank; wird beim nächsten Join nachgeholt. **Nie löschen** |
-| `owed/<uuid>.<nummer>.json` | Item aus einer unterbrochenen Änderung mit `/invsee`; der Bearbeiter bekommt es beim nächsten Join. **Nie löschen** |
-| `conflicts/…` | Kopien, die durch neuere Items ersetzt wurden; nur zum Nachsehen |
-| `<gruppe>_<uuid>.json.imported` | alte Datei, schon übernommen |
-| `database-used` | die Datenbank wurde benutzt: antwortet sie nicht, wartet der Wechsel. Ohne diese Datei gelten nur die lokalen Dateien, ein Server ohne Datenbank wechselt also weiter |
-
-Dazu kommen zwei Tabellen für `/invsee`: `inventory_copies` (Kopie der getragenen Items und der Endertruhe, maßgeblich
-bleibt die Spielerdatei) und `inventory_edits` (Protokoll; Zeilen mit `PENDING` folgen beim nächsten Join). Eine Kopie
-von Hand zu ändern bewirkt nichts.
-
-- **Datenbank weg:** Schon geladene Spieler wechseln normal. Sonst behält der Spieler seine Items, sie sind gesperrt, und
-  der Wechsel folgt, sobald die Daten da sind (neuer Versuch alle 30 s).
-- **Beschädigte Daten** werden nie überschrieben: Datei oder Zeile reparieren, dann muss der Spieler neu beitreten.
-- **Gruppe `?unknown`:** Items eines Spielers, dessen letzte Welt beim ersten Join nach dem Update fehlte (Warnung im
-  Log). Solange er offline ist, kann man `groupName` auf die richtige Gruppe ändern, wenn es dort noch keine Zeile gibt.
-- **Sicherungen:** Datenbank, Spielerdateien der Hauptwelt und `inventory/` immer zusammen sichern und zurückspielen.
-
-## `config.json` von Core
-
-| Schlüssel | Standard | Werte | Wirkung |
-|---|---|---|---|
-| `restart.mode` | `stop` | `stop`, `auto`, `restart` | Wie `/cyberente restart` den Server beendet: `stop` = immer Stopp (das Panel startet den Server danach neu); `auto` = Neustart über das Restart-Skript, wenn in `spigot.yml` `settings.restart-script` gesetzt ist und die Datei existiert, sonst Stopp; `restart` = immer `Bukkit.restart()` (ohne Skript stoppt der Server). Unbekannte Werte → `stop` |
-| `restart.countdownSeconds` | `30` | 1–3600 | Countdown von `/cyberente restart` ohne Zahl |
-| `money` | an | – | [Geld](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/money.md#einstellungen) |
-| `network` | aus | – | [Server verbinden](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/network.md#einstellungen) |
-| `whitelist` | aus | – | [Whitelist für alle Server](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/whitelist.md) |
-| `party`, `names`, `npc`, `coins` | aus | – | [Party](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/party.md), [Namen](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/names.md), [NPCs](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/npc.md), [Geld als Item](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/money.md#geld-als-item). Schalten mit `/core features enable\|disable <funktion>`, gilt nach einem Neustart |
-| `bedrockForms` | aus | – | Dunkle Formulare für Bedrock-Spieler, die das Formular-Pack haben: [Bedrock](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/bedrock.md). Wirkt ohne Neustart |
-
-## `death-messages.json`
-
-Eigene Todesnachrichten. Eine Kategorie hier ersetzt die mitgelieferte, `mode` gilt für alle:
-
-```json
-{
-  "mode": "append",
-  "messages": {
-    "fall": ["{player} hat die Schwerkraft unterschätzt."],
-    "mob": ["{player} hat gegen {killer} den Kürzeren gezogen."]
-  }
-}
-```
-
-- `mode`: `append` (Spruch in Grau unter der Vanilla-Meldung, Standard) oder `replace` (nur der Spruch).
-- Kategorien: `fall`, `lava`, `fire`, `drown`, `explosion`, `mob`, `player`, `void`, `starve`, `suffocate`, `freeze`, `space` (Mond/Mars), `generic`.
-- Platzhalter: `{player}`, `{killer}` (Mob oder Spieler), `{world}`. MiniMessage-Farben sind erlaubt.
-- Änderungen brauchen einen Neustart.
-
 ## `messages.json`
 
 Alle Texte, die Spieler sehen: Chat-Meldungen (auch Hinweise in Rot), Actionbar (Tacho), BossBar
@@ -636,6 +650,25 @@ Nutzung der Befehle. Nur Log-Ausgaben stehen im Code.
 Die Hilfe-Themen (`/cyberente help <thema>`) stehen in `help.json` in der Jar (`src/main/resources/storage/`) – keine Config,
 Änderungen gehören ins Repo (dazu `docs/help.md`).
 
+## `death-messages.json`
+
+Eigene Todesnachrichten. Eine Kategorie hier ersetzt die mitgelieferte, `mode` gilt für alle:
+
+```json
+{
+  "mode": "append",
+  "messages": {
+    "fall": ["{player} hat die Schwerkraft unterschätzt."],
+    "mob": ["{player} hat gegen {killer} den Kürzeren gezogen."]
+  }
+}
+```
+
+- `mode`: `append` (Spruch in Grau unter der Vanilla-Meldung, Standard) oder `replace` (nur der Spruch).
+- Kategorien: `fall`, `lava`, `fire`, `drown`, `explosion`, `mob`, `player`, `void`, `starve`, `suffocate`, `freeze`, `space` (Mond/Mars), `generic`.
+- Platzhalter: `{player}`, `{killer}` (Mob oder Spieler), `{world}`. MiniMessage-Farben sind erlaubt.
+- Änderungen brauchen einen Neustart.
+
 ## Datapack `cyberente-menu`
 
 Das Plugin schreibt beim Start ein kleines Datapack nach `<hauptwelt>/datapacks/cyberente-menu/` (Hauptwelt = Level-Ordner des Servers, `Server#getLevelDirectory`).
@@ -648,16 +681,3 @@ mit der Quick-Actions-Taste (Optionen → Steuerung → Tastenbelegung), Bedrock
   oder geändertes Pack wirkt erst **nach dem nächsten Neustart**.
 - Abschalten: `/datapack disable "file/cyberente-menu"`. Das Plugin schreibt die Dateien weiter,
   das Pack bleibt aber deaktiviert.
-
-## Eigene Welten in der `bukkit.yml`
-
-Wenn eine eigene (Custom) Welt verwendet wird, muss die `bukkit.yml` entsprechend angepasst werden.
-Füge am Ende der Datei folgenden Abschnitt hinzu:
-
-```yaml
-worlds:
-  <name>:
-    generator: CyberEnte:LUCKY_BLOCK
-```
-
-Ersetze `<name>` durch den Namen der Welt und `LUCKY_BLOCK` durch den gewünschten Generator (`LUCKY_BLOCK`, `TEST`, mit CyberEnte-Space auch `MOON`, `MARS`). Unbekannte IDs: Fehler im Log, neue Chunks bekommen dann dauerhaft Vanilla-Gelände. Welten mit `MOON` oder `MARS` deshalb nie ohne CyberEnte-Space starten.

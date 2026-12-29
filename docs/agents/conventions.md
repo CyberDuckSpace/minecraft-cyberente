@@ -67,6 +67,7 @@ Aussehen darf einfacher sein. Die Mods sind optional.
 
 - **Mitpflegen:** `commands.md`, `features.md`, `configuration.md`, `TODO.md`, `findings.md` (nur Offenes), Konzept-Status; bei Architektur-Änderungen
   [architecture.md](../architecture.md) und ein ADR in `decisions.md`.
+- **Funktionen von Space:** in `features.md` nur eine Zeile, Einzelheiten in `docs/features/<thema>.md`.
 - **Klein halten:** Die Doku beschreibt den aktuellen Zustand, Erledigtes entfernen. Jede Regel steht nur einmal, die Submodule verweisen hierher.
 - **Unnötiges löschen:** ungenutzte Imports, Konstanten, Texte, Config-Felder, auskommentierter Code. Was vielleicht noch gebraucht wird, kommt ins
   [Archiv](../../archive/README.md). Vorher die Nutzung prüfen, auch in den Submodulen und im Pack.

@@ -9,8 +9,6 @@ Auf die Frage „Was sind die nächsten Punkte?“ gilt diese Liste, in dieser R
 Punkte entfernen und den Stand anpassen.
 
 1. **Im Bau** (User, 2026-12-29), danach aktualisiert der User die Server:
-   - Doku aufräumen: nach Themen aufteilen, umgesetzte Pläne ins Archiv, Listen kürzen.
-   - `/invsee`, `/trash` und der Todeskopf im Stil der Java-Mod (`OwnWindow.create`).
    - Flaggen-Shop, siehe unten.
    - `CyberEnteSpace.java` aufteilen, nach dem Flaggen-Shop.
 2. **Flaggen-Shop** (User, 2026-12-29). Flaggen gibt es nur zu kaufen, ein Rezept bekommen sie nicht.

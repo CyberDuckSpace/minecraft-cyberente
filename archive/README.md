@@ -8,3 +8,4 @@ Löschen nur auf Ansage des Users. Die Submodule legen bei Bedarf ein eigenes `a
 | Datei | Was | Warum abgelegt | abgelegt am |
 |---|---|---|---|
 | [info-world.md](2026-12-29/notes/info-world.md) | Konzept für eine Hub-Welt mit Infotafeln | verworfen, die Bilder auf der Webseite und in der Doku reichen (User) | 2026-12-29 |
+| [missions-ships-party.md](2026-12-29/notes/missions-ships-party.md) | Plan für Missionen, Raumschiffe, Shop, Party und Einstellungen | umgesetzt und installiert | 2026-12-29 |
