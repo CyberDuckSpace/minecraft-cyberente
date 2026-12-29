@@ -82,6 +82,7 @@ Agenten setzen um, höchstens 4 gleichzeitig (User, 2026-12-29), ein Koordinator
 - **Weiter seit 2026-12-29** (User). Alle drei Agenten sind fertig, die Zweige sind auf `feat/stage-1` je Repo zusammengeführt;
   Space baut damit, Unit-Tests grün. Das Pack sammelt sich auf `work/stage-1` (Vega und 16 Farben, ohne neue Version).
   Bauen: `~/.cache/cyberente-agents/space-build.sh <Ordner>`. In Arbeit:
+  - Servertests: CyberEnte auf Paper 26.3 bestanden (93). Core (in `feat/stage-1`) und Space (`fix/server-tests`) werden repariert, danach 26.2 und Folia
   - `feat/verdania` (Space, Pack `work/verdania`): Verdania, dazu das Aussehen von Gaia
 - Eigene Belegung je Spieler (Space): in `master`, noch ohne Release, Hilfe und Doku. Das Release 1.4.0 kommt nach dem gemeinsamen Test.
 - **Umfang** (User, 2026-12-29): alles aus dem Plan. **Reihenfolge nach Aufwand,** klein zuerst (User, 2026-12-29), nach den drei laufenden Zweigen:
@@ -98,7 +99,7 @@ Agenten setzen um, höchstens 4 gleichzeitig (User, 2026-12-29), ein Koordinator
   - Geyser-Versuch ist zusammengeführt und aus: Formular-Pack `bedrock-forms/` (in keinem Release) und Schalter `bedrock_cars` mit `CyberEnte-Space-Geyser.jar`. Core hängt das Zeichen
     `§o§l§k§l§o` noch nicht an den Titel (`DialogMenu.title`, nur Bedrock, hinter einem Schalter). Einschalten erst nach dem Test auf einem echten Bedrock-Gerät.
   - Vor einem Geyser-Update auf den Live-Servern prüfen: 2.12.2 nutzt standardmäßig NetherNet statt RakNet.
-  - Zuerst testen: `CargoChecks` (Frachtboxen, zwei Server, Umstellung alter Kisten), `FreightChecks` und die Stationskiste. Deren SQL lief noch nie gegen eine echte Datenbank.
+  - Das SQL von Frachtboxen, Fracht, Shop und Stationskiste lief auf Paper 26.3 gegen eine echte Datenbank ohne Fehler. Offen ist es noch auf 26.2 und Folia.
   - Das Java-Addon mit den Menüfenstern liegt auf `feat/mod-menus`, noch ohne neue Version. In Etappe „Tests“ mit echtem Server und Mod zusammen prüfen.
   - Beim Installieren alle drei Plugins im selben Neustart.
   - Nach dem Leben auf dem Mars: Preise noch einmal gegen die Beute auf dem Mars rechnen. Trümmer, Raider und Meteoroiden dürfen Fahrzeuge nicht zerstören (Annahme). Wachen gelten auch für die
