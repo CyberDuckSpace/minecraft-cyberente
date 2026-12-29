@@ -475,7 +475,7 @@ Annahmen:
 
 - **Mars ist sehr gefährlich,** dort geht es um Kampf: gefährliche Monster, vor allem **Plünderer (Raider)**, und weitere, die angreifen. Dazu normale Tiere, die es nur auf dem Mars gibt.
 - **Der Mond ist ungefährlicher,** was Monster angeht. Dafür sind die **Meteoroiden als Umgebung wesentlich gefährlicher** als heute.
-- **Tod auf dem Mars** wie überall: Der Spielerkopf am Todesort bewahrt Items und XP auf.
+- **Tod auf dem Mars** wie überall, ohne Sonderregel: Ist der Death-Skull an, bewahrt der Kopf Items und XP auf, sonst fallen sie normal zu Boden.
 - **Mondkühe** sollen mehr nach Weltraum-Kühen aussehen, wenn das mit Texturen geht.
 
 Annahmen:
