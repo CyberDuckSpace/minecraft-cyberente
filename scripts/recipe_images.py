@@ -31,6 +31,8 @@ NAMES = {
     "IRON_SWORD": "Eisenschwert", "BARREL": "Fass", "OAK_BOAT": "Eichenboot",
     "WHITE_WOOL": "Weiße Wolle", "crystal": "Mondkristall", "SLIME_BALL": "Schleimball", "NETHERITE_HELMET": "Netherithelm",
     "REDSTONE": "Redstone", "SHIELD": "Schild", "COOKED_BEEF": "Steak", "GOLDEN_APPLE": "Goldener Apfel",
+    "PHANTOM_MEMBRANE": "Phantomhaut", "BLAST_FURNACE": "Schmelzofen", "MINECART": "Lore",
+    "DIAMOND_BLOCK": "Diamantblock", "NETHERITE_INGOT": "Netheritbarren",
     "NETHERITE_CHESTPLATE": "Netheritharnisch", "NETHERITE_LEGGINGS": "Netheritbeinschutz", "NETHERITE_BOOTS": "Netheritstiefel",
 }
 
@@ -128,6 +130,24 @@ ICONS = {
     "ufo": '<path d="M14 23A10 11 0 0 1 34 23Z" fill="#a9ecff"/><ellipse cx="24" cy="27" rx="21" ry="8" fill="#b9c2cc"/>'
            '<ellipse cx="24" cy="25" rx="21" ry="6" fill="#e5ebf0"/><circle cx="10" cy="29" r="2" fill="#ffd45e"/>'
            '<circle cx="24" cy="32" r="2" fill="#ffd45e"/><circle cx="38" cy="29" r="2" fill="#ffd45e"/>',
+    "PHANTOM_MEMBRANE": '<path d="M6 10 24 16 42 10 38 26 28 40 24 32 20 40 10 26Z" fill="#cfc8a4"/>'
+                        '<path d="M24 16V32M24 18 12 26M24 18 36 26" stroke="#8f8868" stroke-width="2"/>',
+    "BLAST_FURNACE": block("#8b8f96", "#565a61", "#44474d") + '<path d="M10 25 20 30V38L10 33Z" fill="#ff9a2e"/>',
+    "MINECART": '<path d="M5 14H43L38 35H10Z" fill="#7b858e"/><path d="M9 18H39L38 23H10Z" fill="#3a4047"/>'
+                '<circle cx="15" cy="38" r="4" fill="#22262b"/><circle cx="33" cy="38" r="4" fill="#22262b"/>',
+    "DIAMOND_BLOCK": block("#a9fff6", "#4fd6cc", "#2ba9a0"),
+    "NETHERITE_INGOT": ingot("#6a5d60", "#352c2f"),
+    "plane_sport": '<path d="M24 2 28 14V20L45 32V36L28 32 27 40 33 45H15L21 40 20 32 3 36V32L20 20V14Z" fill="#f0af15"/>'
+                   '<path d="M22 14H26L27 24H21Z" fill="#bfeaff"/><path d="M21 45H27V47H21Z" fill="#30f2ff"/>',
+    "plane_travel": '<path d="M24 1 29 8V18L46 26V31L29 28V38L35 44H13L19 38V28L2 31V26L19 18V8Z" fill="#eef1f2"/>'
+                    '<path d="M21 6H27L28 11H20Z" fill="#bfeaff"/><path d="M22 14H26V38H22ZM2 26H6V31H2ZM42 26H46V31H42Z" fill="#2389c6"/>'
+                    '<path d="M10 21H15V30H10ZM33 21H38V30H33Z" fill="#2389c6"/>',
+    "plane_cargo": '<path d="M17 4H31L33 40H15Z" fill="#5f7a30"/><path d="M1 16H47V25H1Z" fill="#6f8d3a"/><path d="M12 39H36V44H12Z" fill="#6f8d3a"/>'
+                   '<path d="M19 7H29V12H19Z" fill="#bfeaff"/><path d="M8 13H14V28H8ZM34 13H40V28H34Z" fill="#3a4152"/>'
+                   '<path d="M19 28H29V37H19Z" fill="#a97a42"/><path d="M15 42H33V44H15Z" fill="#f2c21c"/>',
+    "plane_combat": '<path d="M24 1 28 16 30 20 44 32V38L30 37 29 44H19L18 37 4 38V32L18 20 20 16Z" fill="#6a7078"/>'
+                    '<path d="M22 12H26L27 24H21Z" fill="#bfeaff"/><path d="M3 22H6V38H3ZM42 22H45V38H42Z" fill="#3a4152"/>'
+                    '<path d="M13 24H15V34H13ZM33 24H35V34H33Z" fill="#f4f4f4"/><path d="M19 44H23V47H19ZM25 44H29V47H25Z" fill="#ff8a1e"/>',
     "moon_laser": '<rect x="12" y="30" width="24" height="12" fill="#6e7780"/><path d="M19 30 30 12 37 16 28 30Z" '
                   'fill="#c3ccd4"/><path d="M34 13 44 3" stroke="#ff4a5c" stroke-width="4"/>',
     "air_generator": '<rect x="8" y="10" width="32" height="30" rx="3" fill="#5d6670"/><circle cx="24" cy="25" r="11" fill="#2b3138"/>'
@@ -228,7 +248,9 @@ def picture(key, title, rows, ingredients):
 
 
 PICTURES = [
-    (SPACE, f"{JAVA}/space/vehicles/ShipRecipes.java", {"ufo": "UFO"}),
+    (SPACE, f"{JAVA}/space/vehicles/ShipRecipes.java", {
+        "ufo": "UFO", "plane_sport": "Sportflugzeug", "plane_travel": "Reiseflugzeug", "plane_cargo": "Frachtflugzeug",
+        "plane_combat": "Kampfflugzeug"}),
     (SPACE, f"{JAVA}/space/moon/laser/LaserItem.java", {"moon_laser": "Abwehr-Laser"}),
     (SPACE, f"{JAVA}/space/freight/CrateItem.java", {"loading_crate": "Verladekiste"}),
     (SPACE, f"{JAVA}/space/moon/air/AirItems.java", {"air_generator": "Lufterzeuger", "air_duct": "Luftleitung (8 Stück)"}),
