@@ -8,7 +8,7 @@ fortgesetzt werden. Pfade relativ zu `src/main/java/de/datenente/cyberente/`.
 Auf die Frage „Was sind die nächsten Punkte?“ gilt diese Liste, in dieser Reihenfolge. Erledigte
 Punkte entfernen und den Stand anpassen.
 
-1. **[Geräte, Stufen und Nachbesserungen](concepts/gear-upgrades.md):** fertig geplant, **Pause**, Beginn erst auf Zuruf des Users (2026-12-29). Der
+1. **[Geräte, Stufen und Nachbesserungen](concepts/gear-upgrades.md):** **im Bau** (2026-12-29), das Update auf den Servern macht der User selbst. Der
    [Plan davor](concepts/missions-ships-party.md#reihenfolge) ist gebaut, veröffentlicht und auf beiden Servern installiert.
 2. Weitere Planeten nach Verdania: [concepts/space.md](concepts/space.md).
 3. **Flaggen Phase 3** – Wind-Richtung pro Welt, evtl. Rezept für das Flaggen-Item.

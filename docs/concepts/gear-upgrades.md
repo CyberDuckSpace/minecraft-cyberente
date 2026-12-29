@@ -1,10 +1,10 @@
 # Konzept: Geräte, Stufen und Nachbesserungen
 
-Status: **geplant, noch nichts gebaut** (User, 2026-12-29: „Plane alles und mach dann Pause“). Was unter „Entschieden“ steht, kommt vom User. Zahlen und alles unter
+Status: **im Bau** (User, 2026-12-29: „Fang an“). Was unter „Entschieden“ steht, kommt vom User. Zahlen und alles unter
 „Vorschlag“ sind Annahmen.
 
 **Ablauf, nur für diesen Plan** (User, 2026-12-29): alles bauen, testen, committen und mit neuem Tag auf `master` pushen, **mehr nicht**. Keine Installation, kein Neustart, keine
-Änderung auf den Servern. Beginn erst, wenn der User es sagt.
+Änderung auf den Servern: Das Update macht der User selbst. Am Ende ist die Doku in allen Repos geprüft, berichtigt und mit auf `master` gepusht.
 
 ## Entschieden
 
