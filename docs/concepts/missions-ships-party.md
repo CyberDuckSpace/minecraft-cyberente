@@ -357,6 +357,9 @@ So bestätigt:
   Die gewählte Farbe bekommen die Akzente und das Visierglas.
 - **Zwei Wege zum Aufrüsten,** beide an der Anzugbank: **eigene Verbesserungen** in Stufen (Tempo, Schutz, Sprungkraft …, je Teil passende), bezahlt mit Coins, Mondkristallen
   und Marserz, und **Module** in den Steckplätzen. Normale Verzauberungen gehen wie bisher zusätzlich.
+- **Bedienung der Anzugbank** (User, 2026-12-29): Trägt man den Anzug, zeigt die Bank gleich die angezogenen Teile, und man baut dort Module ein, aus und verbessert sie, ohne etwas
+  auszuziehen. Trägt man keinen, legt man das Teil in einen Platz im Fenster. Auf Bedrock wählt man es stattdessen aus einer Liste. Annahmen: Der Platz ist auch da, wenn man einen
+  Anzug trägt, für weitere Teile; schließt man das Fenster, kommt das Teil zurück ins Inventar. Wer Formular oder Chat gewählt hat, bekommt auch auf Java die Liste.
 - **Sechs Materialien:** Leder, Kette, Kupfer, Eisen, Diamant, Netherit. Bis Kupfer und Eisen kommt man schnell, Diamant und Netherit dauern deutlich länger und sind dafür stark.
 - **Material zählt doppelt:** Es bestimmt, wie stark Module und Verbesserungen wirken und wie viele hineinpassen. In Netherit passen alle Module des Teils, darunter weniger.
 - **Annahmen** (aus 25/50/75/100 % für vier Materialien übertragen), in derselben Reihenfolge: Wirkung 15, 30, 45, 60, 80, 100 %; Steckplätze je Teil 1, 1, 1, 2, 2, 3; Shop, ganzer
