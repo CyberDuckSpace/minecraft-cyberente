@@ -565,6 +565,9 @@ Plan nach der Prüfung des Codes, in dieser Reihenfolge:
 
 - **Gleiche Hauptbefehle:** `/core`, `/cyberente` und `/space` haben alle `features`, `features enable|disable <funktion>` und `version`. Das kurze `enable|disable` direkt dahinter entfällt,
   auch bei `/space`. `/cyberente features` schaltet nur noch CyberEnte, `/core features` Core.
+- **Ein Fenster für alle Schalter** (User, 2026-12-29): Über `features` kommt man an alles. Es hat Reiter für Core, CyberEnte und Space, jeder Befehl öffnet es beim eigenen Plugin. Die
+  Schalter bleiben je Plugin getrennt. Vorschlag für den Aufbau: Gruppen statt einer langen Liste (Reisen, Wirtschaft, Fahrzeuge, Welten …), an und aus sofort erkennbar, beim
+  Drüberfahren eine kurze Erklärung, Hinweise wie „wirkt nach Neustart“ und „braucht erst Lobby“, Suche.
 - **`/cyberente restart [sekunden|now|cancel]`** gibt es nur dort. `now` startet sofort neu, auch wenn schon ein Countdown läuft.
 - **`/item`** mit eigenen Items entfällt, `/give` kann dasselbe wie in Minecraft. Das `/item` von Minecraft bleibt. Texte, Hilfe und Knöpfe, die `/item` nennen, ziehen mit um.
 - **`/cyberente update`** entfällt, es gibt nur `/update`.
