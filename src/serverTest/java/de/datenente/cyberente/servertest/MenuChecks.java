@@ -46,6 +46,7 @@ final class MenuChecks {
 
     void run() {
         this.test.check("the quick menu is a dialog, a chest or in the chat", this::showsTheQuickMenu);
+        this.test.check("the homes are a menu and lead back", this::showsTheHomes);
         this.test.check("the settings are in the quick menu and lead back", this::opensTheSettings);
         this.test.check("the help is a menu and shows what to type", this::showsTheHelp);
         this.test.check("the switches come again after a click in the chat", this::switchesInTheChat);
@@ -84,6 +85,15 @@ final class MenuChecks {
         CyberEnteServerTest.eventually(() -> chat.lastMessage().contains("Spielzeit"), "no submenu");
         chat.click(chat.line("Zurück"));
         CyberEnteServerTest.eventually(() -> chat.lastMessage().contains("Homes"), "no way back");
+    }
+
+    private void showsTheHomes() throws Exception {
+        FakePlayer player = player(MenuStyle.CHAT);
+        menu(player);
+        player.click(player.line("Homes"));
+        CyberEnteServerTest.eventually(() -> player.lastMessage().contains("Neues Home hier setzen"), "no homes");
+        player.click(player.line("Zurück"));
+        CyberEnteServerTest.eventually(() -> player.lastMessage().contains("Statistiken"), "no way back");
     }
 
     private void opensTheSettings() throws Exception {

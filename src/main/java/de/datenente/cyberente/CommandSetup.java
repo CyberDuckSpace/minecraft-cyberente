@@ -61,6 +61,7 @@ import de.datenente.cyberente.menu.PluginTab;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.places.Arrival;
 import de.datenente.cyberente.quickmenu.HelpMenu;
+import de.datenente.cyberente.quickmenu.HomesMenu;
 import de.datenente.cyberente.quickmenu.MenuItem;
 import de.datenente.cyberente.quickmenu.QuickMenu;
 import de.datenente.cyberente.restart.RestartSubcommand;
@@ -122,6 +123,11 @@ final class CommandSetup {
         commands.addAll(staffCommands());
         commands.add(switched(Feature.TRASH, new TrashCommand(this.messages)));
         commands.add(switched(Feature.AFK, new AFKCommand(this.services.getAfkDetector(), this.messages)));
+        HomesMenu homes = new HomesMenu(
+                this.core.getTravelMenus(),
+                this.messages,
+                this.core.getDatabases().getHomeDatabase(),
+                this.config.getMaxHomes());
         commands.add(switched(
                 Feature.HOMES,
                 new HomeCommand(
@@ -129,6 +135,7 @@ final class CommandSetup {
                         this.taskScheduler,
                         this.messages,
                         teleports,
+                        homes,
                         this.config.getMaxHomes())));
         commands.add(switched(Feature.DEATH_MESSAGES, new DeathMessagesCommand(this.plugin, this.messages)));
         SignCommand signCommand =
@@ -136,7 +143,7 @@ final class CommandSetup {
         commands.add(switched(Feature.SIGNS, signCommand));
         this.services.listen(signCommand);
 
-        QuickMenu quickMenu = quickMenu(signCommand);
+        QuickMenu quickMenu = quickMenu(homes, signCommand);
         quickMenu.setSettings(settingsButton(quickMenu));
         commands.add(menuCommand(quickMenu));
         TeleportWarmup warmup = warmup();
@@ -278,14 +285,8 @@ final class CommandSetup {
                                 this.messages)));
     }
 
-    private QuickMenu quickMenu(SignCommand signCommand) {
-        return new QuickMenu(
-                this.core.getMenus(),
-                this.core.getTravelMenus(),
-                this.messages,
-                this.core.getDatabases().getHomeDatabase(),
-                signCommand,
-                this.features);
+    private QuickMenu quickMenu(HomesMenu homes, SignCommand signCommand) {
+        return new QuickMenu(this.core.getMenus(), this.messages, homes, signCommand, this.features);
     }
 
     private MenuButton settingsButton(QuickMenu quickMenu) {

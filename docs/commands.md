@@ -59,7 +59,7 @@ Auf dem Server gibt es **kein Permission-Plugin** – `default: op` bedeutet dah
 | `/menu style [dialog\|chest\|chat]` | `/m` | Dasselbe wie `/settings menu`, ohne Angabe die nächste Art; danach kommt das Schnellmenü | `cyberente.menu` | alle |
 | `/settings` | – | Eigene Einstellungen, aus Core; auch als Knopf im Schnellmenü. Andere Plugins fügen Punkte hinzu | `cyberente.settings` | alle |
 | `/settings menu [dialog\|chest\|chat]` | – | Zeigt dir alle Menüs als Formular (`dialog`, Standard), als Inventar (`chest`) oder als Liste zum Anklicken im Chat (`chat`, nur Java). Gilt je Spieler und Server. Menüs mit Eingabefeldern (Bank, Schild, Flaggen), Rückfragen und lange Texte bleiben Formulare | `cyberente.settings` | alle |
-| `/home <name\|set\|delete\|list>` | – | Homes verwalten und dorthin teleportieren | `cyberente.home` | alle |
+| `/home <name\|set\|delete\|list>` | – | Homes verwalten und dorthin teleportieren. `list` öffnet das Menü aller Homes, auch zum Setzen und Löschen | `cyberente.home` | alle |
 | `/seen [spieler]` | – | Wann ein Spieler zuletzt online war (online: seit wann, AFK) | `cyberente.seen` | alle (eigene Werte) |
 | `/playtime [spieler\|top]` | – | Spielzeit und erster Besuch; `top` = Bestenliste | `cyberente.playtime` | alle (eigene Werte) |
 | `/death [spieler\|top]` | `/deaths` | Wie oft ein Spieler gestorben ist; `top` = Bestenliste | `cyberente.death` | alle (eigene Werte) |
