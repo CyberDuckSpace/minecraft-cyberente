@@ -450,6 +450,7 @@ Ablauf Resource Pack (`/update install resourcepack`):
   nicht, bleibt das alte Pack aktiv. Durch die neue SHA-1 lädt der Client das Pack neu.
   Als **neu** gilt ein Release mit höherer Version **oder** mit gleicher Version und anderer SHA-1 für das
   Java-Zip (Datei im Release neu hochgeladen). Die Liste (`/update list`) zeigt aktive und veröffentlichte SHA-1.
+- **Bedrock-Formulare** (ab Pack 4.3.0): `CyberEnte-ResourcePack-BedrockForms.mcpack` kommt nach `plugins/CyberEnte-Core/bedrock-packs/`, Core gibt es Geyser nur mit `bedrockForms`.
 - **Bedrock:** `CyberEnte-ResourcePack-Bedrock.mcpack` kommt nach `<geyserFolder>/packs/`,
   `geyser_mappings.json` (Items) und `geyser_block_mappings.json` (Blöcke) nach
   `<bedrock.geyserFolder>/custom_mappings/` (alte Dateien vorher nach `backup/`). Fehlt eine davon, wird sie nachgeholt.
@@ -587,6 +588,7 @@ von Hand zu ändern bewirkt nichts.
 | `network` | aus | – | [Server verbinden](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/network.md#einstellungen) |
 | `whitelist` | aus | – | [Whitelist für alle Server](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/whitelist.md) |
 | `party`, `names`, `npc`, `coins` | aus | – | [Party](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/party.md), [Namen](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/names.md), [NPCs](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/npc.md), [Geld als Item](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/money.md#geld-als-item). Schalten mit `/core features enable\|disable <funktion>`, gilt nach einem Neustart |
+| `bedrockForms` | aus | – | Dunkle Formulare für Bedrock-Spieler, die das Formular-Pack haben: [Bedrock](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/bedrock.md). Wirkt ohne Neustart |
 
 ## `death-messages.json`
 
