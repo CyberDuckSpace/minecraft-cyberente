@@ -57,8 +57,8 @@ brauchen `Nodes.acceptOwnIds` (Core).
 
 - Core 4.3.0, Space 1.3.0 und CyberEnte 4.0.1 sind veröffentlicht. Auf den Servern läuft noch der alte Stand.
 - **Umsetzung freigegeben** (User, 2026-12-29). Zweige: `feat/stage-1` in CyberEnte, `feat/contracts` und `fix/small` in Core, `fix/small` in Space;
-  Arbeitsordner unter `~/.cache/cyberente-agents/wt/`. Zuerst laufen die kleinen Korrekturen und die gemeinsamen Verträge in Core (mit dem Zwischenstand
-  `~/.cache/cyberente-agents/parked/core-menu-areas.patch`).
+  Arbeitsordner unter `~/.cache/cyberente-agents/wt/`. Kleine Korrekturen und gemeinsame Verträge sind gebaut, mit Unit-Tests, ohne
+  Servertest. In Core liegt beides zusammen auf `feat/contracts`.
 - Eigene Belegung je Spieler (Space): in `master`, noch ohne Release, Hilfe und Doku. Das Release 1.4.0 kommt nach dem gemeinsamen Test.
 - **Umfang** (User, 2026-12-29): alles aus dem Plan. Reihenfolge: kleine Korrekturen → gemeinsame Verträge mit Anzeige je Bereich → Befehle neu ordnen → Bordmenü → alle Menüs auf die gemeinsame API → Verkaufen im Shop, mit Shops je Station und selbst besorgter Ausrüstung → Stationskiste und Lagerräume → [Frachtboxen](concepts/missions-ships-party.md#frachtboxen) → Kampfanzug →
   Mod-Fenster und Geyser-Versuch → Kampf-Sachen mit Panzerwagen → Flugzeuge → Basen in `earth`, `nether`, `end` → Verdania → Wachen → Rennstrecken.

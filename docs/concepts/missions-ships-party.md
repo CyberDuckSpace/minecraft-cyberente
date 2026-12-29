@@ -91,11 +91,20 @@ Wunsch vom 2026-12-28: Schwere Objekte bewegt man mit einem Laser, nicht mit dem
 
 Annahmen für den Rest:
 
-- **Frachtbox:** sieht aus wie der Container, 27 Plätze, bei Nova zu kaufen. Hinstellen, Rechtsklick öffnet sie, bewegen geht mit der Gravity Gun. Der Inhalt bleibt immer in der Box.
+- **Frachtbox:** sieht aus wie der Container, bei Nova zu kaufen. Hinstellen, Rechtsklick öffnet sie, bewegen geht mit der Gravity Gun. Der Inhalt bleibt immer in der Box.
 - **Zugriff:** nur der Besitzer und seine Party. Leer lässt sie sich wieder als Item einpacken.
-- **Frachter:** Platz für 4 Boxen. Einladen wie schwere Fracht: Box hinten anhalten. Der Laderaum im Bordmenü zeigt die Boxen, ein Klick öffnet eine oder lädt sie aus.
-- **Traktorstrahl** (User, 2026-12-29): Schiffe nehmen Boxen mit einem Strahl auf wie das UFO, ohne Gravity Gun. Annahme: Frachter (4 Boxen) und Rettungsschiff (1 Box, dazu die
-  vier Plätze für Tiere und Gerettete) bekommen ihn: über der Box schweben, Rechtsklick halten zieht sie hinein, am Ziel setzt er sie wieder ab.
+- **Frachter:** Einladen mit dem Strahl oder wie schwere Fracht: Box hinten anhalten. Der Laderaum im Bordmenü zeigt die Boxen, ein Klick öffnet eine oder lädt sie aus.
+- **Wer was aufnimmt** (User, 2026-12-29). Alle drei saugen mit einem Strahl ein wie das UFO, ohne Gravity Gun. Die Zahlen bei Rettungsschiff und Frachter sind Vorschläge:
+
+| Schiff | Tiere und Personen | Boxen |
+|---|---|---|
+| UFO | zusammen bis 4 | kleine, 1 |
+| Rettungsschiff | bis 8 | kleine, 2 |
+| Frachter (Transporter) | bis 12, am meisten | kleine und große, 4 |
+
+- **Zwei Größen** (User, 2026-12-29): kleine und große Boxen. Annahme: 27 und 54 Plätze.
+- **Strahl:** Über dem Ziel schweben, Rechtsklick halten zieht hinein, am Ziel setzt er wieder ab. Annahmen: Spieler kommen auf freie Sitze und können jederzeit aussteigen, sonst
+  bleiben sie draußen. Beim Rettungsschiff ersetzt der Strahl das bisherige Einsammeln auf Klick. Fremde zahme Tiere bleiben stehen wie bisher.
 - **Verwechslung vermeiden:** Beim Rettungsschiff heißen die Plätze für Tiere nicht mehr „Boxen“, das ist ab jetzt das Wort für Fracht.
 - **Was heute lose im Laderaum liegt,** geht nicht verloren: Man kann es herausnehmen, aber nichts Neues dazulegen.
 - **Verladekiste wird zur Frachtbox** (User, 2026-12-29): Sie verhält sich genauso, Rechtsklick öffnet gleich ihr Inventar. Einen Auftrag gibt man über einen Knopf darin auf.
@@ -478,6 +487,8 @@ wohl eine neue Welt.
   Slotleiste, Menü, Formular, Bedrock und `/vehicle` entstehen daraus von selbst.
 - **Grundlage ist da:** Raumschiffe haben das schon (`ShipAbility`, `ShipTool`), Autos und Boote haben ihre Tasten fest eingebaut. Die Schnittstelle wird für
   alle Fahrzeuge gleich, das Verhalten ändert sich dabei noch nicht.
+- **Eigene Hupen je Fahrzeugart** (User, 2026-12-29): Auto, Bus, Boot, Raumschiff und Flugzeug haben jeweils eigene Hupen zur Auswahl. Annahmen: mindestens drei je Art, gewählt wird je
+  Art einzeln; wer schon eine Hupe hat, behält sie.
 - **Hupe und Farbe bei jedem Fahrzeug** (User, 2026-12-28): einstellbar mit `/vehicle horn` und `/vehicle color`. Das gibt es schon, neue Fahrzeuge
   bekommen es über die API von selbst.
 - **Danach** nutzen sie Raketen, Bordmenü und Flugzeuge.
@@ -507,7 +518,7 @@ Bestätigt (User, 2026-12-28):
 
 - **Im Menü:** Reiseziel, Tiere, Boxen und Laderaum, Licht, Hupe, Mitflieger, Einpacken. Es zeigt nur, was das Fahrzeug kann.
 - **Ein Fahrzeug bleibt, was es ist** (User, 2026-12-29): „Modell wählen“, „Farbe wählen“ und „Fahrzeug holen“ gehören nicht ins Fahrzeugmenü und entfallen. Annahme: Das gilt auch für
-  das Menü zu Fuß. Fahrzeuge gibt es im Shop und an der Werkbank, umfärben geht mit Farbstoff, Admins nehmen `/item`.
+  das Menü zu Fuß. Fahrzeuge gibt es an der Werkbank und im Shop, dort kommen die Autos und Boote dazu, umfärben geht mit Farbstoff, Admins nehmen `/item`.
 - **Direkt auf den Tasten bleiben** Fliegen, Schießen und der Strahl: Bei offenem Menü kommen keine Bewegungstasten an, das Schiff würde stehen.
 - **Von außen öffnen:** Schleichen und Rechtsklick. Rechtsklick allein steigt weiter ein. Einpacken und Laderaum, die heute dort liegen, stehen dann im Menü;
   zweimal schlagen packt weiter ein.
