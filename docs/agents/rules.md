@@ -2,7 +2,8 @@
 
 Gilt für dieses Repo und alle Submodule (`other/*`).
 
-- **Fragen statt raten:** Unklares und eigene Annahmen vor der Umsetzung mit dem User klären, gesammelt fragen.
+- **Fragen statt raten:** Unklares und eigene Annahmen vor der Umsetzung mit dem User klären, gesammelt fragen. Fragen direkt als Auswahl stellen, nicht im
+  Text verstecken (User, 2026-12-29). Ausnahme beim laufenden Plan: siehe `docs/next-steps.md`, „Keine Rückfragen“.
   Eigene Vorschläge erst nach Bestätigung als Regel oder ADR eintragen.
 - **Nichts Produktives ohne Freigabe:** keine Installation, kein Neustart, keine Änderung an Live-Configs, Welten
   oder Datenbank.

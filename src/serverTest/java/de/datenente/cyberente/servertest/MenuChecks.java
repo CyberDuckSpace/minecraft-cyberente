@@ -25,6 +25,7 @@ package de.datenente.cyberente.servertest;
 
 import de.datenente.cyberente.CyberEnteServices;
 import de.datenente.cyberente.menu.MenuStyle;
+import java.util.List;
 import org.bukkit.command.Command;
 
 /** The quick menu and the switches in all styles, with a player without a client. */
@@ -32,6 +33,10 @@ final class MenuChecks {
 
     private static final String SETTINGS = "Einstellungen";
     private static final String SWITCH = "trash";
+    private static final String BLINDNESS = "Kurz blind beim Reisen";
+
+    /** Many switches come in groups. */
+    private static final String GROUP = "Spieler";
 
     private final CyberEnteServerTest test;
     private final CyberEnteServices services;
@@ -43,7 +48,10 @@ final class MenuChecks {
 
     void run() {
         this.test.check("the quick menu is a dialog, a chest or in the chat", this::showsTheQuickMenu);
+        this.test.check("the homes are a menu and lead back", this::showsTheHomes);
         this.test.check("the settings are in the quick menu and lead back", this::opensTheSettings);
+        this.test.check("the blindness of travels can be switched off", this::switchesBlindness);
+        this.test.check("the help is a menu and shows what to type", this::showsTheHelp);
         this.test.check("the switches come again after a click in the chat", this::switchesInTheChat);
         this.test.check("the switches come again after a click in a chest", this::switchesInAChest);
     }
@@ -62,7 +70,7 @@ final class MenuChecks {
     }
 
     private void features(FakePlayer player) throws Exception {
-        Command root = this.services.getCore().getRootCommand();
+        Command root = this.services.getRootCommand();
         this.test.onServer(() -> root.execute(player.player(), "cyberente", new String[] {"features"}));
     }
 
@@ -82,6 +90,15 @@ final class MenuChecks {
         CyberEnteServerTest.eventually(() -> chat.lastMessage().contains("Homes"), "no way back");
     }
 
+    private void showsTheHomes() throws Exception {
+        FakePlayer player = player(MenuStyle.CHAT);
+        menu(player);
+        player.click(player.line("Homes"));
+        CyberEnteServerTest.eventually(() -> player.lastMessage().contains("Neues Home hier setzen"), "no homes");
+        player.click(player.line("Zurück"));
+        CyberEnteServerTest.eventually(() -> player.lastMessage().contains("Statistiken"), "no way back");
+    }
+
     private void opensTheSettings() throws Exception {
         FakePlayer player = player(MenuStyle.CHAT);
         menu(player);
@@ -91,26 +108,72 @@ final class MenuChecks {
         CyberEnteServerTest.eventually(() -> player.lastMessage().contains("Homes"), "no way back");
     }
 
+    /** Only while the admin has it on. */
+    private void switchesBlindness() throws Exception {
+        FakePlayer player = player(MenuStyle.CHAT);
+        openSettings(player);
+        CyberEnteServerTest.isTrue(!player.lastMessage().contains(BLINDNESS), "there without the feature");
+        this.test.answer("cyberente features enable blindness");
+        try {
+            openSettings(player);
+            CyberEnteServerTest.isTrue(
+                    player.lastMessage().contains(BLINDNESS + ": nicht eingestellt"), player.lastMessage());
+            for (String choice : List.of("aus", "an")) {
+                player.click(player.line(BLINDNESS));
+                CyberEnteServerTest.eventually(() -> !player.lastMessage().contains(BLINDNESS + ": "), "no choice");
+                // Behind the picture; "an" alone is also in "Standard"
+                player.click(player.line("] " + choice));
+                CyberEnteServerTest.eventually(
+                        () -> player.lastMessage().contains(BLINDNESS + ": " + choice), "not " + choice);
+            }
+        } finally {
+            this.test.answer("cyberente features disable blindness");
+        }
+    }
+
+    private void openSettings(FakePlayer player) throws Exception {
+        menu(player);
+        player.click(player.line(SETTINGS));
+        CyberEnteServerTest.eventually(() -> player.lastMessage().contains("Art der Menüs: Chat"), "no settings");
+    }
+
+    private void showsTheHelp() throws Exception {
+        FakePlayer player = player(MenuStyle.CHAT);
+        Command root = this.services.getRootCommand();
+        this.test.onServer(() -> root.execute(player.player(), "cyberente", new String[] {"help"}));
+        CyberEnteServerTest.isTrue(player.lastMessage().contains("Reisen"), player.lastMessage());
+        player.click(player.line("Reisen"));
+        CyberEnteServerTest.eventually(() -> player.lastMessage().contains("/home"), "no commands");
+        player.click(player.line("/home"));
+        CyberEnteServerTest.eventually(() -> player.lastMessage().startsWith("/home"), "not what to type");
+    }
+
     private void switchesInTheChat() throws Exception {
         FakePlayer player = player(MenuStyle.CHAT);
         features(player);
-        CyberEnteServerTest.isTrue(player.lastMessage().contains("\u2714 " + SWITCH), player.lastMessage());
+        player.click(player.line(GROUP));
+        CyberEnteServerTest.eventually(() -> player.lastMessage().contains(SWITCH + ": an"), "not in its group");
         player.click(player.line(SWITCH));
-        CyberEnteServerTest.eventually(() -> player.lastMessage().contains("\u2718 " + SWITCH), "not off");
+        CyberEnteServerTest.eventually(() -> player.lastMessage().contains(SWITCH + ": aus"), "not off");
         player.click(player.line(SWITCH));
-        CyberEnteServerTest.eventually(() -> player.lastMessage().contains("\u2714 " + SWITCH), "not on again");
+        CyberEnteServerTest.eventually(() -> player.lastMessage().contains(SWITCH + ": an"), "not on again");
         CyberEnteServerTest.isTrue(player.dialogs() == 0, "a dialog");
     }
 
     private void switchesInAChest() throws Exception {
         FakePlayer player = player(MenuStyle.CHEST);
         features(player);
-        for (String state : new String[] {"\u2718 ", "\u2714 "}) {
+        this.test.onServer(() -> {
+            player.clickItem(GROUP);
+            return true;
+        });
+        CyberEnteServerTest.eventually(() -> player.chest().contains(SWITCH + ": an"), "not in its group");
+        for (String state : new String[] {": aus", ": an"}) {
             this.test.onServer(() -> {
                 player.clickItem(SWITCH);
                 return true;
             });
-            CyberEnteServerTest.eventually(() -> player.chest().contains(state + SWITCH), "not switched");
+            CyberEnteServerTest.eventually(() -> player.chest().contains(SWITCH + state), "not switched");
         }
     }
 }

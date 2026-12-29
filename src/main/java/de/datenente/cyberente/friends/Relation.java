@@ -21,12 +21,29 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-package de.datenente.cyberente.switches;
+package de.datenente.cyberente.friends;
 
-/** Where the switches are saved: the config file of a plugin. */
-public interface SwitchStore<S> {
+import java.util.UUID;
 
-    boolean isOn(S feature);
+/**
+ * A friendship or a request; one for both directions.
+ *
+ * @param requester who asked
+ * @param changed microseconds since 1970 by the clock of the database, for the order
+ */
+record Relation(Pair pair, RelationState state, UUID requester, long changed) {
 
-    void set(S feature, boolean on);
+    boolean isFriendship() {
+        return this.state == RelationState.FRIENDS;
+    }
+
+    /** Whether the player still has to answer it. */
+    boolean isRequestTo(UUID player) {
+        return this.state == RelationState.REQUESTED && !this.requester.equals(player);
+    }
+
+    /** Whether the player waits for an answer. */
+    boolean isRequestOf(UUID player) {
+        return this.state == RelationState.REQUESTED && this.requester.equals(player);
+    }
 }

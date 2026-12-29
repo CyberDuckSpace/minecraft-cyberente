@@ -26,8 +26,8 @@ Pfade unten sind relativ zu `src/main/java/de/datenente/cyberente/` in CyberEnte
 
 | Plugin | Pakete |
 |---|---|
-| Core | `core` (Start), `platform`, `scheduler`, `hibernate`, `configuration`, `messages`, `menu`, `settings`, `inventories`, `invsee`, `money`, `network`, `npc`, `updater`, `restart`, `root` (`/cyberente`), `utils` |
-| CyberEnte | `settings`, `switches`, `quickmenu`, `chat`, `sitting`, `staff`, `special`, `recipes`, `deathmessages`, `install`, `commands`, `listeners` |
+| Core | `core` (Start), `platform`, `scheduler`, `hibernate`, `configuration`, `messages`, `menu`, `settings`, `features` (Schalter), `inventories`, `money`, `network`, `npc`, `updater`, `restart`, `root` (Hauptbefehle), `utils` |
+| CyberEnte | `settings`, `features`, `friends`, `invsee`, `summon`, `travel`, `quickmenu`, `chat`, `sitting`, `staff`, `special`, `recipes`, `deathmessages`, `install`, `commands`, `listeners` |
 
 Start: `CyberEnteCore#onEnable` erzeugt die gemeinsamen Dienste. `CyberEnte` prüft, ob Core da ist, und startet dann
 `CyberEnteServices`. Beide erzeugen alles an einer Stelle und reichen es per Konstruktor weiter.
@@ -87,10 +87,13 @@ AFKCommand(AFKDetector)
 SignCommand(SignColorListener)
 ```
 
-## Schalter (`switches/`, `features/`)
+## Schalter (`features/`)
 
 - **`Feature`** zählt die Funktionen von CyberEnte auf, **`Switches`** kennt ihren Zustand (`isOn`, `when`, `onChange`) und
-  speichert über `SwitchStore` (`PluginConfig`). Space nutzt dieselben Klassen mit eigenem `Feature`.
+  speichert über `SwitchStore` (`PluginConfig`). Die Klassen und das Fenster (`SwitchBoard`) sind in Core,
+  jedes Plugin hat sein eigenes `Feature`.
+- **Hauptbefehle** baut `RootCommand` aus Core. Party, Geld, NPCs und `/give` haben ihren Code in Core, weil Space ihn mitbenutzt; CyberEnte meldet sie an
+  (`getCyberEnteCommands`, ADR-071).
 - **Befehle** stecken in `SwitchedCommand`: Sie bleiben registriert, sind ausgeschaltet aber für niemanden da.
 - **Listener ohne Zustand** werden an- und abgemeldet (`CyberEnteServices#listenWhile`), Aufgaben gestartet und beendet
   (`runWhile`). Alle anderen fragen den Schalter selbst und räumen über `onChange` auf.
@@ -176,28 +179,28 @@ sicheren Platz.
 
 ## Menüs und Einstellungen (Core `menu/`, `settings/`)
 
-- **`MenuDialogs`** ist der eine Baustein für Menüs aller Plugins: einmal beschreiben (Titel, Infos, Knöpfe mit Item), gezeigt wird es, wie
-  der Spieler es will (`MenuStyle`, im PDC des Spielers): Formular, Inventar (`ChestMenu`) oder Chat (`ChatMenu`). Mit Eingabefeldern oder
-  zu vielen Knöpfen bleibt es ein Formular, ebenso Chat auf Bedrock. Die Regeln und ein Beispiel stehen im Javadoc.
+- **`Menus`** ist der eine Baustein für Menüs aller Plugins: einmal beschreiben, gezeigt wird es, wie der Spieler es will (Formular, Inventar oder
+  Chat). Regeln und Beispiel: [Menüs in Core](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/menus.md). CyberEnte hat den Bereich `help` und benutzt
+  `people` (Freunde) und `travel` (Homes, Warps, `/tpa`).
 - **`PlayerSettings`** (`core.getPlayerSettings()`) ist `/settings`. Andere Plugins melden Punkte mit `add(new PlayerSetting(…))` an:
   Name, Item, aktueller Wert, für wen sichtbar und was der Klick macht.
 
 ## Schnellmenü (`quickmenu/`)
 
-- `QuickMenu` (Hauptmenü und kleine Untermenüs; Homes und Schild in `HomesMenu`, `SignMenu`) baut über `MenuDialogs` bei jedem Öffnen Menüs (Paper-Dialoge mit `Dialog.create`, kein Registry-Eintrag) mit Knöpfen, die nur mit der Permission ihres Befehls erscheinen. Knöpfe sind Server-Callbacks (`DialogAction.customClick`, einmal nutzbar, 10 Minuten gültig); sie führen den Befehl per `performCommand` im Thread des Spielers aus, Eingaben laufen so durch dieselben Prüfungen wie im Chat. Ausnahme Schild: `SignCommand#setLines` setzt alle Zeilen auf einmal.
+- `QuickMenu` (Hauptmenü und kleine Untermenüs; Homes und Schild in `HomesMenu`, `SignMenu`) baut über `Menus` bei jedem Öffnen Menüs mit Knöpfen, die nur mit der Permission ihres Befehls erscheinen. Knöpfe führen den Befehl per `performCommand` im Thread des Spielers aus, Eingaben laufen so durch dieselben Prüfungen wie im Chat. Ausnahme Schild: `SignCommand#setLines` setzt alle Zeilen auf einmal.
 - `QuickActionsDatapack` schreibt ein Datapack mit einem Dialog im Tag `minecraft:quick_actions`; dessen Knopf sendet die Custom-Click-ID `cyberente:menu`, `listeners/QuickMenuListener` öffnet dann das Menü (ADR-023).
 - Bedrock: Geyser übersetzt Dialoge in Formulare, kein Floodgate-Code nötig.
 
 ## Updater (`updater/`, ADR-025/026)
 
 - **`Updater`** (Service, per Konstruktor: Logger, `TaskScheduler`, `Messages`, `UpdateHttp`, `FileInstaller`, `PendingRestart`, `LastCheckStore` (`lastCheck` in `updater-lock.json`), Liste von `UpdateTarget`s, `UpdaterSettings` (`enabled`, `notify`, `checkOnStart`, Prüf-Intervall, Backup-Frist), `AutoRestart`, `CriticalWork`, Bedrock-Erkennung für `UpdateOutput`): Prüfung beim Start und alle `checkIntervalMinutes` (async, Timer), Installation per `/update install <ziel|all>` und automatisch für Ziele mit `UpdateTarget#autoUpdate()` (Resource Pack je Teil Java/Bedrock, ADR-027), ein Lauf zur Zeit, Status pro Ziel (`UpdateStatus` mit Zustand für Übersicht und Hinweise), Meldungen an OPs (`listeners/UpdateNotifyListener` beim Join, auch Neustart-Hinweis) und an `/update`. `check` per Befehl installiert danach wie ein automatischer Lauf (`checkAndInstallAutomatically`, ADR-033); nach jeder Prüfung und beim Start räumt `cleanUpBackups` den Backup-Ordner auf; nach einer Änderung per Befehl übernimmt der neue `Updater` die Stände des alten (`keepStatuses`). Die Klasse enthält die Abläufe (Start/Stop, Befehle, automatische Läufe; ihr Javadoc listet, was wann passiert); das Prüfen und Installieren selbst, die Sperre und die Stände pro Ziel liegen in **`UpdateRuns`**.
-- **Texte und Versand getrennt vom Ablauf:** `UpdateReport` baut alle Zeilen (kurzer Stand mit einer Zeile je Eintrag mit Update bzw. „alles aktuell“, Seiten der vollen Liste, Ergebnis von `install`, Sammelzeile der automatischen Installationen, Hinweise nach einer automatischen Prüfung und beim Join, ADR-038) als `MessageLine` – reine Logik, getestet in `UpdateReportTest`. Werte einer `MessageLine` können selbst Zeilen sein (`MessageLine`, mehrzeilig `MessageLine.Joined` für Hover) oder Befehle (`CommandLink`). `UpdateOutput` macht daraus Komponenten (`CommandLink`: Java anklickbares Label mit Hover, Bedrock der Befehl als Text) und schickt sie auf dem richtigen Thread (Spieler über `runOn`, Konsole global, OPs nur mit `cyberente.update`, nach `stop()` nichts mehr). Befehls-Wörter wertet `commands/UpdateSubcommand` aus, die Schalter `UpdateSwitchCommands`, den Brigadier-Baum baut `UpdateNodes` (ohne Argument der kurze Stand, `help` die Übersicht aller Update-Befehle nach Permission, `list [seite]`, `check`, `info <eintrag>`, `install <ziel>`, `install all`, die Schalter, sonst die Übersicht als Benutzung, ADR-032/038).
+- **Texte und Versand getrennt vom Ablauf:** `UpdateReport` baut alle Zeilen (kurzer Stand mit einer Zeile je Eintrag mit Update bzw. „alles aktuell“, Seiten der vollen Liste, Ergebnis von `install`, Sammelzeile der automatischen Installationen, Hinweise nach einer automatischen Prüfung und beim Join, ADR-038) als `MessageLine` – reine Logik, getestet in `UpdateReportTest`. Werte einer `MessageLine` können selbst Zeilen sein (`MessageLine`, mehrzeilig `MessageLine.Joined` für Hover) oder Befehle (`CommandLink`). `UpdateOutput` macht daraus Komponenten (`CommandLink`: Java anklickbares Label mit Hover, Bedrock der Befehl als Text) und schickt sie auf dem richtigen Thread (Spieler über `runOn`, Konsole global, OPs nur mit `cyberente.update`, nach `stop()` nichts mehr). Befehls-Wörter wertet `updater/command/UpdateCommand` aus, die Schalter `UpdateSwitchCommands`, den Brigadier-Baum baut `UpdateNodes` (ohne Argument der kurze Stand, `help` die Übersicht aller Update-Befehle nach Permission, `list [seite]`, `check`, `info <eintrag>`, `install <ziel>`, `install all`, die Schalter, sonst die Übersicht als Benutzung, ADR-032/038).
 - **Ziele** (`UpdateTarget`): `PluginTarget` (Jar in Paper-Update-Ordner unter dem Namen der laufenden Jar, braucht SHA-256/SHA-512) und `pack/ResourcePackTarget` (Java: Zip einmal laden, SHA-1 prüfen, im `ActivePackStore` merken; Bedrock: `.mcpack` und Mappings in Geysers Ordner, nur mit SHA-256). Verdrahtet in `UpdaterModule` (liest `updater.json`, `updater-lock.json`, `updater.secrets`, lässt `UpdaterFactory` `ResourcePackSender`, `Updater` und `ServerCommands` bauen; `CyberEnte` legt nur das Modul an und ruft `start`/`stop`; Listener und `/update` sprechen mit dem Modul, weil es `Updater` und `ResourcePackSender` nach einer Änderung per Befehl neu baut, ADR-030) über `UpdateTargets` (eigene Plugins über GitHub, Fremd-Plugins aus `updater.json`, nicht installierte übersprungen, außer mit `installMissing`: dann `MissingPluginTarget` – neueste Version direkt nach `plugins/`, nicht, solange eine andere Jar dort den Plugin-Namen trägt, ADR-031).
 - **Quellen** (Strategy `UpdateSource`): `GitHubSource` (Releases, `ReleaseParser`, Vorabversionen nach `PreReleases` (Arten aus dem Tag-Suffix), SHA-256 aus `SHA256SUMS.txt`, SHA-1 aus der Beschreibung; mit Token Dateien über die Asset-API), `ModrinthSource` (`ModrinthParser`, Filter Loader/MC-Version/`version_type`, SHA-512), `UrlSource` (direkter Jar-Link, Version aus `plugin.yml`, Prüfsumme aus `checksum`/`checksumUrl`, ETag im Speicher, ADR-028), `GeyserMcSource` (GeyserMC-Download-API, SHA-256 gegen die laufende Jar), `ManualSource` (nur Link). `PluginEntry` prüft die Einträge aus `updater.json` und baut die Quelle.
 - **Auswahl:** `UpdateCandidates.select` (gleiche Hauptversion installierbar, höhere nur melden – mit `Installed#majorUpdates` (Schalter `majorUpdates`, Standard an) auch höhere installierbar, unlesbare installierte Version nur melden); `Version` liest streng (eigene Plugins, SemVer) oder locker (Fremd-Plugins: führende Zahlen + Build-Nummer).
 - **`FileInstaller`** (ohne Bukkit-API): Download in temporäre Datei neben dem Ziel, alle erwarteten Hashes prüfen (`Checksums`), Backup nach `plugins/CyberEnte-Core/backup/` (`UpdateFiles`), atomares Verschieben; nach `stop()` wird nichts mehr verschoben.
 - **`Backups`** (ohne Bukkit-API, ADR-033): Backup-Ordner – `cleanUp(frist, jetzt)` löscht Kopien älter als `backupRetentionDays`, außer der jüngsten je Datei (`group`: Name bis zur Version + Endung), `summary(dateien)` für `info`; die Zeit kommt als Parameter (Tests mit fester Zeit).
-- **`/update info`** (ADR-033): `UpdaterConfig#entrySettings` (über `configuration/EntrySettingsReader`) liest einen Eintrag als `EntrySettings` (Schalter mit `Toggle` = Unterbefehl, Quelle), `UpdaterModule#info` ergänzt asynchron (`EntryInfoReader`) Prüfstand (`Updater#status`), Backups (`UpdateTarget#backupFiles`) und letzte Prüfung zu `EntryInfo`; `EntryInfoView` baut die Zeilen (Klick auf einen Schalter führt den Schalter-Befehl aus) bzw. die Knöpfe für das Bedrock-Formular (`menu/HelpMenu#commandPage`).
+- **`/update info`** (ADR-033): `UpdaterConfig#entrySettings` (über `configuration/EntrySettingsReader`) liest einen Eintrag als `EntrySettings` (Schalter mit `Toggle` = Unterbefehl, Quelle), `UpdaterModule#info` ergänzt asynchron (`EntryInfoReader`) Prüfstand (`Updater#status`), Backups (`UpdateTarget#backupFiles`) und letzte Prüfung zu `EntryInfo`; `EntryInfoView` baut die Zeilen, `EntryInfoMenu` daraus das Menü mit einem Knopf zum Installieren und je Schalter (führt den Befehl aus). `UpdateMenu` ist `/update` und `/update list` für Spieler, die Konsole bekommt die Zeilen aus `UpdateReport`.
 - **Server-Software** (`updater/server/`, ADR-034), nur per Befehl: `ServerPlatform` (Paper/Folia, Minecraft-Version,
   Build aus `ServerBuildInfo`), `FillApi` (PaperMC-Download-API Fill v3: Versionen eines Projekts, Builds je Version
   mit `ServerChannel` und SHA-256), `ServerUpdates` (ohne Bukkit-API: Prüfen = Patch + neuere Versionen als
@@ -214,7 +217,7 @@ sicheren Platz.
 
 ## Neustart (`restart/`)
 
-- **`ServerRestart`** (Service): `/cyberente restart [sekunden|cancel]`, Countdown per `runGlobalTimer` (1 s), Broadcasts nach `Countdown.announces`, am Ende `Bukkit.restart()` oder `Bukkit.shutdown()` je nach `RestartMode` (`config.json` `restart.mode`; `auto` prüft `settings.restart-script` aus `spigot.yml`, gelesen async beim Start des Countdowns). Am Ende wartet der Countdown, solange `CriticalWork` läuft (Installationen, Welt-Aktionen).
+- **`ServerRestart`** (Service): `/cyberente restart [sekunden|now|cancel]`, Countdown per `runGlobalTimer` (1 s), Broadcasts nach `Countdown.announces`, am Ende `Bukkit.restart()` oder `Bukkit.shutdown()` je nach `RestartMode` (`config.json` `restart.mode`; `auto` prüft `settings.restart-script` aus `spigot.yml`, gelesen async beim Start des Countdowns). Am Ende wartet der Countdown, solange `CriticalWork` läuft (Installationen, Welt-Aktionen).
 - **`AutoRestart`**: nach automatischen Installationen mit ausstehendem Neustart (`autoRestart` in `updater.json`, Schalter `emptyServer` und `countdown`, beide Standard aus) – wartet, bis der Server `emptyDelaySeconds` leer war (Prüfung jede Sekunde), oder startet den Countdown von `ServerRestart` (`startAutomatically`); Entscheidung in `AutoRestart#decide` ohne Server getestet.
 
 ## Chat & Nachrichten

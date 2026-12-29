@@ -13,7 +13,7 @@ Status: **in Arbeit** (User, 2026-12-27). Was entschieden ist, steht ohne Zusatz
 | Spawn, Warps, Lobby | CyberEnte, Space | Ein Hauptspawn, `/warp` zu den wichtigen Orten, Lobby statt Hauptwelt auf dem Space-Server |
 | Party | Core, danach Space | Gemeinsam den Server wechseln und dieselbe Mission machen |
 
-Danach: Flugzeuge, Verdania mit eigenem Leiter, Wachen an den Basen und ganz am Ende Rennstrecken.
+Danach: Wachen an den Basen, Flugzeuge, Verdania mit eigenem Leiter und ganz am Ende Rennstrecken.
 
 ## Einstellungen und Menüs
 
@@ -28,7 +28,7 @@ Danach: Flugzeuge, Verdania mit eigenem Leiter, Wachen an den Basen und ganz am 
 - **Neue Funktionen sind aus,** bis ein Admin sie einschaltet (User, 2026-12-28). Ausnahme: `bases` auf dem Space-Server schaltet der Agent beim großen Update ein,
   bevor er Mond und Mars neu erstellt; Nebenbasen und Flügel entstehen nur so (User, 2026-12-28).
 - **Fahrzeuge:** Unter `vehicle` sind `cars`, `boats` und `ufo` einzeln schaltbar. Admins geben sie mit
-  `/item cyberente:vehicle [modell] [farbe] [hupe] [km/h]`, `/vehicle` (kurz `/vh`) öffnet das Menü.
+  `/give <spieler> cyberente:vehicle [modell] [farbe] [hupe] [km/h]`, `/vehicle` (kurz `/vh`) öffnet das Menü.
 - **Wer hat was** (User, 2026-12-28): CyberEnte ist das Grundlegende wie `/tpa`, `/home` und `/spawn`. Alle Extras gehören nach Space: Welten,
   Missionen, Fahrzeuge, besondere Items. Deshalb gehören auch die **Flaggen** zu Space (ADR-069).
 - Fahrzeuge aus dem Menü holen nur Admins. Spieler craften oder kaufen sie, die Rezepte
@@ -82,8 +82,42 @@ Wunsch vom 2026-12-28: Schwere Objekte bewegt man mit einem Laser, nicht mit dem
 - **Aufgabe `haul`:** bei A abholen, bei B auf die markierte Fläche stellen, Belohnung beim Leiter. Weite Wege gehen im Frachter: Objekt an den
   Laderaum halten, am Ziel wieder herausziehen.
 - **Eigene Missionen:** Objekt, Orte und Belohnung stehen in `missions.json`, Typ Transport.
-- Den Laser leiht der Leiter für die Mission aus, einen eigenen gibt es im Shop. In der Party tragen mehrere große Objekte gemeinsam.
+- Den Laser kauft man im Shop ([Ausrüstung](#ausrüstung-für-missionen-selbst-besorgen)). In der Party tragen mehrere große Objekte gemeinsam.
 - **Aufträge** (User, 2026-12-28) kommen von NPCs, Admins und Spielern. Gelieferte Fracht landet im [Stationslager](#stationslager-und-auktionshaus).
+
+### Frachtboxen
+
+**Wunsch** (User, 2026-12-29): Boxen mit eigenem Stauraum, in die man Sachen legt. Der Frachter lädt nur noch solche Boxen, keine einzelnen Items mehr. Die Boxen kann man kaufen.
+
+Annahmen für den Rest:
+
+- **Frachtbox:** sieht aus wie der Container, bei Nova zu kaufen. Hinstellen, Rechtsklick öffnet sie, bewegen geht mit der Gravity Gun. Der Inhalt bleibt immer in der Box.
+- **Zugriff:** nur der Besitzer und seine Party. Leer lässt sie sich wieder als Item einpacken.
+- **Frachter:** Einladen mit dem Strahl oder wie schwere Fracht: Box hinten anhalten. Der Laderaum im Bordmenü zeigt die Boxen, ein Klick öffnet eine oder lädt sie aus.
+- **Wer was aufnimmt** (User, 2026-12-29). Alle drei saugen mit einem Strahl ein wie das UFO, ohne Gravity Gun. Zahlen für Tiere und Personen bestätigt, die Zahl der Boxen ist ein Vorschlag:
+
+| Schiff | Tiere und Personen | Boxen |
+|---|---|---|
+| UFO | zusammen bis 4 | kleine, 1 |
+| Rettungsschiff | bis 8 | kleine, 2 |
+| Frachter (Transporter) | bis 12, am meisten | kleine und große, 4 |
+
+- **Zwei Größen** (User, 2026-12-29): kleine und große Boxen. Annahme: 27 und 54 Plätze.
+- **Strahl:** Über dem Ziel schweben, Rechtsklick halten zieht hinein, am Ziel setzt er wieder ab. Annahmen: Spieler kommen auf freie Sitze und können jederzeit aussteigen, sonst
+  bleiben sie draußen. Beim Rettungsschiff ersetzt der Strahl das bisherige Einsammeln auf Klick. Fremde zahme Tiere bleiben stehen wie bisher.
+- **Verwechslung vermeiden:** Beim Rettungsschiff heißen die Plätze für Tiere nicht mehr „Boxen“, das ist ab jetzt das Wort für Fracht.
+- **Was heute lose im Laderaum liegt,** geht nicht verloren: Man kann es herausnehmen, aber nichts Neues dazulegen.
+- **Verladekiste wird zur Frachtbox** (User, 2026-12-29): Sie verhält sich genauso, Rechtsklick öffnet gleich ihr Inventar. Einen Auftrag gibt man über einen Knopf darin auf.
+  Kisten, die schon stehen, behalten Inhalt und Auftrag.
+- **Verladen** (User, 2026-12-29): Boxen kommen durch die hintere Öffnung des Schiffs hinein. Danach wählt man die Basis, zu der sie sollen. Ohne Auftrag landet der Inhalt dort im
+  eigenen Lager.
+- **Auftrag eines Spielers** (User, 2026-12-29): Die Ware landet im Lager des Auftraggebers, dann bekommt der Fahrer den Lohn.
+- **Nicht geliefert** (User, 2026-12-29): Behält der Fahrer die Box oder läuft die Frist ab, scheitert der Auftrag. Die Box verschwindet beim Fahrer, der Auftraggeber bekommt Ware und Lohn
+  zurück. Annahmen: Eine Box mit Auftrag ist versiegelt, der Fahrer kommt nicht an den Inhalt. So ist immer alles da, was zurückgeht. Es gilt die Frist von heute (2 Stunden, einstellbar).
+- Keine Box in einer Box, keine Shulkerkisten und Rucksäcke darin.
+
+**Weiter weg** (User, 2026-12-29): Ein Teil der Aufgaben liegt nicht so nah an der Basis, damit sich die Schiffe lohnen; das Tempo der Schiffe bleibt. Annahme: Die Entfernung steht je Mission
+in `missions.json`, die ersten Stufen bleiben nah und zu Fuß erreichbar, spätere liegen 300 bis 1000 Blöcke weit weg.
 
 ## API für Missionen
 
@@ -105,8 +139,8 @@ Wunsch vom 2026-12-28: Schwere Objekte bewegt man mit einem Laser, nicht mit dem
 
 **Wunsch** (User, 2026-12-28): eine Laser Gun und eine Gravity Gun. Einzelheiten sind Vorschläge:
 
-- **Laser Gun:** Rechtsklick schießt einen Strahl in Blickrichtung, mit Schaden und Abkühlung. Der Leiter leiht sie für Kampfmissionen aus, eine eigene gibt
-  es im Shop. Sie trifft Monster und Spieler, aber nichts in geschützten Zonen und niemanden aus der eigenen Party, solange die das nicht anders einstellt (User, 2026-12-28).
+- **Laser Gun:** Rechtsklick schießt einen Strahl in Blickrichtung, mit Schaden und Abkühlung. Man kauft sie
+  im Shop. Sie trifft Monster, wilde Tiere und Spieler, aber nichts in geschützten Zonen und niemanden aus der eigenen Party, solange die das nicht anders einstellt (User, 2026-12-28).
   Blöcke bleiben ganz. Die Wachen an den Basen benutzen sie später auch.
 - **Gravity Gun:** der [Gravitationslaser](#gravitationslaser-und-schwere-fracht), erweitert: Er packt auch Monster, und Linksklick schleudert weg, was er hält.
   Spieler packt er nicht.
@@ -168,7 +202,8 @@ Die alten bleiben bestehen, man erreicht sie nur mit `/worlds tp`. Jede neue Wel
 | Nether | abgekapselt, wie ein Schloss | Portal auf der Erde |
 | End | Glaskuppel | Raumschiff |
 
-Alle drei Welten sind ganz geschützt, auch außerhalb der Basis (User, 2026-12-28). Die alte Welt `world` hat damit nichts zu tun, dort baut
+Alle drei Welten sind ganz geschützt, auch außerhalb der Basis (User, 2026-12-28). Die Erde bekommt eine normale Landschaft, einen eigenen Missionsleiter, Shop und ein paar Missionen
+(User, 2026-12-29). Die alte Welt `world` hat damit nichts zu tun, dort baut
 weiter jeder.
 
 Die Welten heißen `earth`, `nether` und `end`. Die Basis im End steht auf der Hauptinsel beim Drachen (User, 2026-12-28), abseits des Portals in der Mitte.
@@ -187,12 +222,12 @@ eingepackt. Fahrzeug heißt es für Spieler weiter.
 | UFO | `ufo` | 4 | 100 % | Blitz, Traktorstrahl | 300 |
 | Erkunder | `ship_scout` | 1 | 180 % | klein und schnell | 400 |
 | Rettungsschiff | `ship_rescue` | 6 | 90 % | vier Boxen: Rechtsklick lädt Tiere und Gerettete darunter ein und aus | 500 |
-| Frachter | `ship_freighter` | 2 | 60 % | Laderaum mit 54 Plätzen, bleibt im Item und im Schiff gespeichert | 600 |
+| Frachter | `ship_freighter` | 2 | 60 % | Laderaum mit 54 Plätzen, künftig nur für [Frachtboxen](#frachtboxen) | 600 |
 | Kampfschiff | `ship_fighter` | 2 | 130 % | Laser: Linksklick trifft Gegner vor dem Schiff | 800 |
 
 Werte und Preise sind Vorschläge und werden erst nach dem Spielen angepasst (User, 2026-12-28). Das gilt auch für Level und
 Belohnungen der Missionen. Schiffe bekommt man im Shop oder an der Werkbank, nicht kostenlos über `/vehicle`; dort stehen sie mit dem
-Hinweis darauf. `/vehicle color` gilt auch für sie. Spieler, Dorfbewohner und gezähmte Tiere trifft der Laser nicht.
+Hinweis darauf. Farbstoff färbt auch sie. Spieler, Dorfbewohner und gezähmte Tiere trifft der Laser nicht.
 
 **UFO** (User, 2026-12-28): Linksklick blitzt. Rechtsklick halten zieht hoch, bis es ganz drin ist; loslassen hält auf der Höhe, kurz
 drücken lässt los. Leertaste steigt immer. Ein blauer Strich innen im Cockpit (in der Textur) zeigt, wo vorne ist. Eingesaugte Spieler bekommen
@@ -201,7 +236,7 @@ einen freien Sitz, eingesaugte Tiere werden Items im Schiff, höchstens
 
 **Landeplatz belegt** (User, 2026-12-28): Das Schiff bleibt etwa 5 Blöcke darüber stehen, statt zu landen. Wird der Platz frei, landet es.
 
-**Bekommen:** Admins über `/item cyberente:vehicle …`, Raumschiffe über `/item cyberente:ship_…` (User, 2026-12-28). Kein `/vehicle give`.
+**Bekommen:** Admins über `/give`: `cyberente:vehicle …`, Raumschiffe `cyberente:ship_…` (User, 2026-12-28). Kein `/vehicle give`.
 
 ## Mod für Java
 
@@ -220,21 +255,53 @@ kennt: Paper trennt sonst die Verbindung (gemeldet 2026-12-28, behoben in 1.0.6)
 - `/shop` und NPC **Nova** (Vorschlag). Admins stellen NPCs mit `/shop npc create|remove` auf, wie bei der Bank;
   in Hauptstation, Mond- und Marsstation steht von selbst einer.
 - Bezahlt wird mit Space Coins (`MoneyService`). Angebot in `shop.json`: Item, Menge, Preis, Gruppe. Items heißen wie bei
-  `/item cyberente:…` oder wie in Minecraft. Was es gerade nicht gibt, steht nicht da.
+  `/give <spieler> cyberente:…` oder wie in Minecraft. Was es gerade nicht gibt, steht nicht da.
 - Gruppen: Raumschiffe, Missionen (Leine, Weizen, Spitzhacke, Abwehr-Laser …), Ausrüstung.
 - Reicht das Geld nicht oder ist das Inventar voll, wird nichts abgebucht.
 
 ### Verkaufen im Shop
 
-**Wunsch** (User, 2026-12-28): Im Shop öffnet man ein Inventar und legt hinein, was man verkaufen will. Beim Drüberfahren sieht man den Preis jedes Items. Bis zum Verkauf
+**Wunsch** (User, 2026-12-28): Man öffnet ein Inventar und legt hinein, was man verkaufen will. Beim Drüberfahren sieht man den Preis jedes Items. Bis zum Verkauf
 kann man alles wieder herausnehmen.
 
-- **Ankaufsliste** in `shop.json` mit festem Preis je Item (User, 2026-12-28): Erze, Mondkristalle, Marserz, Ernte, Beute. Was nicht darin steht, nimmt Nova nicht an.
+- **Eigener NPC zum Verkaufen** (User, 2026-12-29): Bei **Nova** kauft man, bei einem zweiten NPC daneben verkauft man. Er heißt **Vega** und hat ein eigenes Aussehen
+  im Pack. Beide stehen in jeder Station mit Shop, aufstellen geht mit `/npc create shop` und `/npc create sell`. Rechtsklick auf Vega öffnet gleich das Verkaufsfenster.
+- **Ankaufsliste** in `shop.json` mit festem Preis je Item (User, 2026-12-28): Erze, Mondkristalle, Marserz, Ernte, Beute. Was nicht darin steht, nimmt Vega nicht an.
 - **Tagesgrenze** je Spieler, einstellbar (User, 2026-12-28), zum Beispiel 200 Space Coins.
 - Annahmen: Ein Knopf zeigt die Summe und verkauft; wer das Fenster schließt, bekommt alles zurück. Items mit Verzauberung, eigenem Namen oder Inhalt und Sachen aus
-  Missionen nimmt Nova nicht an. Ein Ankaufspreis liegt immer unter dem, was Item oder Zutaten im Shop kosten, sonst entsteht Geld aus dem Nichts.
+  Missionen nimmt Vega nicht an. Ein Ankaufspreis liegt immer unter dem, was Item oder Zutaten im Shop kosten, sonst entsteht Geld aus dem Nichts.
 - **Preise** (User, 2026-12-29), alle in `shop.json` änderbar: Eisen 1, Gold 2, Smaragd 4, Diamant 8, Mondkristall 5, Marserz 6; je 1 für 4 Kohle, 4 Redstone oder
   8 Weizen. Grenze 200 am Tag.
+
+**Preise und Tageslimit** (User, 2026-12-29): Mehr als 200 Coins am Tag sollen gehen. Der Agent stimmt Verkauf, Missionslohn und alle Preise so ab, dass Verdienen und Kaufen
+zusammenpassen; seine Werte gelten, der User ändert später nur einzelne. Gebaut: `docs/economy.md` in Space, diese Preise gelten vor allen anderen in diesem Konzept.
+
+### Jede Station hat ihren eigenen Shop
+
+**Wunsch** (User, 2026-12-29): Kaufen und Verkaufen verteilt sich auf die Stationen, damit nicht alles an einer Basis zu haben ist. Dasselbe gilt für die Missionen: Verschiedene
+Basen haben verschiedene, die auch dort spielen. So gibt es einen Grund, herumzureisen.
+
+- `shop.json` bekommt je Gruppe die Stationen, an denen es sie gibt, für Angebot und Ankauf getrennt. Ohne Angabe gilt überall.
+- **Aufteilung** (User, 2026-12-29), alle Schiffe gibt es auf dem Mond:
+
+| Station | Verkauft | Kauft an |
+|---|---|---|
+| Hauptstation | Grundausstattung, Raumanzug, Frachtboxen | Ernte, Kohle, Redstone |
+| Mond | Werkzeug, Gravity Gun, alle Schiffe | Mondkristalle, Eisen, Gold |
+| Mars | Laser Gun, Kampf-Sachen, Raketen | Marserz, Diamant, Smaragd |
+
+- **NPC mit Auswahl** (User, 2026-12-29): Beim Aufstellen wählt der Admin, welches Angebot Nova oder Vega führt: alles, eine Station (Hauptstation, Mond, Mars) oder eine bestimmte
+  Basis wie Mondbasis 2. Annahmen: Ohne Angabe gilt die Station, in der sie stehen, woanders „alles“; später änderbar.
+- Annahmen: `/shop` zeigt unterwegs, was es wo gibt, kaufen geht nur bei Nova und verkaufen nur bei Vega in der Station. Verdania und Nebenbasen bekommen später eigene Waren und Missionen.
+
+### Ausrüstung für Missionen selbst besorgen
+
+**Entschieden** (User, 2026-12-29): Der Leiter verschenkt und verleiht keine Ausrüstung mehr. Er sagt beim Annehmen, was man braucht und wo man es bekommt.
+
+- Betrifft Gravity Gun, Laser Gun und Weizen. Was nur zur Mission gehört (Paket, Datenspeicher), gibt es weiter von ihr.
+- Hinweis kurz, zum Beispiel: „Du brauchst: Gravity Gun · Shop in der Mondstation, 150 Coins“. Er kommt nur, wenn man sie nicht dabei hat, und steht auch in `/mission`.
+- Annahme: Ist der Shop aus oder verkauft er das Teil nicht, leiht der Leiter es weiter aus, sonst wäre die Mission nicht zu schaffen.
+- Kommt zusammen mit den Shops je Station.
 
 ## Party
 
@@ -314,6 +381,9 @@ So bestätigt:
   Die gewählte Farbe bekommen die Akzente und das Visierglas.
 - **Zwei Wege zum Aufrüsten,** beide an der Anzugbank: **eigene Verbesserungen** in Stufen (Tempo, Schutz, Sprungkraft …, je Teil passende), bezahlt mit Coins, Mondkristallen
   und Marserz, und **Module** in den Steckplätzen. Normale Verzauberungen gehen wie bisher zusätzlich.
+- **Bedienung der Anzugbank** (User, 2026-12-29): Trägt man den Anzug, zeigt die Bank gleich die angezogenen Teile, und man baut dort Module ein, aus und verbessert sie, ohne etwas
+  auszuziehen. Trägt man keinen, legt man das Teil in einen Platz im Fenster. Auf Bedrock wählt man es stattdessen aus einer Liste. Annahmen: Der Platz ist auch da, wenn man einen
+  Anzug trägt, für weitere Teile; schließt man das Fenster, kommt das Teil zurück ins Inventar. Wer Formular oder Chat gewählt hat, bekommt auch auf Java die Liste.
 - **Sechs Materialien:** Leder, Kette, Kupfer, Eisen, Diamant, Netherit. Bis Kupfer und Eisen kommt man schnell, Diamant und Netherit dauern deutlich länger und sind dafür stark.
 - **Material zählt doppelt:** Es bestimmt, wie stark Module und Verbesserungen wirken und wie viele hineinpassen. In Netherit passen alle Module des Teils, darunter weniger.
 - **Annahmen** (aus 25/50/75/100 % für vier Materialien übertragen), in derselben Reihenfolge: Wirkung 15, 30, 45, 60, 80, 100 %; Steckplätze je Teil 1, 1, 1, 2, 2, 3; Shop, ganzer
@@ -339,6 +409,8 @@ Entschieden (User, 2026-12-28):
 | Stationskiste | Redstone-Truhe | gemeinsam für alle in dieser Station, zum Tauschen: Jeder legt hinein und nimmt heraus | Lagerraum |
 | Alle Stationen | Endertruhe | deine Lager in allen Stationen auf allen Planeten (User, 2026-12-29), Menü zur Auswahl, neue Stationen erscheinen von selbst | am anderen Ende der Station |
 
+- **Normale Kisten bleiben normal** (User, 2026-12-29): Die drei Kisten oben gibt es nur in Stationen und Basen, dort nur die eingebauten. Was Spieler selbst aufstellen, auch Redstone-Truhen,
+  ist wie in Minecraft. Endertruhen außerhalb der Basen auch.
 - **Erweitern in zwei Schritten** (User, 2026-12-29), beides mit Space Coins: im Lager weitere Plätze freischalten und dazu weitere große Lager kaufen. Vorerst **höchstens 2 Seiten**
   zu je 54 Plätzen. Preise und Grenze stehen in der `config.json` von Space, `storage.json` entfällt dafür (User, 2026-12-29); vorhandene Werte werden einmal übernommen. Annahmen: Ein Lager beginnt mit 27 Plätzen und wächst reihenweise um 9 bis 54, danach gibt es die zweite Seite; das gilt je
   Station und auch für die Stationskiste. Wer schon mehr hat, behält es.
@@ -380,20 +452,59 @@ Entschieden (User, 2026-12-28):
 **Umfang** (User, 2026-12-29): Station mit eigenem Missionsleiter, Landeplatz und Shop; Missionen, in denen man seltene Tiere vor Wilderern rettet; eigene Tiere mit eigenem
 Aussehen, auch auf Bedrock; leuchtende Pflanzen und ein eigener Rohstoff zum Verkaufen und für Anzug-Module.
 
+**Tiere** (User, 2026-12-29): Leuchtpanda, Kristallhirsch, Glühpapagei und Nebelkatze.
+
 ## Wachen an den Basen
 
-Idee für ganz am Ende (User, 2026-12-28): Wachen mit Laserwaffen halten Zombies und andere Monster vom Tor der Basen fern.
+**Wunsch** (User, 2026-12-28 und 2026-12-29): Wachen mit Laserwaffen halten die geschützten Gebiete von Mond und Mars frei von Monstern. Spieler können dort nicht schießen, also übernehmen
+sie das. Es darf unrealistisch sein: Die Wachen kommen plötzlich aus dem Boden und schießen die Monster ab.
+
+**Genauer** (User, 2026-12-29): Die Wachen sind wie **Eisengolems** und kommen und gehen wie ein **Warden**, überall in der geschützten Zone. Schaden an Spielern und allem anderen, was sie
+beschützen, ist dort aus. Annahme: Das gilt in der ganzen Zone für jeden Schaden an Spielern, Tieren und Dorfbewohnern, auch durch Stürze und Meteoroiden; nur Monster lassen sich verletzen,
+und Befehle wie `/kill` und der Sturz ins Leere wirken weiter.
+
+Annahmen:
+
+- **Ablauf:** Betritt ein Monster die Zone, fährt in seiner Nähe eine Wache aus dem Boden, schießt mit sichtbarem Strahl und Ton und versinkt wieder, wenn alles ruhig ist. Höchstens 4 je
+  Station und nur, wenn ein Spieler in der Nähe ist.
+- **In der Zone entstehen keine Monster mehr**, die Wachen kümmern sich um alle, die von außen kommen.
+- **Verschont** werden Spieler, Tiere, Dorfbewohner, Gegner und Gerettete aus Missionen und Monster mit Namensschild oder Leine.
+- Erschossene Monster lassen nichts fallen, sonst wäre es eine Farm. Wachen sind unverwundbar, werden nie gespeichert und ändern keine Blöcke.
+- Eigener Schalter, zuerst aus. Gilt auch für Landeplätze und geschützte Nebenbasen.
+
+## Leben auf Mond und Mars
+
+**Wunsch** (User, 2026-12-29):
+
+- **Mars ist sehr gefährlich,** dort geht es um Kampf: gefährliche Monster, vor allem **Plünderer (Raider)**, und weitere, die angreifen. Dazu normale Tiere, die es nur auf dem Mars gibt.
+- **Der Mond ist ungefährlicher,** was Monster angeht. Dafür sind die **Meteoroiden als Umgebung wesentlich gefährlicher** als heute.
+- **Tod auf dem Mars** wie überall, ohne Sonderregel: Ist der Death-Skull an, bewahrt der Kopf Items und XP auf, sonst fallen sie normal zu Boden.
+- **Mondkühe** sollen mehr nach Weltraum-Kühen aussehen, wenn das mit Texturen geht.
+
+Annahmen:
+
+- **Plünderer** kommen in Trupps von 3 bis 5 mit einem Anführer und Laserwaffen, nie in der Nähe geschützter Zonen. Weitere Monster: ein Staubläufer (schnell, im Rudel) und ein Felsbrocken
+  (langsam, stark). Nachts und weiter weg von der Station ist es schlimmer. Beute lohnt sich, mit Obergrenze gegen Farmen.
+- **Tiere auf dem Mars:** zwei friedliche Arten, züchtbar, mit eigener Beute.
+- **Meteoroiden auf dem Mond:** öfter, größer und mit mehr Schaden, dazu ab und zu ein angekündigter Schauer. Ein Schatten oder Ton warnt vorher, unter einem dichten Dach und in geschützten
+  Zonen ist man sicher. Gebautes von Spielern bleibt heil, außer die Einstellung von heute erlaubt es.
+- Der Mond behält wenige, schwache Monster. Werte stehen in einer Datei, eigene Schalter, zuerst aus. Sieht ohne Pack und auf Bedrock auch gut aus.
 
 ## Gemeinsame Whitelist
 
 Wunsch für ganz am Ende (User, 2026-12-28):
 
 - **Auf beiden Servern gleich:** Wer auf einem Server hinzugefügt oder entfernt wird, ist es auch auf dem anderen. Man kann sie auch je Server trennen.
-- **Eigene Whitelist in der Datenbank,** nicht die von Minecraft.
+- **Die Datenbank führt,** die Whitelist von Minecraft wird daraus gefüllt (User, 2026-12-29; vorher war eine ganz eigene geplant).
 - **Später über eine Webseite:** Die Daten und die Schnittstelle dafür gleich so anlegen, dass die Webseite sie benutzen kann.
 
 **Entschieden** (User, 2026-12-28): Antwortet die Datenbank nicht, kommen nur Admins (OPs) hinein. Beim Einschalten werden die Whitelists von Minecraft beider
 Server einmal übernommen.
+
+**`/whitelist` statt `/cyberente whitelist`** (User, 2026-12-29): Unser Befehl ersetzt `/whitelist` von Minecraft, der Zusatz `/cyberente` entfällt. Benutzt wird die Whitelist des Servers
+selbst: Beim Start füllt sie sich aus der Datenbank. Annahmen: Änderungen gehen in die Datenbank und kommen im Betrieb auch auf den anderen Servern an. Ohne Datenbank
+kommen weiter nur Admins hinein, wie oben entschieden. Unterbefehle wie in Minecraft
+(`add`, `remove`, `list`, `on`, `off`, `reload`), auch aus der Konsole.
 
 ## Missionen für Admins
 
@@ -426,7 +537,17 @@ wohl eine neue Welt.
   Slotleiste, Menü, Formular, Bedrock und `/vehicle` entstehen daraus von selbst.
 - **Grundlage ist da:** Raumschiffe haben das schon (`ShipAbility`, `ShipTool`), Autos und Boote haben ihre Tasten fest eingebaut. Die Schnittstelle wird für
   alle Fahrzeuge gleich, das Verhalten ändert sich dabei noch nicht.
-- **Hupe und Farbe bei jedem Fahrzeug** (User, 2026-12-28): einstellbar mit `/vehicle horn` und `/vehicle color`. Das gibt es schon, neue Fahrzeuge
+- **Besitzer** (User, 2026-12-29): Ein Fahrzeug gehört dem, der es hinstellt. Nur er und seine Party fliegen und färben es, bauen es ab und öffnen den Laderaum. Übergeben heißt: abbauen, droppen, der andere hebt es auf und
+  stellt es hin.
+  - **Frei für alle** wird es, wenn der Besitzer seit 30 Minuten vom Server weg ist oder 30 Minuten nicht mehr darin saß. Beides ist in der `config.json` einstellbar.
+  - Annahmen: Das gilt für alle Fahrzeuge. Mitfliegen darf jeder, den der Besitzer an Bord hat. Ein freies Fahrzeug gehört dem Nächsten, der es fliegt. Fremde sehen beim Klick, wem es gehört und wann es frei wird. Admins dürfen immer. Heute stehende Fahrzeuge ohne Besitzer
+    sind frei. Laderaum und Boxen eines Schiffs mit Besitzer bleiben für Fremde zu.
+- **Färben** (User, 2026-12-29): Gefärbt wird mit Farbstoff, `/vehicle color` entfällt ganz. Admins holen sich ein Fahrzeug in einer bestimmten Farbe mit `/give` oder aus dem Kreativ-Inventar
+  der Mod. Alle 16 Farben von Minecraft gehen, Braun, Hellgrau, Hellgrün und Magenta kommen
+  dazu, auch im Pack.
+- **Eigene Hupen je Fahrzeugart** (User, 2026-12-29): Auto, Bus, Boot, Raumschiff und Flugzeug haben jeweils eigene Hupen zur Auswahl. Annahmen: mindestens drei je Art, gewählt wird je
+  Art einzeln; wer schon eine Hupe hat, behält sie.
+- **Hupe und Farbe bei jedem Fahrzeug** (User, 2026-12-28): einstellbar mit `/vehicle horn` und mit Farbstoff. Das gibt es schon, neue Fahrzeuge
   bekommen es über die API von selbst.
 - **Danach** nutzen sie Raketen, Bordmenü und Flugzeuge.
 
@@ -453,13 +574,19 @@ Bestätigt (User, 2026-12-28):
 - **Anfangsbelegung Auto und Boot:** Leertaste hupt, im Kampfauto beißt sie und die Hupe liegt auf einem Platz.
 - **Schutz vor dem Aussperren:** Liegt das Menü auf keiner Taste, geht es weiter mit `/vehicle`. Dazu ein Knopf „Zurücksetzen“ je Fahrzeugart.
 
-- **Im Menü:** Reiseziel, Tiere, Boxen und Laderaum, Licht, Hupe, Farbe, Mitflieger, Einpacken. Es zeigt nur, was das Fahrzeug kann.
+- **Im Menü:** Reiseziel, Tiere, Boxen und Laderaum, Licht, Hupe, Mitflieger, Einpacken. Es zeigt nur, was das Fahrzeug kann.
+- **Ein Fahrzeug bleibt, was es ist** (User, 2026-12-29): „Modell wählen“, „Farbe wählen“ und „Fahrzeug holen“ gehören nicht ins Fahrzeugmenü und entfallen. Annahme: Das gilt auch für
+  das Menü zu Fuß. Fahrzeuge gibt es an der Werkbank und im Shop, dort kommen die Autos und Boote dazu, umfärben geht mit Farbstoff, Admins nehmen `/give`.
 - **Direkt auf den Tasten bleiben** Fliegen, Schießen und der Strahl: Bei offenem Menü kommen keine Bewegungstasten an, das Schiff würde stehen.
 - **Von außen öffnen:** Schleichen und Rechtsklick. Rechtsklick allein steigt weiter ein. Einpacken und Laderaum, die heute dort liegen, stehen dann im Menü;
   zweimal schlagen packt weiter ein.
 - Baut auf dem Menü auf, das Schiffe schon mit F öffnen (Reiseziele und Tiere).
 - **Kompassnadel** (User, 2026-12-29): Der Kompass „Reiseziel“ in Leiste und Menü der Schiffe und Flugzeuge zeigt immer dorthin, wohin gerade geflogen wird. Annahme: Gibt es ein Ziel
   in derselben Welt (Mission, Basis), zeigt er dorthin, sonst in Flugrichtung. Im Mod-Fenster, in der Leiste und im Inventar dreht sich die Nadel, Formular und Chat nennen die Richtung.
+- **Ein Ziel für alles** (User, 2026-12-29): Mit `/bases` wählt man auch im Fahrzeug eine Basis, die Nadel zeigt dann dorthin. Dieselbe Auswahl steht im Bordmenü unter „Reiseziel“.
+  Basen, Missionen und später Weiteres benutzen denselben Baustein (`compass/Destination`). Annahmen: Es gibt immer nur ein Ziel, das zuletzt gewählte; im Fahrzeug zeigt es
+  die Nadel an Bord, zu Fuß der Kompass im Inventar, und beim Ein- und Aussteigen geht es nahtlos weiter. Liegt die Basis auf einem anderen Planeten, bietet ein Raumschiff die
+  Reise dorthin an und zeigt nach der Ankunft zur Basis.
 - **Nicht überladen** (User, 2026-12-29): wenige Knöpfe, Seltenes eine Ebene tiefer. Die Actionbar zeigt Tempo, beim Fliegen auch die Höhe (User, 2026-12-29).
 
 ### Anzeige je Bereich
@@ -557,7 +684,7 @@ Plan nach der Prüfung des Codes, in dieser Reihenfolge:
 
 ## Befehle neu ordnen
 
-**Entschieden** (User, 2026-12-29). Jeder Befehl gehört zu dem Plugin, zu dem er inhaltlich passt:
+**Umgesetzt** (ADR-071), entschieden vom User am 2026-12-29. Jeder Befehl gehört zu dem Plugin, zu dem er inhaltlich passt:
 
 | Plugin | Befehle |
 |---|---|
@@ -573,6 +700,8 @@ Plan nach der Prüfung des Codes, in dieser Reihenfolge:
 - **`/cyberente restart [sekunden|now|cancel]`** gibt es nur dort. `now` startet sofort neu, auch wenn schon ein Countdown läuft.
 - **`/item`** mit eigenen Items entfällt, `/give` kann dasselbe wie in Minecraft. Das `/item` von Minecraft bleibt. Texte, Hilfe und Knöpfe, die `/item` nennen, ziehen mit um.
 - **`/cyberente update`** entfällt, es gibt nur `/update`.
+- **Admin steht im Namen** (User, 2026-12-29): Was in einem Befehl für Spieler nur Admins dürfen, liegt unter `admin`, zum Beispiel `/vehicle admin …`. Reine Admin-Befehle wie `/npc`
+  bleiben, wie sie sind.
 - **Code am richtigen Ort** (User überlässt die Aufteilung dem Agenten): In Core bleibt, was Space oder mehrere Plugins brauchen: Geld, Party, NPCs, eigene Items, Namen, Inventare je
   Weltgruppe, Netzwerk, Datenbank, Updater. Zu CyberEnte zieht ganz um, was nur dort gebraucht wird: Freunde, `/invsee`, `/summon`, die Blindheit beim Reisen. Tabellen und
   Berechtigungen behalten ihre Namen, Spieler verlieren nichts.
@@ -582,8 +711,22 @@ Plan nach der Prüfung des Codes, in dieser Reihenfolge:
 Vom User am 2026-12-29:
 
 - **Lufterzeuger:** kürzerer Text beim Rechtsklick, nur „Der Lufterzeuger läuft.“ Türen bleiben dicht, durch Kupfergitter (Luftleitung) geht die Luft, das passt so.
-- **Kurz blind beim Reisen:** soll bei jedem Weltwechsel kommen. Heute ist es anfangs aus und lässt Portale aus. Annahme: Portale zählen künftig mit.
+- **Kurz blind beim Reisen:** soll bei jedem Weltwechsel kommen. Heute ist es anfangs aus und lässt Portale aus. Annahme: Portale zählen künftig mit. Es beginnt etwas vor der Reise und endet wie bisher (User, 2026-12-29); in CyberEnte gebaut.
+- **Geschützte Stationen:** Komposter und die übrigen Arbeitsblöcke wie Kessel sollen sich dort benutzen lassen.
 - **Krankenstation in der Lobby:** kein rotes Kreuz mehr und eleganter eingebaut, ohne rotes Schild und rote Linie. Man wacht dort weiter nach dem Tod auf.
+- **Geliehenes** wie die Gravity Gun verschwindet nicht mehr, wenn man aus Versehen Q drückt. Es bleibt im Inventar, solange die Mission läuft.
+- **Schwere Fracht in Schutzzonen:** Container dürfen hinein (User, 2026-12-29), Monster bleiben draußen.
+- **Rettungsschiff und Frachter** schießen mit Linksklick einen schwachen Laser (User, 2026-12-29), 1,5 statt 4 Herzen Schaden.
+- **Flaggen in Schutzzonen** (User, 2026-12-29): aufhängen und abnehmen nur im Baumodus (`/build`).
+- **`/give` mit falschem Item** (User, 2026-12-29): nur der kurze Fehler, keine Liste mit allem, was möglich ist.
+- **Rakete startet nicht** (User, 2026-12-29), etwa in Schutzzonen: Klickgeräusch und kurz ein rotes X vor dem Piloten, ohne lange Wartezeit. Der Text kommt nur ab und zu dazu.
+- **Mehr Reichweite** (User, 2026-12-29): Raketen 120 statt 60 Blöcke, Laser des Jägers 80 statt 40, von Rettungsschiff und Frachter 50 statt 30.
+- **Voreingestellt an** (User, 2026-12-29): Party am Namen, Grenze geschützter Zonen, kurz blind beim Reisen. Wer es selbst ausgeschaltet hat, behält das.
+- **Kurz blind beim Reisen** (User, 2026-12-29) beginnt schon etwas vor der Reise (Annahme: eine halbe Sekunde) und endet wie bisher. Gilt für Befehle, Schiffe und Lobby.
+- **Gravity Gun ohne Ziel:** Rechtsklick schickt nur einen kurzen Strahl los, ohne Text.
+- **Strahl der Gravity Gun:** geht von der Hand zur Kiste, nicht mehr schräg an der Hand vorbei.
+- **Laser Gun:** macht auch bei wilden Tieren Schaden, zum Beispiel bei Mondkühen (User, 2026-12-29). Annahme: nicht bei gezähmten Tieren und Dorfbewohnern.
+- **Rechtsklick im Fahrzeug:** Die Bilder der Slotleiste bleiben stehen, statt kurz das echte Item in der Hand zu zeigen.
 
 ## Eigene Menüs in Mod und Addon
 
@@ -609,8 +752,7 @@ Fenster. Sie entsteht aus `MenuDialogs` und `MenuEntry` und gehört zu Schritt 1
 
 **Reihenfolge** (User, 2026-12-28): Schritt 1, dann das Bordmenü (Nr. 23) darauf, danach 2 und 3 für Java, dann 5, Bedrock zuletzt.
 
-**Vorher mit dem User klären:** Aussehen (Vorschau zeigen), ob auch das Inventar-Menü ein eigenes Aussehen bekommt, und ob auf Bedrock alle mit dem Pack das neue
-Aussehen bekommen.
+**Bedrock** (User, 2026-12-29): Klappt der Versuch, bekommen alle mit dem Pack das neue Aussehen von selbst. Annahme: Das Inventar-Menü behält das Aussehen von Minecraft.
 
 ## Kampf-Sachen für den Weltraum
 
@@ -627,6 +769,27 @@ Sie haben eigene Fähigkeiten. Wer sie nicht im Shop kauft, wertet an der Werkba
 
 **Entschieden** (User, 2026-12-29): so bauen, ohne Kampfpanzer, den ersetzt der Kampfanzug. Schutz gegen Laser wird eine seiner Verbesserungen. Werte und Preise setzt der Agent
 ausgewogen, änderbar in einer Datei. Auf Bedrock wirken die Fähigkeiten über das Plugin, die Bilder kommen aus dem Pack.
+
+**Nichts aus Eisen bei „Kampf“** (User, 2026-12-29): Die Eisenrüstung ist aus der Vorlage der `shop.json` entfernt. Eisenschwert, Schild, Bogen, Pfeile, Steak und goldener Apfel
+gehen, sobald ihr Ersatz da ist. Auf den Servern bleibt die vorhandene `shop.json`, dort sind die Einträge beim Installieren zu entfernen.
+
+### Panzerwagen
+
+**Wunsch** (User, 2026-12-29): ein gepanzerter Wagen, zum Beispiel für den Mond, der dieselben Raketen schießt wie der Jäger. Den Jäger gibt es für die Luft, den Panzerwagen für den Boden.
+
+Annahmen: 2 Plätze, langsamer als andere Autos, hält mehr aus und schützt die Insassen vor einem Teil des Schadens. Rechtsklick schießt Raketen aus dem Inventar, Linksklick einen Laser,
+schwächer als beim Jäger. Es gelten dieselben Trefferregeln und Schutzzonen und der Schalter `rockets`. Verkauft wird er in der Marsstation. Kommt mit den Kampf-Sachen.
+
+### Waffen und Strahlen aufrüsten
+
+**Wunsch** (User, 2026-12-29): Waffen und Traktorstrahl lassen sich verbessern. Annahmen: drei Stufen, an der Anzugbank wie beim Kampfanzug, bezahlt mit Coins, Mondkristallen und
+Marserz. Die Stufe steht im Item oder im Schiff.
+
+| Was | Wird besser |
+|---|---|
+| Laser Gun | Schaden, Reichweite, kürzere Pause |
+| Gravity Gun | Reichweite, Tempo, schwerere Monster und Fracht |
+| Traktorstrahl der Schiffe | Reichweite, Tempo, Anzahl |
 
 ## Reihenfolge
 
@@ -667,14 +830,15 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig.
 | 24 | [Flugzeuge](#flugzeuge) | groß | Space, Pack, Java-Addon | 20, 22 |
 | 25 | `earth`, `nether`, `end` mit eigener Basis | sehr groß | Space | 7 |
 | 26 | Verdania mit eigenem Leiter | sehr groß | Space, Pack | 7 |
-| 27 | [Wachen an den Basen](#wachen-an-den-basen) | mittel | Space | 7, 17, bewusst spät |
+| 27 | [Wachen an den Basen](#wachen-an-den-basen) | mittel | Space | 7, 17; nach den Kampf-Sachen |
 | 28 | [Rennstrecken](race-track.md) | sehr groß | Space | Party |
 | 29 | Keine Plünderer-Patrouillen und fahrenden Händler auf den eigenen Welten, per Gamerule; `world` bleibt, wie sie ist (User, 2026-12-28) | klein | Core | fertig |
 | 30 | [Eigene Menüs in Mod und Addon](#eigene-menüs-in-mod-und-addon), Standard für alle, die sie haben | groß | Core, Java-Addon, Pack, Bedrock-Addon | Schritt 1 vor 23, der Rest danach |
 | 33 | [Addon-Fahrzeuge über Geyser](#addon-fahrzeuge-über-geyser), Versuch mit einem Auto | mittel | Space, Pack, Bedrock-Addon | nach 32, zusammen mit 30 |
 | 31 | [Kampf-Sachen für den Weltraum](#kampf-sachen-für-den-weltraum) | mittel | Space, Pack | erst nach der Pause; Werte vorher mit dem User |
 
-Ab Nr. 8 neu vom Kleinen zum Großen sortiert (User, 2026-12-28). Danach kommen die Wachen und ganz zum Schluss die Rennstrecken, wie gewünscht.
+Ab Nr. 8 neu vom Kleinen zum Großen sortiert (User, 2026-12-28). Ganz zum Schluss kommen die Rennstrecken, wie gewünscht; die Wachen sind vorgezogen (2026-12-29). Für alles, was noch
+offen ist, gilt die Reihenfolge in [next-steps.md](../next-steps.md#in-arbeit).
 
 **Umfang des großen Release** (User, 2026-12-28): alles bis Nr. 22, also auch alle kleinen und mittleren Punkte. Danach ist Pause, Nr. 23 bis 28 beginnen erst auf
 Zuruf des Users. Dann ist jede Nummer ein eigenes Update: bauen, testen, veröffentlichen, Backup, installieren.

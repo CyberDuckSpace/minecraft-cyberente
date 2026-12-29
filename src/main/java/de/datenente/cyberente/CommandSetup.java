@@ -48,24 +48,30 @@ import de.datenente.cyberente.commands.teleport.TpaCommand;
 import de.datenente.cyberente.commands.teleport.TpaService;
 import de.datenente.cyberente.core.CyberEnteCore;
 import de.datenente.cyberente.features.Feature;
+import de.datenente.cyberente.features.SwitchedCommand;
+import de.datenente.cyberente.features.Switches;
 import de.datenente.cyberente.hibernate.database.PlayerDatabase;
+import de.datenente.cyberente.invsee.InvseeCommand;
 import de.datenente.cyberente.listeners.*;
+import de.datenente.cyberente.menu.MenuArea;
 import de.datenente.cyberente.menu.MenuButton;
-import de.datenente.cyberente.menu.MenuDialogs;
-import de.datenente.cyberente.menu.MenuStyle;
+import de.datenente.cyberente.menu.MenuIcon;
+import de.datenente.cyberente.menu.Menus;
+import de.datenente.cyberente.menu.PluginTab;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.places.Arrival;
 import de.datenente.cyberente.quickmenu.HelpMenu;
+import de.datenente.cyberente.quickmenu.HomesMenu;
 import de.datenente.cyberente.quickmenu.MenuItem;
 import de.datenente.cyberente.quickmenu.QuickMenu;
+import de.datenente.cyberente.restart.RestartSubcommand;
+import de.datenente.cyberente.root.FeaturesSubcommand;
 import de.datenente.cyberente.root.RootCommand;
+import de.datenente.cyberente.root.VersionSubcommand;
 import de.datenente.cyberente.scheduler.TaskScheduler;
 import de.datenente.cyberente.settings.PlayerSettings;
 import de.datenente.cyberente.settings.PluginConfig;
-import de.datenente.cyberente.switches.SwitchCommands;
-import de.datenente.cyberente.switches.SwitchLinks;
-import de.datenente.cyberente.switches.SwitchedCommand;
-import de.datenente.cyberente.switches.Switches;
+import de.datenente.cyberente.summon.SummonCommand;
 import de.datenente.cyberente.warps.WarpCommand;
 import de.datenente.cyberente.warps.WarpCommands;
 import de.datenente.cyberente.warps.WarpMenu;
@@ -83,11 +89,11 @@ import org.bukkit.permissions.PermissionDefault;
 /** Creates all commands with what belongs to them (menu, help) and registers them; part of {@link CyberEnteServices}. */
 final class CommandSetup {
 
-    /** Section of the texts of {@code /cyberente features} in {@code messages.json}. */
-    static final String SWITCH_TEXTS = "features";
+    private static final String ROOT_NAME = "cyberente";
+    private static final String ROOT_PERMISSION = HelpSubcommand.PERMISSION;
 
     /** What other plugins add to. */
-    record Result(QuickMenu quickMenu, HelpTopics helpTopics, HelpSubcommand help) {}
+    record Result(RootCommand root, QuickMenu quickMenu, HelpTopics helpTopics, HelpSubcommand help) {}
 
     private final CyberEnte plugin;
     private final CyberEnteServices services;
@@ -110,13 +116,18 @@ final class CommandSetup {
 
     Result register() {
         List<Command> commands = new ArrayList<>();
-        Teleports teleports = new Teleports();
+        Teleports teleports = new Teleports(this.services.getTravelFade());
         this.services.listen(teleports);
         commands.addAll(chatCommands());
         commands.addAll(statsCommands());
         commands.addAll(staffCommands());
         commands.add(switched(Feature.TRASH, new TrashCommand(this.messages)));
         commands.add(switched(Feature.AFK, new AFKCommand(this.services.getAfkDetector(), this.messages)));
+        HomesMenu homes = new HomesMenu(
+                this.core.getTravelMenus(),
+                this.messages,
+                this.core.getDatabases().getHomeDatabase(),
+                this.config.getMaxHomes());
         commands.add(switched(
                 Feature.HOMES,
                 new HomeCommand(
@@ -124,6 +135,7 @@ final class CommandSetup {
                         this.taskScheduler,
                         this.messages,
                         teleports,
+                        homes,
                         this.config.getMaxHomes())));
         commands.add(switched(Feature.DEATH_MESSAGES, new DeathMessagesCommand(this.plugin, this.messages)));
         SignCommand signCommand =
@@ -131,13 +143,12 @@ final class CommandSetup {
         commands.add(switched(Feature.SIGNS, signCommand));
         this.services.listen(signCommand);
 
-        MenuDialogs dialogs = new MenuDialogs(this.taskScheduler, this.messages);
-        QuickMenu quickMenu = quickMenu(dialogs, signCommand);
+        QuickMenu quickMenu = quickMenu(homes, signCommand);
         quickMenu.setSettings(settingsButton(quickMenu));
         commands.add(menuCommand(quickMenu));
         TeleportWarmup warmup = warmup();
         Arrival arrival = new Arrival(this.taskScheduler, this.messages);
-        commands.addAll(teleportCommands(dialogs, teleports, warmup));
+        commands.addAll(teleportCommands(teleports, warmup));
         commands.addAll(warpCommands(quickMenu, teleports, arrival, warmup));
         commands.add(backCommand(teleports, arrival, warmup));
 
@@ -148,38 +159,68 @@ final class CommandSetup {
         registered.add(teleport);
         commands.add(switched(Feature.TELEPORT, teleport));
 
+        // Their code is in the core or needs its services, in the game they are ours
+        List<Command> ofCore = new ArrayList<>(this.core.getCyberEnteCommands());
+        this.services.getFriends().ifPresent(friends -> ofCore.addAll(friends.getCommands()));
+        registered.addAll(ofCore);
+        commands.addAll(ofCore);
+        List<Command> extended = List.of(
+                this.core.getGiveCommand(),
+                new SummonCommand(this.core.getSummonables(), this.taskScheduler, this.messages));
+        commands.addAll(extended);
+
         // The help lists all commands above, so it is created last
         HelpTopics topics = HelpTopics.bundled(this.plugin.getLogger());
         for (Feature feature : Feature.values()) topics.feature(feature.id(), this.features.when(feature));
-        RootCommand root = this.core.getRootCommand();
-        HelpIndex index = new HelpIndex(topics, root::entries, CommandSetup::isForOperators);
-        HelpMenu helpMenu = new HelpMenu(dialogs, this.messages, topics, index);
-        HelpSubcommand help =
-                new HelpSubcommand(topics, index, helpMenu, this.core.getBedrockPlayers(), root, this.messages);
-        Command pluginHelp = new PluginHelpCommand(index, helpMenu, this.core.getBedrockPlayers(), this.messages);
+        HelpIndex index = new HelpIndex(topics, CommandSetup::isForOperators);
+        PluginTab tab = new PluginTab(ROOT_NAME, this.messages.text("plugin.cyberente"), MenuIcon.of(Material.EGG));
+        HelpMenu helpMenu = new HelpMenu(helpMenus(tab), this.messages, topics, index);
+        HelpSubcommand help = new HelpSubcommand(topics, index, helpMenu, this.messages);
+        Command pluginHelp = new PluginHelpCommand(index, helpMenu, this.messages);
         registered.add(pluginHelp);
         commands.add(pluginHelp);
         help.addCommands(HelpPlugin.CYBERENTE, commands);
-        root.addStart(help);
-        root.add(new FeaturesSubcommand(
-                new SwitchCommands<>(
-                        this.features,
-                        this.taskScheduler,
-                        this.messages,
-                        this.plugin.getLogger(),
-                        SWITCH_TEXTS,
-                        this.services.getSwitchLinks(),
-                        new SwitchLinks.Link(
-                                "cyberente " + FeaturesSubcommand.NAME,
-                                FeaturesSubcommand.PERMISSION,
-                                this.plugin.getName())),
-                this.messages));
+        RootCommand root = root(tab, help);
+        help.addRoot(HelpPlugin.CYBERENTE, root);
+        registered.add(root);
         // Brigadier: the client gets the whole command tree (Bedrock via Geyser as choice lists)
-        this.plugin
-                .getLifecycleManager()
-                .registerEventHandler(
-                        LifecycleEvents.COMMANDS, event -> BrigadierCommands.register(event.registrar(), registered));
-        return new Result(quickMenu, topics, help);
+        this.plugin.getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
+            BrigadierCommands.register(event.registrar(), registered);
+            // Minecraft has these, we only add something
+            for (Command command : extended) BrigadierCommands.extend(event.registrar(), command);
+        });
+        return new Result(root, quickMenu, topics, help);
+    }
+
+    /** The help is read more often than clicked, so a player can choose the chat only for it. */
+    private Menus helpMenus(PluginTab tab) {
+        MenuArea area =
+                new MenuArea("help", this.messages.text("settings.area.help"), MenuIcon.of(Material.KNOWLEDGE_BOOK));
+        return this.core.getMenus().in(this.core.getMenuAreas().add(tab, area));
+    }
+
+    /** {@code /cyberente} with its subcommands. */
+    private RootCommand root(PluginTab tab, HelpSubcommand help) {
+        return new RootCommand(
+                        ROOT_NAME,
+                        List.of("ce"),
+                        ROOT_PERMISSION,
+                        this.messages.raw("command.cyberente.description"),
+                        tab.name(),
+                        this.messages)
+                .addStart(help)
+                .add(new FeaturesSubcommand(
+                        this.core
+                                .getSwitchBoard()
+                                .add(
+                                        tab,
+                                        CyberEnteCore.FEATURES_PERMISSION,
+                                        "/cyberente features",
+                                        this.features,
+                                        this.messages),
+                        this.messages))
+                .add(new RestartSubcommand(this.core.getServerRestart(), this.messages))
+                .add(new VersionSubcommand(ROOT_NAME, ROOT_PERMISSION, this.messages));
     }
 
     private static boolean isForOperators(String permission) {
@@ -235,13 +276,17 @@ final class CommandSetup {
                 switched(
                         Feature.VANISH,
                         new VanishCommand(this.services.getVanish(), this.taskScheduler, this.messages)),
-                // Registered here: the core creates it too late for its own registration
-                switched(Feature.INVSEE, this.core.getInvseeCommand()));
+                switched(
+                        Feature.INVSEE,
+                        new InvseeCommand(
+                                this.core.getDatabases().getPlayerDatabase(),
+                                this.core.getGroupInventories().access(),
+                                this.taskScheduler,
+                                this.messages)));
     }
 
-    private QuickMenu quickMenu(MenuDialogs dialogs, SignCommand signCommand) {
-        return new QuickMenu(
-                dialogs, this.messages, this.core.getDatabases().getHomeDatabase(), signCommand, this.features);
+    private QuickMenu quickMenu(HomesMenu homes, SignCommand signCommand) {
+        return new QuickMenu(this.core.getMenus(), this.messages, homes, signCommand, this.features);
     }
 
     private MenuButton settingsButton(QuickMenu quickMenu) {
@@ -278,10 +323,7 @@ final class CommandSetup {
     private List<Command> warpCommands(
             QuickMenu quickMenu, Teleports teleports, Arrival arrival, TeleportWarmup warmup) {
         BooleanSupplier enabled = this.features.when(Feature.WARPS);
-        WarpMenu menu = new WarpMenu(
-                new MenuDialogs(this.taskScheduler, this.messages, MenuStyle.CHEST),
-                this.messages,
-                this.services.getWarps());
+        WarpMenu menu = new WarpMenu(this.core.getTravelMenus(), this.messages, this.services.getWarps());
         quickMenu.addButton(new MenuButton(
                 this.messages.text("menu.warps"),
                 WarpCommand.PERMISSION,
@@ -310,12 +352,12 @@ final class CommandSetup {
     }
 
     /** {@code /spawn}, {@code /setspawn} and the requests between players. */
-    private List<Command> teleportCommands(MenuDialogs dialogs, Teleports teleports, TeleportWarmup warmup) {
+    private List<Command> teleportCommands(Teleports teleports, TeleportWarmup warmup) {
         TpaService tpaService = new TpaService(
                 this.taskScheduler,
                 this.messages,
                 this.core.getBedrockPlayers(),
-                dialogs,
+                this.core.getTravelMenus(),
                 teleports,
                 warmup,
                 new TpaService.Settings(

@@ -23,15 +23,15 @@
  */
 package de.datenente.cyberente.quickmenu;
 
+import de.datenente.cyberente.commands.HelpSubcommand;
 import de.datenente.cyberente.commands.SignCommand;
 import de.datenente.cyberente.features.Feature;
-import de.datenente.cyberente.hibernate.database.HomeDatabase;
+import de.datenente.cyberente.features.Switches;
+import de.datenente.cyberente.menu.Menu;
 import de.datenente.cyberente.menu.MenuButton;
-import de.datenente.cyberente.menu.MenuDialogs;
+import de.datenente.cyberente.menu.MenuEntry;
+import de.datenente.cyberente.menu.Menus;
 import de.datenente.cyberente.messages.Messages;
-import de.datenente.cyberente.root.RootCommand;
-import de.datenente.cyberente.switches.Switches;
-import io.papermc.paper.registry.data.dialog.ActionButton;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -46,7 +46,7 @@ import org.jspecify.annotations.Nullable;
  * The quick menu ({@code /menu}): menus with buttons for the most used commands, for Java and
  * Bedrock players alike (Geyser shows dialogs as forms).
  *
- * <p>Dialogs are built on every open, so every player only sees buttons for commands they may use.
+ * <p>Menus are built on every open, so every player only sees buttons for commands they may use.
  * Buttons run server callbacks; the callback hops to the player's entity scheduler and runs the
  * command there, so inputs go through the same checks as in the chat.
  */
@@ -72,7 +72,7 @@ public final class QuickMenu {
         STATS("menu.stats", "cyberente.playtime", Feature.STATS, Material.WRITABLE_BOOK),
         SIGN("menu.sign", "cyberente.sign.color", Feature.SIGNS, Material.OAK_SIGN),
         GAME_MODE("menu.gamemode", "cyberente.gamemode", Feature.GAME_MODE, Material.COMMAND_BLOCK),
-        HELP("menu.help", RootCommand.PERMISSION, null, Material.KNOWLEDGE_BOOK);
+        HELP("menu.help", HelpSubcommand.PERMISSION, null, Material.KNOWLEDGE_BOOK);
 
         final String key;
         final String permission;
@@ -109,10 +109,10 @@ public final class QuickMenu {
             new Stat("menu.stats.info", "info", "cyberente.info", Material.NAME_TAG));
     // endregion
 
-    final MenuDialogs dialogs;
-    final Messages messages;
-    final HomesMenu homes;
-    final SignMenu sign;
+    private final Menus menus;
+    private final Messages messages;
+    private final HomesMenu homes;
+    private final SignMenu sign;
     private final Switches<Feature> features;
 
     /** The last button. */
@@ -122,16 +122,12 @@ public final class QuickMenu {
     private final List<MenuButton> added = new CopyOnWriteArrayList<>();
 
     public QuickMenu(
-            MenuDialogs dialogs,
-            Messages messages,
-            HomeDatabase homeDatabase,
-            SignCommand signCommand,
-            Switches<Feature> features) {
+            Menus menus, Messages messages, HomesMenu homes, SignCommand signCommand, Switches<Feature> features) {
         this.features = features;
-        this.dialogs = dialogs;
+        this.menus = menus;
         this.messages = messages;
-        this.homes = new HomesMenu(dialogs, messages, homeDatabase, this::open);
-        this.sign = new SignMenu(dialogs, messages, signCommand, this::open);
+        this.homes = homes;
+        this.sign = new SignMenu(menus, messages, signCommand, this::open);
     }
 
     /** The button for the settings of the player, always at the end. */
@@ -151,7 +147,7 @@ public final class QuickMenu {
             this.messages.send(player, "menu.disabled");
             return;
         }
-        List<ActionButton> buttons = new ArrayList<>();
+        List<MenuEntry> buttons = new ArrayList<>();
         // Places and vehicles first, help and settings last
         addOwn(player, buttons, entry -> entry == Entry.HOMES);
         for (MenuButton button : this.added) addOther(player, buttons, button);
@@ -161,26 +157,21 @@ public final class QuickMenu {
             this.messages.send(player, "menu.empty");
             return;
         }
-        ActionButton close =
-                ActionButton.builder(this.messages.text("menu.close")).build();
-        this.dialogs.show(
-                player, this.messages.text("menu.title"), List.of(), List.of(), buttons, MenuDialogs.COLUMNS, close);
+        this.menus.show(
+                player,
+                Menu.list(this.messages.text("menu.title")).buttons(buttons).build());
     }
 
-    private void addOwn(Player player, List<ActionButton> buttons, Predicate<Entry> wanted) {
+    private void addOwn(Player player, List<MenuEntry> buttons, Predicate<Entry> wanted) {
         for (Entry entry : Entry.values()) {
             if (!wanted.test(entry) || !isShown(entry) || !player.hasPermission(entry.permission)) continue;
-            buttons.add(this.dialogs.button(
-                    this.messages.text(entry.key), entry.icon, (clicker, view) -> select(clicker, entry)));
+            buttons.add(MenuEntry.of(this.messages.text(entry.key), entry.icon, clicker -> select(clicker, entry)));
         }
     }
 
-    private void addOther(Player player, List<ActionButton> buttons, MenuButton button) {
+    private void addOther(Player player, List<MenuEntry> buttons, MenuButton button) {
         if (!button.shown().getAsBoolean() || !player.hasPermission(button.permission())) return;
-        buttons.add(this.dialogs.button(
-                button.label(),
-                button.icon(),
-                (clicker, view) -> button.onClick().accept(clicker)));
+        buttons.add(MenuEntry.of(button.label(), button.icon(), button.onClick()));
     }
 
     boolean isShown(Entry entry) {
@@ -189,28 +180,25 @@ public final class QuickMenu {
 
     void select(Player player, Entry entry) {
         switch (entry) {
-            case HOMES -> this.homes.homesMenu(player);
-            case AFK -> this.dialogs.run(player, "afk");
-            case TRASH -> this.dialogs.run(player, "trash");
-            case DEATH_MESSAGES -> this.dialogs.run(player, "deathmessages");
+            case HOMES -> this.homes.open(player, this::open);
+            case AFK -> player.performCommand("afk");
+            case TRASH -> player.performCommand("trash");
+            case DEATH_MESSAGES -> player.performCommand("deathmessages");
             case STATS -> statsMenu(player);
             case SIGN -> this.sign.signMenu(player);
-            case HELP -> this.dialogs.run(player, "cyberente help");
+            case HELP -> player.performCommand("cyberente help");
             case GAME_MODE -> gameModeMenu(player);
         }
     }
 
     void statsMenu(Player player) {
-        List<ActionButton> buttons = new ArrayList<>();
+        List<MenuEntry> buttons = new ArrayList<>();
         for (Stat stat : STATS) {
             if (!player.hasPermission(stat.permission())) continue;
-            buttons.add(this.dialogs.button(
-                    this.messages.text(stat.key()),
-                    stat.icon(),
-                    (clicker, view) -> this.dialogs.run(clicker, stat.command())));
+            buttons.add(MenuEntry.of(
+                    this.messages.text(stat.key()), stat.icon(), clicker -> clicker.performCommand(stat.command())));
         }
-        this.dialogs.showSubmenu(
-                player, "menu.stats.title", List.of(), List.of(), buttons, MenuDialogs.COLUMNS, this::open);
+        submenu(player, "menu.stats.title", buttons);
     }
 
     private static Material gameModeIcon(String mode) {
@@ -223,14 +211,21 @@ public final class QuickMenu {
     }
 
     void gameModeMenu(Player player) {
-        List<ActionButton> buttons = new ArrayList<>();
+        List<MenuEntry> buttons = new ArrayList<>();
         for (String mode : GAME_MODES) {
             Component label = this.messages.text("gamemode.name." + mode);
-            buttons.add(this.dialogs.button(
-                    label, gameModeIcon(mode), (clicker, view) -> this.dialogs.run(clicker, "gm " + mode)));
+            buttons.add(MenuEntry.of(label, gameModeIcon(mode), clicker -> clicker.performCommand("gm " + mode)));
         }
-        this.dialogs.showSubmenu(
-                player, "menu.gamemode", List.of(), List.of(), buttons, MenuDialogs.COLUMNS, this::open);
+        submenu(player, "menu.gamemode", buttons);
+    }
+
+    private void submenu(Player player, String titleKey, List<MenuEntry> buttons) {
+        this.menus.show(
+                player,
+                Menu.list(this.messages.text(titleKey))
+                        .buttons(buttons)
+                        .back(this::open)
+                        .build());
     }
     // endregion
 }

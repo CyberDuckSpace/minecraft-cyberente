@@ -32,7 +32,6 @@ import de.datenente.cyberente.commands.help.HelpPlugin;
 import de.datenente.cyberente.commands.help.HelpTopics;
 import de.datenente.cyberente.messages.ChatList;
 import de.datenente.cyberente.messages.Messages;
-import de.datenente.cyberente.platform.BedrockPlayers;
 import de.datenente.cyberente.quickmenu.HelpMenu;
 import de.datenente.cyberente.root.RootCommand;
 import de.datenente.cyberente.root.RootPart;
@@ -41,49 +40,38 @@ import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import net.kyori.adventure.text.Component;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
-import org.jspecify.annotations.Nullable;
 
 /**
- * {@code /cyberente help}: the {@link HelpGroup}s with something for the sender. {@code help <group> [page]}: its commands
- * and the buttons of its topics. {@code help <topic>}: a guide. Bedrock players get forms ({@link HelpMenu}).
+ * {@code /cyberente help}: the {@link HelpGroup}s with something for the sender. {@code help <group>}: its guides and
+ * commands. {@code help <topic>}: a guide. Players get menus ({@link HelpMenu}), the console lines.
  */
 public final class HelpSubcommand implements RootPart {
 
-    static final List<String> HELP = List.of("help");
-    /** Tokens in messages.json for fixed names inside click arguments (placeholders do not work there). */
-    static final String TOPIC_TOKEN = "%topic%";
+    /** For {@code /cyberente} and {@code /help}. */
+    public static final String PERMISSION = "cyberente.help";
 
+    static final List<String> HELP = List.of("help");
+    /** Token in messages.json: a help line with its own tags. */
     static final String LINE_TOKEN = "%line%";
 
-    /** {@code help <group> <page>}. */
-    private static final int MAX_WORDS = 3;
+    /** {@code help <group>}. */
+    private static final int MAX_WORDS = 2;
 
     private final HelpTopics topics;
     private final HelpIndex index;
     private final HelpMenu helpMenu;
-    private final BedrockPlayers bedrockPlayers;
     private final Messages messages;
-    private final RootCommand root;
     private final CommandList list;
 
-    public HelpSubcommand(
-            HelpTopics topics,
-            HelpIndex index,
-            HelpMenu helpMenu,
-            BedrockPlayers bedrockPlayers,
-            RootCommand root,
-            Messages messages) {
+    public HelpSubcommand(HelpTopics topics, HelpIndex index, HelpMenu helpMenu, Messages messages) {
         this.topics = topics;
         this.index = index;
         this.helpMenu = helpMenu;
-        this.bedrockPlayers = bedrockPlayers;
-        this.root = root;
         this.messages = messages;
-        this.list = new CommandList(messages, "/cyberente help");
+        this.list = new CommandList(messages);
     }
 
     @Override
@@ -102,6 +90,11 @@ public final class HelpSubcommand implements RootPart {
         this.index.add(plugin, added);
     }
 
+    /** Lists the subcommands of the main command of a plugin, for example {@code /space features}. */
+    public void addRoot(HelpPlugin plugin, RootCommand root) {
+        this.index.addRoot(plugin, root);
+    }
+
     /** Those of Space: its versions up to 0.2.8 know no other method. */
     public void addCommands(List<Command> added) {
         addCommands(HelpPlugin.SPACE, added);
@@ -110,81 +103,41 @@ public final class HelpSubcommand implements RootPart {
     @Override
     public void execute(CommandSender sender, String[] args) {
         if (args.length > MAX_WORDS) {
-            this.messages.send(sender, "common.usage", this.root.getUsage());
+            this.messages.send(sender, "common.usage", this.messages.raw("command.cyberente.help.usage"));
             return;
         }
-        Player bedrockPlayer = sender instanceof Player player && this.bedrockPlayers.isBedrock(player) ? player : null;
-        String word = args.length > 1 ? args[1] : null;
-        // A number was a page before there were groups
-        if (word == null || CommandList.page(word).isPresent()) {
-            overview(sender, bedrockPlayer);
-            return;
-        }
+        String word = args.length > 1 ? args[1] : "";
         Optional<HelpGroup> group = HelpGroup.find(word).filter(this.index.groups(sender)::contains);
-        if (group.isEmpty()) {
-            topic(sender, word, bedrockPlayer);
-        } else if (bedrockPlayer != null) {
-            this.helpMenu.group(bedrockPlayer, group.get());
+        Optional<HelpTopics.Topic> topic = this.topics
+                .find(word)
+                .filter(found -> this.topics.isShown(found) && found.visibleFor(sender::hasPermission));
+        if (!word.isEmpty() && group.isEmpty() && topic.isEmpty()) {
+            this.messages.send(sender, "help.unknown-topic", word);
+        }
+        if (sender instanceof Player player) {
+            group.ifPresentOrElse(
+                    found -> this.helpMenu.group(player, found),
+                    () -> topic.ifPresentOrElse(
+                            found -> this.helpMenu.topic(player, found), () -> this.helpMenu.open(player)));
         } else {
-            sendGroup(
-                    sender,
-                    group.get(),
-                    args.length == MAX_WORDS ? CommandList.page(args[2]).orElse(1) : 1);
+            group.ifPresentOrElse(
+                    found -> sendGroup(sender, found),
+                    () -> topic.ifPresentOrElse(found -> sendTopic(sender, found), () -> sendGroups(sender)));
         }
     }
 
-    // region Overview
-    private void overview(CommandSender sender, @Nullable Player bedrockPlayer) {
-        if (bedrockPlayer != null) {
-            this.helpMenu.open(bedrockPlayer);
-            return;
-        }
-        ChatList look = new ChatList(this.messages);
-        sender.sendMessage(look.title(this.messages.text("help.title")));
-        String template = this.messages.raw("help.group-line");
+    // region Console
+    private void sendGroups(CommandSender sender) {
+        sender.sendMessage(new ChatList(this.messages).title(this.messages.text("help.title")));
         for (HelpGroup group : this.index.groups(sender)) {
-            // Ids are fixed words, so they may go into the raw click argument
-            sender.sendMessage(look.row(Message.text(
-                    template.replace(TOPIC_TOKEN, group.id()),
-                    this.messages.raw(group.titleKey()),
-                    this.messages.raw(group.infoKey()))));
+            this.messages.send(sender, "help.console.group", group.id(), this.messages.raw(group.infoKey()));
         }
     }
-    // endregion
 
-    // region Group
-    /** @param page from 1; one that does not exist becomes the nearest one */
-    private void sendGroup(CommandSender sender, HelpGroup group, int page) {
-        List<HelpIndex.Line> lines = this.index.lines(group, sender);
-        this.list.send(sender, group.id(), this.messages.raw(group.titleKey()), lines, page);
-        List<HelpTopics.Topic> guides = this.index.guides(group, sender);
-        if (!guides.isEmpty()) sender.sendMessage(guideList(guides));
-        this.messages.send(sender, "help.back");
-    }
-
-    private Component guideList(List<HelpTopics.Topic> guides) {
-        Component line = this.messages.text("help.guides");
-        String template = this.messages.raw("help.topic-button");
-        for (HelpTopics.Topic topic : guides) {
-            // Topic names are fixed lower-case words, so they may go into the raw click argument
-            line = line.append(Component.space())
-                    .append(Message.text(template.replace(TOPIC_TOKEN, topic.name()), topic.title()));
-        }
-        return line;
-    }
-    // endregion
-
-    // region Topic
-    private void topic(CommandSender sender, String name, @Nullable Player bedrockPlayer) {
-        Optional<HelpTopics.Topic> topic =
-                this.topics.find(name).filter(t -> this.topics.isShown(t) && t.visibleFor(sender::hasPermission));
-        if (topic.isEmpty()) {
-            this.messages.send(sender, "help.unknown-topic", name);
-            overview(sender, null);
-        } else if (bedrockPlayer != null) {
-            this.helpMenu.topic(bedrockPlayer, topic.get());
-        } else {
-            sendTopic(sender, topic.get());
+    private void sendGroup(CommandSender sender, HelpGroup group) {
+        this.list.send(sender, this.messages.raw(group.titleKey()), this.index.lines(group, sender));
+        for (HelpTopics.Topic topic : this.index.guides(group, sender)) {
+            this.messages.send(sender, "help.console.guide", topic.name(), topic.title());
         }
     }
 
@@ -195,10 +148,6 @@ public final class HelpSubcommand implements RootPart {
         for (String line : this.topics.lines(topic)) {
             sender.sendMessage(Message.text(template.replace(LINE_TOKEN, line)));
         }
-        HelpGroup group = topic.group();
-        sender.sendMessage(Message.text(
-                this.messages.raw("help.back-to-group").replace(TOPIC_TOKEN, group.id()),
-                this.messages.raw(group.titleKey())));
     }
     // endregion
 
@@ -218,8 +167,7 @@ public final class HelpSubcommand implements RootPart {
                 for (String key : group.keys()) {
                     literal.then(nodes.literal(key)
                             .requires(source ->
-                                    this.index.groups(source.getSender()).contains(group))
-                            .then(nodes.integer("seite", 1, Integer.MAX_VALUE)));
+                                    this.index.groups(source.getSender()).contains(group)));
                 }
             }
             all.add(literal);

@@ -31,6 +31,7 @@ import de.datenente.cyberente.hibernate.Databases;
 import de.datenente.cyberente.hibernate.database.HomeDatabase;
 import de.datenente.cyberente.hibernate.mappings.SQLHome;
 import de.datenente.cyberente.messages.Messages;
+import de.datenente.cyberente.quickmenu.HomesMenu;
 import de.datenente.cyberente.scheduler.TaskScheduler;
 import de.datenente.cyberente.utils.Message;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
@@ -64,15 +65,22 @@ public class HomeCommand extends Command implements TreeCommand {
     final TaskScheduler scheduler;
     final Messages messages;
     private final Teleports teleports;
+    private final HomesMenu menu;
 
     public HomeCommand(
-            Databases databases, TaskScheduler scheduler, Messages messages, Teleports teleports, int maxHomes) {
+            Databases databases,
+            TaskScheduler scheduler,
+            Messages messages,
+            Teleports teleports,
+            HomesMenu menu,
+            int maxHomes) {
         super("home", messages.raw("command.home.description"), messages.raw("command.home.usage"), List.of());
         this.setPermission("cyberente.home");
         this.databases = databases;
         this.scheduler = scheduler;
         this.messages = messages;
         this.teleports = teleports;
+        this.menu = menu;
         this.maxHomes = maxHomes;
     }
 
@@ -135,16 +143,12 @@ public class HomeCommand extends Command implements TreeCommand {
         }
     }
 
+    /** Asks the database first, so the menu is up to date and the player hears if there is no connection. */
     void list(Player player) {
-        onResult(player, this.databases.getHomeDatabase().getHomes(player.getUniqueId()), homes -> {
-            if (homes.isEmpty()) {
-                this.messages.send(player, "home.none");
-                return;
-            }
-            String names =
-                    String.join(", ", homes.stream().map(SQLHome::getHomeName).toList());
-            this.messages.send(player, "home.list", homes.size(), this.maxHomes, names);
-        });
+        onResult(
+                player,
+                this.databases.getHomeDatabase().refreshHomeNames(player.getUniqueId()),
+                homes -> this.menu.open(player, null));
     }
 
     void teleport(Player player, String typedName, SQLHome home) {

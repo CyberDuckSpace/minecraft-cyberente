@@ -21,28 +21,18 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-package de.datenente.cyberente.switches;
+package de.datenente.cyberente.friends;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.Mockito.mock;
+import java.util.UUID;
 
-import org.bukkit.inventory.Recipe;
-import org.junit.jupiter.api.Test;
+/** Two players, the same in both directions. The order is that of the database on every server. */
+record Pair(UUID first, UUID second) {
 
-class SwitchedRecipeTest {
+    static Pair of(UUID one, UUID other) {
+        return one.toString().compareTo(other.toString()) <= 0 ? new Pair(one, other) : new Pair(other, one);
+    }
 
-    final Recipe own = mock(Recipe.class);
-    boolean enabled;
-    final SwitchedRecipe recipe = new SwitchedRecipe(used -> used == this.own, () -> this.enabled);
-
-    @Test
-    void onlyTheOwnRecipeIsBlockedAndOnlyWhileOff() {
-        assertTrue(this.recipe.isBlocked(this.own));
-        assertFalse(this.recipe.isBlocked(mock(Recipe.class)));
-        assertFalse(this.recipe.isBlocked(null));
-
-        this.enabled = true;
-        assertFalse(this.recipe.isBlocked(this.own));
+    UUID other(UUID player) {
+        return player.equals(this.first) ? this.second : this.first;
     }
 }

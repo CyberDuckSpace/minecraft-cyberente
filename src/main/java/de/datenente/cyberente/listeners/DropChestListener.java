@@ -30,6 +30,7 @@ import org.bukkit.block.Chest;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.inventory.Inventory;
@@ -45,7 +46,11 @@ public class DropChestListener implements Listener {
         this.range = range;
     }
 
-    @EventHandler
+    /**
+     * Last of all and only if the drop really happens: with a cancelled drop the player keeps the item, so a copy in the
+     * chest would double it.
+     */
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onDropChest(PlayerDropItemEvent playerDropItemEvent) {
         Item item = playerDropItemEvent.getItemDrop();
         Player player = playerDropItemEvent.getPlayer();

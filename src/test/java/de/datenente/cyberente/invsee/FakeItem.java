@@ -21,31 +21,34 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-package de.datenente.cyberente.switches;
+package de.datenente.cyberente.invsee;
 
-import java.util.Locale;
-import java.util.Optional;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
-/**
- * Something a server admin can switch on and off while the server runs. An enum of the plugin lists them.
- *
- * @param <S> the enum
- */
-public interface Switch<S extends Switch<S>> {
+import org.bukkit.inventory.ItemStack;
 
-    /** The name in the file. */
-    String id();
+/** Item stacks without a server: a kind and an amount, 64 at most. Compare them with {@link #text}. */
+public final class FakeItem {
 
-    /** The name in commands: lower case, the client compares the letters. */
-    default String word() {
-        return id().toLowerCase(Locale.ROOT);
+    private FakeItem() {}
+
+    public static ItemStack of(String kind, int amount) {
+        ItemStack item = mock(ItemStack.class, amount + " " + kind);
+        when(item.getAmount()).thenReturn(amount);
+        when(item.getMaxStackSize()).thenReturn(64);
+        when(item.isSimilar(any())).thenAnswer(call -> {
+            ItemStack other = call.getArgument(0);
+            return other != null && other.toString().endsWith(" " + kind);
+        });
+        when(item.asQuantity(anyInt())).thenAnswer(call -> of(kind, call.getArgument(0)));
+        when(item.clone()).thenReturn(item);
+        return item;
     }
 
-    /** The text that describes it to admins. */
-    String messageKey();
-
-    /** Without this one the switch does nothing, whatever it says itself. */
-    default Optional<S> parent() {
-        return Optional.empty();
+    public static String text(ItemStack item) {
+        return item == null ? "-" : item.toString();
     }
 }

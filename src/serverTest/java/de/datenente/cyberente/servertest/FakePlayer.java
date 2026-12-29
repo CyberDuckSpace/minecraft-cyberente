@@ -32,6 +32,7 @@ import java.lang.reflect.Proxy;
 import java.nio.ByteBuffer;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -111,6 +112,9 @@ final class FakePlayer implements InvocationHandler {
             case "getClientBrandName" -> {
                 return this.brand;
             }
+            case "getListeningPluginChannels" -> {
+                return Set.of();
+            }
             case "getPersistentDataContainer" -> {
                 return this.data;
             }
@@ -122,7 +126,10 @@ final class FakePlayer implements InvocationHandler {
             }
             case "sendMessage" -> this.messages.add((Component) args[0]);
             case "showDialog" -> this.dialogs++;
-            case "openInventory" -> this.chest = (Inventory) args[0];
+            case "openInventory" -> {
+                this.chest = (Inventory) args[0];
+                return view();
+            }
             case "closeInventory" -> this.chest = null;
             // Without the resource pack
             case "closeDialog", "getResourcePackStatus" -> {}
@@ -152,6 +159,7 @@ final class FakePlayer implements InvocationHandler {
             case "getTopInventory", "getInventory" -> this.chest;
             case "getPlayer" -> this.player;
             case "convertSlot" -> args[0];
+            case "getItem" -> this.chest == null ? null : this.chest.getItem((int) args[0]);
             default -> throw new UnsupportedOperationException(method.toString());
         });
     }

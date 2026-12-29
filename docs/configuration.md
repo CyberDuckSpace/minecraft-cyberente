@@ -70,9 +70,9 @@ Start gelesen, Änderungen brauchen einen Neustart.** Werte außerhalb ihres Ber
 
 ### Funktionen schalten
 
-Jede Funktion hat einen Schalter unter `features`. Alles ist an, nur die Cheat-Sperre, die Warps, `/back` und die Zeichen fürs Team sind aus. Fehlende Schalter werden
-beim Start mit ihrem Standard ergänzt. Im Spiel geht es mit `/cyberente features enable|disable <funktion>`: sofort, ohne Neustart, und
-gespeichert. Änderungen in der Datei gelten ab dem nächsten Start. Im Befehl schreibt man die Namen klein.
+Jede Funktion hat einen Schalter unter `features`. Alles ist an, nur die Cheat-Sperre, die Warps, `/back`, die Freunde und die Zeichen fürs Team sind aus. Fehlende Schalter werden
+beim Start mit ihrem Standard ergänzt. Im Spiel geht es mit `/cyberente features` (Fenster) oder `/cyberente features enable|disable <funktion>`: sofort, nur die Freunde
+brauchen einen Neustart, und gespeichert. Änderungen in der Datei gelten ab dem nächsten Start. Im Befehl schreibt man die Namen klein.
 
 | Funktion | Ausgeschaltet heißt |
 |---|---|
@@ -88,6 +88,8 @@ gespeichert. Änderungen in der Datei gelten ab dem nächsten Start. Im Befehl s
 | `backTeleport` | Standard. `/back` führt nicht an den Ort vor dem letzten Teleport, laufende Countdowns enden |
 | `backDeath` | Standard. `/back` führt nicht an den Ort des Todes, laufende Countdowns enden. Sind beide aus, fehlt der Befehl |
 | `tpa` | `/tpa`, `/tpahere`, `/tpaccept` und `/tpdeny` fehlen, offene Anfragen verfallen |
+| `blindness` | Beim Reisen wird es nicht [kurz dunkel](travel.md) |
+| `friends` | Standard. `/friend` und die [Freunde](friends.md) fehlen, gespeicherte bleiben. Gilt nach einem Neustart |
 | `menu` | `/menu` und Menü-Item gehen nicht. Die Quick Actions verschwinden nach dem nächsten Neustart |
 | `afk` | `/afk` fehlt, niemand ist mehr AFK |
 | `stats` | `/playtime`, `/death`, `/seen` und `/info` fehlen, gezählt wird weiter |
@@ -113,6 +115,9 @@ gespeichert. Änderungen in der Datei gelten ab dem nächsten Start. Im Befehl s
 
 Befehle, Hilfe-Themen und Menüknöpfe verschwinden mit ihrer Funktion. Nicht schaltbar sind Hilfe, Updater, Neustart und die Inventare
 der Welt-Gruppen.
+
+`friends` und `blindness` standen bis Core 4.3.0 in dessen `config.json`. CyberEnte übernimmt sie beim ersten Start so, wie sie dort waren, ebenso
+geänderte Texte.
 
 **Flaggen:** Schalter, Grenzen und `flags.json` gehören zu [CyberEnte-Space](https://github.com/keksgauner/minecraft-cyberente-space/blob/master/docs/configuration.md#flaggen). Space übernimmt sie einmal von hier; was in
 einer vorhandenen Datei steht (`features.flags`, Abschnitt `flags`), bleibt ohne Wirkung stehen, ebenso `plugins/CyberEnte/flags.json`.
@@ -308,8 +313,7 @@ Vorabversionen gibt es erst mit Arten in `preReleases`, z. B. `["beta", "rc"]`.
 - `autoUpdate` (an jedem Eintrag, Standard `true`) – nach einer Prüfung (automatisch oder `/update check`) **ohne Install-Befehl** installieren;
   `false` = nur per `/update install`. Es gelten
   dieselben Regeln wie beim Befehl (Prüfsumme, gleiche Hauptversion). Plugins werden erst nach dem Neustart aktiv
-  (Neustart-Hinweis, mit `autoRestart` automatisch). Der Hover der Kopfzeile von `/update` (bzw. der Zeile
-  „alles aktuell“) zeigt, was automatisch installiert wird und ob automatisch neu gestartet wird.
+  (Neustart-Hinweis, mit `autoRestart` automatisch). Der Hover von „Jetzt prüfen“ in `/update` zeigt, was automatisch installiert wird und ob automatisch neu gestartet wird.
 - `preReleases` (an jedem Eintrag, Standard `[]` = nur stabile Releases) – Liste der Vorabversions-Arten, die
   zusätzlich angeboten und installiert werden: `alpha`, `beta`, `rc`, `snapshot`, dazu `any` (jede Vorabversion).
   Bei `github` zählt das Suffix im Tag (`v3.3.0-alpha.1`, `-beta…`, `-rc…`, `-SNAPSHOT`, Groß-/Kleinschreibung
@@ -582,7 +586,7 @@ von Hand zu ändern bewirkt nichts.
 | `money` | an | – | [Geld](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/money.md#einstellungen) |
 | `network` | aus | – | [Server verbinden](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/network.md#einstellungen) |
 | `whitelist` | aus | – | [Whitelist für alle Server](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/whitelist.md) |
-| `party`, `friends`, `names`, `blindness`, `npc`, `coins` | aus | – | [Party](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/party.md), [Freunde](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/friends.md), [Namen](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/names.md), [kurz blind beim Reisen](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/travel.md), [NPCs](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/npc.md), [Geld als Item](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/money.md#geld-als-item). Schalten mit `/cyberente enable\|disable <funktion>`, gilt nach einem Neustart |
+| `party`, `names`, `npc`, `coins` | aus | – | [Party](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/party.md), [Namen](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/names.md), [NPCs](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/npc.md), [Geld als Item](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/money.md#geld-als-item). Schalten mit `/core features enable\|disable <funktion>`, gilt nach einem Neustart |
 
 ## `death-messages.json`
 

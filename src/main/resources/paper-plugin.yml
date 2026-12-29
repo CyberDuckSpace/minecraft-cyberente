@@ -88,9 +88,6 @@ permissions:
   cyberente.menu:
     description: Erlaubt /menu (/m) - Schnellmenü mit Knöpfen für die wichtigsten Befehle (auch über die Quick Actions).
     default: true
-  cyberente.features:
-    description: Erlaubt /cyberente features - Funktionen des Plugins an- und ausschalten.
-    default: op
   cyberente.spawn:
     description: Erlaubt /spawn - zum Spawn des Servers teleportieren (nach dem Countdown teleport.spawnWarmupSeconds).
     default: true
@@ -129,4 +126,10 @@ permissions:
     default: op
   cyberente.vanish:
     description: Erlaubt /vanish - für andere Spieler unsichtbar werden (leise Truhen, keine Beitrittsmeldung).
+    default: op
+  cyberente.friends:
+    description: Erlaubt /friend - Freunde, Anfragen und Nachspringen, auch über mehrere Server.
+    default: true
+  cyberente.summon:
+    description: Erlaubt /summon cyberente:<was> - besondere Mobs und Meteoroiden der CyberEnte-Plugins.
     default: op

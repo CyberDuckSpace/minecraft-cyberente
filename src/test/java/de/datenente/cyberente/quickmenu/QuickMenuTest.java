@@ -26,8 +26,8 @@ package de.datenente.cyberente.quickmenu;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import de.datenente.cyberente.commands.SignCommand;
-import de.datenente.cyberente.root.RootCommand;
+import de.datenente.cyberente.commands.HelpSubcommand;
+import de.datenente.cyberente.menu.MenuAnswers;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -46,16 +46,14 @@ class QuickMenuTest {
         for (QuickMenu.Entry entry : QuickMenu.Entry.values()) permissions.add(entry.permission());
         for (QuickMenu.Stat stat : QuickMenu.STATS) permissions.add(stat.permission());
         // Of the core
-        permissions.remove(RootCommand.PERMISSION);
+        permissions.remove(HelpSubcommand.PERMISSION);
         for (String permission : permissions) {
             assertTrue(pluginYml.contains("  " + permission + ":"), () -> "Fehlt in paper-plugin.yml: " + permission);
         }
     }
 
     @Test
-    void longSignLinesAreCut() {
-        String line = "x".repeat(SignCommand.MAX_LINE_LENGTH + 5);
-        assertEquals(SignCommand.MAX_LINE_LENGTH, SignMenu.fit(line).length());
-        assertEquals("kurz", SignMenu.fit("kurz"));
+    void aSignAlwaysHasFourLines() {
+        assertEquals(List.of("", "", "", ""), SignMenu.typedLines(MenuAnswers.NONE));
     }
 }

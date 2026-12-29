@@ -13,7 +13,7 @@ version = project.property("version")
 // Versions shared by compileOnly and the test server (runServer/runFolia)
 def serverVersion = "26.2"
 // Release of CyberEnte-Core: the library and the plugin the test server downloads
-def coreVersion = "4.0.0"
+def coreVersion = "5.0.0"
 // A jar built locally instead of the release: ./gradlew build -PcoreJar=/path/CyberEnte-Core-paper.jar
 def localCore = providers.gradleProperty("coreJar").orNull
 def core = localCore ? files(localCore) : "de.datenente:CyberEnte-Core:${coreVersion}@jar"
@@ -144,14 +144,18 @@ tasks.register("serverTest", xyz.jpenilla.runpaper.task.RunServer) {
         folder.deleteDir()
         def data = new File(folder, "plugins/CyberEnte")
         data.mkdirs()
-        new File(folder, "server.properties").text = "server-port=0\nonline-mode=false\nlevel-type=flat\n"
+        new File(folder, "server.properties").text = "server-port=0\nonline-mode=false\nlevel-type=flat\naccepts-transfers=true\n"
         new File(data, "config.json").text = '{"configVersion": 1, "installSpace": false}'
         new File(data, "updater.json").text = '{"enabled": false}'
+        // As the core left it when friends and the blindness were there
+        def settings = [configVersion: 1, friends: [enabled: true], blindness: [enabled: false]]
         if (database != null) {
             def (host, port) = database.split(":")
             new File(data, "mysql.json").text = groovy.json.JsonOutput.toJson(
                     [host: host, port: port as int, username: "root", password: "servertest", database: "cyberente"])
+            settings.network = [enabled: true, database: "cyberente", server: "test", host: "127.0.0.1"]
         }
+        new File(data, "core.json").text = groovy.json.JsonOutput.toJson(settings)
     }
     systemProperty("servertest.database", database != null)
     doLast {

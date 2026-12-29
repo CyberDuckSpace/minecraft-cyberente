@@ -31,6 +31,7 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+import de.datenente.cyberente.root.RootCommand;
 import de.datenente.cyberente.root.RootPart;
 import java.util.HashSet;
 import java.util.List;
@@ -45,8 +46,17 @@ class HelpIndexTest {
     private static final String OP = "cyberente.op";
 
     private final HelpTopics topics = HelpTopics.bundled(Logger.getLogger(HelpIndexTest.class.getName()));
-    private final HelpIndex index =
-            new HelpIndex(this.topics, () -> List.of(new RootPart.Entry("update", OP, "", "/update")), OP::equals);
+    private final HelpIndex index = new HelpIndex(this.topics, OP::equals);
+
+    HelpIndexTest() {
+        this.index.addRoot(HelpPlugin.CYBERENTE, root("cyberente restart"));
+    }
+
+    private static RootCommand root(String entry) {
+        RootCommand root = mock(RootCommand.class);
+        when(root.entries()).thenReturn(List.of(new RootPart.Entry(entry, OP, "", "/" + entry)));
+        return root;
+    }
 
     private static Command command(String name, String permission) {
         Command command = mock(Command.class);
@@ -83,7 +93,7 @@ class HelpIndexTest {
     void withoutATopicThePermissionDecides() {
         this.index.add(HelpPlugin.CYBERENTE, List.of(command("ping", "a"), command("heal", OP)));
         assertEquals(List.of("ping"), names(HelpGroup.GENERAL, sender(true)));
-        assertEquals(List.of("heal", "update"), names(HelpGroup.TEAM, sender(true)));
+        assertEquals(List.of("heal", "cyberente restart"), names(HelpGroup.TEAM, sender(true)));
     }
 
     @Test
@@ -101,8 +111,10 @@ class HelpIndexTest {
         this.index.add(HelpPlugin.CYBERENTE, List.of(command("spawn", "a")));
         assertEquals(List.of("mission"), names(HelpPlugin.SPACE, sender(false)));
         assertEquals(List.of("build", "mission"), names(HelpPlugin.SPACE, sender(true)));
-        assertEquals(List.of("spawn", "update"), names(HelpPlugin.CYBERENTE, sender(true)));
+        assertEquals(List.of("cyberente restart", "spawn"), names(HelpPlugin.CYBERENTE, sender(true)));
         assertEquals(List.of(), names(HelpPlugin.CORE, sender(true)));
+        this.index.addRoot(HelpPlugin.CORE, root("core features"));
+        assertEquals(List.of("core features"), names(HelpPlugin.CORE, sender(true)));
     }
 
     private List<String> names(HelpPlugin plugin, CommandSender sender) {

@@ -1071,3 +1071,17 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
   `/money give|take|set` entfällt. Preise und Buchungen stehen nur gekürzt da, wenn nichts wegfällt.
 - **Annahmen, nicht bestätigt:** höchstens 1.000.000 je Item; ein verlorenes Item ist verlorenes Geld; ohne Platz im Inventar bleibt das Geld auf dem Konto.
 - **Status:** umgesetzt, noch nicht installiert
+
+## ADR-071: Befehle beim passenden Plugin, ein Fenster für alle Schalter
+
+- **Entscheidung (User, 2026-12-29):** Core hat nur `/core`, `/server`, `/settings` und `/update`, alles Übrige aus Core gehört zu CyberEnte. `/core`, `/cyberente`
+  und `/space` haben alle `features` und `version`, das kurze `enable|disable` entfällt. `/item` mit eigenen Items und `/cyberente update` entfallen,
+  `/cyberente restart now` kommt dazu.
+- **Umsetzung:**
+  - Freunde, `/invsee`, `/summon` und die Blindheit beim Reisen liegen ganz in CyberEnte. Tabellen, Permissions und Werte der Spieler heißen wie vorher.
+  - Party, Geld, NPCs und `/give` haben ihren Code weiter in Core, weil Space ihn mitbenutzt. CyberEnte meldet die Befehle an.
+  - Core hebt `friends` und `blindness` in seiner `config.json` auf, bis CyberEnte sie übernommen hat, und gibt ihm geänderte Texte (`MovedTexts`).
+- **Konsequenzen:** Core, CyberEnte und Space müssen im selben Neustart aktualisiert werden. Core allein hat kein `/party` und kein `/coins`.
+- **Nachtrag (User, 2026-12-29):** `/cyberente give` entfällt, `/give` kann dasselbe. `/cyberente whitelist` ist jetzt `/whitelist` und ersetzt den
+  Befehl von Minecraft: Die Datenbank füllt die Whitelist des Servers beim Start und im Betrieb. Ohne Datenbank kommen nur OPs hinein.
+- **Status:** umgesetzt, noch nicht installiert

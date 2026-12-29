@@ -79,17 +79,36 @@
       "lines": [
         { "feature": "spawn", "text": "<yellow>/spawn</yellow> bringt dich aus jeder Welt nach kurzem Countdown zum Spawn des Servers (nicht bewegen)." },
         { "feature": "warps", "text": "<yellow>/warp</yellow> zeigt alle Warps, <yellow>/warp \\<name></yellow> bringt dich direkt hin, auch mit Countdown." },
+        { "feature": "homes", "text": "<yellow>/home list</yellow> zeigt deine Homes: Ein Klick bringt dich hin, dort setzt und löschst du sie auch. <yellow>/home \\<name></yellow> geht direkt." },
         { "feature": "backTeleport", "text": "<yellow>/back</yellow> bringt dich zurück an den Ort vor deinem letzten Teleport, auch mit Countdown." },
         { "feature": "backDeath", "text": "Nach einem Tod bringt dich <yellow>/back</yellow> an den Ort, an dem du gestorben bist, auch mit Countdown." },
         { "feature": "tpa", "text": "<yellow>/tpa \\<spieler></yellow> fragt, ob du dich zu ihm teleportieren darfst, <yellow>/tpahere \\<spieler></yellow>, ob er zu dir kommt. Ohne Namen wählst du den Spieler aus einer Liste." },
         { "feature": "tpa", "text": "Wer gefragt wird, klickt <green>[Annehmen]</green> oder <red>[Ablehnen]</red> (Bedrock: Formular) bzw. schreibt <yellow>/tpaccept</yellow> oder <yellow>/tpdeny</yellow>. Die Anfrage gilt eine Minute." },
-        { "feature": "tpa", "text": "Nach dem Annehmen läuft ein kurzer Countdown: stehen bleiben \u2013 wer geht oder Schaden nimmt, bricht den Teleport ab. Man landet immer sicher neben dem anderen, fliegt er, auf dem Boden unter ihm." }
+        { "feature": "tpa", "text": "Nach dem Annehmen läuft ein kurzer Countdown: stehen bleiben \u2013 wer geht oder Schaden nimmt, bricht den Teleport ab. Man landet immer sicher neben dem anderen, fliegt er, auf dem Boden unter ihm." },
+        { "feature": "blindness", "text": "Beim Teleportieren und beim Reisen mit einem Raumschiff wird es kurz dunkel, bei Befehlen schon kurz vorher. Das schaltest du in <yellow>/settings</yellow> mit <white>Kurz blind beim Reisen</white> ab." }
+      ]
+    },
+    {
+      "name": "friends",
+      "group": "network",
+      "commands": ["friend"],
+      "aliases": ["friend", "freunde"],
+      "permission": "cyberente.friends",
+      "feature": "friends",
+      "title": "Freunde",
+      "lines": [
+        "<yellow>/friend</yellow> öffnet das Menü: wer online ist und auf welchem Server, Anfragen und neue Freunde.",
+        "<yellow>/friend add \\<spieler></yellow> schickt eine Anfrage, auch wenn der Spieler offline oder auf einem anderen Server ist. Mit <yellow>/friend cancel</yellow> ziehst du sie zurück.",
+        "Beantworten: anklicken oder <yellow>/friend accept</yellow> und <yellow>/friend deny</yellow>. Offene Anfragen öffnet <yellow>/friend requests</yellow>.",
+        "<yellow>/friend jump \\<spieler></yellow> bringt dich auf den Server eines Freundes. Direkt zum Spieler geht es dann mit <yellow>/tpa</yellow>.",
+        "In <yellow>/settings</yellow> oder mit <yellow>/friend toggle</yellow> stellst du ein: Anfragen bekommen, nachspringen erlauben, Online-Status zeigen, Meldungen im Chat. Das gilt auf allen Servern.",
+        "<yellow>/friend remove \\<spieler></yellow> beendet eine Freundschaft."
       ]
     },
     {
       "name": "staff",
       "group": "team",
-      "commands": ["setspawn", "setwarp", "delwarp", "tp"],
+      "commands": ["setspawn", "setwarp", "delwarp", "tp", "summon"],
       "aliases": ["op"],
       "permission": "cyberente.vanish",
       "title": "OP-Werkzeuge",
