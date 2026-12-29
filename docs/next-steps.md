@@ -80,6 +80,13 @@ brauchen `Nodes.acceptOwnIds` (Core).
   - Autos und Boote kommen mit `feat/selling` in den Shop, sonst bekommt man keine mehr. In der live `shop.json` beim Installieren nachtragen.
   - Entschieden (User, 2026-12-29), noch zu bauen: Besitzer mit Ablauf, `/vehicle color` entfällt, vier neue Farben
     ([Konzept](concepts/missions-ships-party.md#gemeinsame-api-für-fahrzeuge)).
+- **Das Verkaufen ist gebaut** (2026-12-29, `feat/selling` in Space; Unit-Tests grün, Servertests nur kompiliert). Schalter `selling`, `station_shops`, `own_gear`, alle aus.
+  - Zuerst das Pack mit dem Aussehen von Vega (`assets/cyberente/textures/entity/npc/vega.png`), dann `selling` einschalten, sonst fehlt die Textur.
+  - In Etappe 2 mit simulierten Spielern prüfen: Verkaufsfenster bei Schließen, Tod, Weltwechsel, Absturz, vollem Inventar, Bedrock. Tageslimit mit zwei Servern.
+  - Möglicher Fehler auf Folia: Stoppt der Server, während jemand im Fenster etwas an der Maus hält, kommt der Stapel vielleicht doppelt zurück. Vor dem Release klären.
+  - Live `shop.json`: Autos und Boote (`vehicle:…`) nachtragen, die Eisenrüstung entfernen.
+  - Novas und Vegas in anderen Welten zählen als `other` und bieten mit `station_shops` nichts an. Offen: Sollen sie alles führen?
+- **Alle drei Agenten sind fertig,** ab hier gilt die Pause.
 - Eigene Belegung je Spieler (Space): in `master`, noch ohne Release, Hilfe und Doku. Das Release 1.4.0 kommt nach dem gemeinsamen Test.
 - **Umfang** (User, 2026-12-29): alles aus dem Plan. Reihenfolge: kleine Korrekturen → gemeinsame Verträge mit Anzeige je Bereich → Befehle neu ordnen → Bordmenü → alle Menüs auf die gemeinsame API → Verkaufen im Shop, mit Shops je Station und selbst besorgter Ausrüstung → Stationskiste und Lagerräume → [Frachtboxen](concepts/missions-ships-party.md#frachtboxen) → Kampfanzug →
   Mod-Fenster und Geyser-Versuch → Kampf-Sachen mit Panzerwagen → Wachen → Flugzeuge → Basen in `earth`, `nether`, `end` → Verdania → Rennstrecken.

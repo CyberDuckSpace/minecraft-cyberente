@@ -223,7 +223,7 @@ eingepackt. Fahrzeug heißt es für Spieler weiter.
 
 Werte und Preise sind Vorschläge und werden erst nach dem Spielen angepasst (User, 2026-12-28). Das gilt auch für Level und
 Belohnungen der Missionen. Schiffe bekommt man im Shop oder an der Werkbank, nicht kostenlos über `/vehicle`; dort stehen sie mit dem
-Hinweis darauf. `/vehicle color` gilt auch für sie. Spieler, Dorfbewohner und gezähmte Tiere trifft der Laser nicht.
+Hinweis darauf. Farbstoff färbt auch sie. Spieler, Dorfbewohner und gezähmte Tiere trifft der Laser nicht.
 
 **UFO** (User, 2026-12-28): Linksklick blitzt. Rechtsklick halten zieht hoch, bis es ganz drin ist; loslassen hält auf der Höhe, kurz
 drücken lässt los. Leertaste steigt immer. Ein blauer Strich innen im Cockpit (in der Textur) zeigt, wo vorne ist. Eingesaugte Spieler bekommen
