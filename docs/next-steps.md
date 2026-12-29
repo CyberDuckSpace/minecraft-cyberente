@@ -83,7 +83,7 @@ Agenten setzen um, höchstens 4 gleichzeitig (User, 2026-12-29), ein Koordinator
   Space baut damit, Unit-Tests grün. Das Pack sammelt sich auf `work/stage-1` (Vega und 16 Farben, ohne neue Version).
   Bauen: `~/.cache/cyberente-agents/space-build.sh <Ordner>`. In Arbeit:
   - Servertests: CyberEnte auf Paper 26.3 bestanden (93). Core (in `feat/stage-1`) und Space (`fix/server-tests`) werden repariert, danach 26.2 und Folia
-  - `feat/verdania` (Space, Pack `work/verdania`): Verdania, dazu das Aussehen von Gaia
+  - Alles aus dem Plan ist gebaut und in `feat/stage-1` (Pack `work/stage-1`) zusammengeführt. Es fehlen die Tests, siehe „Testlücken“.
 - Eigene Belegung je Spieler (Space): in `master`, noch ohne Release, Hilfe und Doku. Das Release 1.4.0 kommt nach dem gemeinsamen Test.
 - **Umfang** (User, 2026-12-29): alles aus dem Plan. **Reihenfolge nach Aufwand,** klein zuerst (User, 2026-12-29), nach den drei laufenden Zweigen:
   - Mittel: Geyser-Versuch für Bedrock (Menüs und ein Auto)
@@ -156,6 +156,10 @@ Nach der Installation mit dem User durchgehen. Umgesetzt ist jeweils die Empfehl
 | Bedrock: dunkle Formulare und Kampfauto aus dem Addon erst nach einem Test auf einem echten Gerät einschalten, danach die anderen Fahrzeuge? | ja |
 | Flugzeuge: Voreinstellung „wie das UFO“, die Wahl gilt nur für Flugzeuge, nicht für Raumschiffe? | ja |
 | Flugzeuge: Verkauf nur bei Nova auf dem Mond, Frachtflugzeug ohne Laser, Motorgeräusch aus Minecraft? | ja |
+| Verdania: überall Luft und normale Schwerkraft, nur die Station ist geschützt, draußen darf jeder bauen? | ja |
+| Verdania: keine Monster von selbst, Portale führen dort nirgendwohin? | ja |
+| Verdania: Die Leitung heißt Silva, der Rohstoff Leuchtharz und bringt 6 Coins? | ja |
+| Verdania: Der Kristallhirsch lässt sich nicht reiten oder zähmen, die Tiere geben keine eigene Beute? | ja |
 | Ein hellgraues UFO sieht ohne Pack aus wie das ungefärbte | so gelassen |
 
 **Entschieden** (User, 2026-12-29): Raider selten auch auf dem Mond. In Schutzzonen ist jeder Schaden aus. Die Party darf mit einem Fahrzeug alles wie der Besitzer. Frei wird es 30 Minuten
