@@ -24,15 +24,13 @@
 package de.datenente.cyberente.commands.teleport;
 
 import de.datenente.cyberente.back.Teleports;
-import de.datenente.cyberente.menu.MenuDialogs;
+import de.datenente.cyberente.menu.Menu;
+import de.datenente.cyberente.menu.MenuEntry;
+import de.datenente.cyberente.menu.Menus;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.places.SafePlace;
 import de.datenente.cyberente.platform.BedrockPlayers;
 import de.datenente.cyberente.scheduler.TaskScheduler;
-import io.papermc.paper.registry.data.dialog.ActionButton;
-import io.papermc.paper.registry.data.dialog.DialogBase;
-import io.papermc.paper.registry.data.dialog.body.DialogBody;
-import io.papermc.paper.registry.data.dialog.type.DialogType;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -51,7 +49,7 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * Teleport requests between players ({@code /tpa}, {@code /tpahere}, {@code /tpaccept}, {@code /tpdeny}): the target
- * gets clickable buttons in the chat (Java) or a form (Bedrock, Paper dialog via Geyser). After accepting, the player
+ * gets clickable buttons in the chat (Java) or a form (Bedrock). After accepting, the player
  * who is teleported waits {@code tpaWarmupSeconds} ({@link TeleportWarmup}).
  *
  * <p>Folia: requests and warmups live in thread-safe maps; everything at a player runs on his thread, the position of
@@ -78,7 +76,7 @@ public class TpaService implements Listener {
     final TaskScheduler scheduler;
     final Messages messages;
     final BedrockPlayers bedrockPlayers;
-    final MenuDialogs dialogs;
+    private final Menus menus;
     final Settings settings;
     final TpaBook book;
     private final Teleports teleports;
@@ -88,14 +86,14 @@ public class TpaService implements Listener {
             TaskScheduler scheduler,
             Messages messages,
             BedrockPlayers bedrockPlayers,
-            MenuDialogs dialogs,
+            Menus menus,
             Teleports teleports,
             TeleportWarmup warmup,
             Settings settings) {
         this.scheduler = scheduler;
         this.messages = messages;
         this.bedrockPlayers = bedrockPlayers;
-        this.dialogs = dialogs;
+        this.menus = menus;
         this.settings = settings;
         this.teleports = teleports;
         this.warmup = warmup;
@@ -146,19 +144,19 @@ public class TpaService implements Listener {
         String name = request.requesterName();
         String key = request.direction() == TpaBook.Direction.HERE ? "teleport.request-here" : "teleport.request";
         if (this.bedrockPlayers.isBedrock(target)) {
-            ActionButton accept = this.dialogs.button(
-                    this.messages.text("teleport.button.accept"),
-                    Material.LIME_DYE,
-                    (clicker, view) -> answer(clicker, name, request.number(), Answer.ACCEPT));
-            ActionButton deny = this.dialogs.button(
-                    this.messages.text("teleport.button.deny"),
-                    Material.RED_DYE,
-                    (clicker, view) -> answer(clicker, name, request.number(), Answer.DENY));
-            DialogBase base = DialogBase.builder(this.messages.text("teleport.dialog.title"))
-                    .body(List.of(
-                            DialogBody.plainMessage(this.messages.text(key, name, this.settings.timeoutSeconds()))))
-                    .build();
-            this.dialogs.showDialog(target, base, DialogType.confirmation(accept, deny));
+            this.menus.show(
+                    target,
+                    Menu.question(
+                            this.messages.text("teleport.dialog.title"),
+                            List.of(this.messages.text(key, name, this.settings.timeoutSeconds())),
+                            MenuEntry.of(
+                                    this.messages.text("teleport.button.accept"),
+                                    Material.LIME_DYE,
+                                    clicker -> answer(clicker, name, request.number(), Answer.ACCEPT)),
+                            MenuEntry.of(
+                                    this.messages.text("teleport.button.deny"),
+                                    Material.RED_DYE,
+                                    clicker -> answer(clicker, name, request.number(), Answer.DENY))));
             return;
         }
         target.sendMessage(this.messages.text(key, name, this.settings.timeoutSeconds()));
@@ -234,28 +232,25 @@ public class TpaService implements Listener {
     /** The player picker of {@code /tpa} without a name (Java and Bedrock): one button per visible player. */
     public void pick(Player requester, TpaBook.Direction direction) {
         boolean here = direction == TpaBook.Direction.HERE;
-        List<ActionButton> buttons = new ArrayList<>();
+        List<MenuEntry> buttons = new ArrayList<>();
         for (Player online : Bukkit.getOnlinePlayers()) {
             if (online.equals(requester) || !requester.canSee(online)) continue;
             String name = online.getName();
-            buttons.add(this.dialogs.button(
+            buttons.add(MenuEntry.of(
                     Component.text(name),
                     Material.PLAYER_HEAD,
-                    (clicker, view) -> clicker.performCommand((here ? "tpahere " : "tpa ") + name)));
+                    clicker -> clicker.performCommand((here ? "tpahere " : "tpa ") + name)));
         }
         if (buttons.isEmpty()) {
             this.messages.send(requester, "teleport.nobody");
             return;
         }
-        ActionButton close =
-                ActionButton.builder(this.messages.text("menu.close")).build();
-        DialogBase base = DialogBase.builder(
-                        this.messages.text(here ? "teleport.pick.title-here" : "teleport.pick.title"))
-                .build();
-        this.dialogs.showDialog(
+        this.menus.show(
                 requester,
-                base,
-                DialogType.multiAction(buttons).columns(2).exitAction(close).build());
+                Menu.list(this.messages.text(here ? "teleport.pick.title-here" : "teleport.pick.title"))
+                        .buttons(buttons)
+                        .searchable()
+                        .build());
     }
     // endregion
 

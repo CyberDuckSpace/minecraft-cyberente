@@ -27,94 +27,66 @@ import de.datenente.cyberente.commands.help.HelpGroup;
 import de.datenente.cyberente.commands.help.HelpIndex;
 import de.datenente.cyberente.commands.help.HelpPlugin;
 import de.datenente.cyberente.commands.help.HelpTopics;
-import de.datenente.cyberente.menu.MenuDialogs;
-import de.datenente.cyberente.menu.TextPage;
+import de.datenente.cyberente.menu.Menu;
+import de.datenente.cyberente.menu.MenuEntry;
+import de.datenente.cyberente.menu.Menus;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.utils.Message;
-import io.papermc.paper.registry.data.dialog.ActionButton;
-import io.papermc.paper.registry.data.dialog.DialogBase;
-import io.papermc.paper.registry.data.dialog.body.DialogBody;
-import io.papermc.paper.registry.data.dialog.type.DialogType;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.function.Consumer;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.JoinConfiguration;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 
-/** The help as forms, for Bedrock players: groups, their commands and guides, with a way back everywhere. */
+/** The help to click on: groups or plugins, their guides and commands. On the player's thread. */
 public final class HelpMenu {
 
-    private final MenuDialogs dialogs;
+    /** Token in messages.json for the name inside a click argument (placeholders do not work there). */
+    private static final String COMMAND_TOKEN = "%command%";
+
+    private final Menus menus;
     private final Messages messages;
     private final HelpTopics topics;
     private final HelpIndex index;
 
-    public HelpMenu(MenuDialogs dialogs, Messages messages, HelpTopics topics, HelpIndex index) {
-        this.dialogs = dialogs;
+    public HelpMenu(Menus menus, Messages messages, HelpTopics topics, HelpIndex index) {
+        this.menus = menus;
         this.messages = messages;
         this.topics = topics;
         this.index = index;
     }
 
-    /** The overview: a button per group. */
+    // region Groups
+    /** The overview: a button per group. The search looks into all of them. */
     public void open(Player player) {
-        List<ActionButton> buttons = new ArrayList<>();
+        List<MenuEntry> everything = new ArrayList<>();
+        Menu.Builder menu = Menu.list(this.messages.text("help.title"));
         for (HelpGroup group : this.index.groups(player)) {
-            buttons.add(this.dialogs.button(
-                    this.messages.text(group.titleKey()), Material.BOOK, (clicker, view) -> group(clicker, group)));
+            menu.button(
+                    MenuEntry.of(this.messages.text(group.titleKey()), Material.BOOK, clicker -> group(clicker, group))
+                            .withHint(this.messages.text(group.infoKey())));
+            everything.addAll(entries(player, group));
         }
-        ActionButton close =
-                ActionButton.builder(this.messages.text("menu.close")).build();
-        Component title = this.messages.text("help.title");
-        this.dialogs.show(player, title, List.of(), List.of(), buttons, MenuDialogs.COLUMNS, close);
+        this.menus.show(player, menu.searchable(everything).build());
     }
 
-    /** The plugins of {@code /help}: a button each. */
-    public void plugins(Player player) {
-        List<ActionButton> buttons = Arrays.stream(HelpPlugin.values())
-                .filter(plugin -> !this.index.lines(plugin, player).isEmpty())
-                .map(plugin -> this.dialogs.button(
-                        Component.text(plugin.title()),
-                        Material.KNOWLEDGE_BOOK,
-                        (clicker, view) -> plugin(clicker, plugin)))
-                .toList();
-        ActionButton close =
-                ActionButton.builder(this.messages.text("menu.close")).build();
-        Component title = this.messages.text("help.plugins-title");
-        this.dialogs.show(player, title, List.of(), List.of(), buttons, MenuDialogs.COLUMNS, close);
-    }
-
-    /** The commands of a plugin as text. */
-    public void plugin(Player player, HelpPlugin plugin) {
-        ActionButton back = this.dialogs.button(
-                this.messages.text("menu.back"), Material.ARROW, (clicker, view) -> plugins(clicker));
-        page(player, Component.text(plugin.title()), text(this.index.lines(plugin, player)), back);
-    }
-
-    private List<Component> text(List<HelpIndex.Line> lines) {
-        return lines.stream()
-                .map(line -> this.messages.text("help.dialog.command", line.command(), line.description()))
-                .toList();
-    }
-
-    /** The commands of a group as text and a button per guide. */
+    /** The guides of a group and its commands. */
     public void group(Player player, HelpGroup group) {
-        List<Component> lines = text(this.index.lines(group, player));
-        List<ActionButton> buttons = this.index.guides(group, player).stream()
-                .map(topic -> this.dialogs.button(
-                        Component.text(topic.title()), Material.BOOK, (clicker, view) -> topic(clicker, topic)))
-                .toList();
-        ActionButton back =
-                this.dialogs.button(this.messages.text("menu.back"), Material.ARROW, (clicker, view) -> open(clicker));
-        Component title = this.messages.text(group.titleKey());
-        if (buttons.isEmpty()) {
-            page(player, title, lines, back);
-            return;
+        list(player, this.messages.text(group.titleKey()), entries(player, group), this::open);
+    }
+
+    private List<MenuEntry> entries(Player player, HelpGroup group) {
+        List<MenuEntry> entries = new ArrayList<>();
+        for (HelpTopics.Topic topic : this.index.guides(group, player)) {
+            entries.add(
+                    MenuEntry.of(Component.text(topic.title()), Material.WRITTEN_BOOK, clicker -> topic(clicker, topic))
+                            .withHint(this.messages.text("help.menu.guide")));
         }
-        List<DialogBody> body = lines.isEmpty() ? List.of() : List.of(body(lines));
-        this.dialogs.show(player, title, body, List.of(), buttons, MenuDialogs.COLUMNS, back);
+        entries.addAll(commands(this.index.lines(group, player)));
+        return entries;
     }
 
     /** One help topic. Its lines are fixed texts from help.json, no player input. */
@@ -122,18 +94,58 @@ public final class HelpMenu {
         List<Component> lines = this.topics.lines(topic).stream()
                 .map(line -> Message.text(line))
                 .toList();
-        ActionButton back = this.dialogs.button(
-                this.messages.text("menu.back"), Material.ARROW, (clicker, view) -> group(clicker, topic.group()));
-        page(player, this.messages.text("help.topic-title", topic.title()), lines, back);
+        this.menus.show(
+                player,
+                Menu.text(
+                        this.messages.text("help.topic-title", topic.title()),
+                        Component.join(JoinConfiguration.newlines(), lines),
+                        this.menus.back(clicker -> group(clicker, topic.group()))));
+    }
+    // endregion
+
+    // region Plugins
+    /** The plugins of {@code /help}: a button each. The search looks into all of them. */
+    public void plugins(Player player) {
+        List<HelpPlugin> plugins = Arrays.stream(HelpPlugin.values())
+                .filter(plugin -> !this.index.lines(plugin, player).isEmpty())
+                .toList();
+        Menu.Builder menu = Menu.list(this.messages.text("help.plugins-title"));
+        for (HelpPlugin plugin : plugins) {
+            menu.button(MenuEntry.of(
+                    Component.text(plugin.title()), Material.KNOWLEDGE_BOOK, clicker -> plugin(clicker, plugin)));
+        }
+        List<MenuEntry> everything = plugins.stream()
+                .flatMap(plugin -> commands(this.index.lines(plugin, player)).stream())
+                .toList();
+        this.menus.show(player, menu.searchable(everything).build());
     }
 
-    /** A text page with a single button (on Bedrock a form with one button). */
-    private void page(Player player, Component title, List<Component> lines, ActionButton back) {
-        DialogBase base = DialogBase.builder(title).body(List.of(body(lines))).build();
-        this.dialogs.showDialog(player, base, DialogType.notice(back));
+    /** The commands of a plugin. */
+    public void plugin(Player player, HelpPlugin plugin) {
+        list(player, Component.text(plugin.title()), commands(this.index.lines(plugin, player)), this::plugins);
+    }
+    // endregion
+
+    private void list(Player player, Component title, List<MenuEntry> entries, Consumer<Player> back) {
+        this.menus.show(
+                player,
+                Menu.list(title).buttons(entries).searchable().back(back).build());
     }
 
-    private static DialogBody body(List<Component> lines) {
-        return DialogBody.plainMessage(Component.join(JoinConfiguration.newlines(), lines), TextPage.TEXT_WIDTH);
+    private List<MenuEntry> commands(List<HelpIndex.Line> lines) {
+        return lines.stream()
+                .map(line -> MenuEntry.of(
+                                this.messages.text("help.menu.command", line.command()),
+                                Material.PAPER,
+                                clicker -> clicker.sendMessage(usage(line)))
+                        .withHint(Component.text(line.description())))
+                .toList();
+    }
+
+    /** What to type; on Java a click does it. */
+    private Component usage(HelpIndex.Line line) {
+        // The name is a fixed command name, so it may go into the raw click argument
+        String template = this.messages.raw("help.menu.usage").replace(COMMAND_TOKEN, line.command());
+        return Message.text(template, line.usage());
     }
 }

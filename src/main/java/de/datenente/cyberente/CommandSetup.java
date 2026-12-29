@@ -53,10 +53,10 @@ import de.datenente.cyberente.features.Switches;
 import de.datenente.cyberente.hibernate.database.PlayerDatabase;
 import de.datenente.cyberente.invsee.InvseeCommand;
 import de.datenente.cyberente.listeners.*;
+import de.datenente.cyberente.menu.MenuArea;
 import de.datenente.cyberente.menu.MenuButton;
-import de.datenente.cyberente.menu.MenuDialogs;
 import de.datenente.cyberente.menu.MenuIcon;
-import de.datenente.cyberente.menu.MenuStyle;
+import de.datenente.cyberente.menu.Menus;
 import de.datenente.cyberente.menu.PluginTab;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.places.Arrival;
@@ -136,13 +136,12 @@ final class CommandSetup {
         commands.add(switched(Feature.SIGNS, signCommand));
         this.services.listen(signCommand);
 
-        MenuDialogs dialogs = new MenuDialogs(this.taskScheduler, this.messages);
-        QuickMenu quickMenu = quickMenu(dialogs, signCommand);
+        QuickMenu quickMenu = quickMenu(signCommand);
         quickMenu.setSettings(settingsButton(quickMenu));
         commands.add(menuCommand(quickMenu));
         TeleportWarmup warmup = warmup();
         Arrival arrival = new Arrival(this.taskScheduler, this.messages);
-        commands.addAll(teleportCommands(dialogs, teleports, warmup));
+        commands.addAll(teleportCommands(teleports, warmup));
         commands.addAll(warpCommands(quickMenu, teleports, arrival, warmup));
         commands.add(backCommand(teleports, arrival, warmup));
 
@@ -167,13 +166,14 @@ final class CommandSetup {
         HelpTopics topics = HelpTopics.bundled(this.plugin.getLogger());
         for (Feature feature : Feature.values()) topics.feature(feature.id(), this.features.when(feature));
         HelpIndex index = new HelpIndex(topics, CommandSetup::isForOperators);
-        HelpMenu helpMenu = new HelpMenu(dialogs, this.messages, topics, index);
-        HelpSubcommand help = new HelpSubcommand(topics, index, helpMenu, this.core.getBedrockPlayers(), this.messages);
-        Command pluginHelp = new PluginHelpCommand(index, helpMenu, this.core.getBedrockPlayers(), this.messages);
+        PluginTab tab = new PluginTab(ROOT_NAME, this.messages.text("plugin.cyberente"), MenuIcon.of(Material.EGG));
+        HelpMenu helpMenu = new HelpMenu(helpMenus(tab), this.messages, topics, index);
+        HelpSubcommand help = new HelpSubcommand(topics, index, helpMenu, this.messages);
+        Command pluginHelp = new PluginHelpCommand(index, helpMenu, this.messages);
         registered.add(pluginHelp);
         commands.add(pluginHelp);
         help.addCommands(HelpPlugin.CYBERENTE, commands);
-        RootCommand root = root(help);
+        RootCommand root = root(tab, help);
         help.addRoot(HelpPlugin.CYBERENTE, root);
         registered.add(root);
         // Brigadier: the client gets the whole command tree (Bedrock via Geyser as choice lists)
@@ -185,10 +185,16 @@ final class CommandSetup {
         return new Result(root, quickMenu, topics, help);
     }
 
-    /** {@code /cyberente} with its subcommands, some of them from the core. */
-    private RootCommand root(HelpSubcommand help) {
-        PluginTab tab = new PluginTab(ROOT_NAME, this.messages.text("plugin.cyberente"), MenuIcon.of(Material.EGG));
-        RootCommand root = new RootCommand(
+    /** The help is read more often than clicked, so a player can choose the chat only for it. */
+    private Menus helpMenus(PluginTab tab) {
+        MenuArea area =
+                new MenuArea("help", this.messages.text("settings.area.help"), MenuIcon.of(Material.KNOWLEDGE_BOOK));
+        return this.core.getMenus().in(this.core.getMenuAreas().add(tab, area));
+    }
+
+    /** {@code /cyberente} with its subcommands. */
+    private RootCommand root(PluginTab tab, HelpSubcommand help) {
+        return new RootCommand(
                         ROOT_NAME,
                         List.of("ce"),
                         ROOT_PERMISSION,
@@ -208,8 +214,6 @@ final class CommandSetup {
                         this.messages))
                 .add(new RestartSubcommand(this.core.getServerRestart(), this.messages))
                 .add(new VersionSubcommand(ROOT_NAME, ROOT_PERMISSION, this.messages));
-        this.core.getCyberEnteParts().forEach(root::add);
-        return root;
     }
 
     private static boolean isForOperators(String permission) {
@@ -274,9 +278,14 @@ final class CommandSetup {
                                 this.messages)));
     }
 
-    private QuickMenu quickMenu(MenuDialogs dialogs, SignCommand signCommand) {
+    private QuickMenu quickMenu(SignCommand signCommand) {
         return new QuickMenu(
-                dialogs, this.messages, this.core.getDatabases().getHomeDatabase(), signCommand, this.features);
+                this.core.getMenus(),
+                this.core.getTravelMenus(),
+                this.messages,
+                this.core.getDatabases().getHomeDatabase(),
+                signCommand,
+                this.features);
     }
 
     private MenuButton settingsButton(QuickMenu quickMenu) {
@@ -313,10 +322,7 @@ final class CommandSetup {
     private List<Command> warpCommands(
             QuickMenu quickMenu, Teleports teleports, Arrival arrival, TeleportWarmup warmup) {
         BooleanSupplier enabled = this.features.when(Feature.WARPS);
-        WarpMenu menu = new WarpMenu(
-                new MenuDialogs(this.taskScheduler, this.messages, MenuStyle.CHEST),
-                this.messages,
-                this.services.getWarps());
+        WarpMenu menu = new WarpMenu(this.core.getTravelMenus(), this.messages, this.services.getWarps());
         quickMenu.addButton(new MenuButton(
                 this.messages.text("menu.warps"),
                 WarpCommand.PERMISSION,
@@ -345,12 +351,12 @@ final class CommandSetup {
     }
 
     /** {@code /spawn}, {@code /setspawn} and the requests between players. */
-    private List<Command> teleportCommands(MenuDialogs dialogs, Teleports teleports, TeleportWarmup warmup) {
+    private List<Command> teleportCommands(Teleports teleports, TeleportWarmup warmup) {
         TpaService tpaService = new TpaService(
                 this.taskScheduler,
                 this.messages,
                 this.core.getBedrockPlayers(),
-                dialogs,
+                this.core.getTravelMenus(),
                 teleports,
                 warmup,
                 new TpaService.Settings(

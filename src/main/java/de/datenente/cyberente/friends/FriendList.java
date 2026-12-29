@@ -23,40 +23,28 @@
  */
 package de.datenente.cyberente.friends;
 
-import de.datenente.cyberente.messages.ChatList;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.network.Person;
 import de.datenente.cyberente.network.ServerNames;
-import de.datenente.cyberente.platform.BedrockPlayers;
-import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.event.ClickEvent;
-import org.bukkit.entity.Player;
 
-/** Friends and requests as lists in the chat. On the player's thread. */
+/** The friends of a player in order and in words. On the player's thread. */
 final class FriendList {
-
-    private static final int PAGE_SIZE = 10;
 
     private final FriendBook book;
     private final FriendView view;
     private final FriendControl control;
-    private final BedrockPlayers bedrockPlayers;
     private final Messages messages;
-    private final ChatList list;
 
-    FriendList(
-            FriendBook book, FriendView view, FriendControl control, BedrockPlayers bedrockPlayers, Messages messages) {
+    FriendList(FriendBook book, FriendView view, FriendControl control, Messages messages) {
         this.book = book;
         this.view = view;
         this.control = control;
-        this.bedrockPlayers = bedrockPlayers;
         this.messages = messages;
-        this.list = new ChatList(messages);
     }
 
     /** Those who are online first, then by name. */
@@ -80,73 +68,5 @@ final class FriendList {
     boolean canJump(Person friend) {
         Optional<String> server = this.view.serverOf(friend.id());
         return server.isPresent() && !this.control.isHere(server.get()) && this.control.allowsJump(friend);
-    }
-
-    // region Friends
-    /** @param page from 1 */
-    void showFriends(Player player, int page) {
-        if (!this.control.isReady(player)) return;
-        List<Person> friends = friendsOf(player.getUniqueId());
-        if (friends.isEmpty()) {
-            this.messages.send(player, "friend.list.none");
-            return;
-        }
-        long online = friends.stream()
-                .filter(friend -> this.view.serverOf(friend.id()).isPresent())
-                .count();
-        boolean clicks = !this.bedrockPlayers.isBedrock(player);
-        show(
-                player,
-                this.messages.text("friend.list.title", friends.size(), online),
-                friends.stream().map(friend -> friendLine(friend, clicks)).toList(),
-                page,
-                "/friend list ");
-    }
-
-    private Component friendLine(Person friend, boolean clicks) {
-        Component line = describe(friend);
-        if (!clicks || !canJump(friend)) return line;
-        return Component.textOfChildren(
-                line,
-                Component.space(),
-                this.messages
-                        .text("friend.button.jump")
-                        .clickEvent(ClickEvent.runCommand("/friend jump " + friend.name())));
-    }
-    // endregion
-
-    // region Requests
-    /** @param page from 1 */
-    void showRequests(Player player, int page) {
-        if (!this.control.isReady(player)) return;
-        List<Component> lines = new ArrayList<>();
-        boolean clicks = !this.bedrockPlayers.isBedrock(player);
-        for (Person requester : this.book.requestsTo(player.getUniqueId())) {
-            Component line = this.messages.text("friend.requests.from", this.view.name(requester));
-            Component buttons = clicks
-                    ? FriendDisplay.answers(this.messages, requester.name())
-                    : this.messages.text("friend.requests.answer-command", requester.name());
-            lines.add(Component.textOfChildren(line, Component.space(), buttons));
-        }
-        for (Person target : this.book.requestsOf(player.getUniqueId())) {
-            Component line = this.messages.text("friend.requests.to", this.view.name(target));
-            Component button = clicks
-                    ? this.messages
-                            .text("friend.button.cancel")
-                            .clickEvent(ClickEvent.runCommand("/friend cancel " + target.name()))
-                    : this.messages.text("friend.requests.cancel-command", target.name());
-            lines.add(Component.textOfChildren(line, Component.space(), button));
-        }
-        if (lines.isEmpty()) this.messages.send(player, "friend.requests.none");
-        else show(player, this.messages.text("friend.requests.title"), lines, page, "/friend requests ");
-    }
-    // endregion
-
-    private void show(Player player, Component title, List<Component> lines, int page, String command) {
-        int pages = (lines.size() + PAGE_SIZE - 1) / PAGE_SIZE;
-        int shown = Math.clamp(page, 1, pages);
-        player.sendMessage(this.list.title(title));
-        lines.stream().skip((long) (shown - 1) * PAGE_SIZE).limit(PAGE_SIZE).forEach(player::sendMessage);
-        if (pages > 1) player.sendMessage(this.list.pages(shown, pages, number -> command + number));
     }
 }

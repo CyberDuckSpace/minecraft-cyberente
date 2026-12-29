@@ -76,7 +76,7 @@ Im Plugin abstrahiert durch `scheduler/TaskScheduler` (siehe [architecture.md](a
 | `/invsee` | Fenster zeigt nur Kopien; jeder Klick wird im Thread des Ziels geprüft und gebucht, danach bekommt der Betrachter das Item in seinem Thread | `invsee/InvseeWindow`, `inventories/InventoryAccess` |
 | Kurz blind beim Reisen | Dunkel machen, warten und losreisen per `runOn(player)`; Folia hat kein Ereignis für Teleports, deshalb gehen alle Befehle durch `Teleports` | `travel/TravelFade`, `back/Teleports` |
 | `/gm` | Spielmodus per `runOn(target)`, Antwort an einen Spieler per `runOn(sender)` | `commands/GameModeCommand` |
-| Schnellmenü `/menu` | Dialog im Thread des Spielers gebaut; Knopf-Callbacks (Thread nicht dokumentiert) per `runOn(player)`, dort `performCommand` | `menu/MenuDialogs` |
+| Schnellmenü `/menu` | Dialog im Thread des Spielers gebaut; Knopf-Callbacks (Thread nicht dokumentiert) per `runOn(player)`, dort `performCommand` | `menu/Menus` |
 | Quick Actions (Klick im Datapack-Dialog) | `PlayerCustomClickEvent` → `runOn(player)` | `listeners/QuickMenuListener` |
 | Menü-Item (Rechtsklick) | `PlayerInteractEvent` im Thread des Spielers, öffnet den Dialog direkt | `listeners/QuickMenuListener`, `menu/MenuItem` |
 | Datapack `cyberente-menu` schreiben | `runGlobalLater(…, 2)` liest den Weltnamen, Datei-IO per `runAsync` | `CyberEnte`, `menu/QuickActionsDatapack` |

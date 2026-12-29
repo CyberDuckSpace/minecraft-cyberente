@@ -27,7 +27,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import de.datenente.cyberente.commands.HelpSubcommand;
-import de.datenente.cyberente.commands.SignCommand;
+import de.datenente.cyberente.menu.MenuAnswers;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -53,9 +53,7 @@ class QuickMenuTest {
     }
 
     @Test
-    void longSignLinesAreCut() {
-        String line = "x".repeat(SignCommand.MAX_LINE_LENGTH + 5);
-        assertEquals(SignCommand.MAX_LINE_LENGTH, SignMenu.fit(line).length());
-        assertEquals("kurz", SignMenu.fit("kurz"));
+    void aSignAlwaysHasFourLines() {
+        assertEquals(List.of("", "", "", ""), SignMenu.typedLines(MenuAnswers.NONE));
     }
 }

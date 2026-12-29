@@ -96,7 +96,7 @@ public final class CyberEnteServerTest extends ServerTestPlugin {
         }
         check("/cyberente has no short switches and no update", () -> {
             List<String> words = suggestions("cyberente ");
-            isTrue(words.containsAll(List.of("features", "give", "help", "restart", "version")), "only " + words);
+            isTrue(words.containsAll(List.of("features", "help", "restart", "version")), "only " + words);
             isTrue(!words.contains("enable") && !words.contains("update"), "still there: " + words);
         });
         check(
