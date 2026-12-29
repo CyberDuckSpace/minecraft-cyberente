@@ -339,7 +339,10 @@ Entschieden (User, 2026-12-28):
 | Stationskiste | Redstone-Truhe | gemeinsam für alle in dieser Station, zum Tauschen: Jeder legt hinein und nimmt heraus | Lagerraum |
 | Alle Stationen | Endertruhe | deine Lager in allen Stationen, Menü zur Auswahl, neue Stationen erscheinen von selbst | am anderen Ende der Station |
 
-- **Stationskiste:** beginnt mit 54 Plätzen. Alle zahlen Coins ein, bis das nächste Fach frei wird. Ein Verlauf zeigt, wer was hineingelegt und genommen hat. Mehrere Spieler
+- **Erweitern in zwei Schritten** (User, 2026-12-29), beides mit Space Coins: im Lager weitere Plätze freischalten und dazu weitere große Lager kaufen. Vorerst **höchstens 2 Seiten**
+  zu je 54 Plätzen, die Grenze steht in `storage.json`. Annahmen: Ein Lager beginnt mit 27 Plätzen und wächst reihenweise um 9 bis 54, danach gibt es die zweite Seite; das gilt je
+  Station und auch für die Stationskiste. Wer schon mehr hat, behält es.
+- **Stationskiste:** beginnt mit 27 Plätzen. Alle zahlen Coins ein, bis die nächste Reihe oder Seite frei wird. Ein Verlauf zeigt, wer was hineingelegt und genommen hat. Mehrere Spieler
   haben sie gleichzeitig offen, auch auf zwei Servern darf nichts doppelt entstehen.
 - Für die neuen Räume werden Mond und Mars neu erstellt, vorher Backup im Panel.
 
