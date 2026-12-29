@@ -542,7 +542,7 @@ in `/settings`. Kommt erst nach der Pause.
 **Grundlage:** Alle Menüs laufen schon über Core (`MenuDialogs`, `MenuStyle` mit `dialog`, `chest`, `chat`). Eine vierte Art `mod` gilt damit für alle Menüs von
 CyberEnte, Core und Space, ohne sie einzeln umzubauen.
 
-**Aussehen:** Zuerst zwei Entwürfe als Bild (dunkel mit Türkis, nah an Minecraft), dann entscheidet der User (2026-12-29).
+**Aussehen** (User, 2026-12-29): **dunkel mit Türkis**, ein Raumschiff-Bildschirm in den Farben des Logos (Entwurf A).
 
 | Schritt | Was | Aufwand |
 |---|---|---|

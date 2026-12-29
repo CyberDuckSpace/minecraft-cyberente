@@ -17,7 +17,7 @@ Punkte entfernen und den Stand anpassen.
 
 ## Stand
 
-Veröffentlicht: CyberEnte **4.0.0**, Core **4.2.0**, Space **1.2.0**, Resource Pack **4.1.1**, Java-Addon **2.0.0**, Bedrock-Addon **2.0.0** (Minecraft 26.3).
+Veröffentlicht: CyberEnte **4.0.0**, Core **4.3.0**, Space **1.3.0**, Resource Pack **4.1.1**, Java-Addon **2.0.0**, Bedrock-Addon **2.0.0** (Minecraft 26.3).
 Offene Prüfungen zu Fahrzeugen, Mond, UFO, Missionen, Hühnern und Zufallsrezepten:
 `docs/next-steps.md` in CyberEnte-Space. Was das Plugin kann, steht in [features.md](features.md), die Entscheidungen in
 [decisions.md](decisions.md).
@@ -55,8 +55,8 @@ brauchen `Nodes.acceptOwnIds` (Core).
 
 **Zwei Etappen** (User, 2026-12-29): erst alles umsetzen, mit Agenten und einem Koordinator, dann prüft ein Agent alles zusammen und behebt Fehler. Danach mergen.
 
-- Fertig, warten auf ihre Servertests und den Merge, vom User freigegeben: Core 4.3.0 (PR 28: Resource Pack zweiter Versuch, Link im Chat), Space 1.3.0 (PR 37: gemeinsame
-  Bedienung), CyberEnte 4.0.1 (PR 102: kurze Hinweise). Core 4.2.0 und Space 1.2.0 sind veröffentlicht, noch nicht auf den Servern.
+- Core 4.3.0 und Space 1.3.0 sind veröffentlicht, CyberEnte 4.0.1 folgt mit dem Merge von PR 102. Auf den Servern läuft noch der alte Stand.
+- **Umsetzung noch nicht freigegeben** (User, 2026-12-29): erst weiter planen. Core `feat/menu-areas` enthält einen ungeprüften Zwischenstand.
 - Space `feat/own-controls` (1.4.0, auf PR 37): eigene Belegung je Spieler, gebaut mit Unit-Tests, noch ohne Servertest.
 - **Umfang** (User, 2026-12-29): alles aus dem Plan. Reihenfolge: gemeinsame Verträge mit Anzeige je Bereich → Bordmenü → alle Menüs auf die gemeinsame API → Verkaufen im Shop → Kampfanzug →
   Mod-Fenster und Geyser-Versuch → Kampf-Sachen → Flugzeuge → Basen in `earth`, `nether`, `end` → Verdania → Wachen → Rennstrecken.
