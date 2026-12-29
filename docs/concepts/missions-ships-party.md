@@ -539,6 +539,10 @@ Plan nach der Prüfung des Codes, in dieser Reihenfolge:
 | Datei | Laden mit Vorlage und eine Regel für falsche Werte, statt fünfmal derselbe Block in Space | S |
 | Modul | sicheres Beenden wie in Core: Ein Fehler überspringt nicht den Rest | S |
 
+- **Hilfen in Inventaren** (User, 2026-12-29), überall gleich und über die API in Core: ein **i-Symbol** in der Ecke, das beim Drüberfahren (Bedrock: Antippen) kurz sagt, wofür das
+  Inventar da ist, und **blasse, wechselnde Bilder in leeren Plätzen** wie am Schmiedetisch, die zeigen, was hineingehört. Sie sind nur Bilder: Niemand kann sie herausnehmen.
+  Annahmen: Die blassen Bilder gibt es nur, wo ein Platz etwas Bestimmtes erwartet (Anzugbank, Verkaufen), nicht im Lager. Sind alle 54 Plätze für Items da (Lager,
+  Stationskiste), steht das i im Menü davor.
 - **Neue Funktionen** sind überall erst aus (User, 2026-12-29). Was heute an ist, bleibt an.
 - **Umbauen lohnt sich** (User, 2026-12-29), wo Code die API nicht nutzt oder eine fehlt. Core gibt deshalb seinen eigenen Schalter-Code (`CoreFeature`, `SwitchSubcommand`) für
   `Switches` auf.
