@@ -80,7 +80,7 @@ Agenten setzen um, höchstens 4 gleichzeitig (User, 2026-12-29), ein Koordinator
 - **Weiter seit 2026-12-29** (User). Alle drei Agenten sind fertig, die Zweige sind auf `feat/stage-1` je Repo zusammengeführt;
   Space baut damit, Unit-Tests grün. Das Pack sammelt sich auf `work/stage-1` (Vega und 16 Farben, ohne neue Version).
   Bauen: `~/.cache/cyberente-agents/space-build.sh <Ordner>`. In Arbeit:
-  - `feat/mod-menus` (Core, Java-Addon): Mod-Fenster, Schritte 2, 3 und 5 aus [Eigene Menüs](concepts/missions-ships-party.md#eigene-menüs-in-mod-und-addon)
+  - `feat/worlds` (Space): Basen in `earth`, `nether`, `end`
   - `feat/combat-suit` (Space, Pack `work/combat-suit`): Kampfanzug
   - `feat/geyser-trial` (Space, Pack `work/geyser-trial`, Bedrock-Addon): Versuch mit Formularen im eigenen Aussehen und einem Auto
   - `feat/cargo-boxes` (Space, Pack `work/cargo-boxes`): Frachtboxen und Traktorstrahl
@@ -96,7 +96,8 @@ Agenten setzen um, höchstens 4 gleichzeitig (User, 2026-12-29), ein Koordinator
     4. Auf beiden Servern, vom User freigegeben: Backup im Panel, Update-Befehl, Live-Configs anpassen, neu starten. CyberEnte-Server nur, wenn niemand online ist.
     5. Der User schaut es sich an, danach kommen die Fragen für den Schluss.
   - Mond und Mars dürfen auf dem Space-Server beim Installieren neu erstellt werden, dort ist noch nichts gebaut (User, 2026-12-29). `world` bleibt unberührt.
-  - `MenuDialogs` in Core löschen: CyberEnte, Core und Space nutzen es nicht mehr. Nach `feat/mod-menus`.
+  - `MenuDialogs` in Core löschen: CyberEnte, Core und Space nutzen es nicht mehr. Nach `feat/cargo-boxes`.
+  - Das Java-Addon mit den Menüfenstern liegt auf `feat/mod-menus`, noch ohne neue Version. In Etappe „Tests“ mit echtem Server und Mod zusammen prüfen.
   - Beim Installieren alle drei Plugins im selben Neustart.
   - Nach dem Leben auf dem Mars: Preise noch einmal gegen die Beute auf dem Mars rechnen. Trümmer, Raider und Meteoroiden dürfen Fahrzeuge nicht zerstören (Annahme). Wachen gelten auch für die
     Stationen auf Verdania, Erde, Nether und End (Annahme).
@@ -126,6 +127,8 @@ Nach der Installation mit dem User durchgehen. Umgesetzt ist jeweils die Empfehl
 | Missionsziel weicht aus, wenn dort mehr als 32 gebaute Säulen im Chunk stehen; kleinere Bauten zählen nicht? | ja |
 | Preise: `docs/economy.md` in Space (Auto ab 350, Jäger 10000, Netherit-Anzug 4000, Tageslimit 500, Smaragd 2)? | ja, einzelne ändert der User |
 | Das gewählte Angebot eines NPCs wirkt nur mit `station_shops`? | ja |
+| Mod-Fenster: Esc geht ein Menü zurück, E schließt alles? | ja |
+| Wer Inventar oder Chat gewählt hat, bekommt für Eingaben das Formular statt des Mod-Fensters? | ja |
 | Ein hellgraues UFO sieht ohne Pack aus wie das ungefärbte | so gelassen |
 
 **Entschieden** (User, 2026-12-29): Raider selten auch auf dem Mond. In Schutzzonen ist jeder Schaden aus. Die Party darf mit einem Fahrzeug alles wie der Besitzer. Frei wird es 30 Minuten
