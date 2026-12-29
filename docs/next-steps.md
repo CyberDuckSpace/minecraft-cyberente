@@ -83,7 +83,6 @@ Agenten setzen um, höchstens 4 gleichzeitig (User, 2026-12-29), ein Koordinator
   Space baut damit, Unit-Tests grün. Das Pack sammelt sich auf `work/stage-1` (Vega und 16 Farben, ohne neue Version).
   Bauen: `~/.cache/cyberente-agents/space-build.sh <Ordner>`. In Arbeit:
   - `feat/verdania` (Space, Pack `work/verdania`): Verdania, dazu das Aussehen von Gaia
-  - `feat/races` (Space): [Rennstrecken](concepts/race-track.md)
   - `feat/geyser-trial` (Space, Pack `work/geyser-trial`, Bedrock-Addon): Versuch mit Formularen im eigenen Aussehen und einem Auto
   - `feat/planes` (Space, Pack `work/planes`): Flugzeuge
 - Eigene Belegung je Spieler (Space): in `master`, noch ohne Release, Hilfe und Doku. Das Release 1.4.0 kommt nach dem gemeinsamen Test.
@@ -146,6 +145,12 @@ Nach der Installation mit dem User durchgehen. Umgesetzt ist jeweils die Empfehl
 | Angebot: Erde Grundausstattung und Fahrzeuge, Nether Grundausstattung und Kampf, End Grundausstattung? | ja |
 | Rahmen in den neuen Endstädten sind geschützt, dort gibt es also keine Elytren? | ja |
 | Nach dem Ausschalten bleiben `earth`, `nether` und `end` geschützt bestehen, mit `world_warps` weiter per `/warp` erreichbar? | ja |
+| Rennen: Wer nach dem Start aussteigt, verliert den Einsatz; stürzt der Server ab, gibt es alle Einsätze zurück? | ja |
+| Rennen: Party-Mitglieder sind nur ohne Einsatz automatisch dabei, sonst werden sie eingeladen? | ja |
+| Rennen: Preisgeld 1 Coin je 50 Blöcke, höchstens 100 für alle zusammen, erst ab zwei Fahrern im Ziel? | ja |
+| Rennen: Die Bestenliste zählt die beste Runde, gemeinsam für beide Server? | ja |
+| Rennen: Alle fahren denselben Sportwagen mit 80 km/h? | ja |
+| Rennen: Raus nach 60 s ohne Tor, 60 s Restzeit nach dem Ersten, Warteraum schließt nach 10 min? | ja |
 | Ein hellgraues UFO sieht ohne Pack aus wie das ungefärbte | so gelassen |
 
 **Entschieden** (User, 2026-12-29): Raider selten auch auf dem Mond. In Schutzzonen ist jeder Schaden aus. Die Party darf mit einem Fahrzeug alles wie der Besitzer. Frei wird es 30 Minuten
