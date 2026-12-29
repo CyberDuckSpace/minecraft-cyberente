@@ -31,7 +31,11 @@ import de.datenente.cyberente.core.CoreFeature;
 import de.datenente.cyberente.core.CyberEnteCore;
 import de.datenente.cyberente.deathmessages.DeathMessages;
 import de.datenente.cyberente.features.Feature;
+import de.datenente.cyberente.features.SwitchedRecipe;
+import de.datenente.cyberente.features.Switches;
 import de.datenente.cyberente.flags.FlagRegistry;
+import de.datenente.cyberente.friends.Friends;
+import de.datenente.cyberente.invsee.InvseeListener;
 import de.datenente.cyberente.listeners.*;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.network.Network;
@@ -42,6 +46,7 @@ import de.datenente.cyberente.quickmenu.QuickActionsDatapack;
 import de.datenente.cyberente.quickmenu.QuickMenu;
 import de.datenente.cyberente.recipes.BreadRecipe;
 import de.datenente.cyberente.recipes.PotionRecipe;
+import de.datenente.cyberente.root.RootCommand;
 import de.datenente.cyberente.scheduler.PaperFoliaTaskScheduler;
 import de.datenente.cyberente.scheduler.TaskScheduler;
 import de.datenente.cyberente.settings.MovedTexts;
@@ -58,11 +63,9 @@ import de.datenente.cyberente.staff.marks.MarkBoards;
 import de.datenente.cyberente.staff.marks.MarkLines;
 import de.datenente.cyberente.staff.marks.MarkView;
 import de.datenente.cyberente.staff.marks.StaffMarks;
-import de.datenente.cyberente.switches.SwitchLinks;
-import de.datenente.cyberente.switches.SwitchMenu;
-import de.datenente.cyberente.switches.SwitchedRecipe;
-import de.datenente.cyberente.switches.Switches;
 import de.datenente.cyberente.tablist.TabList;
+import de.datenente.cyberente.travel.TravelBlindness;
+import de.datenente.cyberente.travel.TravelFade;
 import de.datenente.cyberente.updater.JavaUpdateHttp;
 import de.datenente.cyberente.warps.Warps;
 import de.datenente.cyberente.welcome.NewestMod;
@@ -82,6 +85,7 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
 import org.bukkit.inventory.ItemStack;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Composition root: creates all services in {@link #start()} and hands them to listeners, commands and features via
@@ -129,8 +133,17 @@ public final class CyberEnteServices {
     HelpTopics helpTopics;
     HelpSubcommand help;
 
-    /** The lists of switches of all plugins point to each other. */
-    SwitchLinks switchLinks;
+    /** {@code /cyberente}. */
+    private RootCommand rootCommand;
+
+    @Getter(AccessLevel.NONE)
+    private @Nullable Friends friends;
+
+    /** For everything that takes a player far away, also of other plugins. */
+    private TravelFade travelFade;
+
+    @Getter(AccessLevel.NONE)
+    private final InvseeListener invseeListener = new InvseeListener();
 
     StairSittingListener stairSittingListener;
     DeathSkullListener deathSkullListener;
@@ -155,11 +168,10 @@ public final class CyberEnteServices {
         // Order matters: config.json takes the settings of storage.json (up to 3.7.0) before the core renames that file
         this.pluginConfig = new PluginConfig(logger, dataDirectory);
         this.core.startInventories();
+        takeSwitchesOfCore();
         this.features = new Switches<>(Feature.class, this.pluginConfig);
         MovedTexts.toSpace(dataDirectory, logger);
         this.messages = new Messages(CyberEnte.class, logger, dataDirectory, core.getMessages());
-        this.switchLinks = new SwitchLinks(
-                this.messages, new SwitchMenu(this.taskScheduler, this.messages, core.getBedrockPlayers()));
         this.messages.load();
 
         // Features
@@ -189,7 +201,9 @@ public final class CyberEnteServices {
         this.deathMessages.load();
 
         registerListeners();
+        if (this.features.isOn(Feature.FRIENDS)) startFriends();
         CommandSetup.Result commands = new CommandSetup(this.plugin, this).register();
+        this.rootCommand = commands.root();
         this.quickMenu = commands.quickMenu();
         this.helpTopics = commands.helpTopics();
         this.help = commands.help();
@@ -210,6 +224,33 @@ public final class CyberEnteServices {
         this.taskScheduler.runGlobalLater(this::installQuickActions, WORLD_LOAD_DELAY_TICKS);
     }
 
+    /** Friends and the blindness were in the core before. What is on stays on, what is off stays off. */
+    private void takeSwitchesOfCore() {
+        CoreConfig config = this.core.getCoreConfig();
+        if (config.movedSwitches().isEmpty()) return;
+        if (this.pluginConfig.takeSwitches(config.movedSwitches())) config.forgetMovedSwitches();
+    }
+
+    private void startFriends() {
+        this.friends = new Friends(
+                this.plugin,
+                this.core.getDatabases(),
+                this.core.getCoreConfig().getSharedDatabase(),
+                this.core.getNetwork(),
+                this.taskScheduler,
+                this.messages,
+                this.core.getPeopleMenus(),
+                this.core.getPlayerSettings(),
+                this.core.getBedrockPlayers(),
+                this.core.getPlayerNames());
+        this.friends.start();
+    }
+
+    /** Friends of players on all servers; empty if they are switched off. */
+    public Optional<Friends> getFriends() {
+        return Optional.ofNullable(this.friends);
+    }
+
     /** Which server of the network this is, for the greeting. */
     private Optional<String> serverPlace() {
         Network network = this.core.getNetwork();
@@ -221,6 +262,7 @@ public final class CyberEnteServices {
     /** What the core shows and asks: its commands and topics in the help, the servers in the menu, AFK and vanish. */
     private void connectCore(CommandSetup.Result commands) {
         commands.help().addCommands(HelpPlugin.CORE, this.core.getCommands());
+        commands.help().addRoot(HelpPlugin.CORE, this.core.getRootCommand());
         HelpTopics topics = commands.helpTopics();
         topics.add(CyberEnteCore.class, this.plugin.getLogger());
         topics.showWhile("money", () -> this.core.getMoney().isPresent());
@@ -232,15 +274,12 @@ public final class CyberEnteServices {
                         .isPresent());
         topics.showWhile("server", this.core.getNetwork()::isEnabled);
         topics.showWhile("party", () -> this.core.getParties().isPresent());
-        topics.showWhile("friends", () -> this.core.getFriends().isPresent());
         // These need a restart, so what counts is how the core has started
         CoreConfig coreConfig = this.core.getCoreConfig();
         boolean names = coreConfig.isEnabled(CoreFeature.NAMES);
-        boolean blindness = coreConfig.isEnabled(CoreFeature.BLINDNESS);
         boolean coins = coreConfig.isEnabled(CoreFeature.COINS);
         boolean npc = coreConfig.isEnabled(CoreFeature.NPC);
         topics.feature("names", () -> names);
-        topics.feature("blindness", () -> blindness);
         topics.feature("coins", () -> coins);
         topics.showWhile("npc", () -> npc);
         boolean whitelist = coreConfig.isEnabled(CoreFeature.WHITELIST);
@@ -290,6 +329,11 @@ public final class CyberEnteServices {
         if (this.taskScheduler != null) safely("scheduler shutdown", this.taskScheduler::shutdown);
 
         // 2. Entity / player state cleanup
+        if (this.travelFade != null) safely("departures", this.travelFade::stop);
+        if (this.friends != null) safely("friends", this.friends::stop);
+        if (this.core.getPlatform().supportsWorldEntityIteration()) {
+            safely("invsee", this.invseeListener::stop);
+        }
         if (this.deathSkullListener != null) {
             safely("death inventory save", this.deathSkullListener::saveOpenInventories);
         }
@@ -390,6 +434,11 @@ public final class CyberEnteServices {
                 recipe -> recipe instanceof Keyed keyed
                         && keyed.getKey().getNamespace().equals(recipes),
                 this.features.when(Feature.RECIPES)));
+        TravelBlindness blindness = new TravelBlindness(this.features.when(Feature.BLINDNESS));
+        blindness.addTo(this.core.getSettingStore(), this.core.getPlayerSettings(), this.messages);
+        listen(blindness);
+        this.travelFade = new TravelFade(this.taskScheduler, blindness);
+        listen(this.travelFade);
         registerStaffListeners();
     }
 
@@ -397,8 +446,9 @@ public final class CyberEnteServices {
         return new NewestMod(repository, this.plugin.getLogger(), this.taskScheduler, new JavaUpdateHttp());
     }
 
-    /** {@code /god} and {@code /vanish}. */
+    /** {@code /invsee}, {@code /god} and {@code /vanish}. */
     private void registerStaffListeners() {
+        listen(this.invseeListener);
         this.godMode = new GodMode(this.plugin, this.features.when(Feature.GOD));
         listen(this.godMode);
         this.silentContainers = new SilentContainers(this.taskScheduler, this.plugin.getLogger());

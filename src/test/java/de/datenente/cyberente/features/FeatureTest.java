@@ -28,7 +28,6 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import de.datenente.cyberente.settings.PluginConfig;
-import de.datenente.cyberente.switches.Switches;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -36,6 +35,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.logging.Logger;
 import org.junit.jupiter.api.Test;
@@ -45,8 +45,13 @@ class FeatureTest {
 
     static final Logger LOGGER = Logger.getLogger(FeatureTest.class.getName());
 
-    private static final Set<Feature> OFF =
-            Set.of(Feature.CHEAT_BLOCK, Feature.WARPS, Feature.BACK_TELEPORT, Feature.BACK_DEATH, Feature.STAFF_MARKS);
+    private static final Set<Feature> OFF = Set.of(
+            Feature.CHEAT_BLOCK,
+            Feature.WARPS,
+            Feature.BACK_TELEPORT,
+            Feature.BACK_DEATH,
+            Feature.STAFF_MARKS,
+            Feature.FRIENDS);
 
     @TempDir
     Path folder;
@@ -99,6 +104,18 @@ class FeatureTest {
 
         assertFalse(load().isOn(Feature.AFK));
         assertEquals(7, new PluginConfig(LOGGER, this.folder).getMaxHomes());
+    }
+
+    /** Friends and the blindness were in the core before. */
+    @Test
+    void switchesOfTheCoreAreKept() throws IOException {
+        assertTrue(new PluginConfig(LOGGER, this.folder).takeSwitches(Map.of("friends", true, "blindness", false)));
+        assertTrue(load().isOn(Feature.FRIENDS));
+        assertFalse(load().isOn(Feature.BLINDNESS));
+
+        PluginConfig config = new PluginConfig(LOGGER, this.folder);
+        Files.writeString(file(), "{ broken");
+        assertFalse(config.takeSwitches(Map.of("friends", true)), "the core has to keep it");
     }
 
     @Test

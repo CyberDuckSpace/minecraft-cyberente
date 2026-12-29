@@ -144,14 +144,18 @@ tasks.register("serverTest", xyz.jpenilla.runpaper.task.RunServer) {
         folder.deleteDir()
         def data = new File(folder, "plugins/CyberEnte")
         data.mkdirs()
-        new File(folder, "server.properties").text = "server-port=0\nonline-mode=false\nlevel-type=flat\n"
+        new File(folder, "server.properties").text = "server-port=0\nonline-mode=false\nlevel-type=flat\naccepts-transfers=true\n"
         new File(data, "config.json").text = '{"configVersion": 1, "installSpace": false}'
         new File(data, "updater.json").text = '{"enabled": false}'
+        // As the core left it when friends and the blindness were there
+        def settings = [configVersion: 1, friends: [enabled: true], blindness: [enabled: false]]
         if (database != null) {
             def (host, port) = database.split(":")
             new File(data, "mysql.json").text = groovy.json.JsonOutput.toJson(
                     [host: host, port: port as int, username: "root", password: "servertest", database: "cyberente"])
+            settings.network = [enabled: true, database: "cyberente", server: "test", host: "127.0.0.1"]
         }
+        new File(data, "core.json").text = groovy.json.JsonOutput.toJson(settings)
     }
     systemProperty("servertest.database", database != null)
     doLast {

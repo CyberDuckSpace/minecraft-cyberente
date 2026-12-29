@@ -23,12 +23,14 @@
  */
 package de.datenente.cyberente.commands.help;
 
+import de.datenente.cyberente.root.RootCommand;
 import de.datenente.cyberente.root.RootPart;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Predicate;
-import java.util.function.Supplier;
 import java.util.stream.Stream;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
@@ -43,19 +45,17 @@ public final class HelpIndex {
     private record Listed(HelpPlugin plugin, Command command) {}
 
     private final HelpTopics topics;
-    private final Supplier<List<RootPart.Entry>> entries;
     private final Predicate<String> forTeam;
 
     /** By name, replaced as a whole by {@link #add}. */
     private volatile List<Listed> commands = List.of();
 
-    /**
-     * @param entries the subcommands of {@code /cyberente}
-     * @param forTeam whether only operators have this permission
-     */
-    public HelpIndex(HelpTopics topics, Supplier<List<RootPart.Entry>> entries, Predicate<String> forTeam) {
+    /** The main commands, their subcommands are listed. */
+    private final Map<HelpPlugin, RootCommand> roots = new ConcurrentHashMap<>();
+
+    /** @param forTeam whether only operators have this permission */
+    public HelpIndex(HelpTopics topics, Predicate<String> forTeam) {
         this.topics = topics;
-        this.entries = entries;
         this.forTeam = forTeam;
     }
 
@@ -64,6 +64,11 @@ public final class HelpIndex {
                         this.commands.stream(), added.stream().map(command -> new Listed(plugin, command)))
                 .sorted(Comparator.comparing(listed -> listed.command().getName()))
                 .toList();
+    }
+
+    /** Lists the subcommands of the main command of a plugin. */
+    public void addRoot(HelpPlugin plugin, RootCommand root) {
+        this.roots.put(plugin, root);
     }
 
     /** The groups with something for the sender. */
@@ -80,7 +85,8 @@ public final class HelpIndex {
                 .map(Listed::command)
                 .filter(command -> groupOf(command.getName(), command.getPermission()) == group)
                 .map(HelpIndex::line);
-        Stream<Line> parts = entriesFor(sender)
+        Stream<Line> parts = Arrays.stream(HelpPlugin.values())
+                .flatMap(plugin -> entriesFor(plugin, sender))
                 .filter(entry -> groupOf(entry.name(), entry.permission()) == group)
                 .map(HelpIndex::line);
         return Stream.concat(own, parts).toList();
@@ -90,8 +96,7 @@ public final class HelpIndex {
     public List<Line> lines(HelpPlugin plugin, CommandSender sender) {
         Stream<Line> own =
                 commandsFor(sender).filter(listed -> listed.plugin() == plugin).map(listed -> line(listed.command()));
-        // Core and CyberEnte share /cyberente, for players it belongs to CyberEnte
-        Stream<Line> parts = plugin == HelpPlugin.CYBERENTE ? entriesFor(sender).map(HelpIndex::line) : Stream.empty();
+        Stream<Line> parts = entriesFor(plugin, sender).map(HelpIndex::line);
         return Stream.concat(own, parts)
                 .sorted(Comparator.comparing(Line::command))
                 .toList();
@@ -101,8 +106,10 @@ public final class HelpIndex {
         return this.commands.stream().filter(listed -> listed.command().testPermissionSilent(sender));
     }
 
-    private Stream<RootPart.Entry> entriesFor(CommandSender sender) {
-        return this.entries.get().stream().filter(entry -> sender.hasPermission(entry.permission()));
+    private Stream<RootPart.Entry> entriesFor(HelpPlugin plugin, CommandSender sender) {
+        RootCommand root = this.roots.get(plugin);
+        if (root == null) return Stream.empty();
+        return root.entries().stream().filter(entry -> sender.hasPermission(entry.permission()));
     }
 
     private static Line line(Command command) {

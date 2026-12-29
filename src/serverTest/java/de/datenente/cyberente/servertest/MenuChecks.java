@@ -33,6 +33,9 @@ final class MenuChecks {
     private static final String SETTINGS = "Einstellungen";
     private static final String SWITCH = "trash";
 
+    /** Many switches come in groups. */
+    private static final String GROUP = "Spieler";
+
     private final CyberEnteServerTest test;
     private final CyberEnteServices services;
 
@@ -62,7 +65,7 @@ final class MenuChecks {
     }
 
     private void features(FakePlayer player) throws Exception {
-        Command root = this.services.getCore().getRootCommand();
+        Command root = this.services.getRootCommand();
         this.test.onServer(() -> root.execute(player.player(), "cyberente", new String[] {"features"}));
     }
 
@@ -94,23 +97,29 @@ final class MenuChecks {
     private void switchesInTheChat() throws Exception {
         FakePlayer player = player(MenuStyle.CHAT);
         features(player);
-        CyberEnteServerTest.isTrue(player.lastMessage().contains("\u2714 " + SWITCH), player.lastMessage());
+        player.click(player.line(GROUP));
+        CyberEnteServerTest.eventually(() -> player.lastMessage().contains(SWITCH + ": an"), "not in its group");
         player.click(player.line(SWITCH));
-        CyberEnteServerTest.eventually(() -> player.lastMessage().contains("\u2718 " + SWITCH), "not off");
+        CyberEnteServerTest.eventually(() -> player.lastMessage().contains(SWITCH + ": aus"), "not off");
         player.click(player.line(SWITCH));
-        CyberEnteServerTest.eventually(() -> player.lastMessage().contains("\u2714 " + SWITCH), "not on again");
+        CyberEnteServerTest.eventually(() -> player.lastMessage().contains(SWITCH + ": an"), "not on again");
         CyberEnteServerTest.isTrue(player.dialogs() == 0, "a dialog");
     }
 
     private void switchesInAChest() throws Exception {
         FakePlayer player = player(MenuStyle.CHEST);
         features(player);
-        for (String state : new String[] {"\u2718 ", "\u2714 "}) {
+        this.test.onServer(() -> {
+            player.clickItem(GROUP);
+            return true;
+        });
+        CyberEnteServerTest.eventually(() -> player.chest().contains(SWITCH + ": an"), "not in its group");
+        for (String state : new String[] {": aus", ": an"}) {
             this.test.onServer(() -> {
                 player.clickItem(SWITCH);
                 return true;
             });
-            CyberEnteServerTest.eventually(() -> player.chest().contains(state + SWITCH), "not switched");
+            CyberEnteServerTest.eventually(() -> player.chest().contains(SWITCH + state), "not switched");
         }
     }
 }

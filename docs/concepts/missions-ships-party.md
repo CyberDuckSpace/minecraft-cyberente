@@ -28,7 +28,7 @@ Danach: Wachen an den Basen, Flugzeuge, Verdania mit eigenem Leiter und ganz am 
 - **Neue Funktionen sind aus,** bis ein Admin sie einschaltet (User, 2026-12-28). Ausnahme: `bases` auf dem Space-Server schaltet der Agent beim großen Update ein,
   bevor er Mond und Mars neu erstellt; Nebenbasen und Flügel entstehen nur so (User, 2026-12-28).
 - **Fahrzeuge:** Unter `vehicle` sind `cars`, `boats` und `ufo` einzeln schaltbar. Admins geben sie mit
-  `/item cyberente:vehicle [modell] [farbe] [hupe] [km/h]`, `/vehicle` (kurz `/vh`) öffnet das Menü.
+  `/give <spieler> cyberente:vehicle [modell] [farbe] [hupe] [km/h]`, `/vehicle` (kurz `/vh`) öffnet das Menü.
 - **Wer hat was** (User, 2026-12-28): CyberEnte ist das Grundlegende wie `/tpa`, `/home` und `/spawn`. Alle Extras gehören nach Space: Welten,
   Missionen, Fahrzeuge, besondere Items. Deshalb gehören auch die **Flaggen** zu Space (ADR-069).
 - Fahrzeuge aus dem Menü holen nur Admins. Spieler craften oder kaufen sie, die Rezepte
@@ -232,7 +232,7 @@ einen freien Sitz, eingesaugte Tiere werden Items im Schiff, höchstens
 
 **Landeplatz belegt** (User, 2026-12-28): Das Schiff bleibt etwa 5 Blöcke darüber stehen, statt zu landen. Wird der Platz frei, landet es.
 
-**Bekommen:** Admins über `/item cyberente:vehicle …`, Raumschiffe über `/item cyberente:ship_…` (User, 2026-12-28). Kein `/vehicle give`.
+**Bekommen:** Admins über `/give`: `cyberente:vehicle …`, Raumschiffe `cyberente:ship_…` (User, 2026-12-28). Kein `/vehicle give`.
 
 ## Mod für Java
 
@@ -251,7 +251,7 @@ kennt: Paper trennt sonst die Verbindung (gemeldet 2026-12-28, behoben in 1.0.6)
 - `/shop` und NPC **Nova** (Vorschlag). Admins stellen NPCs mit `/shop npc create|remove` auf, wie bei der Bank;
   in Hauptstation, Mond- und Marsstation steht von selbst einer.
 - Bezahlt wird mit Space Coins (`MoneyService`). Angebot in `shop.json`: Item, Menge, Preis, Gruppe. Items heißen wie bei
-  `/item cyberente:…` oder wie in Minecraft. Was es gerade nicht gibt, steht nicht da.
+  `/give <spieler> cyberente:…` oder wie in Minecraft. Was es gerade nicht gibt, steht nicht da.
 - Gruppen: Raumschiffe, Missionen (Leine, Weizen, Spitzhacke, Abwehr-Laser …), Ausrüstung.
 - Reicht das Geld nicht oder ist das Inventar voll, wird nichts abgebucht.
 
@@ -544,7 +544,7 @@ Bestätigt (User, 2026-12-28):
 
 - **Im Menü:** Reiseziel, Tiere, Boxen und Laderaum, Licht, Hupe, Mitflieger, Einpacken. Es zeigt nur, was das Fahrzeug kann.
 - **Ein Fahrzeug bleibt, was es ist** (User, 2026-12-29): „Modell wählen“, „Farbe wählen“ und „Fahrzeug holen“ gehören nicht ins Fahrzeugmenü und entfallen. Annahme: Das gilt auch für
-  das Menü zu Fuß. Fahrzeuge gibt es an der Werkbank und im Shop, dort kommen die Autos und Boote dazu, umfärben geht mit Farbstoff, Admins nehmen `/item`.
+  das Menü zu Fuß. Fahrzeuge gibt es an der Werkbank und im Shop, dort kommen die Autos und Boote dazu, umfärben geht mit Farbstoff, Admins nehmen `/give`.
 - **Direkt auf den Tasten bleiben** Fliegen, Schießen und der Strahl: Bei offenem Menü kommen keine Bewegungstasten an, das Schiff würde stehen.
 - **Von außen öffnen:** Schleichen und Rechtsklick. Rechtsklick allein steigt weiter ein. Einpacken und Laderaum, die heute dort liegen, stehen dann im Menü;
   zweimal schlagen packt weiter ein.
@@ -652,7 +652,7 @@ Plan nach der Prüfung des Codes, in dieser Reihenfolge:
 
 ## Befehle neu ordnen
 
-**Entschieden** (User, 2026-12-29). Jeder Befehl gehört zu dem Plugin, zu dem er inhaltlich passt:
+**Umgesetzt** (ADR-071), entschieden vom User am 2026-12-29. Jeder Befehl gehört zu dem Plugin, zu dem er inhaltlich passt:
 
 | Plugin | Befehle |
 |---|---|
@@ -679,7 +679,7 @@ Plan nach der Prüfung des Codes, in dieser Reihenfolge:
 Vom User am 2026-12-29:
 
 - **Lufterzeuger:** kürzerer Text beim Rechtsklick, nur „Der Lufterzeuger läuft.“ Türen bleiben dicht, durch Kupfergitter (Luftleitung) geht die Luft, das passt so.
-- **Kurz blind beim Reisen:** soll bei jedem Weltwechsel kommen. Heute ist es anfangs aus und lässt Portale aus. Annahme: Portale zählen künftig mit.
+- **Kurz blind beim Reisen:** soll bei jedem Weltwechsel kommen. Heute ist es anfangs aus und lässt Portale aus. Annahme: Portale zählen künftig mit. Es beginnt etwas vor der Reise und endet wie bisher (User, 2026-12-29); in CyberEnte gebaut.
 - **Geschützte Stationen:** Komposter und die übrigen Arbeitsblöcke wie Kessel sollen sich dort benutzen lassen.
 - **Krankenstation in der Lobby:** kein rotes Kreuz mehr und eleganter eingebaut, ohne rotes Schild und rote Linie. Man wacht dort weiter nach dem Tod auf.
 - **Geliehenes** wie die Gravity Gun verschwindet nicht mehr, wenn man aus Versehen Q drückt. Es bleibt im Inventar, solange die Mission läuft.

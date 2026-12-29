@@ -33,8 +33,8 @@ Offen: die Bilder mit echten Clients ansehen, Java mit und ohne Pack.
 Getestet mit Servertests auf Paper 26.2, 26.3 und Folia, einem Update von den alten Versionen (auch mit neu erstelltem Mond und Mars) und einzeln mit simulierten Spielern,
 nicht mit echten Clients. Die Spieltests liegen nur lokal unter `~/.cache/cyberente-agents/probe-*`.
 
-Alle anderen neuen Funktionen sind auf den Servern noch **aus**, der User schaltet sie selbst ein (User, 2026-12-28): `/cyberente enable <funktion>` und
-`/space enable <funktion>`.
+Alle anderen neuen Funktionen sind auf den Servern noch **aus**, der User schaltet sie selbst ein (User, 2026-12-28): `/cyberente features enable <funktion>`,
+`/core features enable <funktion>` und `/space features enable <funktion>`.
 
 Offen aus dem Plan: Coin-Item als Bonus für die letzte Stufe einer Mission (`coins.give` mit Schlüssel). `CyberEnteSpace.java` aufteilen.
 
@@ -101,7 +101,7 @@ brauchen `Nodes.acceptOwnIds` (Core).
 ## Später auf dem Live-Server umstellen
 
 - Space-Server: beim nächsten Update `recipes` in `vehicle.json` auf `true`, damit Spieler Fahrzeuge craften können (vom User freigegeben, 2026-12-29).
-- Beide Server: `/cyberente enable blindness` einmal ausführen und neu starten (User, 2026-12-29: bei jedem Weltwechsel). Der neue Standard ist an, in den vorhandenen
+- Beide Server: `/cyberente features enable blindness` einmal ausführen (User, 2026-12-29: bei jedem Weltwechsel). Der neue Standard ist an, in den vorhandenen
   Configs steht noch `false`.
 - Space-Server: In `shop.json` muss die Gravity Gun stehen (User, 2026-12-29: kaufbar), `{ "item": "gravity_laser", "price": 150 }`. Neue Einträge kommen nicht von selbst in
   eine vorhandene Datei.
@@ -117,8 +117,8 @@ CyberEnte und neues Space am besten im selben Neustart installieren, sonst ruhen
 
 ## Zu prüfen: `/back`, kurz blind beim Reisen, Warps je Welt
 
-Gebaut (User, 2026-12-28) und mit einem simulierten Spieler auf Paper 26.3 geprüft. `/back` und `/return` bleiben getrennt. Die Blindheit (Core,
-`docs/travel.md`) schaltet der Admin für alle und jeder Spieler für sich. Warps je Welt (Space, `world_warps`) gibt es für alle Welten außer der alten
+Gebaut (User, 2026-12-28) und mit einem simulierten Spieler auf Paper 26.3 geprüft. `/back` und `/return` bleiben getrennt. Die Blindheit
+([travel.md](travel.md)) schaltet der Admin für alle und jeder Spieler für sich. Warps je Welt (Space, `world_warps`) gibt es für alle Welten außer der alten
 Hauptwelt mit Nether und End. Offen: echte Clients (Java und Bedrock), wie lange es dunkel sein soll, `/back` auf Folia mit Spielern.
 
 ## Zu prüfen: Inventare in der Datenbank (ADR-050)
@@ -195,7 +195,7 @@ Regeln und Konventionen stehen in [agents/rules.md](agents/rules.md) und
 - **PaperMC-Download-API (Fill v3):** `builds/latest` ignoriert `?channel=` (liefert auch ALPHA) – Kanal immer selbst
   filtern. Folia hat nicht für jede Version stabile Builds (26.2 nur `BETA`). Fill verlangt einen User-Agent mit
   Kontakt-Link. `./gradlew runServer`/`runFolia` starten die Server-Jar aus dem Gradle-Cache
-  (`~/.gradle/caches/run-task-jars/…`) – `/cyberente update server install` dort nicht ausführen.
+  (`~/.gradle/caches/run-task-jars/…`) – `/update server install` dort nicht ausführen.
 - **`List.of(...).contains(null)`** wirft NPE (auch in `ResourcePackTarget#oldest` getroffen) –
   `stream().anyMatch(Objects::isNull)` nehmen.
 - **`settings.restart-script`:** Paper hat dafür keine API (`Bukkit.spigot().getConfig()` ist zum Entfernen

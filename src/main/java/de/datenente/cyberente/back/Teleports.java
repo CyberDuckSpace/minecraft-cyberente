@@ -24,6 +24,7 @@
 package de.datenente.cyberente.back;
 
 import de.datenente.cyberente.places.SavedPlace;
+import de.datenente.cyberente.travel.TravelFade;
 import java.util.concurrent.CompletableFuture;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
@@ -41,14 +42,27 @@ import org.bukkit.event.player.PlayerTeleportEvent.TeleportCause;
 public final class Teleports implements Listener {
 
     private final LastPlaces places = new LastPlaces();
+    private final TravelFade fade;
+
+    public Teleports(TravelFade fade) {
+        this.fade = fade;
+    }
 
     /** For other plugins this is a teleport of a plugin. On the player's thread. */
     public CompletableFuture<Boolean> start(Player player, Location target) {
         return start(player, target, TeleportCause.PLUGIN);
     }
 
-    /** On the player's thread; the result is false if somebody forbids it. */
+    /**
+     * On the player's thread. A long way starts a moment later, once it is dark ({@link TravelFade}).
+     *
+     * @return false if somebody forbids it or he cannot travel any more
+     */
     public CompletableFuture<Boolean> start(Player player, Location target, TeleportCause cause) {
+        return this.fade.depart(player, target, () -> teleport(player, target, cause));
+    }
+
+    private CompletableFuture<Boolean> teleport(Player player, Location target, TeleportCause cause) {
         SavedPlace origin = SavedPlace.of(player.getLocation());
         return player.teleportAsync(target, cause).thenApply(moved -> {
             if (moved) this.places.remember(player.getUniqueId(), BackKind.TELEPORT, origin);
