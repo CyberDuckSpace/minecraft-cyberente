@@ -68,11 +68,9 @@ Agenten setzen um, höchstens 4 gleichzeitig (User, 2026-12-29), ein Koordinator
   - Blindheit vor der Reise für Schiffe und Lobby: `services.getTravelFade().depart(player, target, () -> …)`.
   - `/item` steht noch in Kommentaren von `CarGarage` und `ShipKind`.
   - Steht live `blindness: false` in der Core-Config, einmal `/cyberente features enable blindness` (ersetzt den Befehl von oben).
-  - Entschieden (User, 2026-12-29): `/cyberente give` entfällt (es gibt `/give`), `/cyberente whitelist` wird zu `/whitelist`
-    ([Konzept](concepts/missions-ships-party.md#gemeinsame-whitelist)). Die Meldung „hat nicht geklappt“ bei zwei schnellen Teleports bleibt.
+  - Gebaut: `/whitelist` und der Wegfall von `/cyberente give`. Die Meldung „hat nicht geklappt“ bei zwei schnellen Teleports bleibt (User, 2026-12-29).
 - **Das Bordmenü ist gebaut** (2026-12-29, `feat/onboard-menu` in Space; Unit-Tests grün, `OnboardChecks` nur kompiliert). Beim Zusammenführen:
   - Mit `feat/commands` gibt es Textkonflikte in `docs/commands.md` und `docs/features.md`. Danach `/item` in den Texten des Bordmenüs durch `/give` ersetzen.
-  - Im Inventar-Menü dreht sich die Nadel noch nicht: `MenuIcon` in Core muss `LODESTONE_TRACKER` übernehmen.
   - Missionen setzen ihr Ziel nur in derselben Welt, das soll auch über Planeten gehen (Reise anbieten wie bei `/bases`).
   - Autos und Boote kommen mit `feat/selling` in den Shop, sonst bekommt man keine mehr. In der live `shop.json` beim Installieren nachtragen.
   - Entschieden (User, 2026-12-29), noch zu bauen: Besitzer mit Ablauf, `/vehicle color` entfällt, vier neue Farben
