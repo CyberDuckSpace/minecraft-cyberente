@@ -65,6 +65,13 @@ brauchen `Nodes.acceptOwnIds` (Core).
 - **Pause** (User, 2026-12-29): keine neuen Agenten starten. Was läuft (Befehle, Bordmenü, Verkaufen), wird fertig gebaut; danach geht es erst auf Zuruf weiter.
   Dann als Erstes: Berichte der drei Agenten prüfen, ihre Zweige mit `fix/small` (Space) und `feat/contracts` (Core) zusammenführen und bauen, die Blindheit vor der Reise an Schiffe und
   Lobby anschließen, dann weiter in der Reihenfolge unter „Umfang“. Servertests, Release und Installation kommen in Etappe 2.
+- **„Befehle neu ordnen“ ist gebaut** (2026-12-29, `feat/commands` in Core, CyberEnte und Space; Unit-Tests grün, Servertests nur kompiliert). Beim Zusammenführen:
+  - Alle drei Plugins im selben Neustart aktualisieren. In `build.gradle` von CyberEnte die Core-Version anheben, bis dahin baut es nur mit `-PcoreJar`.
+  - `Feature.groupKey()` in Space: Funktionen aus anderen Zweigen brauchen dort eine Gruppe, sonst kompiliert es nicht.
+  - Blindheit vor der Reise für Schiffe und Lobby: `services.getTravelFade().depart(player, target, () -> …)`.
+  - `/item` steht noch in Kommentaren von `CarGarage` und `ShipKind`.
+  - Steht live `blindness: false` in der Core-Config, einmal `/cyberente features enable blindness` (ersetzt den Befehl von oben).
+  - Offen: `/cyberente give` und `/cyberente whitelist` behalten? Soll der erste von zwei schnellen Teleports still bleiben, statt „hat nicht geklappt“ zu melden?
 - Eigene Belegung je Spieler (Space): in `master`, noch ohne Release, Hilfe und Doku. Das Release 1.4.0 kommt nach dem gemeinsamen Test.
 - **Umfang** (User, 2026-12-29): alles aus dem Plan. Reihenfolge: kleine Korrekturen → gemeinsame Verträge mit Anzeige je Bereich → Befehle neu ordnen → Bordmenü → alle Menüs auf die gemeinsame API → Verkaufen im Shop, mit Shops je Station und selbst besorgter Ausrüstung → Stationskiste und Lagerräume → [Frachtboxen](concepts/missions-ships-party.md#frachtboxen) → Kampfanzug →
   Mod-Fenster und Geyser-Versuch → Kampf-Sachen mit Panzerwagen → Wachen → Flugzeuge → Basen in `earth`, `nether`, `end` → Verdania → Rennstrecken.
