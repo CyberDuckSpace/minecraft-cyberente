@@ -310,13 +310,14 @@ So bestätigt:
 
 **Entschieden** (User, 2026-12-29):
 
-- **Aussehen:** ein ganzer Kampfanzug, eher ein älterer, mit sichtbaren Platten. Zuerst ein Beispielbild, dann entscheidet der User. Dazu Farben.
+- **Aussehen:** ein ganzer Kampfanzug, eher ein älterer, mit sichtbaren Platten: **Variante A** aus dem Entwurf (wuchtige Platten, schmales Visier).
+  Die gewählte Farbe bekommen die Akzente und das Visierglas.
 - **Zwei Wege zum Aufrüsten,** beide an der Anzugbank: **eigene Verbesserungen** in Stufen (Tempo, Schutz, Sprungkraft …, je Teil passende), bezahlt mit Coins, Mondkristallen
   und Marserz, und **Module** in den Steckplätzen. Normale Verzauberungen gehen wie bisher zusätzlich.
-- **Fünf Materialien:** Leder, Kupfer, Eisen, Diamant, Netherit. Bis Kupfer und Eisen kommt man schnell, Diamant und Netherit dauern deutlich länger und sind dafür stark.
+- **Sechs Materialien:** Leder, Kette, Kupfer, Eisen, Diamant, Netherit. Bis Kupfer und Eisen kommt man schnell, Diamant und Netherit dauern deutlich länger und sind dafür stark.
 - **Material zählt doppelt:** Es bestimmt, wie stark Module und Verbesserungen wirken und wie viele hineinpassen. In Netherit passen alle Module des Teils, darunter weniger.
-- **Annahmen** (aus 25/50/75/100 % für vier Materialien auf fünf übertragen): Wirkung 20, 40, 60, 80, 100 %; Steckplätze je Teil 1, 1, 2, 2, 3. Shop, ganzer Anzug: 60, 150, 300,
-  700, 1200 Coins. Vorhandene Anzüge verlieren keine eingebauten Module.
+- **Annahmen** (aus 25/50/75/100 % für vier Materialien übertragen), in derselben Reihenfolge: Wirkung 15, 30, 45, 60, 80, 100 %; Steckplätze je Teil 1, 1, 1, 2, 2, 3; Shop, ganzer
+  Anzug: 60, 100, 150, 300, 700, 1200 Coins. Vorhandene Anzüge verlieren keine eingebauten Module.
 
 ## Stationslager und Auktionshaus
 
