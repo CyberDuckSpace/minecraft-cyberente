@@ -8,22 +8,16 @@ fortgesetzt werden. Pfade relativ zu `src/main/java/de/datenente/cyberente/`.
 Auf die Frage „Was sind die nächsten Punkte?“ gilt diese Liste, in dieser Reihenfolge. Erledigte
 Punkte entfernen und den Stand anpassen.
 
-1. **Im Bau** (User, 2026-12-29), danach aktualisiert der User die Server:
-   - Flaggen-Shop, siehe unten.
-   - `CyberEnteSpace.java` aufteilen, nach dem Flaggen-Shop.
-2. **Flaggen-Shop** (User, 2026-12-29). Flaggen gibt es nur zu kaufen, ein Rezept bekommen sie nicht.
-   - Eigener Verkäufer in der Hauptstation mit eigenem Fenster, Admins können ihn auch woanders aufstellen.
-   - Klein, mittel, groß für 150, 300, 600 Coins.
-   - Alle Flaggen aus der `flags.json`, auch eigene der Admins, mit Suche.
-3. Weitere Planeten nach Verdania: [concepts/space.md](concepts/space.md).
-4. Hinten angestellt (User, 2026-12-29):
+1. Weitere Planeten nach Verdania: [concepts/space.md](concepts/space.md).
+2. Hinten angestellt (User, 2026-12-29):
    - Panzerwagen auf Bedrock: Der Turm dreht sich im Modell nicht mit, nur der Schuss folgt.
    - Fällt ein harter Absturz genau auf eine Missionsabgabe, kann die Belohnung fehlen. Ein eben hingestelltes Schiff kann weg sein, seine Boxen holt man nach 24 Stunden zurück.
-5. Zurückgestellt: New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
+   - Flaggen-Shop: eigener Skin für Iris (trägt den von Gaia). In der Auswahl fehlt das Muster der Flagge, `MenuIcon` in Core kopiert keine Banner-Muster.
+3. Zurückgestellt: New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
 
 ## Stand
 
-Veröffentlicht: CyberEnte **5.0.0**, Core **5.1.0**, Space **2.1.0**, Resource Pack **4.3.0**, Java-Addon **2.2.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
+Veröffentlicht: CyberEnte **5.1.0**, Core **5.1.0**, Space **2.2.0**, Resource Pack **4.3.0**, Java-Addon **2.2.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
 Offene Prüfungen zu Fahrzeugen, Mond, UFO, Missionen, Hühnern und Zufallsrezepten:
 `docs/next-steps.md` in CyberEnte-Space. Was das Plugin kann, steht in [features.md](features.md), die Entscheidungen in
 [decisions.md](decisions.md).

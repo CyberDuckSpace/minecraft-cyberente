@@ -6,7 +6,6 @@
 ## 🐣 Features
 
 - [ ] **Zufallsrezepte-Welt, Phase 2** – Shift-Klick nachbauen, Konzept: [random-recipes.md](https://github.com/keksgauner/minecraft-cyberente-space/blob/master/docs/random-recipes.md) (CyberEnte-Space)
-- [ ] **Flaggen-Shop** – eigener Verkäufer, drei Größen, siehe [next-steps.md](docs/next-steps.md)
 - [ ] **New Dimensions** – weitere Planeten-Welten wie Mond und Mars
 
 ## 🧹 Technik
