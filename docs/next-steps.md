@@ -100,6 +100,10 @@ Agenten setzen um, höchstens 5 gleichzeitig (User, 2026-12-29), ein Koordinator
     danach je großer Punkt eine. Vor jedem Release laufen Unit- und Servertests. **Der User aktualisiert die Server selbst,** der Agent installiert nichts. Zu jedem Release
     gehört eine kurze Liste: Backup, was in Configs zu ändern ist, was man einschaltet.
   - Mond und Mars dürfen auf dem Space-Server bei jeder Etappe neu erstellt werden, dort ist noch nichts gebaut (User, 2026-12-29). `world` bleibt unberührt.
+  - Mit Etappe A außerdem: `DropChestListener` auf doppelte Items prüfen und Unit-Tests von Core bei Pull Requests (Testlücken 1 und 2). Der User startet dann alle drei Plugins im selben Neustart neu,
+    das Pack kommt zuerst.
+  - Mit Etappe B: Preise noch einmal gegen die Beute auf dem Mars rechnen. Trümmer, Raider und Meteoroiden dürfen Fahrzeuge nicht zerstören (Annahme). Wachen gelten auch für die
+    Stationen auf Verdania, Erde, Nether und End (Annahme).
   - **Der große Gesamttest** kommt am Ende, wenn alle Punkte umgesetzt sind; der Agent macht ihn allein (User, 2026-12-29).
 
 ### Testlücken (gelesen am 2026-12-29, für Etappe 2)
