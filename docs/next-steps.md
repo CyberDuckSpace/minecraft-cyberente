@@ -71,13 +71,15 @@ brauchen `Nodes.acceptOwnIds` (Core).
   - Blindheit vor der Reise für Schiffe und Lobby: `services.getTravelFade().depart(player, target, () -> …)`.
   - `/item` steht noch in Kommentaren von `CarGarage` und `ShipKind`.
   - Steht live `blindness: false` in der Core-Config, einmal `/cyberente features enable blindness` (ersetzt den Befehl von oben).
-  - Offen: `/cyberente give` und `/cyberente whitelist` behalten? Soll der erste von zwei schnellen Teleports still bleiben, statt „hat nicht geklappt“ zu melden?
+  - Entschieden (User, 2026-12-29): `/cyberente give` entfällt (es gibt `/give`), `/cyberente whitelist` wird zu `/whitelist`
+    ([Konzept](concepts/missions-ships-party.md#gemeinsame-whitelist)). Die Meldung „hat nicht geklappt“ bei zwei schnellen Teleports bleibt.
 - **Das Bordmenü ist gebaut** (2026-12-29, `feat/onboard-menu` in Space; Unit-Tests grün, `OnboardChecks` nur kompiliert). Beim Zusammenführen:
   - Mit `feat/commands` gibt es Textkonflikte in `docs/commands.md` und `docs/features.md`. Danach `/item` in den Texten des Bordmenüs durch `/give` ersetzen.
   - Im Inventar-Menü dreht sich die Nadel noch nicht: `MenuIcon` in Core muss `LODESTONE_TRACKER` übernehmen.
   - Missionen setzen ihr Ziel nur in derselben Welt, das soll auch über Planeten gehen (Reise anbieten wie bei `/bases`).
   - Autos und Boote kommen mit `feat/selling` in den Shop, sonst bekommt man keine mehr. In der live `shop.json` beim Installieren nachtragen.
-  - Offen: Soll `/vehicle color` ohne Farbstoff bleiben? Darf jeder Schiffe ohne gespeicherten Besitzer färben? Vier fehlende Farben (Braun, Hellgrau, Hellgrün, Magenta) ergänzen?
+  - Entschieden (User, 2026-12-29), noch zu bauen: Besitzer mit Ablauf, `/vehicle color` nur für Admins, vier neue Farben
+    ([Konzept](concepts/missions-ships-party.md#gemeinsame-api-für-fahrzeuge)).
 - Eigene Belegung je Spieler (Space): in `master`, noch ohne Release, Hilfe und Doku. Das Release 1.4.0 kommt nach dem gemeinsamen Test.
 - **Umfang** (User, 2026-12-29): alles aus dem Plan. Reihenfolge: kleine Korrekturen → gemeinsame Verträge mit Anzeige je Bereich → Befehle neu ordnen → Bordmenü → alle Menüs auf die gemeinsame API → Verkaufen im Shop, mit Shops je Station und selbst besorgter Ausrüstung → Stationskiste und Lagerräume → [Frachtboxen](concepts/missions-ships-party.md#frachtboxen) → Kampfanzug →
   Mod-Fenster und Geyser-Versuch → Kampf-Sachen mit Panzerwagen → Wachen → Flugzeuge → Basen in `earth`, `nether`, `end` → Verdania → Rennstrecken.

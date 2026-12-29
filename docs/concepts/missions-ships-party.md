@@ -94,7 +94,7 @@ Annahmen für den Rest:
 - **Frachtbox:** sieht aus wie der Container, bei Nova zu kaufen. Hinstellen, Rechtsklick öffnet sie, bewegen geht mit der Gravity Gun. Der Inhalt bleibt immer in der Box.
 - **Zugriff:** nur der Besitzer und seine Party. Leer lässt sie sich wieder als Item einpacken.
 - **Frachter:** Einladen mit dem Strahl oder wie schwere Fracht: Box hinten anhalten. Der Laderaum im Bordmenü zeigt die Boxen, ein Klick öffnet eine oder lädt sie aus.
-- **Wer was aufnimmt** (User, 2026-12-29). Alle drei saugen mit einem Strahl ein wie das UFO, ohne Gravity Gun. Die Zahlen bei Rettungsschiff und Frachter sind Vorschläge:
+- **Wer was aufnimmt** (User, 2026-12-29). Alle drei saugen mit einem Strahl ein wie das UFO, ohne Gravity Gun. Zahlen für Tiere und Personen bestätigt, die Zahl der Boxen ist ein Vorschlag:
 
 | Schiff | Tiere und Personen | Boxen |
 |---|---|---|
@@ -260,7 +260,7 @@ kennt: Paper trennt sonst die Verbindung (gemeldet 2026-12-28, behoben in 1.0.6)
 **Wunsch** (User, 2026-12-28): Man öffnet ein Inventar und legt hinein, was man verkaufen will. Beim Drüberfahren sieht man den Preis jedes Items. Bis zum Verkauf
 kann man alles wieder herausnehmen.
 
-- **Eigener NPC zum Verkaufen** (User, 2026-12-29): Bei **Nova** kauft man, bei einem zweiten NPC daneben verkauft man. Vorschlag für den Namen: **Vega**, mit eigenem Aussehen
+- **Eigener NPC zum Verkaufen** (User, 2026-12-29): Bei **Nova** kauft man, bei einem zweiten NPC daneben verkauft man. Er heißt **Vega** und hat ein eigenes Aussehen
   im Pack. Beide stehen in jeder Station mit Shop, aufstellen geht mit `/npc create shop` und `/npc create sell`. Rechtsklick auf Vega öffnet gleich das Verkaufsfenster.
 - **Ankaufsliste** in `shop.json` mit festem Preis je Item (User, 2026-12-28): Erze, Mondkristalle, Marserz, Ernte, Beute. Was nicht darin steht, nimmt Vega nicht an.
 - **Tagesgrenze** je Spieler, einstellbar (User, 2026-12-28), zum Beispiel 200 Space Coins.
@@ -275,13 +275,13 @@ kann man alles wieder herausnehmen.
 Basen haben verschiedene, die auch dort spielen. So gibt es einen Grund, herumzureisen.
 
 - `shop.json` bekommt je Gruppe die Stationen, an denen es sie gibt, für Angebot und Ankauf getrennt. Ohne Angabe gilt überall.
-- **Aufteilung** (Vorschlag):
+- **Aufteilung** (User, 2026-12-29), alle Schiffe gibt es auf dem Mond:
 
 | Station | Verkauft | Kauft an |
 |---|---|---|
 | Hauptstation | Grundausstattung, Raumanzug, Frachtboxen | Ernte, Kohle, Redstone |
-| Mond | Werkzeug, Gravity Gun, Erkunder, Rettungsschiff, Frachter | Mondkristalle, Eisen, Gold |
-| Mars | Laser Gun, Kampf-Sachen, Raketen, Kampfschiff | Marserz, Diamant, Smaragd |
+| Mond | Werkzeug, Gravity Gun, alle Schiffe | Mondkristalle, Eisen, Gold |
+| Mars | Laser Gun, Kampf-Sachen, Raketen | Marserz, Diamant, Smaragd |
 
 - Annahmen: `/shop` zeigt unterwegs, was es wo gibt, kaufen geht nur bei Nova und verkaufen nur bei Vega in der Station. Verdania und Nebenbasen bekommen später eigene Waren und Missionen.
 
@@ -468,6 +468,11 @@ Wunsch für ganz am Ende (User, 2026-12-28):
 **Entschieden** (User, 2026-12-28): Antwortet die Datenbank nicht, kommen nur Admins (OPs) hinein. Beim Einschalten werden die Whitelists von Minecraft beider
 Server einmal übernommen.
 
+**`/whitelist` statt `/cyberente whitelist`** (User, 2026-12-29): Unser Befehl ersetzt `/whitelist` von Minecraft, der Zusatz `/cyberente` entfällt. Benutzt wird die Whitelist des Servers
+selbst: Beim Start füllt sie sich aus der Datenbank. Annahmen: Änderungen gehen in die Datenbank und kommen im Betrieb auch auf den anderen Servern an. Ist die Datenbank beim Start nicht
+erreichbar, gilt die letzte bekannte Liste weiter, niemand wird ausgesperrt. Was heute nur in der `whitelist.json` steht, wird einmal übernommen. Unterbefehle wie in Minecraft
+(`add`, `remove`, `list`, `on`, `off`, `reload`), auch aus der Konsole.
+
 ## Missionen für Admins
 
 Wunsch für ganz am Ende (User, 2026-12-28), über den Missionsbefehl und nur für Admins:
@@ -499,6 +504,14 @@ wohl eine neue Welt.
   Slotleiste, Menü, Formular, Bedrock und `/vehicle` entstehen daraus von selbst.
 - **Grundlage ist da:** Raumschiffe haben das schon (`ShipAbility`, `ShipTool`), Autos und Boote haben ihre Tasten fest eingebaut. Die Schnittstelle wird für
   alle Fahrzeuge gleich, das Verhalten ändert sich dabei noch nicht.
+- **Besitzer** (User, 2026-12-29): Ein Fahrzeug gehört dem, der es hinstellt. Nur er fliegt es, färbt es und baut es ab. Übergeben heißt: abbauen, droppen, der andere hebt es auf und
+  stellt es hin.
+  - **Frei für alle** wird es, wenn der Besitzer den Server verlässt oder 30 Minuten nicht mehr darin saß. Beides ist in der `config.json` einstellbar.
+  - Annahmen: Das gilt für alle Fahrzeuge. Mitfliegen darf jeder, den der Besitzer an Bord hat, die Party auch ohne ihn. Ein freies Fahrzeug gehört dem Nächsten, der es fliegt. Bei einem
+    Verbindungsabbruch bleiben 5 Minuten zum Wiederkommen. Fremde sehen beim Klick, wem es gehört und wann es frei wird. Admins dürfen immer. Heute stehende Fahrzeuge ohne Besitzer
+    sind frei. Laderaum und Boxen eines Schiffs mit Besitzer bleiben für Fremde zu.
+- **Färben** (User, 2026-12-29): Spieler nehmen Farbstoff, `/vehicle color` ist nur noch für Admins. Alle 16 Farben von Minecraft gehen, Braun, Hellgrau, Hellgrün und Magenta kommen
+  dazu, auch im Pack.
 - **Eigene Hupen je Fahrzeugart** (User, 2026-12-29): Auto, Bus, Boot, Raumschiff und Flugzeug haben jeweils eigene Hupen zur Auswahl. Annahmen: mindestens drei je Art, gewählt wird je
   Art einzeln; wer schon eine Hupe hat, behält sie.
 - **Hupe und Farbe bei jedem Fahrzeug** (User, 2026-12-28): einstellbar mit `/vehicle horn` und `/vehicle color`. Das gibt es schon, neue Fahrzeuge
