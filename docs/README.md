@@ -31,7 +31,7 @@
 | Dokument | Inhalt | Status |
 |---|---|---|
 | [concepts/colored-signs.md](concepts/colored-signs.md) | Farbig auf Schildern schreiben, `/sign` | umgesetzt |
-| [concepts/player-commands.md](concepts/player-commands.md) | `/seen`, `/playtime`, `/death`, `/info`, `/invsee` | umgesetzt |
+| [concepts/player-commands.md](concepts/player-commands.md) | `/seen`, `/playtime`, `/death`, `/info`, `/player` | umgesetzt |
 | [concepts/death-messages.md](concepts/death-messages.md) | Zufällige Todesnachrichten | umgesetzt |
 | [concepts/quick-menu.md](concepts/quick-menu.md) | Schnellmenü `/menu` (Dialog) für Java und Bedrock, Quick Actions | umgesetzt |
 | [concepts/space.md](concepts/space.md) | Eigenes Plugin für Planeten, Raumschiffe und Missionen | in Arbeit |

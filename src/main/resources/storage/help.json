@@ -108,19 +108,20 @@
     {
       "name": "staff",
       "group": "team",
-      "commands": ["setspawn", "setwarp", "delwarp", "tp", "summon", "invclear"],
+      "commands": ["setspawn", "setwarp", "delwarp", "tp", "tpo", "tphere", "summon", "player"],
       "aliases": ["op"],
       "permission": "cyberente.vanish",
       "title": "OP-Werkzeuge",
       "lines": [
         { "feature": "teleport", "text": "<yellow>/tp \\<spieler></yellow>, <yellow>/tp \\<spieler> \\<ziel></yellow>, <yellow>/tp [spieler] \\<x> \\<y> \\<z> [welt]</yellow> \u2013 auch in andere Welten; mit @p, ~ oder ^ gilt der Vanilla-Befehl." },
+        { "feature": "teleport", "text": "<yellow>/tpo \\<spieler></yellow> bringt dich sofort zu einem Spieler, <yellow>/tphere \\<spieler></yellow> holt ihn sofort zu dir, <yellow>/tphere all</yellow> alle. Mit Anfrage: <yellow>/tpahere all</yellow>." },
         { "feature": "spawn", "text": "<yellow>/setspawn</yellow> verschiebt den Spawn des Servers an deine Position, auch in eine andere Welt." },
         { "feature": "warps", "text": "<yellow>/setwarp \\<name> [item]</yellow> legt hier einen Warp an oder verschiebt ihn, das Item ist sein Symbol in Kisten-Menüs. <yellow>/delwarp \\<name></yellow> löscht ihn." },
         { "feature": "warpNpc", "text": "<yellow>/npc create warp \\<name></yellow> stellt eine Figur auf, die beim Klick zu diesem Warp führt." },
         { "feature": "heal", "text": "<yellow>/heal</yellow> und <yellow>/feed</yellow> gehen für dich oder einen Spieler." },
         { "feature": "god", "text": "<yellow>/god</yellow> (kein Schaden, kein Hunger) geht für dich oder einen Spieler und bleibt nach Rejoin und Neustart an, bis du es ausschaltest." },
         { "feature": "vanish", "text": "<yellow>/vanish</yellow> macht dich für alle unsichtbar, die nicht selbst unsichtbar sind, auch in der Tab-Liste und ohne Join-Meldung. Unsichtbare sehen sich leuchtend, Truhen öffnen leise, Druckplatten und Mobs reagieren nicht. Es bleibt nach Rejoin und Neustart an, bis du es ausschaltest." },
-        { "feature": "invclear", "text": "<yellow>/invclear \\<spieler></yellow> leert Inventar, Endertruhe und XP eines Spielers in allen Weltgruppen, <yellow>/invclear all</yellow> die von allen. Erst nach <yellow>confirm</yellow>, dann endgültig." },
+        { "feature": "invsee", "text": "<yellow>/player \\<spieler></yellow> zeigt und ändert das Inventar eines Spielers, auch offline; <yellow>ender</yellow> dahinter die Endertruhe, <yellow>log</yellow> alle Änderungen. <yellow>/player \\<spieler> clear</yellow> leert Inventar, Endertruhe und XP in allen Weltgruppen, <yellow>/player all clear</yellow> die von allen. Erst nach <yellow>confirm</yellow>, dann endgültig." },
         { "feature": "staffMarks", "text": "<gold>[God]</gold> hinter einem Namen heißt unverwundbar, <aqua>[Vanish]</aqua> unsichtbar. Das Erste sieht nur das Team, das Zweite nur, wer selbst unsichtbar ist." }
       ]
     }

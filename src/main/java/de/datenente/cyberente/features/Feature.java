@@ -77,9 +77,8 @@ public enum Feature implements Switch<Feature> {
     VANISH("vanish", "feature.vanish", Group.ADMIN),
     /** Marks for the two above, only for the staff. Off unless switched on. */
     STAFF_MARKS("staffMarks", "feature.staff-marks", Group.ADMIN, false),
-    INVSEE("invsee", "feature.invsee", Group.ADMIN),
-    /** Empties inventories for good. Off unless switched on. */
-    INVCLEAR("invclear", "feature.invclear", Group.ADMIN, false),
+    /** {@code /player}, which was {@code /invsee}. */
+    INVSEE("invsee", "feature.player", Group.ADMIN),
     /** Off unless switched on: it breaks the creative mode in creative worlds and {@code /gm}. */
     CHEAT_BLOCK("cheatBlock", "feature.cheat-block", Group.ADMIN, false);
 

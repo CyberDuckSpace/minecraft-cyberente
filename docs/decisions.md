@@ -1164,7 +1164,7 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
   Befehl von Minecraft: Die Datenbank füllt die Whitelist des Servers beim Start und im Betrieb. Ohne Datenbank kommen nur OPs hinein.
 - **Status:** umgesetzt, noch nicht installiert
 
-## ADR-072: `/invclear` leert Inventare endgültig
+## ADR-072: `/player` ersetzt `/invsee` und leert Inventare endgültig
 
 - **Entscheidung (User, 2026-12-29):** Ein Befehl leert Inventar, Rüstung, Endertruhe und XP in allen Weltgruppen, für alle oder einen Spieler. Konto, Lager
   und Auktionshaus bleiben.
@@ -1173,5 +1173,15 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
   derselben Datei wie die Items.
 - **Konsequenzen:** Gilt je Server. Alte Zeilen bleiben in der Datenbank, bis die Gruppe neu gespeichert wird. Beschädigte Einträge bleiben beschädigt. Ist
   `wipes.json` kaputt, wird niemand geleert.
-- **Annahmen, nicht bestätigt:** Nur OPs und die Konsole, Rückfrage mit `confirm`, Standard aus.
+- **Befehle (User, 2026-12-29):** `/player <spieler> inventory|ender|log|clear`, `/player all clear`, auch offline und mit Vorschlägen für Offline-Spieler.
+  `/invsee` entfällt. Schalter und Permissions heißen weiter `invsee`. Vorschläge wie `@a` stehen nur noch bei Befehlen, die sie verstehen (`/gm`, `/give`).
+- **Status:** umgesetzt, noch nicht installiert
+
+## ADR-073: Unterbefehle statt freier Namen, sofortiger Teleport für OPs
+
+- **Entscheidung (User, 2026-12-29):**
+  - `/coins see <spieler>` statt `/coins <spieler>`; `/coins pay` und `/pay` bleiben.
+  - Shop: Admin-Befehle unter `/shop admin`, `/shop base <basis>` zeigt das Angebot einer Basis von überall, nur zum Ansehen.
+  - `/tpo` und `/tphere <spieler|all>` teleportieren sofort, `/tpahere all` fragt alle. Nur OPs, je mit eigener Permission.
+  - Upgrade-Bank im Kreativmodus: nichts wird verlangt, der Preis steht trotzdem da.
 - **Status:** umgesetzt, noch nicht installiert

@@ -446,7 +446,7 @@ public final class CyberEnteServices {
         return new NewestMod(repository, this.plugin.getLogger(), this.taskScheduler, new JavaUpdateHttp());
     }
 
-    /** {@code /invsee}, {@code /god} and {@code /vanish}. */
+    /** {@code /player}, {@code /god} and {@code /vanish}. */
     private void registerStaffListeners() {
         listen(this.invseeListener);
         this.godMode = new GodMode(this.plugin, this.features.when(Feature.GOD));

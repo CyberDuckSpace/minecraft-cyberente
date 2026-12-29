@@ -150,6 +150,16 @@ public class TeleportCommand extends Command {
 
     /** Teleports {@code mover} on its own thread; {@code destination} is a copy, safe to hand over. */
     void teleport(CommandSender sender, Player mover, Location destination, String description) {
+        teleport(sender, mover, destination, description, true);
+    }
+
+    /** One of many: the sender only hears if it fails. */
+    void bring(CommandSender sender, Player mover, Location destination, String description) {
+        teleport(sender, mover, destination, description, false);
+    }
+
+    private void teleport(
+            CommandSender sender, Player mover, Location destination, String description, boolean tellsSender) {
         this.scheduler.runOn(
                 mover,
                 () -> this.teleports
@@ -160,7 +170,7 @@ public class TeleportCommand extends Command {
                                 return;
                             }
                             Replies.send(this.scheduler, this.messages, mover, "tp.done-self", description);
-                            if (!mover.equals(sender)) {
+                            if (tellsSender && !mover.equals(sender)) {
                                 Replies.send(
                                         this.scheduler,
                                         this.messages,

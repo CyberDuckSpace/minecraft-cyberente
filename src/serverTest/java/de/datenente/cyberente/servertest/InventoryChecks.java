@@ -38,7 +38,7 @@ import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 
-/** {@code /invclear}: asks first, then empties who is there and who comes later. */
+/** {@code /player all clear}: asks first, then empties who is there and who comes later. */
 final class InventoryChecks {
 
     private static final Path WIPES = Path.of("plugins", "CyberEnte-Core", "inventory", "wipes.json");
@@ -111,18 +111,16 @@ final class InventoryChecks {
     }
 
     void run() {
-        this.test.check("/invclear asks first", this::asksFirst);
-        this.test.check("/invclear all empties everybody, once", this::emptiesAll);
+        this.test.check("/player all clear asks first", this::asksFirst);
+        this.test.check("/player all clear empties everybody, once", this::emptiesAll);
         this.test.check("emptying one player leaves the others alone", this::emptiesOne);
     }
 
     private void asksFirst() throws Exception {
-        this.test.answer("cyberente features enable invclear");
-        CyberEnteServerTest.eventually(() -> this.test.isUsable("invclear all"), "/invclear is off");
-        String question = this.test.answer("invclear all");
-        CyberEnteServerTest.isTrue(question.contains("/invclear all confirm"), question);
+        String question = this.test.answer("player all clear");
+        CyberEnteServerTest.isTrue(question.contains("/player all clear confirm"), question);
         CyberEnteServerTest.isTrue(Files.notExists(WIPES), "emptied without a second word");
-        String wrong = this.test.answer("invclear");
+        String wrong = this.test.answer("player");
         CyberEnteServerTest.isTrue(!wrong.isBlank() && Files.notExists(WIPES), wrong);
     }
 
@@ -136,7 +134,7 @@ final class InventoryChecks {
         CyberEnteServerTest.isTrue(player.isFull(), "emptied by a join");
         player.event("quit");
 
-        String done = this.test.answer("invclear all confirm");
+        String done = this.test.answer("player all clear confirm");
         CyberEnteServerTest.isTrue(Files.exists(WIPES), done);
         // Back while dead: the items follow after the respawn
         player.dead.set(true);
@@ -156,7 +154,6 @@ final class InventoryChecks {
         player.event("join");
         CyberEnteServerTest.isTrue(player.isFull(), "emptied twice");
         player.event("quit");
-        this.test.answer("cyberente features disable invclear");
     }
 
     private void emptiesOne() throws Exception {

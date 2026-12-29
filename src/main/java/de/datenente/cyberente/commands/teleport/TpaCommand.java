@@ -36,7 +36,7 @@ import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
 /**
- * {@code /tpa [spieler]} (to the player) and {@code /tpahere [spieler]} (the player comes to you): a request the player
+ * {@code /tpa [spieler]} (to the player) and {@code /tpahere [spieler]} (the player comes to you, for the staff also {@code all}): a request the player
  * has to accept, see {@link TpaService}. Without a name a picker opens (also the way for Bedrock players).
  */
 public class TpaCommand extends Command implements TreeCommand {
@@ -96,6 +96,10 @@ public class TpaCommand extends Command implements TreeCommand {
             return true;
         }
         String targetName = args[0];
+        if (isForAll(player, targetName)) {
+            this.service.requestAll(player);
+            return true;
+        }
         Player target = Bukkit.getPlayerExact(targetName);
         // Vanished players count as offline
         if (target == null || !player.canSee(target)) {
@@ -106,8 +110,18 @@ public class TpaCommand extends Command implements TreeCommand {
         return true;
     }
 
+    /** Only for the staff: else everybody could bother the whole server. */
+    private boolean isForAll(Player player, String word) {
+        return this.direction == TpaBook.Direction.HERE
+                && word.equalsIgnoreCase(DirectTeleportCommand.ALL)
+                && player.hasPermission(TpaService.ALL_PERMISSION);
+    }
+
     @Override
     public void arguments(LiteralArgumentBuilder<CommandSourceStack> root, Nodes nodes) {
+        if (this.direction == TpaBook.Direction.HERE) {
+            root.then(nodes.literal(DirectTeleportCommand.ALL, TpaService.ALL_PERMISSION));
+        }
         root.then(nodes.player("spieler"));
     }
 }

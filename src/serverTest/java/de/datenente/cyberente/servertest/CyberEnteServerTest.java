@@ -23,6 +23,8 @@
  */
 package de.datenente.cyberente.servertest;
 
+import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.suggestion.Suggestion;
 import de.datenente.cyberente.CyberEnte;
 import de.datenente.cyberente.CyberEnteServices;
 import de.datenente.cyberente.features.Feature;
@@ -50,7 +52,7 @@ import org.bukkit.World;
 public final class CyberEnteServerTest extends ServerTestPlugin {
 
     private static final List<String> COMMANDS =
-            List.of("cyberente", "friend", "gm", "home", "menu", "invsee", "spawn", "tp", "tpa", "vanish", "warp");
+            List.of("cyberente", "friend", "gm", "home", "menu", "player", "spawn", "tp", "tpa", "vanish", "warp");
 
     /** Commands of a feature that do no harm from the console; the others only listen. */
     private static final Map<Feature, List<String>> FEATURE_COMMANDS = Map.ofEntries(
@@ -73,8 +75,8 @@ public final class CyberEnteServerTest extends ServerTestPlugin {
             Map.entry(Feature.HEAL, List.of("heal", "feed")),
             Map.entry(Feature.GOD, List.of("god")),
             Map.entry(Feature.VANISH, List.of("vanish")),
-            Map.entry(Feature.INVSEE, List.of("invsee")),
-            Map.entry(Feature.INVCLEAR, List.of("invclear")));
+            Map.entry(Feature.TELEPORT, List.of("tpo", "tphere")),
+            Map.entry(Feature.INVSEE, List.of("player")));
 
     @Override
     protected void checks() {
@@ -138,6 +140,14 @@ public final class CyberEnteServerTest extends ServerTestPlugin {
             String answer = answer("gm creative " + everybody);
             isTrue(answer.contains(everybody), answer);
         });
+        check("only commands that know @a suggest it", () -> {
+            for (String command : List.of("player ", "heal ", "tphere ", "pay ", "coins see ")) {
+                List<String> words = suggestions(command);
+                isTrue(words.stream().noneMatch(word -> word.startsWith("@")), command + words);
+            }
+            isTrue(suggestions("tphere ").contains("all"), "no all");
+            isTrue(suggestions("gm creative ").contains("@a"), "/gm lost it");
+        });
         check("/spawn takes no world", this::spawnTakesNoWorld);
         check("the main spawn is in the home world and moves", () -> movesSpawn(services.getMainSpawn()));
         check("a fixed warp comes and goes and cannot be deleted", () -> fixedWarp(services.getWarps()));
@@ -147,6 +157,15 @@ public final class CyberEnteServerTest extends ServerTestPlugin {
             return;
         }
         check("a home is saved", () -> savesHome(services));
+        check("/player suggests players who are offline", () -> {
+            await(services.getCore()
+                    .getDatabases()
+                    .getPlayerDatabase()
+                    .createOrUpdate(UUID.randomUUID(), "Offline_Olga"));
+            List<String> words = clientSuggestions("player off");
+            isTrue(words.equals(List.of("Offline_Olga")), "" + words);
+            isTrue(!clientSuggestions("tpa off").contains("Offline_Olga"), "/tpa knows only who is online");
+        });
         new FriendChecks(this, services).run();
     }
 
@@ -171,6 +190,24 @@ public final class CyberEnteServerTest extends ServerTestPlugin {
         List<String> words = onServer(
                 () -> getServer().getCommandMap().tabComplete(getServer().getConsoleSender(), line));
         return words == null ? List.of() : words;
+    }
+
+    /** What a client gets, also what comes later from the database; {@link #suggestions} does not wait. No API for it. */
+    @SuppressWarnings("unchecked")
+    private List<String> clientSuggestions(String line) throws Exception {
+        Object server = call(getServer(), "getServer");
+        CommandDispatcher<Object> dispatcher =
+                (CommandDispatcher<Object>) call(call(server, "getCommands"), "getDispatcher");
+        Object source = call(server, "createCommandSourceStack");
+        return await(onServer(() -> dispatcher.getCompletionSuggestions(dispatcher.parse(line, source))))
+                .getList()
+                .stream()
+                .map(Suggestion::getText)
+                .toList();
+    }
+
+    private static Object call(Object object, String method) throws ReflectiveOperationException {
+        return object.getClass().getMethod(method).invoke(object);
     }
 
     private void showsPlaces(CyberEnteServices services) throws Exception {

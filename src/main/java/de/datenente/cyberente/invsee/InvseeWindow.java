@@ -290,7 +290,7 @@ final class InvseeWindow implements InventoryHolder {
             case INFO -> this.refresh();
             case LOG -> {
                 this.viewer.closeInventory();
-                this.viewer.performCommand("invsee " + this.target.name() + " " + InvseeCommand.LOG);
+                this.viewer.performCommand("player " + this.target.name() + " " + PlayerCommand.LOG);
             }
             case CLOSE -> this.viewer.closeInventory();
         }

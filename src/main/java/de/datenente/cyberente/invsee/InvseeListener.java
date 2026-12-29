@@ -34,7 +34,7 @@ import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.inventory.Inventory;
 import org.jspecify.annotations.Nullable;
 
-/** Hands the events of the {@code /invsee} windows to them. */
+/** Hands the events of the {@code /player} windows to them. */
 public final class InvseeListener implements Listener {
 
     private static @Nullable InvseeWindow windowOf(Inventory top) {

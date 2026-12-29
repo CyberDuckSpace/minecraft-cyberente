@@ -39,6 +39,7 @@ import de.datenente.cyberente.commands.stats.DeathCommand;
 import de.datenente.cyberente.commands.stats.InfoCommand;
 import de.datenente.cyberente.commands.stats.PlaytimeCommand;
 import de.datenente.cyberente.commands.stats.SeenCommand;
+import de.datenente.cyberente.commands.teleport.DirectTeleportCommand;
 import de.datenente.cyberente.commands.teleport.SetSpawnCommand;
 import de.datenente.cyberente.commands.teleport.SpawnCommand;
 import de.datenente.cyberente.commands.teleport.TeleportCommand;
@@ -51,8 +52,7 @@ import de.datenente.cyberente.features.Feature;
 import de.datenente.cyberente.features.SwitchedCommand;
 import de.datenente.cyberente.features.Switches;
 import de.datenente.cyberente.hibernate.database.PlayerDatabase;
-import de.datenente.cyberente.invsee.InvclearCommand;
-import de.datenente.cyberente.invsee.InvseeCommand;
+import de.datenente.cyberente.invsee.PlayerCommand;
 import de.datenente.cyberente.listeners.*;
 import de.datenente.cyberente.menu.MenuArea;
 import de.datenente.cyberente.menu.MenuButton;
@@ -154,11 +154,18 @@ final class CommandSetup {
         commands.add(backCommand(teleports, arrival, warmup));
 
         // Not switched itself: while the feature is off it is the command of vanilla, which it replaces
-        Command teleport =
+        TeleportCommand teleport =
                 new TeleportCommand(this.taskScheduler, this.messages, teleports, this.features.when(Feature.TELEPORT));
         List<Command> registered = new ArrayList<>(commands);
         registered.add(teleport);
         commands.add(switched(Feature.TELEPORT, teleport));
+        for (Command direct : List.of(
+                DirectTeleportCommand.to(teleport, this.messages),
+                DirectTeleportCommand.here(teleport, this.messages))) {
+            Command command = switched(Feature.TELEPORT, direct);
+            registered.add(command);
+            commands.add(command);
+        }
 
         // Their code is in the core or needs its services, in the game they are ours
         List<Command> ofCore = new ArrayList<>(this.core.getCyberEnteCommands());
@@ -279,16 +286,10 @@ final class CommandSetup {
                         new VanishCommand(this.services.getVanish(), this.taskScheduler, this.messages)),
                 switched(
                         Feature.INVSEE,
-                        new InvseeCommand(
-                                this.core.getDatabases().getPlayerDatabase(),
-                                this.core.getGroupInventories().access(),
-                                this.taskScheduler,
-                                this.messages)),
-                switched(
-                        Feature.INVCLEAR,
-                        new InvclearCommand(
+                        new PlayerCommand(
                                 this.core.getDatabases().getPlayerDatabase(),
                                 this.core.getGroupInventories(),
+                                this.taskScheduler,
                                 this.messages,
                                 this.plugin.getLogger())));
     }

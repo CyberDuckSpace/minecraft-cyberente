@@ -30,7 +30,7 @@ Offene Prüfungen zu Fahrzeugen, Mond, UFO, Missionen, Hühnern und Zufallsrezep
 
 ## Übergabe (2026-12-29)
 
-**Zu mergen, in dieser Reihenfolge:** Core 5.4.0 und Space 2.5.0, dann CyberEnte 5.2.0 (`/invclear`, [ADR-072](decisions.md); braucht das Release von Core 5.4.0, vorher schlägt der Build fehl). Danach die Referenzen der Submodule.
+**Zu mergen, in dieser Reihenfolge:** Core 5.4.0 und Space 2.5.0, dann CyberEnte 5.2.0 (`/player`, `/tpo`, `/tphere`, [ADR-072](decisions.md); braucht das Release von Core 5.4.0, vorher schlägt der Build fehl). Danach die Referenzen der Submodule.
 
 **Offen:** Core 5.3.0 und Space 2.4.0 (Upgrade-Bank) sind noch auf keinem Server installiert, beide im selben Neustart.
 
@@ -89,7 +89,7 @@ Verkaufsfenster fallen normal zu Boden oder kommen beim Tod in den Kopf. Mission
 
 1. Folia läuft in keiner CI.
 2. Bedrock-Zweige in Space und CyberEnte sind gar nicht geprüft.
-3. Inventare je Weltgruppe, `/invsee`-Fenster, Truhen im Vanish und Kopf nach dem Tod laufen nicht mit simulierten Spielern.
+3. Inventare je Weltgruppe, `/player`-Fenster, Truhen im Vanish und Kopf nach dem Tod laufen nicht mit simulierten Spielern.
 
 ## Später auf dem Live-Server umstellen
 
@@ -121,13 +121,13 @@ Geprüft auf Paper 26.2 mit MariaDB und simulierten Spielern: jede Funktion aus 
 Flaggen, AFK, Tag/Nacht und `/tpa`, Neustart, Umstieg mit eigener Welt und geänderten Texten. Offen: echte Clients (Java und
 Bedrock), Folia, Quick Actions nach dem Neustart, Schild-Farben beim Umschalten.
 
-## Zu prüfen: `/invsee` (ADR-051)
+## Zu prüfen: `/player` (ADR-051)
 
 Geprüft auf Paper 26.2 mit MariaDB und simulierten Spielern: Nehmen, Ablegen, Teilen, Shift-Klick, gleichzeitige
 Änderung, Endertruhe, andere Weltgruppe, offline bearbeiten und beitreten, nur ansehen, Datenbank-Ausfall,
 Absturz und Stopp mitten in einer Änderung. Offen: echte Clients (Java und Bedrock), Aussehen des Fensters, Folia.
 
-## Zu prüfen: `/invclear` (ADR-072)
+## Zu prüfen: `/player … clear` (ADR-072)
 
 Geprüft auf Paper und Folia mit MariaDB und simulierten Spielern: Rückfrage, alle, einzelne, tot, offline mit späterem Join, kein zweites Leeren. Offen: echte
 Clients, andere Weltgruppen auf einem echten Server (nur Unit-Tests).
