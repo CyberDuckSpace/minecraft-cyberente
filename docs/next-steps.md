@@ -53,7 +53,7 @@ brauchen `Nodes.acceptOwnIds` (Core).
 
 ## In Arbeit
 
-**Zwei Etappen** (User, 2026-12-29): erst alles umsetzen, mit Agenten und einem Koordinator, dann prüft ein Agent alles zusammen und behebt Fehler. Danach mergen.
+Agenten setzen um, ein Koordinator führt zusammen. Veröffentlicht wird etappenweise, siehe „Reihenfolge nach Aufwand“ unten.
 
 - Core 4.3.0, Space 1.3.0 und CyberEnte 4.0.1 sind veröffentlicht. Auf den Servern läuft noch der alte Stand.
 - **Umsetzung freigegeben** (User, 2026-12-29). Zweige: `feat/stage-1` in CyberEnte, `feat/contracts` und `fix/small` in Core, `fix/small` in Space;
@@ -88,6 +88,7 @@ brauchen `Nodes.acceptOwnIds` (Core).
   Space baut damit, Unit-Tests grün. Bauen: `~/.cache/cyberente-agents/space-build.sh <Ordner>`. In Arbeit:
   - `feat/menus-whitelist` (Core, CyberEnte): Menüs auf die gemeinsame API, `/whitelist`, Nadel in `MenuIcon`
   - `feat/vehicle-owners` (Space): Besitzer, 16 Farben, Blindheit bei Schiffen und Lobby, Missionsziele auf anderen Planeten
+  - `feat/guards` (Space): Wachen an den Basen
   - `feat/station-chest` (Space): Stationskiste, Lagerräume, Menüs von Lager, Auktionshaus und Aufträgen
 - Eigene Belegung je Spieler (Space): in `master`, noch ohne Release, Hilfe und Doku. Das Release 1.4.0 kommt nach dem gemeinsamen Test.
 - **Umfang** (User, 2026-12-29): alles aus dem Plan. **Reihenfolge nach Aufwand,** klein zuerst (User, 2026-12-29), nach den drei laufenden Zweigen:
@@ -95,7 +96,10 @@ brauchen `Nodes.acceptOwnIds` (Core).
   - Mittel: Wachen → Kampf-Sachen → Panzerwagen → Geyser-Versuch für Bedrock (Menüs und ein Auto)
   - Groß: [Frachtboxen](concepts/missions-ships-party.md#frachtboxen) → Kampfanzug → Waffen und Strahlen aufrüsten (braucht beide davor) → Mod-Fenster → Flugzeuge
   - Sehr groß: Basen in `earth`, `nether`, `end` → Verdania → Rennstrecken
-  - **Pause nach „Mittel“** (User, 2026-12-29): bis einschließlich Geyser-Versuch bauen, dann anhalten. Groß und Sehr groß erst, wenn der User es sagt.
+  - **Etappenweise veröffentlichen** (User, 2026-12-29), ohne Pause dazwischen, so weit es geht: Etappe A = alles Gebaute, die laufenden Zweige und „Klein“; B = „Mittel“;
+    danach je großer Punkt eine. Vor jedem Release laufen Unit- und Servertests. **Der User aktualisiert die Server selbst,** der Agent installiert nichts. Zu jedem Release
+    gehört eine kurze Liste: Backup, was in Configs zu ändern ist, was man einschaltet.
+  - **Der große Gesamttest** kommt am Ende, wenn alle Punkte umgesetzt sind; der Agent macht ihn allein (User, 2026-12-29).
 
 ### Testlücken (gelesen am 2026-12-29, für Etappe 2)
 
