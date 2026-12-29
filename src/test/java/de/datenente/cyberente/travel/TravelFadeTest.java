@@ -52,7 +52,11 @@ import org.junit.jupiter.api.Test;
 class TravelFadeTest {
 
     private final World world = mock(World.class);
-    private final Location far = new Location(mock(World.class), 0, 64, 0);
+
+    /** A place holds its world only weakly, so somebody else has to keep it. */
+    private final World otherWorld = mock(World.class);
+
+    private final Location far = new Location(this.otherWorld, 0, 64, 0);
     private final Player player = mock(Player.class);
     private final TaskScheduler scheduler = mock(TaskScheduler.class);
     private final TravelBlindness blindness = mock(TravelBlindness.class);
