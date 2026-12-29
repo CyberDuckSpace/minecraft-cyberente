@@ -62,9 +62,6 @@ brauchen `Nodes.acceptOwnIds` (Core).
   CyberEnte und Space) das Bordmenü (`feat/onboard-menu` in Space)
   und das Verkaufen mit Shops je Station (`feat/selling` in Space). Nach dem Zusammenführen: Schiffe und Lobby an die
   Blindheit vor der Reise anschließen (Dienst in CyberEnte).
-- **Pause** (User, 2026-12-29): keine neuen Agenten starten. Was läuft (Befehle, Bordmenü, Verkaufen), wird fertig gebaut; danach geht es erst auf Zuruf weiter.
-  Dann als Erstes: Berichte der drei Agenten prüfen, ihre Zweige mit `fix/small` (Space) und `feat/contracts` (Core) zusammenführen und bauen, die Blindheit vor der Reise an Schiffe und
-  Lobby anschließen, dann weiter in der Reihenfolge unter „Umfang“. Servertests, Release und Installation kommen in Etappe 2.
 - **„Befehle neu ordnen“ ist gebaut** (2026-12-29, `feat/commands` in Core, CyberEnte und Space; Unit-Tests grün, Servertests nur kompiliert). Beim Zusammenführen:
   - Alle drei Plugins im selben Neustart aktualisieren. In `build.gradle` von CyberEnte die Core-Version anheben, bis dahin baut es nur mit `-PcoreJar`.
   - `Feature.groupKey()` in Space: Funktionen aus anderen Zweigen brauchen dort eine Gruppe, sonst kompiliert es nicht.
@@ -83,10 +80,11 @@ brauchen `Nodes.acceptOwnIds` (Core).
 - **Das Verkaufen ist gebaut** (2026-12-29, `feat/selling` in Space; Unit-Tests grün, Servertests nur kompiliert). Schalter `selling`, `station_shops`, `own_gear`, alle aus.
   - Zuerst das Pack mit dem Aussehen von Vega (`assets/cyberente/textures/entity/npc/vega.png`), dann `selling` einschalten, sonst fehlt die Textur.
   - In Etappe 2 mit simulierten Spielern prüfen: Verkaufsfenster bei Schließen, Tod, Weltwechsel, Absturz, vollem Inventar, Bedrock. Tageslimit mit zwei Servern.
-  - Möglicher Fehler auf Folia: Stoppt der Server, während jemand im Fenster etwas an der Maus hält, kommt der Stapel vielleicht doppelt zurück. Vor dem Release klären.
+  - Möglicher Fehler auf Folia: Stoppt der Server, während jemand im Fenster etwas an der Maus hält, kommt der Stapel vielleicht doppelt zurück. Kein Hindernis, live laufen nur
+    Paper-Server (User, 2026-12-29); ein einfacher Schutz kommt trotzdem dazu.
   - Live `shop.json`: Autos und Boote (`vehicle:…`) nachtragen, die Eisenrüstung entfernen.
   - Novas und Vegas in anderen Welten zählen als `other` und bieten mit `station_shops` nichts an. Offen: Sollen sie alles führen?
-- **Alle drei Agenten sind fertig,** ab hier gilt die Pause.
+- **Weiter seit 2026-12-29** (User). Alle drei Agenten sind fertig, die Zweige werden auf `feat/stage-1` je Repo zusammengeführt.
 - Eigene Belegung je Spieler (Space): in `master`, noch ohne Release, Hilfe und Doku. Das Release 1.4.0 kommt nach dem gemeinsamen Test.
 - **Umfang** (User, 2026-12-29): alles aus dem Plan. Reihenfolge: kleine Korrekturen → gemeinsame Verträge mit Anzeige je Bereich → Befehle neu ordnen → Bordmenü → alle Menüs auf die gemeinsame API → Verkaufen im Shop, mit Shops je Station und selbst besorgter Ausrüstung → Stationskiste und Lagerräume → [Frachtboxen](concepts/missions-ships-party.md#frachtboxen) → Kampfanzug →
   Mod-Fenster und Geyser-Versuch → Kampf-Sachen mit Panzerwagen → Wachen → Flugzeuge → Basen in `earth`, `nether`, `end` → Verdania → Rennstrecken.
