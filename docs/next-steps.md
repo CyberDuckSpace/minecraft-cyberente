@@ -80,7 +80,7 @@ Agenten setzen um, höchstens 4 gleichzeitig (User, 2026-12-29), ein Koordinator
   Space baut damit, Unit-Tests grün. Das Pack sammelt sich auf `work/stage-1` (Vega und 16 Farben, ohne neue Version).
   Bauen: `~/.cache/cyberente-agents/space-build.sh <Ordner>`. In Arbeit:
   - `feat/combat` (Space, Pack `work/combat`): Kampf-Sachen und Panzerwagen
-  - `feat/guards` (Space): Wachen an den Basen
+  - `feat/lists-coins` (Core, CyberEnte): die fünf Listen als Menüs
   - `feat/planet-life` (Space, Pack `work/planet-life`): [Leben auf Mond und Mars](concepts/missions-ships-party.md#leben-auf-mond-und-mars)
   - `feat/station-chest` (Space): Stationskiste, Lagerräume, Menüs von Lager, Auktionshaus und Aufträgen
 - Eigene Belegung je Spieler (Space): in `master`, noch ohne Release, Hilfe und Doku. Das Release 1.4.0 kommt nach dem gemeinsamen Test.
@@ -109,20 +109,18 @@ Nach der Installation mit dem User durchgehen. Umgesetzt ist jeweils die Empfehl
 
 | Frage | So umgesetzt |
 |---|---|
-| Verkaufen: drei Schalter (`selling`, `station_shops`, `own_gear`) statt einem? | drei |
 | Ankaufspreis höher als der Kaufpreis: nicht ankaufen oder nur warnen? | nicht ankaufen und warnen |
 | Im Kreativmodus verkaufen? | nein |
 | Was nicht ins Inventar passt oder beim Tod im Verkaufsfenster lag | wartet am Spieler, kommt nach dem Respawn zurück |
-| Hilfe, Freundeslisten und Warps öffnen auf Java das normale Menü statt Chat oder Kiste, umstellbar in `/settings`? | ja |
-| `/whitelist`: Jeder Server bringt seine alte Liste beim ersten Start ein, danach zählt nur die Datenbank. Spätere Einträge über das alte `/whitelist` verschwinden | ja |
 | Ohne je `/whitelist on` oder `off` bleibt die Whitelist an oder aus wie bisher? | ja |
-| `/update`, `/coins history`, `/server list`, `/party list`, `/home list` auch als Menü? | nein, bleiben Berichte im Chat |
-| Fahrzeuge: Die Party darf mitfahren und Missionsfracht einladen, aber nicht fliegen und nicht an den Laderaum? | ja |
-| Fahrzeug wird 5 Minuten nach dem Verlassen des Besitzers frei? Nach einem Neustart beginnt die Frist neu | ja, einstellbar |
-| Nur der Besitzer färbt, nicht mehr der letzte Fahrer? | ja |
 | Ein hellgraues UFO sieht ohne Pack aus wie das ungefärbte | so gelassen |
-| Raider nur auf dem Mars oder auch auf dem Mond? | nur Mars |
-| Kein Schaden in Schutzzonen: auch Stürze und PvP? | ja, jeder Schaden an Spielern, Tieren und Dorfbewohnern |
+| Wachen greifen Wither und Wärter nicht an? | nein |
+| Aus der Schutzzone heraus unverletzt auf Monster draußen schießen? | erlaubt |
+| Ein Schalter `guards` für Wachen und Schadensschutz? | ja |
+
+**Entschieden** (User, 2026-12-29): Raider selten auch auf dem Mond. In Schutzzonen ist jeder Schaden aus. Die Party darf mit einem Fahrzeug alles wie der Besitzer. Frei wird es 30 Minuten
+nach dem Verlassen. Menüs einheitlich, je Bereich einstellbar. `/update`, `/coins history`, `/server list`, `/party list` und `/home list` werden auch Menüs. Drei getrennte Schalter beim
+Verkaufen. Die alten Whitelists werden übernommen.
 
 ### Testlücken (gelesen am 2026-12-29, für Etappe 2)
 
