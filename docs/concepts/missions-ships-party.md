@@ -456,6 +456,10 @@ Aussehen, auch auf Bedrock; leuchtende Pflanzen und ein eigener Rohstoff zum Ver
 **Wunsch** (User, 2026-12-28 und 2026-12-29): Wachen mit Laserwaffen halten die geschützten Gebiete von Mond und Mars frei von Monstern. Spieler können dort nicht schießen, also übernehmen
 sie das. Es darf unrealistisch sein: Die Wachen kommen plötzlich aus dem Boden und schießen die Monster ab.
 
+**Genauer** (User, 2026-12-29): Die Wachen sind wie **Eisengolems** und kommen und gehen wie ein **Warden**, überall in der geschützten Zone. Schaden an Spielern und allem anderen, was sie
+beschützen, ist dort aus. Annahme: Das gilt in der ganzen Zone für jeden Schaden an Spielern, Tieren und Dorfbewohnern, auch durch Stürze und Meteoroiden; nur Monster lassen sich verletzen,
+und Befehle wie `/kill` und der Sturz ins Leere wirken weiter.
+
 Annahmen:
 
 - **Ablauf:** Betritt ein Monster die Zone, fährt in seiner Nähe eine Wache aus dem Boden, schießt mit sichtbarem Strahl und Ton und versinkt wieder, wenn alles ruhig ist. Höchstens 4 je
