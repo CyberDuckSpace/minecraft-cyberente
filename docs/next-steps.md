@@ -53,7 +53,7 @@ brauchen `Nodes.acceptOwnIds` (Core).
 
 ## In Arbeit
 
-Agenten setzen um, höchstens 4 gleichzeitig (User, 2026-12-29), ein Koordinator führt zusammen. Veröffentlicht wird etappenweise, siehe „Reihenfolge nach Aufwand“ unten.
+Agenten setzen um, höchstens 4 gleichzeitig (User, 2026-12-29), ein Koordinator führt zusammen. Veröffentlicht wird alles zusammen am Ende, siehe „Ablauf“ unten.
 
 - Core 4.3.0, Space 1.3.0 und CyberEnte 4.0.1 sind veröffentlicht. Auf den Servern läuft noch der alte Stand.
 - **Umsetzung freigegeben** (User, 2026-12-29). Zweige: `feat/stage-1` in CyberEnte, `feat/contracts` und `fix/small` in Core, `fix/small` in Space;
@@ -88,7 +88,7 @@ Agenten setzen um, höchstens 4 gleichzeitig (User, 2026-12-29), ein Koordinator
   - `feat/menus-whitelist` (Core, CyberEnte): Menüs auf die gemeinsame API, `/whitelist`, Nadel in `MenuIcon`
   - `feat/vehicle-owners` (Space): Besitzer, 16 Farben, Blindheit bei Schiffen und Lobby, Missionsziele auf anderen Planeten
   - `feat/guards` (Space): Wachen an den Basen
-  - `feat/planet-life` (Space, Pack `work/planet-life`): [Leben auf Mond und Mars](concepts/missions-ships-party.md#leben-auf-mond-und-mars), kommt mit Etappe B
+  - `feat/planet-life` (Space, Pack `work/planet-life`): [Leben auf Mond und Mars](concepts/missions-ships-party.md#leben-auf-mond-und-mars)
   - `feat/station-chest` (Space): Stationskiste, Lagerräume, Menüs von Lager, Auktionshaus und Aufträgen
 - Eigene Belegung je Spieler (Space): in `master`, noch ohne Release, Hilfe und Doku. Das Release 1.4.0 kommt nach dem gemeinsamen Test.
 - **Umfang** (User, 2026-12-29): alles aus dem Plan. **Reihenfolge nach Aufwand,** klein zuerst (User, 2026-12-29), nach den drei laufenden Zweigen:
@@ -96,21 +96,22 @@ Agenten setzen um, höchstens 4 gleichzeitig (User, 2026-12-29), ein Koordinator
   - Mittel: Wachen → Kampf-Sachen → Panzerwagen → Geyser-Versuch für Bedrock (Menüs und ein Auto)
   - Groß: [Frachtboxen](concepts/missions-ships-party.md#frachtboxen) → Kampfanzug → Waffen und Strahlen aufrüsten (braucht beide davor) → Mod-Fenster → Flugzeuge
   - Sehr groß: Basen in `earth`, `nether`, `end` → Verdania → Rennstrecken
-  - **Etappenweise veröffentlichen** (User, 2026-12-29), ohne Pause dazwischen, so weit es geht: Etappe A = alles Gebaute, die laufenden Zweige und „Klein“; B = „Mittel“;
-    danach je großer Punkt eine. Vor jedem Release laufen Unit- und Servertests. **Der User aktualisiert die Server selbst,** der Agent installiert nichts. Zu jedem Release
-    gehört eine kurze Liste: Backup, was in Configs zu ändern ist, was man einschaltet.
-  - Mond und Mars dürfen auf dem Space-Server bei jeder Etappe neu erstellt werden, dort ist noch nichts gebaut (User, 2026-12-29). `world` bleibt unberührt.
-  - Mit Etappe A außerdem: `DropChestListener` auf doppelte Items prüfen und Unit-Tests von Core bei Pull Requests (Testlücken 1 und 2). Der User startet dann alle drei Plugins im selben Neustart neu,
-    das Pack kommt zuerst.
-  - Mit Etappe B: Preise noch einmal gegen die Beute auf dem Mars rechnen. Trümmer, Raider und Meteoroiden dürfen Fahrzeuge nicht zerstören (Annahme). Wachen gelten auch für die
+  - **Ablauf** (User, 2026-12-29, ersetzt das etappenweise Veröffentlichen):
+    1. Alles umsetzen, alle Punkte bis zu den Rennstrecken.
+    2. Alle Tests lokal: Unit- und Servertests (26.2, 26.3, Folia), Update von den alten Versionen, simulierte Spieler. Fehler beheben.
+    3. Alles mergen und veröffentlichen, das Pack zuerst.
+    4. Auf beiden Servern, vom User freigegeben: Backup im Panel, Update-Befehl, Live-Configs anpassen, neu starten. CyberEnte-Server nur, wenn niemand online ist.
+    5. Der User schaut es sich an, danach kommen die Fragen für den Schluss.
+  - Mond und Mars dürfen auf dem Space-Server beim Installieren neu erstellt werden, dort ist noch nichts gebaut (User, 2026-12-29). `world` bleibt unberührt.
+  - Außerdem: `DropChestListener` auf doppelte Items prüfen und Unit-Tests von Core bei Pull Requests (Testlücken 1 und 2). Beim Installieren alle drei Plugins im selben Neustart.
+  - Nach dem Leben auf dem Mars: Preise noch einmal gegen die Beute auf dem Mars rechnen. Trümmer, Raider und Meteoroiden dürfen Fahrzeuge nicht zerstören (Annahme). Wachen gelten auch für die
     Stationen auf Verdania, Erde, Nether und End (Annahme).
   - **Keine Rückfragen bis nach dem Gesamttest** (User, 2026-12-29): Bei Fragen gilt die Empfehlung des Agenten, die Frage kommt in die Liste „Fragen für den Schluss“. Harte Regeln
     (Produktives, Geheimnisse, `world`) gelten weiter.
-  - **Der große Gesamttest** kommt am Ende, wenn alle Punkte umgesetzt sind; der Agent macht ihn allein (User, 2026-12-29).
 
 ### Fragen für den Schluss
 
-Nach dem Gesamttest mit dem User durchgehen. Umgesetzt ist jeweils die Empfehlung.
+Nach der Installation mit dem User durchgehen. Umgesetzt ist jeweils die Empfehlung.
 
 | Frage | So umgesetzt |
 |---|---|
