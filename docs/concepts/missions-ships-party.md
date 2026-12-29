@@ -94,6 +94,9 @@ Annahmen für den Rest:
 - **Frachtbox:** sieht aus wie der Container, 27 Plätze, bei Nova zu kaufen. Hinstellen, Rechtsklick öffnet sie, bewegen geht mit der Gravity Gun. Der Inhalt bleibt immer in der Box.
 - **Zugriff:** nur der Besitzer und seine Party. Leer lässt sie sich wieder als Item einpacken.
 - **Frachter:** Platz für 4 Boxen. Einladen wie schwere Fracht: Box hinten anhalten. Der Laderaum im Bordmenü zeigt die Boxen, ein Klick öffnet eine oder lädt sie aus.
+- **Traktorstrahl** (User, 2026-12-29): Schiffe nehmen Boxen mit einem Strahl auf wie das UFO, ohne Gravity Gun. Annahme: Frachter (4 Boxen) und Rettungsschiff (1 Box, dazu die
+  vier Plätze für Tiere und Gerettete) bekommen ihn: über der Box schweben, Rechtsklick halten zieht sie hinein, am Ziel setzt er sie wieder ab.
+- **Verwechslung vermeiden:** Beim Rettungsschiff heißen die Plätze für Tiere nicht mehr „Boxen“, das ist ab jetzt das Wort für Fracht.
 - **Was heute lose im Laderaum liegt,** geht nicht verloren: Man kann es herausnehmen, aber nichts Neues dazulegen.
 - **Abholaufträge** benutzen später dieselbe Box statt der Verladekiste.
 - Keine Box in einer Box, keine Shulkerkisten und Rucksäcke darin.
@@ -606,7 +609,8 @@ Vom User am 2026-12-29:
 - **Krankenstation in der Lobby:** kein rotes Kreuz mehr und eleganter eingebaut, ohne rotes Schild und rote Linie. Man wacht dort weiter nach dem Tod auf.
 - **Geliehenes** wie die Gravity Gun verschwindet nicht mehr, wenn man aus Versehen Q drückt. Es bleibt im Inventar, solange die Mission läuft.
 - **Strahl der Gravity Gun:** geht von der Hand zur Kiste, nicht mehr schräg an der Hand vorbei.
-- **Schaden der Laser Gun** (User, 2026-12-29): soll Schaden machen. Im Code sind es 6 bei Monstern und Spielern; offen ist, bei welchem Ziel er im Spiel fehlte.
+- **Schaden der Laser Gun** (User, 2026-12-29): soll Schaden machen. Gemeldet: kein Schaden bei einem Mob außerhalb der Schutzzone, Item aus dem
+  Kreativinventar. Im Code sind es 6 bei Monstern und Spielern, bei Tieren keiner. Mit genau diesem Item und einem Spieler im Kreativmodus nachstellen.
 - **Rechtsklick im Fahrzeug:** Die Bilder der Slotleiste bleiben stehen, statt kurz das echte Item in der Hand zu zeigen.
 
 ## Eigene Menüs in Mod und Addon
@@ -651,6 +655,17 @@ Sie haben eigene Fähigkeiten. Wer sie nicht im Shop kauft, wertet an der Werkba
 
 **Entschieden** (User, 2026-12-29): so bauen, ohne Kampfpanzer, den ersetzt der Kampfanzug. Schutz gegen Laser wird eine seiner Verbesserungen. Werte und Preise setzt der Agent
 ausgewogen, änderbar in einer Datei. Auf Bedrock wirken die Fähigkeiten über das Plugin, die Bilder kommen aus dem Pack.
+
+### Waffen und Strahlen aufrüsten
+
+**Wunsch** (User, 2026-12-29): Waffen und Traktorstrahl lassen sich verbessern. Annahmen: drei Stufen, an der Anzugbank wie beim Kampfanzug, bezahlt mit Coins, Mondkristallen und
+Marserz. Die Stufe steht im Item oder im Schiff.
+
+| Was | Wird besser |
+|---|---|
+| Laser Gun | Schaden, Reichweite, kürzere Pause |
+| Gravity Gun | Reichweite, Tempo, schwerere Monster und Fracht |
+| Traktorstrahl der Schiffe | Reichweite, Tempo, Anzahl |
 
 ## Reihenfolge
 
