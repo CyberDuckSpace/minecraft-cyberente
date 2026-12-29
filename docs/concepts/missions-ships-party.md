@@ -553,6 +553,36 @@ Plan nach der Prüfung des Codes, in dieser Reihenfolge:
   das bringt selten etwas und viele Fehlerquellen. Der Schalter zeigt, ob er sofort oder nach dem Neustart wirkt, so kann ein Modul später einzeln nachziehen.
 - **Bewusst nicht vereinheitlicht:** Fenster mit echten Items (Lager, Rucksack, Laderaum, `/invsee`), Datenbankklassen, Missions- und Shop-Dateien.
 
+## Befehle neu ordnen
+
+**Entschieden** (User, 2026-12-29). Jeder Befehl gehört zu dem Plugin, zu dem er inhaltlich passt:
+
+| Plugin | Befehle |
+|---|---|
+| Core | `/server`, `/settings`, `/update` und neu `/core` |
+| CyberEnte | alles andere, was heute in Core liegt: `/party`, `/pc`, `/friend`, `/coins`, `/pay`, `/bank`, `/npc`, `/invsee`, `/give`, `/summon` |
+| Space | wie bisher |
+
+- **Gleiche Hauptbefehle:** `/core`, `/cyberente` und `/space` haben alle `features`, `features enable|disable <funktion>` und `version`. Das kurze `enable|disable` direkt dahinter entfällt,
+  auch bei `/space`. `/cyberente features` schaltet nur noch CyberEnte, `/core features` Core.
+- **Ein Fenster für alle Schalter** (User, 2026-12-29): Über `features` kommt man an alles. Es hat Reiter für Core, CyberEnte und Space, jeder Befehl öffnet es beim eigenen Plugin. Die
+  Schalter bleiben je Plugin getrennt. Vorschlag für den Aufbau: Gruppen statt einer langen Liste (Reisen, Wirtschaft, Fahrzeuge, Welten …), an und aus sofort erkennbar, beim
+  Drüberfahren eine kurze Erklärung, Hinweise wie „wirkt nach Neustart“ und „braucht erst Lobby“, Suche.
+- **`/cyberente restart [sekunden|now|cancel]`** gibt es nur dort. `now` startet sofort neu, auch wenn schon ein Countdown läuft.
+- **`/item`** mit eigenen Items entfällt, `/give` kann dasselbe wie in Minecraft. Das `/item` von Minecraft bleibt. Texte, Hilfe und Knöpfe, die `/item` nennen, ziehen mit um.
+- **`/cyberente update`** entfällt, es gibt nur `/update`.
+- **Code am richtigen Ort** (User überlässt die Aufteilung dem Agenten): In Core bleibt, was Space oder mehrere Plugins brauchen: Geld, Party, NPCs, eigene Items, Namen, Inventare je
+  Weltgruppe, Netzwerk, Datenbank, Updater. Zu CyberEnte zieht ganz um, was nur dort gebraucht wird: Freunde, `/invsee`, `/summon`, die Blindheit beim Reisen. Tabellen und
+  Berechtigungen behalten ihre Namen, Spieler verlieren nichts.
+
+## Kleine Korrekturen
+
+Vom User am 2026-12-29:
+
+- **Lufterzeuger:** kürzerer Text beim Rechtsklick, nur „Der Lufterzeuger läuft.“ Türen bleiben dicht, durch Kupfergitter (Luftleitung) geht die Luft, das passt so.
+- **Kurz blind beim Reisen:** soll bei jedem Weltwechsel kommen. Heute ist es anfangs aus und lässt Portale aus. Annahme: Portale zählen künftig mit.
+- **Krankenstation in der Lobby:** kein rotes Kreuz mehr und eleganter eingebaut, ohne rotes Schild und rote Linie. Man wacht dort weiter nach dem Tod auf.
+
 ## Eigene Menüs in Mod und Addon
 
 Wunsch (User, 2026-12-28): Menüs im eigenen Aussehen. Wer die Mod oder das Addon hat, bekommt sie von selbst, alle anderen das Formular. Umstellen geht weiter
