@@ -82,8 +82,9 @@ Agenten setzen um, höchstens 4 gleichzeitig (User, 2026-12-29), ein Koordinator
 - **Weiter seit 2026-12-29** (User). Alle drei Agenten sind fertig, die Zweige sind auf `feat/stage-1` je Repo zusammengeführt;
   Space baut damit, Unit-Tests grün. Das Pack sammelt sich auf `work/stage-1` (Vega und 16 Farben, ohne neue Version).
   Bauen: `~/.cache/cyberente-agents/space-build.sh <Ordner>`. In Arbeit:
-  - Servertests bestanden: Core (118 auf Paper 26.3 und 26.2, 116 auf Folia), CyberEnte (94, 94, 89). Space läuft (`fix/server-tests`).
-  - Simulierte Spieler für Items, Geld und das Update von den veröffentlichten Versionen: `fix/player-tests` (Space). Java-Addon mit echtem Server: `feat/mod-menus`.
+  - Servertests bestanden: Core (118 auf Paper 26.3 und 26.2, 116 auf Folia), CyberEnte (94, 94, 89), Space (260, 260, 187, ohne Datenbank 209).
+  - Java-Addon mit echtem Server und Client geprüft (`feat/mod-menus`), Bilder in `~/.cache/cyberente-agents/previews/mod-server/`.
+  - Läuft noch: simulierte Spieler für Items, Geld und das Update von den veröffentlichten Versionen, `fix/player-tests` (Space).
   - Alles aus dem Plan ist gebaut und in `feat/stage-1` (Pack `work/stage-1`) zusammengeführt. Es fehlen die Tests, siehe „Testlücken“.
 - Eigene Belegung je Spieler (Space): in `master`, noch ohne Release, Hilfe und Doku. Das Release 1.4.0 kommt nach dem gemeinsamen Test.
 - **Umfang** (User, 2026-12-29): alles aus dem Plan, gebaut am 2026-12-29.
@@ -158,6 +159,8 @@ Nach der Installation mit dem User durchgehen. Umgesetzt ist jeweils die Empfehl
 | Verdania: keine Monster von selbst, Portale führen dort nirgendwohin? | ja |
 | Verdania: Die Leitung heißt Silva, der Rohstoff Leuchtharz und bringt 6 Coins? | ja |
 | Verdania: Der Kristallhirsch lässt sich nicht reiten oder zähmen, die Tiere geben keine eigene Beute? | ja |
+| Mod-Fenster: Nach dem Einzahlen in der Bank bleibt der Betrag stehen? | ja |
+| Mod-Fenster: Die Anzugbank bleibt ohne eigene Wahl ein Inventar? | ja |
 | Ein hellgraues UFO sieht ohne Pack aus wie das ungefärbte | so gelassen |
 
 **Entschieden** (User, 2026-12-29): Raider selten auch auf dem Mond. In Schutzzonen ist jeder Schaden aus. Die Party darf mit einem Fahrzeug alles wie der Besitzer. Frei wird es 30 Minuten
