@@ -458,6 +458,8 @@ Bestätigt (User, 2026-12-28):
 - **Von außen öffnen:** Schleichen und Rechtsklick. Rechtsklick allein steigt weiter ein. Einpacken und Laderaum, die heute dort liegen, stehen dann im Menü;
   zweimal schlagen packt weiter ein.
 - Baut auf dem Menü auf, das Schiffe schon mit F öffnen (Reiseziele und Tiere).
+- **Kompassnadel** (User, 2026-12-29): Der Kompass „Reiseziel“ in Leiste und Menü der Schiffe und Flugzeuge zeigt immer dorthin, wohin gerade geflogen wird. Annahme: Gibt es ein Ziel
+  in derselben Welt (Mission, Basis), zeigt er dorthin, sonst in Flugrichtung. Im Mod-Fenster, in der Leiste und im Inventar dreht sich die Nadel, Formular und Chat nennen die Richtung.
 - **Nicht überladen** (User, 2026-12-29): wenige Knöpfe, Seltenes eine Ebene tiefer. Die Actionbar zeigt Tempo, beim Fliegen auch die Höhe (User, 2026-12-29).
 
 ### Anzeige je Bereich
