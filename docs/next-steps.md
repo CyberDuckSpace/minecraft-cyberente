@@ -80,7 +80,7 @@ Agenten setzen um, höchstens 4 gleichzeitig (User, 2026-12-29), ein Koordinator
   Space baut damit, Unit-Tests grün. Das Pack sammelt sich auf `work/stage-1` (Vega und 16 Farben, ohne neue Version).
   Bauen: `~/.cache/cyberente-agents/space-build.sh <Ordner>`. In Arbeit:
   - `feat/mod-menus` (Core, Java-Addon): Mod-Fenster, Schritte 2, 3 und 5 aus [Eigene Menüs](concepts/missions-ships-party.md#eigene-menüs-in-mod-und-addon)
-  - `feat/far-missions` (Space): Missionsziele teilweise weiter weg, Coin-Item als Bonus der letzten Stufe, Menüs von Missionen, Anzug, Flaggen und Welten auf die gemeinsame API
+  - `feat/combat-suit` (Space, Pack `work/combat-suit`): Kampfanzug
   - `feat/economy` (Space): NPCs mit wählbarem Angebot, Preise und Tageslimit abstimmen
   - `feat/cargo-boxes` (Space, Pack `work/cargo-boxes`): Frachtboxen und Traktorstrahl
 - Eigene Belegung je Spieler (Space): in `master`, noch ohne Release, Hilfe und Doku. Das Release 1.4.0 kommt nach dem gemeinsamen Test.
@@ -96,6 +96,7 @@ Agenten setzen um, höchstens 4 gleichzeitig (User, 2026-12-29), ein Koordinator
     4. Auf beiden Servern, vom User freigegeben: Backup im Panel, Update-Befehl, Live-Configs anpassen, neu starten. CyberEnte-Server nur, wenn niemand online ist.
     5. Der User schaut es sich an, danach kommen die Fragen für den Schluss.
   - Mond und Mars dürfen auf dem Space-Server beim Installieren neu erstellt werden, dort ist noch nichts gebaut (User, 2026-12-29). `world` bleibt unberührt.
+  - `MenuDialogs` in Core löschen: CyberEnte, Core und Space nutzen es nicht mehr. Nach `feat/mod-menus`.
   - Beim Installieren alle drei Plugins im selben Neustart.
   - Nach dem Leben auf dem Mars: Preise noch einmal gegen die Beute auf dem Mars rechnen. Trümmer, Raider und Meteoroiden dürfen Fahrzeuge nicht zerstören (Annahme). Wachen gelten auch für die
     Stationen auf Verdania, Erde, Nether und End (Annahme).
@@ -121,6 +122,9 @@ Nach der Installation mit dem User durchgehen. Umgesetzt ist jeweils die Empfehl
 | Jedes Rezept der Kampf-Sachen braucht einen Mondkristall? | ja |
 | `rockets` hängt an `vehicle` statt an `ships`, weil auch der Panzerwagen Raketen hat? | ja |
 | Der Panzerwagen zielt höchstens 60° zur Seite, der Turm dreht sich nicht mit? | ja |
+| Coin-Item bei jeder Wiederholung der letzten Stufe, halbe Coins der Stufe (30 bis 80)? | ja, jedes Mal |
+| Vorhandene `missions.json` bekommen die Entfernungen einmal automatisch? | ja, nur unveränderte Missionen |
+| Missionsziel weicht aus, wenn dort mehr als 32 gebaute Säulen im Chunk stehen; kleinere Bauten zählen nicht? | ja |
 | Ein hellgraues UFO sieht ohne Pack aus wie das ungefärbte | so gelassen |
 
 **Entschieden** (User, 2026-12-29): Raider selten auch auf dem Mond. In Schutzzonen ist jeder Schaden aus. Die Party darf mit einem Fahrzeug alles wie der Besitzer. Frei wird es 30 Minuten
