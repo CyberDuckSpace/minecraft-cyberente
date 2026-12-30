@@ -69,6 +69,9 @@ final class InvseeWindow implements InventoryHolder {
 
     private final Player viewer;
     private final Target target;
+    /** Whose inventories: on another server the player counts as offline here (ADR-074). */
+    private final InventoryServers.Choice server;
+
     private final boolean mayModify;
     private final InventoryAccess access;
     private final TaskScheduler scheduler;
@@ -94,6 +97,7 @@ final class InvseeWindow implements InventoryHolder {
     InvseeWindow(
             Player viewer,
             Target target,
+            InventoryServers.Choice server,
             ItemContainer container,
             boolean mayModify,
             InventoryAccess access,
@@ -101,6 +105,7 @@ final class InvseeWindow implements InventoryHolder {
             Messages messages) {
         this.viewer = viewer;
         this.target = target;
+        this.server = server;
         this.container = container;
         this.mayModify = mayModify;
         this.access = access;
@@ -137,7 +142,7 @@ final class InvseeWindow implements InventoryHolder {
     private void tick() {
         this.refreshes++;
         this.settleCursor();
-        boolean online = Bukkit.getPlayer(this.target.uuid()) != null;
+        boolean online = this.server.own() && Bukkit.getPlayer(this.target.uuid()) != null;
         boolean changed = this.shown != null && this.shown.online() != online;
         if (!this.busy && (online || changed || this.refreshes % OFFLINE_REFRESHES == 0)) this.refresh();
     }
@@ -211,8 +216,11 @@ final class InvseeWindow implements InventoryHolder {
             case INFO ->
                 icon(
                         Material.NAME_TAG,
-                        this.messages.text(
-                                items.online() ? "invsee.info.online" : "invsee.info.offline", this.target.name()),
+                        this.server.own()
+                                ? this.messages.text(
+                                        items.online() ? "invsee.info.online" : "invsee.info.offline",
+                                        this.target.name())
+                                : this.messages.text("invsee.info.elsewhere", this.target.name(), this.server.name()),
                         this.info(items));
             case LOG -> icon(Material.WRITABLE_BOOK, this.messages.text("invsee.button.log"), List.of());
             case CLOSE -> icon(Material.BARRIER, this.messages.text("invsee.button.close"), List.of());
@@ -221,6 +229,7 @@ final class InvseeWindow implements InventoryHolder {
 
     private List<Component> info(ViewedItems items) {
         if (!this.mayModify) return this.messages.lines("invsee.info.view");
+        if (!this.server.own()) return this.messages.lines("invsee.info.modify-elsewhere");
         return this.messages.lines(items.online() ? "invsee.info.modify" : "invsee.info.modify-offline");
     }
 
@@ -290,7 +299,8 @@ final class InvseeWindow implements InventoryHolder {
             case INFO -> this.refresh();
             case LOG -> {
                 this.viewer.closeInventory();
-                this.viewer.performCommand("player " + this.target.name() + " " + PlayerCommand.LOG);
+                this.viewer.performCommand(
+                        "player " + this.target.name() + this.server.argument() + " " + PlayerCommand.LOG);
             }
             case CLOSE -> this.viewer.closeInventory();
         }

@@ -60,7 +60,7 @@
   "command.ping.description": "Zeigt den Ping von Spielern.",
   "command.ping.usage": "/ping [spieler]",
   "command.player.description": "Zeigt, ändert und leert die Items eines Spielers, auch offline",
-  "command.player.usage": "/player <spieler> [inventory|ender|log]",
+  "command.player.usage": "/player <spieler> [server] [inventory|ender|log]",
   "command.player.usage-clear": "/player <spieler|all> clear",
   "command.playtime.description": "Zeigt die Spielzeit",
   "command.playtime.usage": "/playtime [spieler|top]",
@@ -427,6 +427,8 @@
   "invsee.clear.done-all": "<green>Alle Inventare sind geleert.</green> <gray>Wer offline ist, hat beim nächsten Join nichts mehr.</gray>",
   "invsee.clear.done-player": "<green>Das Inventar von {0} ist geleert.</green> <gray>Ist der Spieler offline, wirkt es beim nächsten Join.</gray>",
   "invsee.clear.failed": "<red>Das hat nicht geklappt, es wurde nichts geleert. Details stehen im Log.</red>",
+  "invsee.clear.only-here": "<red>Leeren geht nur auf diesem Server.</red>",
+  "invsee.info.elsewhere": "<white>{0}</white> <gray>auf</gray> <aqua>{1}</aqua>",
   "invsee.info.modify": [
     "<gray>Du kannst die Items bearbeiten,</gray>",
     "<gray>Änderungen gelten sofort.</gray>"
@@ -434,6 +436,11 @@
   "invsee.info.modify-offline": [
     "<gray>Stand beim letzten Besuch.</gray>",
     "<gray>Änderungen kommen beim nächsten Join an.</gray>"
+  ],
+  "invsee.info.modify-elsewhere": [
+    "<gray>Stand der letzten Kopie dort.</gray>",
+    "<gray>Änderungen kommen dort beim Join</gray>",
+    "<gray>oder nach höchstens 5 Minuten an.</gray>"
   ],
   "invsee.info.offline": "<white>{0}</white> <red>offline</red>",
   "invsee.info.online": "<white>{0}</white> <green>online</green>",
@@ -443,6 +450,7 @@
   "invsee.log.applied": "<gray>{0}</gray> <gold>{1}</gold> <dark_gray>[{2}]</dark_gray> {3} \u2192 {4}",
   "invsee.log.ender": "Endertruhe",
   "invsee.log.header": "<gold>Änderungen bei {0}</gold> <gray>(Seite {1})</gray>",
+  "invsee.log.header-elsewhere": "<gold>Änderungen bei {0} auf {2}</gold> <gray>(Seite {1})</gray>",
   "invsee.log.item": "<white>{0}\u00D7 {1}</white>",
   "invsee.log.next": "<gray>Mehr: /player {0} log {1}</gray>",
   "invsee.log.nothing": "<gray>leer</gray>",
@@ -456,6 +464,7 @@
   "invsee.slot.leggings": "<gray>Hose</gray>",
   "invsee.slot.offhand": "<gray>Nebenhand</gray>",
   "invsee.unavailable": "<red>Die Items von {0} sind gerade nicht erreichbar. Versuche es gleich nochmal.</red>",
+  "invsee.unknown-server": "<red>Den Server {0} gibt es nicht.</red> <gray>Bekannt: {1}</gray>",
   "invsee.unreadable": "<red>Die Items von {0} sind beschädigt, Details stehen im Log.</red>",
   "invsee.window-title": "<dark_gray>Items von {0}</dark_gray>",
   "summon.done": "<green>{0}\u00D7</green> <aqua>{1}</aqua>",

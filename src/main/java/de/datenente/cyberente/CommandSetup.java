@@ -47,11 +47,13 @@ import de.datenente.cyberente.commands.teleport.TeleportWarmup;
 import de.datenente.cyberente.commands.teleport.TpaAnswerCommand;
 import de.datenente.cyberente.commands.teleport.TpaCommand;
 import de.datenente.cyberente.commands.teleport.TpaService;
+import de.datenente.cyberente.core.CoreConfig;
 import de.datenente.cyberente.core.CyberEnteCore;
 import de.datenente.cyberente.features.Feature;
 import de.datenente.cyberente.features.SwitchedCommand;
 import de.datenente.cyberente.features.Switches;
 import de.datenente.cyberente.hibernate.database.PlayerDatabase;
+import de.datenente.cyberente.invsee.InventoryServers;
 import de.datenente.cyberente.invsee.PlayerCommand;
 import de.datenente.cyberente.listeners.*;
 import de.datenente.cyberente.menu.MenuArea;
@@ -70,6 +72,7 @@ import de.datenente.cyberente.root.FeaturesSubcommand;
 import de.datenente.cyberente.root.RootCommand;
 import de.datenente.cyberente.root.VersionSubcommand;
 import de.datenente.cyberente.scheduler.TaskScheduler;
+import de.datenente.cyberente.serverdata.DataKind;
 import de.datenente.cyberente.settings.PlayerSettings;
 import de.datenente.cyberente.settings.PluginConfig;
 import de.datenente.cyberente.summon.SummonCommand;
@@ -289,9 +292,17 @@ final class CommandSetup {
                         new PlayerCommand(
                                 this.core.getDatabases().getPlayerDatabase(),
                                 this.core.getGroupInventories(),
+                                inventoryServers(),
                                 this.taskScheduler,
                                 this.messages,
                                 this.plugin.getLogger())));
+    }
+
+    /** For {@code /player <spieler> [server]}: the network may learn of servers while this one runs. */
+    private InventoryServers inventoryServers() {
+        CoreConfig config = this.core.getCoreConfig();
+        return new InventoryServers(
+                config.getServerName(), config.getDataScopes().key(DataKind.INVENTORIES), config::getOtherServers);
     }
 
     private QuickMenu quickMenu(HomesMenu homes, SignCommand signCommand) {
