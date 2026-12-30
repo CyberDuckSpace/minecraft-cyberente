@@ -10,8 +10,10 @@ Punkte entfernen und den Stand anpassen.
 
 1. **Daten je Server** (User, 2026-12-30, [ADR-074](decisions.md#adr-074-eigene-daten-je-server-in-der-gemeinsamen-datenbank)): Beide Live-Server teilen
    sich `s6_cyberente` und überschreiben sich Inventare, Homes und Flaggen. Gebaut und getestet (Servertests Core 121, CyberEnte 102, Space 560), PRs offen: Core #34 (6.0.0), CyberEnte #112
-   (5.3.0), Space #46 (2.6.0); Reihenfolge Core → CyberEnte → Space. Danach live: Backup im Panel, nach Freigabe installieren
-   und prüfen, dass die Bank übernommen ist. [Plan](concepts/server-data.md).
+   (5.3.0), Space #46 (2.6.0); Reihenfolge Core → CyberEnte → Space. Auf beiden Servern ist `autoUpdate` für die drei
+   Plugins aus (2026-12-30, `/update autoupdate <plugin> off`), weil beide Server zugleich umstellen müssen: Der erste benennt die gemeinsamen
+   Tabellen in `old_*` um. Nach dem Merge: Backup im Panel (ältestes löschen, Limit 5), beide Server stoppen, alle drei Jars ablegen,
+   in `updater.json` die Pack-Adresse auf `CyberDuckSpace/…` setzen, starten, Bank prüfen, `autoUpdate` wieder an. [Plan](concepts/server-data.md).
 2. **3D-Modelle** (User, 2026-12-29), Modelle fertig (Pack 5.1.0), fliegende Bolzen gebaut (Space 2.5.0), installiert, im Spiel noch nicht gesehen: Laser Gun, Lasergewehr, Gravitationslaser, Bohrer und Mining-Laser im Stil der Raumschiffe, bisher flache Bilder. Lasergeschosse werden
    fliegende Bolzen, Treffer und Schaden bleiben. Erst nur Java.
 3. **Abnutzung** (User, 2026-12-29), noch nicht begonnen: Lasergun, Lasergewehr, Bohrer, Mining-Laser und ähnliche Geräte nutzen sich ab und lassen sich reparieren,
