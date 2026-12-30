@@ -31,7 +31,7 @@ Aufbau (User, 2026-12-30): Alles zum eigenen Server steht in `server`; `features
 Datenbank. Alte Configs stellt Core über eine neue `configVersion` selbst um.
 
 `sync`: Gruppe → Liste der Datenarten; was in keiner Gruppe steht, ist getrennt. Datenarten: `inventories`, `homes`, `friends`, `party`, `settings`,
-`stats`, `wallet`, `bank`, `missions`, `space`. Standard ist nur `"bank": ["bank"]`.
+`stats`, `wallet`, `bank`, `missions`, `space`, `whitelist`. Standard ist `"bank": ["bank"], "whitelist": ["whitelist"]`.
 
 ## Vorschlag: Umsetzung
 
@@ -62,7 +62,10 @@ Jede neue Tabelle hat die Spalte `scope varchar(64)` im eindeutigen Schlüssel. 
 | `missions` | `space_missions`, `space_daily_missions`, `space_points`, `space_sales`, `space_sale_days`, `space_party_*`, `space_coin_rewards` | je `_scoped` | Space | neu |
 | `space` | `flags`, `space_storage`, `space_storage_deliveries`, `space_station_chest`, `space_crates`, `space_cargo_boxes`, `space_orders`, `space_vehicle_controls` | je `_scoped` | Space | neu |
 
-Unverändert und gemeinsam (Technik oder Protokoll): `whitelist_*`, `network_*`, `money_log`, `money_coins` (behalten den Namen in `server`).
+Unverändert und gemeinsam (Technik oder Protokoll): `network_*`, `money_log`, `money_coins` (behalten den Namen in `server`).
+
+`whitelist` wird Datenart in `sync` und ersetzt `whitelist.shared` (User, 2026-12-30). Standard wie heute geteilt: `"whitelist": ["whitelist"]` neben
+`"bank": ["bank"]`.
 
 ### 3. Befehle
 
@@ -89,3 +92,15 @@ Unverändert und gemeinsam (Technik oder Protokoll): `whitelist_*`, `network_*`,
   die alte bleibt als Sicherung (alle Datenarten, `/player` kann die alte zeigen).
 
 Alle Fragen sind geklärt. Vor dem Bauen gibt der User den Start frei.
+
+## Configs aufräumen (User, 2026-12-30)
+
+Im selben Umbau, Mocks auf der Config-Seite (Artifact „CyberEnte Configs“):
+
+- Regel: Funktion ohne Werte = Schalter `true`/`false`, mit Werten = Abschnitt mit `enabled`; Schlüssel in `camelCase`.
+- Core `config.json`: `party`, `names`, `npc`, `coins`, `bedrockForms` als Schalter oben; `money` und `whitelist` als Abschnitte.
+- Core `worlds.json`: `randomRecipes` als Liste der Welten statt bei jeder Welt.
+- CyberEnte `config.json`: `features` fällt weg, Schalter alphabetisch oben, Abschnitte `homes` (`max`), `afk`, `chatImage`, `signs`, `dropChest`, `stats`,
+  `tpa`, `spawn`, `vanish`, `back` (`afterTeleport`, `afterDeath`), `death` (`skull`, `location`, `messages`). `invsee` → `player`, `flags` entfällt.
+- Space: alle Dateien nach derselben Regel und in `camelCase`, Mock folgt.
+- Alte Configs stellt jedes Plugin über `configVersion` selbst um, Werte bleiben erhalten.

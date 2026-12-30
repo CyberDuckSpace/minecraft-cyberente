@@ -1220,8 +1220,8 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
     `switchEffect` (bleiben Schalter, nicht in `sync`). In `servers` stehen nur Name, ID und `sync`, Adressen und Features der anderen holt Core aus der
     Datenbank. Alte Configs stellt Core über eine neue `configVersion` selbst um.
     `sync` ordnet Gruppen ihre Datenarten zu; was in keiner Gruppe steht, liegt unter der eigenen ID, also getrennt. Gleiche Gruppe für dieselbe
-    Datenart heißt geteilt, eine Datenart doppelt meldet Core. Standard ist nur `"bank": ["bank"]`, neue Server kommen so in die Liste. Datenarten:
-    `inventories`, `homes`, `friends`, `party`, `settings`, `stats`, `wallet`, `bank`, `missions`, `space`.
+    Datenart heißt geteilt, eine Datenart doppelt meldet Core. Standard ist `"bank": ["bank"], "whitelist": ["whitelist"]`, neue Server kommen so in die Liste. Datenarten:
+    `inventories`, `homes`, `friends`, `party`, `settings`, `stats`, `wallet`, `bank`, `missions`, `space`, `whitelist`. Dazu Config-Umbau aller Plugins, siehe Plan.
   - Spielzeit und Tode je Server, die Befehle zeigen zusätzlich die Summe. Missionsfortschritt je Server.
   - Freunde und Party getrennt, Geld auf dem Server startet neu, Auktion, Rennen und Auszahlungen gehören zur Datenart `bank`.
   - Alte Tabellen umbenennen (`old_…`), neue mit sauberen Namen; Ausnahme von „nur additiv“, vorher Backup. Beim Wechsel der Gruppe kopiert Core die
