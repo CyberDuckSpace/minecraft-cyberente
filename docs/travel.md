@@ -8,8 +8,9 @@ Welt gilt es für Teleports aller Plugins und für `/tp` ab 32 Blöcken. Enderpe
 - **Danach:** etwa eineinhalb Sekunden ab der Ankunft. Der Effekt endet von selbst, auch wenn jemand dabei den Server verlässt.
 - **Folia** meldet Weltwechsel nicht, dort gilt es nur für die Befehle von CyberEnte.
 
-Anfangs an. Abschalten für alle mit `/cyberente features disable blindness` (Permission `cyberente.features`) oder `"blindness": false` unter `features`
-in `plugins/CyberEnte/config.json`. Jeder Spieler kann es für sich in `/settings` abschalten, das gilt auf allen Servern.
+Anfangs an. Abschalten für alle mit `/cyberente features disable blindness` (Permission `cyberente.features`) oder `"blindness": false`
+in `plugins/CyberEnte/config.json`. Jeder Spieler kann es für sich in `/settings` abschalten, das gilt auf diesem Server,
+mit `settings` in einer Gruppe von `network.server.sync` auf allen Servern der Gruppe.
 Stand in der `config.json` von Core noch `false`, bleibt es aus, bis man es einmal einschaltet.
 
 ## Für andere Plugins

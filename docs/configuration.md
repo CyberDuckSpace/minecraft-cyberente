@@ -119,7 +119,8 @@ Eine Funktion ohne eigene Werte ist ein Schalter oben in der Datei, eine mit Wer
 Jede Funktion hat einen Schalter: oben in der Datei oder als `enabled` ihres Abschnitts, `/back` und der Tod in `back` und `death`. Alles ist an,
 nur die Cheat-Sperre, die Warps, `/back`, die Freunde und die Zeichen fürs Team sind aus. Fehlende Schalter werden beim Start mit ihrem Standard
 ergänzt. Im Spiel geht es mit `/cyberente features` (Fenster) oder `/cyberente features enable|disable <funktion>`: sofort, nur die Freunde
-brauchen einen Neustart, und gespeichert. Änderungen in der Datei gelten ab dem nächsten Start. Im Befehl schreibt man die Namen der Tabelle klein.
+brauchen einen Neustart, und gespeichert. Änderungen in der Datei gelten ab dem nächsten Start. Im Befehl stehen die Namen in `snake_case` wie bei Minecraft
+(`day_night` für `dayNight`), der Name aus der Datei geht auch.
 
 | Funktion | Ausgeschaltet heißt |
 |---|---|
