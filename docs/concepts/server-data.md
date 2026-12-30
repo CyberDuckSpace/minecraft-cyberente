@@ -101,7 +101,7 @@ Im selben Umbau, Mocks auf der Config-Seite (Artifact „CyberEnte Configs“):
 - Core `config.json`: `party`, `names`, `npc`, `coins`, `bedrockForms` als Schalter oben; `money` und `whitelist` als Abschnitte.
 - Core `worlds.json`: `randomRecipes` als Liste der Welten statt bei jeder Welt.
 - CyberEnte `config.json`: `features` fällt weg, Schalter alphabetisch oben, Abschnitte `homes` (`max`), `afk`, `chatImage`, `signs`, `dropChest`, `stats`,
-  `tpa`, `spawn`, `vanish`, `back` (`afterTeleport`, `afterDeath`), `death` (`skull`, `location`, `messages`). `invsee` → `player`, `flags` entfällt.
+  `tpa`, `spawn`, `vanish`, `back` (`afterTeleport`, `afterDeath`), `death` (`skull`, `location`, `messages`). `invsee` → `player`, `flags` entfällt (umgesetzt, `configVersion` 2; `features.flags` und `flags` bleiben als Altwerte stehen, bis Space sie übernommen hat).
 - Space `config.json`: Schalter nach Themen `worlds`, `stations`, `life`, `vehicles` (mit `owner` aus `vehicleOwner`), `gear`, `trade`, `flags`, `storage`;
   oben `missions`, `recipes`, `scoreboard`. `enabled` nur bei echten Hauptschaltern (`vehicles`, `flags`, `storage`), `station` heißt `stations.moon`.
   IDs von Items, Missionen und Monstern bleiben in snake_case.

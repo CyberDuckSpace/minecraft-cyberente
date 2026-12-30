@@ -66,83 +66,94 @@ schreibt das Plugin beim Start mit ihrem Standard in die Datei, gesetzte Werte b
 Start gelesen, Änderungen brauchen einen Neustart.** Werte außerhalb ihres Bereichs werden auf die Grenze gesetzt
 (einmal eine Warnung im Log), in der Datei bleibt der eingetragene Wert stehen.
 
+Eine Funktion ohne eigene Werte ist ein Schalter oben in der Datei, eine mit Werten ein Abschnitt mit `enabled` und ihren Werten.
+
 ```json
 {
-  "configVersion": 1,
-  "features": { "chat": true, "homes": true, …, "cheatBlock": false },
-  "homes": { "maxHomes": 3 },
-  "afk": { "timeoutSeconds": 300 },
-  "chatImage": { "cooldownSeconds": 30, "maxWidth": 60, "maxHeight": 40 },
-  "sign": { "range": 5 },
-  "dropChest": { "range": 10 },
-  "stats": { "topLimit": 10 },
-  "teleport": { "tpaTimeoutSeconds": 60, "tpaCooldownSeconds": 10, "tpaWarmupSeconds": 3, "spawnWarmupSeconds": 3 },
-  "vanish": { "itemPickup": false, "silentContainers": true, "glow": true }
+  "configVersion": 2,
+  "blindness": true, "chat": true, "cheatBlock": false, …, "welcome": true,
+  "homes": { "enabled": true, "max": 3 },
+  "afk": { "enabled": true, "timeoutSeconds": 300 },
+  "chatImage": { "enabled": true, "cooldownSeconds": 30, "maxWidth": 60, "maxHeight": 40 },
+  "signs": { "enabled": true, "range": 5 },
+  "dropChest": { "enabled": true, "range": 10 },
+  "stats": { "enabled": true, "topLimit": 10 },
+  "tpa": { "enabled": true, "timeoutSeconds": 60, "cooldownSeconds": 10, "warmupSeconds": 3 },
+  "spawn": { "enabled": true, "warmupSeconds": 3 },
+  "vanish": { "enabled": true, "itemPickup": false, "silentContainers": true, "glow": true },
+  "back": { "afterTeleport": false, "afterDeath": false },
+  "death": { "skull": true, "location": true, "messages": true }
 }
 ```
 
 | Schlüssel | Standard | Bereich | Bedeutung |
 |---|---|---|---|
-| `configVersion` | `1` | – | Aufbau der Datei, nicht von Hand ändern |
-| `features.<funktion>` | `true`, nur `cheatBlock` `false` | – | Funktion an oder aus, siehe [unten](#funktionen-schalten) |
-| `homes.maxHomes` | `3` | 1–100 | Homes pro Spieler |
+| `configVersion` | `2` | – | Aufbau der Datei, nicht von Hand ändern |
+| `<funktion>`, `<abschnitt>.enabled` | siehe [unten](#funktionen-schalten) | – | Funktion an oder aus |
+| `homes.max` | `3` | 1–100 | Homes pro Spieler |
 | `afk.timeoutSeconds` | `300` | 30–86400 | Sekunden ohne Bewegung, bis ein Spieler AFK ist |
 | `chatImage.cooldownSeconds` | `30` | 0–3600 | Wartezeit zwischen zwei Bildern eines Spielers (`/ci`); `cyberente.chatimage.bypasscooldown` umgeht sie |
 | `chatImage.maxWidth`, `chatImage.maxHeight` | `60`, `40` | 1–120, 1–80 | Größtes Bild im Chat (Zeichen × Zeilen) |
-| `sign.range` | `5` | 1–16 | Wie weit das Schild für `/sign` entfernt sein darf (Blöcke) |
+| `signs.range` | `5` | 1–16 | Wie weit das Schild für `/sign` entfernt sein darf (Blöcke) |
 | `dropChest.range` | `10` | 1–32 | Wie weit eine Kiste entfernt sein darf, um Items hineinzuwerfen (Blöcke) |
 | `stats.topLimit` | `10` | 1–50 | Einträge der Bestenlisten (`/playtime top`, `/death top`) |
-| `teleport.tpaTimeoutSeconds` | `60` | 10–600 | So lange gilt eine `/tpa`- bzw. `/tpahere`-Anfrage |
-| `teleport.tpaCooldownSeconds` | `10` | 0–600 | Wartezeit zwischen zwei Anfragen eines Spielers |
-| `teleport.tpaWarmupSeconds` | `3` | 0–30 | Countdown nach dem Annehmen; Gehen auf einen anderen Block oder Schaden bricht ab. `0` = sofort |
-| `teleport.spawnWarmupSeconds` | `3` | 0–30 | Countdown vor `/spawn`, `/warp` und `/back`, Abbruch wie bei `/tpa`. `0` = sofort; mit `cyberente.spawn.nowarmup` immer sofort |
+| `tpa.timeoutSeconds` | `60` | 10–600 | So lange gilt eine `/tpa`- bzw. `/tpahere`-Anfrage |
+| `tpa.cooldownSeconds` | `10` | 0–600 | Wartezeit zwischen zwei Anfragen eines Spielers |
+| `tpa.warmupSeconds` | `3` | 0–30 | Countdown nach dem Annehmen; Gehen auf einen anderen Block oder Schaden bricht ab. `0` = sofort |
+| `spawn.warmupSeconds` | `3` | 0–30 | Countdown vor `/spawn`, `/warp` und `/back`, Abbruch wie bei `/tpa`. `0` = sofort; mit `cyberente.spawn.nowarmup` immer sofort |
 | `vanish.itemPickup` | `false` | – | Unsichtbare (`/vanish`) heben Items auf |
 | `vanish.silentContainers` | `true` | – | Unsichtbare öffnen Truhen, Fässer und Shulkerkisten ohne Deckel und Geräusch (Kopie, die jeden Tick mit der Kiste abgeglichen wird; ändern Spieler und Welt denselben Platz, werden gleiche Items verrechnet, sonst wird die Änderung des Spielers rückgängig gemacht – nichts wird verdoppelt oder geht verloren); Kisten mit noch nicht erzeugtem Loot öffnen normal; in die Kopie einer Shulkerkiste passen keine Shulkerkisten |
 | `vanish.glow` | `true` | – | Unsichtbare sehen andere Unsichtbare leuchtend |
 
+**Umstellung von `configVersion` 1:** Beim ersten Start stellt das Plugin die Datei um und behält jeden Wert: die Schalter aus
+`features` kommen nach oben oder als `enabled` in ihren Abschnitt, `invsee` heißt `player`, `homes.maxHomes` heißt `homes.max`,
+`sign` heißt `signs`, `teleport.tpa…` steht in `tpa`, `teleport.spawnWarmupSeconds` in `spawn`, `backTeleport`/`backDeath` in `back`,
+`deathSkull`/`deathLocation`/`deathMessages` in `death`. Unbekannte Schlüssel fallen weg.
+
 ### Funktionen schalten
 
-Jede Funktion hat einen Schalter unter `features`. Alles ist an, nur die Cheat-Sperre, die Warps, `/back`, die Freunde und die Zeichen fürs Team sind aus. Fehlende Schalter werden
-beim Start mit ihrem Standard ergänzt. Im Spiel geht es mit `/cyberente features` (Fenster) oder `/cyberente features enable|disable <funktion>`: sofort, nur die Freunde
-brauchen einen Neustart, und gespeichert. Änderungen in der Datei gelten ab dem nächsten Start. Im Befehl schreibt man die Namen klein.
+Jede Funktion hat einen Schalter: oben in der Datei oder als `enabled` ihres Abschnitts, `/back` und der Tod in `back` und `death`. Alles ist an,
+nur die Cheat-Sperre, die Warps, `/back`, die Freunde und die Zeichen fürs Team sind aus. Fehlende Schalter werden beim Start mit ihrem Standard
+ergänzt. Im Spiel geht es mit `/cyberente features` (Fenster) oder `/cyberente features enable|disable <funktion>`: sofort, nur die Freunde
+brauchen einen Neustart, und gespeichert. Änderungen in der Datei gelten ab dem nächsten Start. Im Befehl schreibt man die Namen der Tabelle klein.
 
 | Funktion | Ausgeschaltet heißt |
 |---|---|
 | `chat` | Chat wie in Minecraft: keine Farben, Pings und Links |
 | `clearChat` | `/clearchat` fehlt |
-| `chatImage` | `/chatimage` fehlt |
+| `chatImage` (`chatImage.enabled`) | `/chatimage` fehlt |
 | `joinLeave` | Die Meldungen von Minecraft beim Beitritt und Verlassen |
 | `welcome` | Die Zeile „CyberEnte“ und der Hinweis auf die Mod, eine neuere Version davon oder das Bedrock-Addon beim Beitritt |
 | `tabList` | Die Spielerliste (Tab) ist wie in Minecraft. Ausschalten, wenn ein anderes Plugin sie gestaltet |
-| `homes` | `/home` fehlt, gespeicherte Homes bleiben |
-| `spawn` | `/spawn` und `/setspawn` fehlen, laufende Countdowns enden |
+| `homes` (`homes.enabled`) | `/home` fehlt, gespeicherte Homes bleiben |
+| `spawn` (`spawn.enabled`) | `/spawn` und `/setspawn` fehlen, laufende Countdowns enden |
 | `warps` | Standard. `/warp`, `/setwarp`, `/delwarp` und der Menüknopf fehlen, laufende Countdowns enden. Gesetzte Warps bleiben gespeichert |
-| `backTeleport` | Standard. `/back` führt nicht an den Ort vor dem letzten Teleport, laufende Countdowns enden |
-| `backDeath` | Standard. `/back` führt nicht an den Ort des Todes, laufende Countdowns enden. Sind beide aus, fehlt der Befehl |
-| `tpa` | `/tpa`, `/tpahere`, `/tpaccept` und `/tpdeny` fehlen, offene Anfragen verfallen |
+| `backTeleport` (`back.afterTeleport`) | Standard. `/back` führt nicht an den Ort vor dem letzten Teleport, laufende Countdowns enden |
+| `backDeath` (`back.afterDeath`) | Standard. `/back` führt nicht an den Ort des Todes, laufende Countdowns enden. Sind beide aus, fehlt der Befehl |
+| `tpa` (`tpa.enabled`) | `/tpa`, `/tpahere`, `/tpaccept` und `/tpdeny` fehlen, offene Anfragen verfallen |
 | `blindness` | Beim Reisen wird es nicht [kurz dunkel](travel.md) |
 | `friends` | Standard. `/friend` und die [Freunde](friends.md) fehlen, gespeicherte bleiben. Gilt nach einem Neustart |
 | `menu` | `/menu` und Menü-Item gehen nicht. Die Quick Actions verschwinden nach dem nächsten Neustart |
-| `afk` | `/afk` fehlt, niemand ist mehr AFK |
-| `stats` | `/playtime`, `/death`, `/seen` und `/info` fehlen, gezählt wird weiter |
+| `afk` (`afk.enabled`) | `/afk` fehlt, niemand ist mehr AFK |
+| `stats` (`stats.enabled`) | `/playtime`, `/death`, `/seen` und `/info` fehlen, gezählt wird weiter |
 | `ping` | `/ping` fehlt |
 | `trash` | `/trash` fehlt |
-| `signs` | `/sign` fehlt, neue Schilder bleiben ohne Farben. Farbige bleiben farbig |
+| `signs` (`signs.enabled`) | `/sign` fehlt, neue Schilder bleiben ohne Farben. Farbige bleiben farbig |
 | `sit` | Sitzende stehen auf, Treppen sind nur Treppen |
-| `dropChest` | Geworfene Items fallen auf den Boden |
+| `dropChest` (`dropChest.enabled`) | Geworfene Items fallen auf den Boden |
 | `replant` | Rechtsklick auf reife Pflanzen tut nichts |
 | `recipes` | Eigene Brote und Cola lassen sich nicht herstellen, vorhandene bleiben |
 | `dayNight` | Die Leiste mit der Tageszeit fehlt |
-| `deathSkull` | Items und XP fallen beim Tod wie in Minecraft. Vorhandene Köpfe lassen sich weiter öffnen |
-| `deathLocation` | Der Ort des Todes wird nicht angezeigt |
-| `deathMessages` | Kein Spruch unter der Todesmeldung, `/deathmessages` fehlt |
+| `deathSkull` (`death.skull`) | Items und XP fallen beim Tod wie in Minecraft. Vorhandene Köpfe lassen sich weiter öffnen |
+| `deathLocation` (`death.location`) | Der Ort des Todes wird nicht angezeigt |
+| `deathMessages` (`death.messages`) | Kein Spruch unter der Todesmeldung, `/deathmessages` fehlt |
 | `gameMode` | `/gm` fehlt |
 | `teleport` | `/tp` ist der Befehl von Minecraft, `/tpo` und `/tphere` fehlen |
 | `heal` | `/heal` und `/feed` fehlen |
 | `god` | `/god` fehlt, niemand ist mehr unverwundbar. Beim Einschalten sind es dieselben Spieler wieder |
-| `vanish` | `/vanish` fehlt, alle sind sichtbar. Beim Einschalten sind dieselben Spieler wieder unsichtbar (mit Hinweis) |
+| `vanish` (`vanish.enabled`) | `/vanish` fehlt, alle sind sichtbar. Beim Einschalten sind dieselben Spieler wieder unsichtbar (mit Hinweis) |
 | `staffMarks` | Standard. Keine Zeichen am Namen. **Eingeschaltet** steht hinter dem Namen `[God]` für alle, die `/god` oder `/vanish` benutzen dürfen, und `[Vanish]` für alle, die selbst unsichtbar sind |
-| `invsee` | `/player` fehlt, offene Fenster bleiben bis zum Schließen |
+| `player` | `/player` fehlt, offene Fenster bleiben bis zum Schließen |
 | `cheatBlock` | Standard. **Eingeschaltet** verhindert sie für alle Spieler Spielmodus-Wechsel außer zu Survival, Gamerule-Änderungen und Teleports per Befehl. Kollidiert mit Creative-Welten und mit `/gm` |
 
 Befehle, Hilfe-Themen und Menüknöpfe verschwinden mit ihrer Funktion. Nicht schaltbar sind Hilfe, Updater, Neustart und die Inventare
@@ -152,7 +163,8 @@ der Welt-Gruppen.
 geänderte Texte.
 
 **Flaggen:** Schalter, Grenzen und `flags.json` gehören zu [CyberEnte-Space](https://github.com/keksgauner/minecraft-cyberente-space/blob/master/docs/configuration.md#flaggen). Space übernimmt sie einmal von hier; was in
-einer vorhandenen Datei steht (`features.flags`, Abschnitt `flags`), bleibt ohne Wirkung stehen, ebenso `plugins/CyberEnte/flags.json`.
+einer vorhandenen Datei steht (`features.flags`, Abschnitt `flags`), bleibt dafür auch nach der Umstellung auf `configVersion` 2 ohne Wirkung stehen, ebenso
+`plugins/CyberEnte/flags.json`. Neue Dateien haben beides nicht.
 
 **Umzug aus `storage.json`:** Bis 3.7.0 standen die Schalter, die Flaggen-Grenzen und `restart.mode` in
 `storage.json` (`cheatBlockEnabled`, `deathMessagesEnabled`, `flagMaxPerChunk`,

@@ -27,6 +27,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import de.datenente.cyberente.settings.FeatureKeys;
 import de.datenente.cyberente.settings.PluginConfig;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -73,7 +76,10 @@ class FeatureTest {
         Switches<Feature> features = load();
         for (Feature feature : Feature.values()) {
             assertEquals(!OFF.contains(feature), features.isOn(feature), feature.id());
-            assertTrue(written().contains("\"" + feature.id() + "\": "), written());
+            assertTrue(
+                    FeatureKeys.read(JsonParser.parseString(written()).getAsJsonObject(), feature)
+                            .isPresent(),
+                    written());
         }
     }
 
@@ -88,13 +94,27 @@ class FeatureTest {
         assertFalse(features.isOn(Feature.DEATH_MESSAGES));
         assertTrue(features.isOn(Feature.HOMES));
         assertFalse(features.isOn(Feature.WARPS), "new and off");
-        assertTrue(written().contains("\"later\": false"), "unknown names stay: " + written());
+        assertFalse(written().contains("later"), "unknown names are dropped: " + written());
+    }
+
+    @Test
+    void switchesWithValuesAreInTheirSection() throws IOException {
+        Switches<Feature> features = load();
+        assertTrue(features.set(Feature.HOMES, false));
+        assertTrue(features.set(Feature.BACK_DEATH, true));
+
+        JsonObject root = JsonParser.parseString(written()).getAsJsonObject();
+        assertFalse(root.getAsJsonObject("homes").get("enabled").getAsBoolean());
+        assertTrue(root.getAsJsonObject("back").get("afterDeath").getAsBoolean());
+        assertFalse(root.has("backDeath"));
+        assertFalse(load().isOn(Feature.HOMES));
+        assertEquals(3, new PluginConfig(LOGGER, this.folder).getMaxHomes(), "the values of the section stay");
     }
 
     @Test
     void aSwitchIsSavedWithoutTouchingOtherEditsInTheFile() throws IOException {
         Switches<Feature> features = load();
-        Files.writeString(file(), written().replace("\"maxHomes\": 3", "\"maxHomes\": 7"));
+        Files.writeString(file(), written().replace("\"max\": 3", "\"max\": 7"));
         List<Boolean> changes = new ArrayList<>();
         features.onChange(Feature.AFK, changes::add);
 

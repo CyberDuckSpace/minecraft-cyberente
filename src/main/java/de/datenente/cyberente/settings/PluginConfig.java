@@ -31,9 +31,10 @@ import de.datenente.cyberente.configuration.WorldsConfig;
 import de.datenente.cyberente.features.Feature;
 import de.datenente.cyberente.features.SwitchStore;
 import de.datenente.cyberente.utils.configuration.JsonFiles;
+import java.io.FileNotFoundException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.LinkedHashMap;
+import java.util.Arrays;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Consumer;
@@ -41,16 +42,17 @@ import java.util.logging.Logger;
 
 /**
  * {@code plugins/CyberEnte/config.json}: limits, times and switches a server admin may change (ADR-035). Read on
- * start; values outside their range are clamped (logged once), the file keeps what was written. Two switches
- * and the flag limits were in {@code storage.json} up to 3.7.0: a file without {@code configVersion}
- * takes them from there once ({@link #migrateFromStorage}).
+ * start; values outside their range are clamped (logged once), the file keeps what was written. A file of layout 1
+ * is upgraded before it is read ({@link PluginConfigUpgrade}). Two switches and the flag limits were in
+ * {@code storage.json} up to 3.7.0: a file without {@code configVersion} takes them from there once
+ * ({@link #migrateFromStorage}).
  */
 public class PluginConfig extends BoundedConfig<PluginObject> implements SwitchStore<Feature> {
 
     public static final String FILE_NAME = "config.json";
 
-    /** Layout of the file. 1: first version (3.8.0). */
-    public static final int CONFIG_VERSION = 1;
+    /** Layout of the file. 1: first version (3.8.0). 2: switches at the top or as {@code enabled} of a section. */
+    public static final int CONFIG_VERSION = PluginConfigUpgrade.TO;
 
     /** Up to 3.7.0 the switches and flag limits were here. */
     static final String STORAGE_FILE = "storage.json";
@@ -72,18 +74,26 @@ public class PluginConfig extends BoundedConfig<PluginObject> implements SwitchS
     // endregion
 
     /** Section prefixes for log keys: a dotted lower-case literal would count as a message key (MessagesTest). */
-    static final String SIGN = "sign.";
+    static final String HOMES = "homes.";
+
+    static final String SIGNS = "signs.";
 
     public PluginConfig(Logger pluginLogger, Path dataDirectory) {
         super(pluginLogger, dataDirectory, PluginObject.class, FILE_NAME);
     }
 
+    /** Upgrades a file of layout 1 on disk first: Gson could not read it into the new layout. */
+    @Override
+    public void load() throws FileNotFoundException {
+        upgradeFile();
+        super.load();
+    }
+
     @Override
     public void loadContent() {
         if (this.getStorage() == null) return;
-        if (this.getStorage().getConfigVersion() < 1) migrateFromStorage();
         fillDefaults(this.getStorage());
-        fillSwitches(this.getStorage());
+        if (this.getStorage().getConfigVersion() < 1) migrateFromStorage();
         this.getStorage()
                 .setConfigVersion(Math.max(CONFIG_VERSION, this.getStorage().getConfigVersion()));
         // Save once so keys added in newer versions show up in the file
@@ -91,9 +101,20 @@ public class PluginConfig extends BoundedConfig<PluginObject> implements SwitchS
     }
 
     // region Migration
+    private void upgradeFile() {
+        Path path = this.getFile().toPath();
+        if (!Files.isRegularFile(path)) return;
+        Optional<JsonObject> file = JsonFiles.file(path, this.getPluginLogger());
+        if (file.isEmpty() || !PluginConfigUpgrade.isNeeded(file.get())) return;
+        JsonFiles.write(path, PluginConfigUpgrade.upgrade(file.get()), this.getPluginLogger());
+        this.getPluginLogger()
+                .info("Upgraded " + FILE_NAME + " from layout " + PluginConfigUpgrade.FROM + " to "
+                        + PluginConfigUpgrade.TO + ", all values are kept");
+    }
+
     /**
-     * Takes the values that were in {@code storage.json} up to 3.7.0 ({@code cheatBlockEnabled}, {@code deathMessagesEnabled}, {@code flagMaxPerChunk}, {@code flagMaxDisplays},
-     * {@code flagUpdatePeriod}). Missing keys keep their default. {@code storage.json} drops
+     * Takes the values that were in {@code storage.json} up to 3.7.0 ({@code cheatBlockEnabled}, {@code deathMessagesEnabled}, {@code flagMaxPerChunk},
+     * {@code flagMaxDisplays}, {@code flagUpdatePeriod}). Missing keys keep their default. {@code storage.json} drops
      * them on its next save. Must run before {@link WorldsConfig} is created.
      */
     void migrateFromStorage() {
@@ -102,13 +123,10 @@ public class PluginConfig extends BoundedConfig<PluginObject> implements SwitchS
         if (storage.isEmpty()) return;
         JsonObject old = storage.get();
         PluginObject config = this.getStorage();
-        if (config.getFeatures() == null) config.setFeatures(new LinkedHashMap<>());
-        Map<String, Boolean> features = config.getFeatures();
         JsonObject flags = new JsonObject();
         int taken = 0;
-        taken += copy(old, "cheatBlockEnabled", value -> features.put(Feature.CHEAT_BLOCK.id(), value.getAsBoolean()));
-        taken += copy(
-                old, "deathMessagesEnabled", value -> features.put(Feature.DEATH_MESSAGES.id(), value.getAsBoolean()));
+        taken += copy(old, "cheatBlockEnabled", value -> config.setCheatBlock(value.getAsBoolean()));
+        taken += copy(old, "deathMessagesEnabled", value -> config.getDeath().setMessages(value.getAsBoolean()));
         taken += copy(old, "flagMaxPerChunk", value -> flags.add("maxPerChunk", value));
         taken += copy(old, "flagMaxDisplays", value -> flags.add("maxDisplays", value));
         taken += copy(old, "flagUpdatePeriod", value -> flags.add("updatePeriod", value));
@@ -138,30 +156,21 @@ public class PluginConfig extends BoundedConfig<PluginObject> implements SwitchS
         if (config.getHomes() == null) config.setHomes(new PluginObject.Homes());
         if (config.getAfk() == null) config.setAfk(new PluginObject.Afk());
         if (config.getChatImage() == null) config.setChatImage(new PluginObject.ChatImage());
-        if (config.getSign() == null) config.setSign(new PluginObject.Sign());
+        if (config.getSigns() == null) config.setSigns(new PluginObject.Signs());
         if (config.getDropChest() == null) config.setDropChest(new PluginObject.DropChest());
         if (config.getStats() == null) config.setStats(new PluginObject.Stats());
-        if (config.getTeleport() == null) config.setTeleport(new PluginObject.Teleport());
+        if (config.getTpa() == null) config.setTpa(new PluginObject.Tpa());
+        if (config.getSpawn() == null) config.setSpawn(new PluginObject.Spawn());
         if (config.getVanish() == null) config.setVanish(new PluginObject.Vanish());
-    }
-
-    /** Adds missing switches, in the order of the enum; names this version does not know stay at the end. */
-    static void fillSwitches(PluginObject config) {
-        Map<String, Boolean> written = config.getFeatures() == null ? Map.of() : config.getFeatures();
-        Map<String, Boolean> features = new LinkedHashMap<>();
-        for (Feature feature : Feature.values()) {
-            Boolean on = written.get(feature.id());
-            features.put(feature.id(), on == null ? feature.isOnByDefault() : on);
-        }
-        written.forEach(features::putIfAbsent);
-        config.setFeatures(features);
+        if (config.getBack() == null) config.setBack(new PluginObject.Back());
+        if (config.getDeath() == null) config.setDeath(new PluginObject.Death());
     }
     // endregion
 
     // region Features
     @Override
     public boolean isOn(Feature feature) {
-        return Boolean.TRUE.equals(this.getStorage().getFeatures().get(feature.id()));
+        return FeatureKeys.read(tree(), feature).orElse(false);
     }
 
     /**
@@ -170,22 +179,38 @@ public class PluginConfig extends BoundedConfig<PluginObject> implements SwitchS
      */
     @Override
     public void set(Feature feature, boolean on) {
-        save(feature.id(), on);
+        save(feature, on);
     }
 
     /**
-     * Switches of features that were in the core before, by their id.
+     * Switches of features that were in the core before, by their id. Unknown ids are skipped (logged).
      *
-     * @return whether all are in the file
+     * @return whether all known ones are in the file
      */
     public boolean takeSwitches(Map<String, Boolean> switches) {
         boolean saved = true;
-        for (Map.Entry<String, Boolean> entry : switches.entrySet()) saved &= save(entry.getKey(), entry.getValue());
+        for (Map.Entry<String, Boolean> entry : switches.entrySet()) {
+            Optional<Feature> feature = Arrays.stream(Feature.values())
+                    .filter(known -> known.id().equals(entry.getKey()))
+                    .findFirst();
+            if (feature.isEmpty()) {
+                this.getPluginLogger().warning("Unknown switch " + entry.getKey() + " from the core, skipped");
+                continue;
+            }
+            saved &= save(feature.get(), entry.getValue());
+        }
         return saved;
     }
 
-    private boolean save(String id, boolean on) {
-        this.getStorage().getFeatures().put(id, on);
+    /** The values as JSON, in the layout of the file. */
+    private JsonObject tree() {
+        return this.getGson().toJsonTree(this.getStorage()).getAsJsonObject();
+    }
+
+    private boolean save(Feature feature, boolean on) {
+        JsonObject values = tree();
+        FeatureKeys.write(values, feature, on);
+        this.storage = this.getGson().fromJson(values, PluginObject.class);
         Path path = this.getFile().toPath();
         if (Files.notExists(path)) {
             this.save();
@@ -193,20 +218,19 @@ public class PluginConfig extends BoundedConfig<PluginObject> implements SwitchS
         }
         Optional<JsonObject> file = JsonFiles.file(path, this.getPluginLogger());
         if (file.isEmpty()) {
-            this.getPluginLogger().warning(FILE_NAME + " is broken, " + id + " is not saved");
+            this.getPluginLogger()
+                    .warning(FILE_NAME + " is broken, " + String.join("/", FeatureKeys.of(feature)) + " is not saved");
             return false;
         }
-        JsonObject root = file.get();
-        if (!(root.get("features") instanceof JsonObject)) root.add("features", new JsonObject());
-        root.getAsJsonObject("features").addProperty(id, on);
-        JsonFiles.write(path, root, this.getPluginLogger());
+        FeatureKeys.write(file.get(), feature, on);
+        JsonFiles.write(path, file.get(), this.getPluginLogger());
         return true;
     }
     // endregion
 
     // region Others
     public int getMaxHomes() {
-        return bounded("homes.maxHomes", this.getStorage().getHomes().getMaxHomes(), 1, MAX_HOMES);
+        return bounded(HOMES + "max", this.getStorage().getHomes().getMax(), 1, MAX_HOMES);
     }
 
     public int getAfkTimeoutSeconds() {
@@ -231,7 +255,7 @@ public class PluginConfig extends BoundedConfig<PluginObject> implements SwitchS
     }
 
     public int getSignRange() {
-        return bounded(SIGN + "range", this.getStorage().getSign().getRange(), 1, MAX_SIGN_RANGE);
+        return bounded(SIGNS + "range", this.getStorage().getSigns().getRange(), 1, MAX_SIGN_RANGE);
     }
 
     public int getDropChestRange() {
@@ -244,34 +268,24 @@ public class PluginConfig extends BoundedConfig<PluginObject> implements SwitchS
 
     public int getTpaTimeoutSeconds() {
         return bounded(
-                "teleport.tpaTimeoutSeconds",
-                this.getStorage().getTeleport().getTpaTimeoutSeconds(),
+                "tpa.timeoutSeconds",
+                this.getStorage().getTpa().getTimeoutSeconds(),
                 MIN_TPA_TIMEOUT_SECONDS,
                 MAX_TPA_TIMEOUT_SECONDS);
     }
 
     public int getTpaCooldownSeconds() {
         return bounded(
-                "teleport.tpaCooldownSeconds",
-                this.getStorage().getTeleport().getTpaCooldownSeconds(),
-                0,
-                MAX_TPA_COOLDOWN_SECONDS);
+                "tpa.cooldownSeconds", this.getStorage().getTpa().getCooldownSeconds(), 0, MAX_TPA_COOLDOWN_SECONDS);
     }
 
     public int getTpaWarmupSeconds() {
-        return bounded(
-                "teleport.tpaWarmupSeconds",
-                this.getStorage().getTeleport().getTpaWarmupSeconds(),
-                0,
-                MAX_TPA_WARMUP_SECONDS);
+        return bounded("tpa.warmupSeconds", this.getStorage().getTpa().getWarmupSeconds(), 0, MAX_TPA_WARMUP_SECONDS);
     }
 
     public int getSpawnWarmupSeconds() {
         return bounded(
-                "teleport.spawnWarmupSeconds",
-                this.getStorage().getTeleport().getSpawnWarmupSeconds(),
-                0,
-                MAX_TPA_WARMUP_SECONDS);
+                "spawn.warmupSeconds", this.getStorage().getSpawn().getWarmupSeconds(), 0, MAX_TPA_WARMUP_SECONDS);
     }
 
     public boolean isVanishItemPickup() {

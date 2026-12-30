@@ -40,7 +40,7 @@ import org.jetbrains.annotations.NotNull;
 
 /**
  * {@code /spawn}: from every world to the one {@link MainSpawn} of the server, after a countdown ({@link TeleportWarmup},
- * {@code teleport.spawnWarmupSeconds}).
+ * {@code spawn.warmupSeconds}).
  */
 public class SpawnCommand extends Command implements TreeCommand {
 

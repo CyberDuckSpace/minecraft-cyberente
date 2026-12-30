@@ -67,7 +67,7 @@ public class TpaService implements Listener {
     static final long TICKS_PER_SECOND = 20L;
 
     /**
-     * Times from config.json ({@code teleport}).
+     * Times from config.json ({@code tpa}).
      *
      * @param timeoutSeconds a request expires after this
      * @param cooldownSeconds waiting time between two requests of a player

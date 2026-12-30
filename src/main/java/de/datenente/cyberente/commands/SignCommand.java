@@ -74,7 +74,7 @@ import org.jspecify.annotations.Nullable;
  */
 public class SignCommand extends Command implements Listener, TreeCommand {
 
-    /** How far away the sign may be (config.json sign.range). */
+    /** How far away the sign may be (config.json signs.range). */
     final int range;
 
     static final int LINES = 4;

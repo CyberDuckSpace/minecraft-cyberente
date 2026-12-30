@@ -23,6 +23,8 @@
  */
 package de.datenente.cyberente.servertest;
 
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.suggestion.Suggestion;
 import de.datenente.cyberente.CyberEnte;
@@ -30,6 +32,7 @@ import de.datenente.cyberente.CyberEnteServices;
 import de.datenente.cyberente.features.Feature;
 import de.datenente.cyberente.hibernate.database.HomeDatabase;
 import de.datenente.cyberente.places.MainSpawn;
+import de.datenente.cyberente.settings.FeatureKeys;
 import de.datenente.cyberente.warps.FixedWarp;
 import de.datenente.cyberente.warps.Warps;
 import java.io.IOException;
@@ -76,7 +79,7 @@ public final class CyberEnteServerTest extends ServerTestPlugin {
             Map.entry(Feature.GOD, List.of("god")),
             Map.entry(Feature.VANISH, List.of("vanish")),
             Map.entry(Feature.TELEPORT, List.of("tpo", "tphere")),
-            Map.entry(Feature.INVSEE, List.of("player")));
+            Map.entry(Feature.PLAYER, List.of("player")));
 
     @Override
     protected void checks() {
@@ -111,13 +114,10 @@ public final class CyberEnteServerTest extends ServerTestPlugin {
                         "gone"));
         check(
                 "friends and the blindness came from the core",
-                () -> isTrue(
-                        config().contains(entry(Feature.FRIENDS, true))
-                                && config().contains(entry(Feature.BLINDNESS, false)),
-                        config()));
+                () -> isTrue(saved(Feature.FRIENDS, true) && saved(Feature.BLINDNESS, false), config()));
         check(
                 "the tab list is on in a file that does not know it",
-                () -> isTrue(config().contains(entry(Feature.TAB_LIST, true)), config()));
+                () -> isTrue(saved(Feature.TAB_LIST, true), config()));
         for (Feature feature : Feature.values()) {
             check("feature " + feature.id() + " is switched", () -> isSwitched(feature));
         }
@@ -130,9 +130,7 @@ public final class CyberEnteServerTest extends ServerTestPlugin {
             isTrue(list.lines().count() > Feature.values().length, list);
         });
         check("/worlds is gone", () -> isTrue(!isUsable("worlds list"), "still there"));
-        check(
-                "warps are off on a server that does not know them",
-                () -> isTrue(config().contains(entry(Feature.WARPS, false)), config()));
+        check("warps are off on a server that does not know them", () -> isTrue(saved(Feature.WARPS, false), config()));
         check("/help shows our plugins, /minecraft:help is still there", this::helpsByPlugin);
         check("/gm takes a selector", () -> {
             // Nobody is online: the command gets the whole selector and says so
@@ -172,10 +170,10 @@ public final class CyberEnteServerTest extends ServerTestPlugin {
     /** Off and on again through the command: at once and in the file. */
     private void isSwitched(Feature feature) throws Exception {
         List<String> commands = FEATURE_COMMANDS.getOrDefault(feature, List.of());
-        boolean before = config().contains(entry(feature, true));
+        boolean before = saved(feature, true);
         for (boolean on : new boolean[] {!before, before}) {
             String answer = answer("cyberente features " + (on ? "enable " : "disable ") + feature.word());
-            eventually(() -> config().contains(entry(feature, on)), "not saved: " + answer);
+            eventually(() -> saved(feature, on), "not saved: " + answer);
             for (String command : commands) {
                 isTrue(isUsable(command) == on, "/" + command + " with the feature " + (on ? "on" : "off"));
                 String help = answer("help cyberente");
@@ -305,8 +303,10 @@ public final class CyberEnteServerTest extends ServerTestPlugin {
         return Files.readString(Path.of("plugins", "CyberEnte", "places.json"));
     }
 
-    private static String entry(Feature feature, boolean on) {
-        return "\"" + feature.id() + "\": " + on;
+    /** Whether the switch has this value in the file. */
+    private static boolean saved(Feature feature, boolean on) throws IOException {
+        JsonObject root = JsonParser.parseString(config()).getAsJsonObject();
+        return FeatureKeys.read(root, feature).equals(Optional.of(on));
     }
 
     private static String config() throws IOException {
