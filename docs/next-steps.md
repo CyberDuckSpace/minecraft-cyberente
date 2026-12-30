@@ -9,7 +9,7 @@ Auf die Frage „Was sind die nächsten Punkte?“ gilt diese Liste, in dieser R
 Punkte entfernen und den Stand anpassen.
 
 1. **Daten je Server** (User, 2026-12-30, [ADR-074](decisions.md#adr-074-eigene-daten-je-server-in-der-gemeinsamen-datenbank)): Beide Live-Server teilen
-   sich `s6_cyberente` und überschreiben sich Inventare, Homes und Flaggen. Feste Server-UUID, neue Tabellen je Server, Umstieg ohne Altdaten. Plan vor dem
+   sich `s6_cyberente` und überschreiben sich Inventare, Homes und Flaggen. Feste Server-UUID, neue Tabellen je Server, Umstieg ohne Altdaten. [Plan](concepts/server-data.md) vor dem
    Bauen mit dem User durchgehen.
 2. **3D-Modelle** (User, 2026-12-29), Modelle fertig (Pack 5.1.0), fliegende Bolzen gebaut (Space 2.5.0), installiert, im Spiel noch nicht gesehen: Laser Gun, Lasergewehr, Gravitationslaser, Bohrer und Mining-Laser im Stil der Raumschiffe, bisher flache Bilder. Lasergeschosse werden
    fliegende Bolzen, Treffer und Schaden bleiben. Erst nur Java.

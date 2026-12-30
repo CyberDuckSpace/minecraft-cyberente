@@ -1,0 +1,75 @@
+# Konzept: Daten je Server
+
+Status: **Plan, nicht begonnen** (2026-12-30). Entscheidungen in [ADR-074](../decisions.md#adr-074-eigene-daten-je-server-in-der-gemeinsamen-datenbank).
+Alles unter „Vorschlag“ und „Offen“ muss der User noch bestätigen.
+
+## Ziel
+
+Beide Live-Server nutzen `s6_cyberente`, ohne sich Daten zu überschreiben. Jeder Server hat eine feste ID, alle Spielerdaten werden unter einem
+**Schlüssel** gespeichert: der eigenen ID oder einer Gruppe aus `sync`. Gleiche Gruppe für dieselbe Datenart heißt geteilt.
+
+## Config (entschieden)
+
+```json
+"network": {
+  "server":  { "name": "cyberente", "id": "3f2a9c1e-…", "sync": { "bank": "bank" } },
+  "servers": [ { "name": "space", "id": "b71d04aa-…", "sync": { "bank": "bank" } } ]
+}
+```
+
+Datenarten: `inventories`, `homes`, `friends`, `party`, `settings`, `stats`, `wallet`, `bank`, `missions`, `space`. Standard ist nur `"bank": "bank"`.
+
+## Vorschlag: Umsetzung
+
+### 1. Core: ID, Config, Schlüssel
+
+- **Config-Umzug:** `network.server` (heute Text) wird zu `{ "name", "id", "sync" }`, neue `configVersion`. Fehlt `id`, erzeugt Core eine UUID und schreibt sie
+  hinein. Der Name bleibt, weil Geld, Log und Space ihn schon speichern (ADR-061).
+- **`DataKind`** (Enum der Datenarten) und **`DataScopes`**: `scopes.key(DataKind.HOMES)` liefert den Schlüssel, also `group:<name>` oder die eigene ID.
+  Jedes Plugin holt seinen Schlüssel nur hier, keiner baut ihn selbst.
+- **Netzwerk:** `network_servers` bekommt die Spalten `serverId` und `sync` (JSON). `servers` in der Config füllt Core aus dieser Tabelle; neue Server
+  kommen mit `"sync": { "bank": "bank" }` dazu. Passt die Kopie nicht zu dem, was der Server selbst meldet, warnt Core beim Start mit Namen und Datenart.
+- **`ServerNames`** zeigt zu jeder ID den Namen, für `/player` und die Logs.
+
+### 2. Neue Tabellen
+
+Jede neue Tabelle hat die Spalte `scope varchar(64)` im eindeutigen Schlüssel. Die alten Tabellen bleiben unverändert stehen und werden nicht mehr beschrieben.
+
+| Datenart | Alte Tabelle | Neu | Plugin | Umstieg |
+|---|---|---|---|---|
+| `inventories` | `group_inventories`, `inventory_edits`, `inventory_copies` | gleiche Namen mit Endung `_scoped` | Core | leer, beim ersten Join speichern |
+| `settings` | `player_settings` | `player_settings_scoped` | Core | neu |
+| `party` | `party_parties`, `party_members`, `party_invites`, `party_events` | Spalte `scope` in neuen `party_*_scoped` | Core | neu |
+| `wallet` | `money_wallets` (Schlüssel Name) | `money_wallets_scoped` | Core | offen, siehe unten |
+| `bank` | `money_accounts` | `money_bank` | Core | übernehmen nach `group:bank` |
+| `stats` | `players` (Spielzeit, Tode) | `player_stats` | Core | neu; `players` bleibt das gemeinsame Namensregister |
+| `homes` | `homes` | `homes_scoped` | Core, CyberEnte | neu |
+| `friends` | `friend_players`, `friend_relations`, `friend_events` | `friend_*_scoped` | CyberEnte | neu |
+| `missions` | `space_missions`, `space_daily_missions`, `space_points`, `space_sales`, `space_sale_days`, `space_party_*`, `space_coin_rewards` | je `_scoped` | Space | neu |
+| `space` | `flags`, `space_storage`, `space_storage_deliveries`, `space_station_chest`, `space_crates`, `space_cargo_boxes`, `space_orders`, `space_vehicle_controls` | je `_scoped` | Space | neu |
+
+Unverändert und gemeinsam (Technik oder Protokoll): `whitelist_*`, `network_*`, `money_log`, `money_coins` (behalten den Namen in `server`).
+
+### 3. Befehle
+
+- `/player <name> [server]` wählt den Server aus `servers`, Standard ist der eigene. Bearbeitet wird der Schlüssel des gewählten Servers für `inventories`.
+- `/playtime`, `/seen`, `/deaths`, `/stats`, `/info`: eigener Schlüssel und Summe über alle.
+
+### 4. Reihenfolge
+
+1. Core: Config-Umzug, ID, `DataKind`/`DataScopes`, Netzwerk-Spalten, Warnungen. Tests für Schlüssel und Prüfung.
+2. Core: Inventare, Einstellungen, Party, Geld und Bank, Statistik auf die neuen Tabellen.
+3. CyberEnte: Homes, Freunde, Statistik-Befehle, `/player` mit Server.
+4. Space: Missionen und Space-Daten.
+5. Lokal mit MariaDB und zwei Servern testen (`serverTest`): getrennt, geteilt per Gruppe, Umstieg mit gefüllten alten Tabellen.
+6. Versionen: Core Major (Config-Format), CyberEnte und Space Minor. Alle drei im selben Neustart, vorher Backup im Panel, nur nach Freigabe.
+
+## Offen
+
+1. **Freunde und Party** funktionieren heute über Server hinweg (wo ist mein Freund, Party folgt beim Wechsel). Getrennt sieht man auf `space` keine Freunde
+   von `cyberente`. So gewollt, oder sollen sie als Standard wie die Bank geteilt sein?
+2. **Geld auf dem Server** (`money_wallets`): Beträge über den Namen auf die neue ID übernehmen oder neu starten?
+3. **Auktion, Rennen, Auszahlungen** (`space_auction`, `space_race_*`, `space_payouts`) haben schon `server`. Unter `space` mit aufnehmen oder so lassen?
+4. **Tabellennamen** mit Endung `_scoped` oder anders?
+5. **Gruppe wechseln:** Ändert ein Admin `sync`, liegen die alten Daten unter dem alten Schlüssel und sind nicht mehr sichtbar. Reicht ein Hinweis in der Doku,
+   oder soll Core beim Wechsel kopieren?
