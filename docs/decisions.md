@@ -1212,6 +1212,7 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
     Beispiel Bank und Inventare). Eine Datenart doppelt meldet Core beim Start. Standard ist nur `"bank": ["bank"]`, neue Server kommen so in die Liste. Datenarten: `inventories`, `homes`, `friends`, `party`, `settings`,
     `stats`, `wallet`, `bank`, `missions`, `space`.
   - Spielzeit und Tode je Server, die Befehle zeigen zusätzlich die Summe. Missionsfortschritt je Server.
+  - Freunde und Party getrennt, Geld auf dem Server startet neu, Auktion, Rennen und Auszahlungen gehören zur Datenart `bank`.
   - Umstieg: Nur Inventare zählen (beim ersten Join speichern, siehe oben). Alles andere startet neu, die alten Tabellen bleiben als Sicherung.
     Die Bank bleibt erhalten.
 - **Status:** entschieden, nicht begonnen

@@ -41,8 +41,8 @@ Jede neue Tabelle hat die Spalte `scope varchar(64)` im eindeutigen Schlüssel. 
 | `inventories` | `group_inventories`, `inventory_edits`, `inventory_copies` | gleiche Namen mit Endung `_scoped` | Core | leer, beim ersten Join speichern |
 | `settings` | `player_settings` | `player_settings_scoped` | Core | neu |
 | `party` | `party_parties`, `party_members`, `party_invites`, `party_events` | Spalte `scope` in neuen `party_*_scoped` | Core | neu |
-| `wallet` | `money_wallets` (Schlüssel Name) | `money_wallets_scoped` | Core | offen, siehe unten |
-| `bank` | `money_accounts` | `money_bank` | Core | übernehmen nach `group:bank` |
+| `wallet` | `money_wallets` (Schlüssel Name) | `money_wallets_scoped` | Core | neu (User, 2026-12-30) |
+| `bank` | `money_accounts`; dazu `space_auction`, `space_race_stakes`, `space_payouts` (User, 2026-12-30) | `money_bank`, Space-Tabellen je `_scoped` | Core, Space | Bank übernehmen nach `group:bank`, Rest neu |
 | `stats` | `players` (Spielzeit, Tode) | `player_stats` | Core | neu; `players` bleibt das gemeinsame Namensregister |
 | `homes` | `homes` | `homes_scoped` | Core, CyberEnte | neu |
 | `friends` | `friend_players`, `friend_relations`, `friend_events` | `friend_*_scoped` | CyberEnte | neu |
@@ -65,12 +65,14 @@ Unverändert und gemeinsam (Technik oder Protokoll): `whitelist_*`, `network_*`,
 5. Lokal mit MariaDB und zwei Servern testen (`serverTest`): getrennt, geteilt per Gruppe, Umstieg mit gefüllten alten Tabellen.
 6. Versionen: Core Major (Config-Format), CyberEnte und Space Minor. Alle drei im selben Neustart, vorher Backup im Panel, nur nach Freigabe.
 
+## Entschieden nach dem Plan (User, 2026-12-30)
+
+- Freunde und Party sind getrennt wie alles andere.
+- Geld auf dem Server (`wallet`) startet neu.
+- Auktion, Rennen und Auszahlungen gehören zur Datenart `bank`.
+
 ## Offen
 
-1. **Freunde und Party** funktionieren heute über Server hinweg (wo ist mein Freund, Party folgt beim Wechsel). Getrennt sieht man auf `space` keine Freunde
-   von `cyberente`. So gewollt, oder sollen sie als Standard wie die Bank geteilt sein?
-2. **Geld auf dem Server** (`money_wallets`): Beträge über den Namen auf die neue ID übernehmen oder neu starten?
-3. **Auktion, Rennen, Auszahlungen** (`space_auction`, `space_race_*`, `space_payouts`) haben schon `server`. Unter `space` mit aufnehmen oder so lassen?
-4. **Tabellennamen** mit Endung `_scoped` oder anders?
-5. **Gruppe wechseln:** Ändert ein Admin `sync`, liegen die alten Daten unter dem alten Schlüssel und sind nicht mehr sichtbar. Reicht ein Hinweis in der Doku,
-   oder soll Core beim Wechsel kopieren?
+1. **Tabellennamen:** Die neuen Tabellen brauchen Namen neben den alten, zum Beispiel `homes` → `homes_scoped`.
+2. **Gruppe wechseln:** Ändert ein Admin `sync`, liegen die alten Daten unter dem alten Schlüssel und sind nicht mehr sichtbar. Hinweis in der Doku oder
+   kopieren?
