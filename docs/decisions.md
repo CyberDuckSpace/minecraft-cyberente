@@ -1203,15 +1203,14 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
   - Config je Server (User, 2026-12-30), Entwurf in `CyberEnte-Core/config.json`:
     ```json
     "network": {
-      "server": { "name": "cyberente", "id": "3f2a9c1e-…" },
-      "servers": [ { "name": "space", "id": "b71d04aa-…", "sync": ["bank"] } ],
-      "syncData": { "bank": "bank", "inventories": "vanilla" }
+      "server":  { "name": "cyberente", "id": "3f2a9c1e-…", "sync": { "bank": "bank", "inventories": "vanilla" } },
+      "servers": [ { "name": "space", "id": "b71d04aa-…", "sync": { "bank": "bank", "inventories": "vanilla" } } ]
     }
     ```
-    `server` ist der eigene Server (ID beim ersten Start erzeugt), `servers` die anderen mit den Gruppen, die man mit ihnen teilt. `syncData` sagt je
-    Datenart, in welche Gruppe gespeichert wird; ohne Gruppe unter der eigenen ID, also getrennt. Standard ist nur `"bank": "bank"`, neue Server
-    kommen mit `"sync": ["bank"]` in die Liste. Datenarten: `inventories`, `homes`, `friends`, `party`, `settings`, `stats`, `wallet`, `bank`,
-    `missions`, `space`.
+    `server` ist der eigene Server (ID beim ersten Start erzeugt), `servers` die anderen. `sync` sagt je Datenart, in welche Gruppe gespeichert
+    wird; ohne Gruppe unter der eigenen ID, also getrennt. Gleiche Gruppe für dieselbe Datenart heißt geteilt (im Beispiel Bank und Inventare).
+    Standard ist nur `"bank": "bank"`, neue Server kommen so in die Liste. Datenarten: `inventories`, `homes`, `friends`, `party`, `settings`,
+    `stats`, `wallet`, `bank`, `missions`, `space`.
   - Spielzeit und Tode je Server, die Befehle zeigen zusätzlich die Summe. Missionsfortschritt je Server.
   - Umstieg: Nur Inventare zählen (beim ersten Join speichern, siehe oben). Alles andere startet neu, die alten Tabellen bleiben als Sicherung.
     Die Bank bleibt erhalten.
