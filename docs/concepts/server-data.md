@@ -37,7 +37,7 @@ Datenbank. Alte Configs stellt Core über eine neue `configVersion` selbst um.
 
 ### 1. Core: ID, Config, Schlüssel
 
-- **Config-Umzug:** `network` bekommt den Aufbau oben (Name, ID, Adressen, `features`, `sync` in `server`), neue `configVersion`. Fehlt `id`, erzeugt Core eine UUID und schreibt sie
+- **Config-Umzug:** `network` bekommt den Aufbau oben (Name, ID, Adressen, `features`, `sync` in `server`), neue `configVersion`. Fehlt `id`, übernimmt Core die ID aus `CyberEnte-Space/storage-server.txt` (dort hängen die Sperren im Lager; Entscheidung des Agenten, User hatte keine Präferenz), sonst erzeugt er eine UUID und schreibt sie
   hinein. Der Name bleibt, weil Geld, Log und Space ihn schon speichern (ADR-061).
 - **`DataKind`** (Enum der Datenarten) und **`DataScopes`**: `scopes.key(DataKind.HOMES)` liefert den Schlüssel, also `group:<name>` oder die eigene ID.
   Jedes Plugin holt seinen Schlüssel nur hier, keiner baut ihn selbst.
