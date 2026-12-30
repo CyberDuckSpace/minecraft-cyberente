@@ -12,10 +12,23 @@ Beide Live-Server nutzen `s6_cyberente`, ohne sich Daten zu überschreiben. Jede
 
 ```json
 "network": {
-  "server":  { "name": "cyberente", "id": "3f2a9c1e-…", "sync": { "bank": ["bank"] } },
+  "enabled": true,
+  "database": "",
+  "server": {
+    "name": "cyberente",
+    "id": "3f2a9c1e-…",
+    "java":    { "host": "mc.cookieplanet.de", "port": 27010 },
+    "bedrock": { "host": "", "port": 27013 },
+    "features": { "sharedChat": true, "sharedPlayers": true, "sharedJoins": true, "switching": true, "switchEffect": true },
+    "sync": { "bank": ["bank"] }
+  },
   "servers": [ { "name": "space", "id": "b71d04aa-…", "sync": { "bank": ["bank"] } } ]
 }
 ```
+
+Aufbau (User, 2026-12-30): Alles zum eigenen Server steht in `server`; `features` ersetzt `chat`, `playerList`, `joinMessages`, `switching` und
+`switchEffect` (bleiben Schalter, nicht in `sync`). In `servers` stehen nur Name, ID und `sync`, Adressen und Features der anderen holt Core aus der
+Datenbank. Alte Configs stellt Core über eine neue `configVersion` selbst um.
 
 `sync`: Gruppe → Liste der Datenarten; was in keiner Gruppe steht, ist getrennt. Datenarten: `inventories`, `homes`, `friends`, `party`, `settings`,
 `stats`, `wallet`, `bank`, `missions`, `space`. Standard ist nur `"bank": ["bank"]`.
@@ -24,7 +37,7 @@ Beide Live-Server nutzen `s6_cyberente`, ohne sich Daten zu überschreiben. Jede
 
 ### 1. Core: ID, Config, Schlüssel
 
-- **Config-Umzug:** `network.server` (heute Text) wird zu `{ "name", "id", "sync" }`, neue `configVersion`. Fehlt `id`, erzeugt Core eine UUID und schreibt sie
+- **Config-Umzug:** `network` bekommt den Aufbau oben (Name, ID, Adressen, `features`, `sync` in `server`), neue `configVersion`. Fehlt `id`, erzeugt Core eine UUID und schreibt sie
   hinein. Der Name bleibt, weil Geld, Log und Space ihn schon speichern (ADR-061).
 - **`DataKind`** (Enum der Datenarten) und **`DataScopes`**: `scopes.key(DataKind.HOMES)` liefert den Schlüssel, also `group:<name>` oder die eigene ID.
   Jedes Plugin holt seinen Schlüssel nur hier, keiner baut ihn selbst.
@@ -74,6 +87,5 @@ Unverändert und gemeinsam (Technik oder Protokoll): `whitelist_*`, `network_*`,
   zurück auf eine alte Plugin-Version geht danach nicht ohne Weiteres.
 - Gruppe wechseln: Core merkt sich je Datenart den zuletzt genutzten Schlüssel. Ist der neue leer, kopiert er beim Join die aktuellste Version dorthin,
   die alte bleibt als Sicherung (alle Datenarten, `/player` kann die alte zeigen).
-- `chat`, `playerList`, `joinMessages`, `switching` und `switchEffect` bleiben Schalter je Server wie heute, nicht in `sync`.
 
 Alle Fragen sind geklärt. Vor dem Bauen gibt der User den Start frei.

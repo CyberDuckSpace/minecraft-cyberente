@@ -1203,14 +1203,25 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
   - Config je Server (User, 2026-12-30), Entwurf in `CyberEnte-Core/config.json`:
     ```json
     "network": {
-      "server":  { "name": "cyberente", "id": "3f2a9c1e-…", "sync": { "bank": ["bank"], "vanilla": ["inventories"] } },
-      "servers": [ { "name": "space", "id": "b71d04aa-…", "sync": { "bank": ["bank"], "vanilla": ["inventories"] } } ]
+      "enabled": true,
+      "database": "",
+      "server": {
+        "name": "cyberente",
+        "id": "3f2a9c1e-…",
+        "java":    { "host": "mc.cookieplanet.de", "port": 27010 },
+        "bedrock": { "host": "", "port": 27013 },
+        "features": { "sharedChat": true, "sharedPlayers": true, "sharedJoins": true, "switching": true, "switchEffect": true },
+        "sync": { "bank": ["bank"] }
+      },
+      "servers": [ { "name": "space", "id": "b71d04aa-…", "sync": { "bank": ["bank"] } } ]
     }
     ```
-    `server` ist der eigene Server (ID beim ersten Start erzeugt), `servers` die anderen. `sync` ordnet Gruppen ihre Datenarten zu (Gruppe → Liste,
-    User 2026-12-30); was in keiner Gruppe steht, liegt unter der eigenen ID, also getrennt. Gleiche Gruppe für dieselbe Datenart heißt geteilt (im
-    Beispiel Bank und Inventare). Eine Datenart doppelt meldet Core beim Start. Standard ist nur `"bank": ["bank"]`, neue Server kommen so in die Liste. Datenarten: `inventories`, `homes`, `friends`, `party`, `settings`,
-    `stats`, `wallet`, `bank`, `missions`, `space`.
+    Aufbau (User, 2026-12-30): Alles zum eigenen Server steht in `server`; `features` ersetzt `chat`, `playerList`, `joinMessages`, `switching` und
+    `switchEffect` (bleiben Schalter, nicht in `sync`). In `servers` stehen nur Name, ID und `sync`, Adressen und Features der anderen holt Core aus der
+    Datenbank. Alte Configs stellt Core über eine neue `configVersion` selbst um.
+    `sync` ordnet Gruppen ihre Datenarten zu; was in keiner Gruppe steht, liegt unter der eigenen ID, also getrennt. Gleiche Gruppe für dieselbe
+    Datenart heißt geteilt, eine Datenart doppelt meldet Core. Standard ist nur `"bank": ["bank"]`, neue Server kommen so in die Liste. Datenarten:
+    `inventories`, `homes`, `friends`, `party`, `settings`, `stats`, `wallet`, `bank`, `missions`, `space`.
   - Spielzeit und Tode je Server, die Befehle zeigen zusätzlich die Summe. Missionsfortschritt je Server.
   - Freunde und Party getrennt, Geld auf dem Server startet neu, Auktion, Rennen und Auszahlungen gehören zur Datenart `bank`.
   - Alte Tabellen umbenennen (`old_…`), neue mit sauberen Namen; Ausnahme von „nur additiv“, vorher Backup. Beim Wechsel der Gruppe kopiert Core die
