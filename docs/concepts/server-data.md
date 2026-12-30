@@ -102,5 +102,7 @@ Im selben Umbau, Mocks auf der Config-Seite (Artifact „CyberEnte Configs“):
 - Core `worlds.json`: `randomRecipes` als Liste der Welten statt bei jeder Welt.
 - CyberEnte `config.json`: `features` fällt weg, Schalter alphabetisch oben, Abschnitte `homes` (`max`), `afk`, `chatImage`, `signs`, `dropChest`, `stats`,
   `tpa`, `spawn`, `vanish`, `back` (`afterTeleport`, `afterDeath`), `death` (`skull`, `location`, `messages`). `invsee` → `player`, `flags` entfällt.
-- Space: alle Dateien nach derselben Regel und in `camelCase`, Mock folgt.
+- Space `config.json`: Schalter nach Themen `worlds`, `stations`, `life`, `vehicles` (mit `owner` aus `vehicleOwner`), `gear`, `trade`, `flags`, `storage`;
+  oben `missions`, `recipes`, `scoreboard`. `enabled` nur bei echten Hauptschaltern (`vehicles`, `flags`, `storage`), `station` heißt `stations.moon`.
+  IDs von Items, Missionen und Monstern bleiben in snake_case.
 - Alte Configs stellt jedes Plugin über `configVersion` selbst um, Werte bleiben erhalten.
