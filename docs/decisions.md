@@ -1197,12 +1197,12 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
   - Neue Tabellen mit Server-UUID statt neuer Spalten, die alten bleiben unverändert als Sicherung (Datenbank nur additiv).
   - Umstieg: Die neuen Tabellen starten leer, die alten Zeilen werden nicht übernommen. Jeder Server speichert beim ersten Join, was der Spieler dort gerade
     hat. So kommen keine Stände vom Space-Server auf den CyberEnte-Server, und kein aktuelles Inventar wird überschrieben.
-- **Vorschlag, noch offen:** UUID in `plugins/CyberEnte-Core/server-id`, Tabelle `servers` mit UUID und Name. Getrennt: Gruppeninventare und Endertruhe,
-  Kopien, offene `/player`-Änderungen, Homes, Flaggen, Truhen von Stationen und Lagern. Gemeinsam: Geld, Bank, Party, Freunde, Einstellungen, Whitelist,
-  Netzwerk.
-- **Sync per Config (User, 2026-12-30):** Wie bei Plan: Server-UUID in der gemeinsamen Datenbank. Alles, was getrennt wird, lässt sich in
-  `CyberEnte-Core/config.json` über Server synchronisieren, Standard ist getrennt, auch `default`. Alle Tabellen werden geprüft, was sinnvoll
-  getrennt werden kann, und dabei verständlich aufgeräumt.
-- **Homes und Space-Daten (User, 2026-12-30):** Homes sind je Server getrennt, beide Server nutzen sie. Flaggen, Truhen, Lager und Fracht (Space) ebenso.
-  Wie die alten Zeilen verteilt werden (Vorschlag: nach Weltname, `world` an den CyberEnte-Server), klärt der Plan vor dem Bauen.
+- **Struktur (User, 2026-12-30):** Die beiden Server sind getrennte Konzepte (CyberEnte Vanilla und aktiv gespielt, Space bisher nur getestet).
+  - Die Server-UUID ist in allen Spielerdaten ein zusätzlicher Schlüssel: Inventare, Homes, Freunde, Party, Einstellungen, Spielzeit und Tode,
+    Geld, Missionen und alle Space-Daten (Flaggen, Lager, Truhen, Fracht, Fahrzeuge). Gemeinsam bleiben nur Technik-Tabellen (Whitelist, Netzwerk).
+  - Welche UUID zu welchem Namen gehört, steht in der Netzwerk-Liste der Config. Verbinden geht in `CyberEnte-Core/config.json` über Gruppen von
+    Servern je Datenart. Standard ist getrennt, nur die Bank ist standardmäßig verbunden.
+  - Spielzeit und Tode je Server, die Befehle zeigen zusätzlich die Summe. Missionsfortschritt je Server.
+  - Umstieg: Nur Inventare zählen (beim ersten Join speichern, siehe oben). Alles andere startet neu, die alten Tabellen bleiben als Sicherung.
+    Die Bank bleibt erhalten.
 - **Status:** entschieden, nicht begonnen
