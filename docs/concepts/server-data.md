@@ -1,6 +1,6 @@
 # Konzept: Daten je Server
 
-Status: **Plan, nicht begonnen** (2026-12-30). Entscheidungen in [ADR-074](../decisions.md#adr-074-eigene-daten-je-server-in-der-gemeinsamen-datenbank).
+Status: **gebaut, PRs offen** (2026-12-30): Core #34, CyberEnte #112, Space #46. Entscheidungen in [ADR-074](../decisions.md#adr-074-eigene-daten-je-server-in-der-gemeinsamen-datenbank).
 Alles unter „Vorschlag“ und „Offen“ muss der User noch bestätigen.
 
 ## Ziel

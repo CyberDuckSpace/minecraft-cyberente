@@ -9,8 +9,9 @@ Auf die Frage „Was sind die nächsten Punkte?“ gilt diese Liste, in dieser R
 Punkte entfernen und den Stand anpassen.
 
 1. **Daten je Server** (User, 2026-12-30, [ADR-074](decisions.md#adr-074-eigene-daten-je-server-in-der-gemeinsamen-datenbank)): Beide Live-Server teilen
-   sich `s6_cyberente` und überschreiben sich Inventare, Homes und Flaggen. Feste Server-UUID, neue Tabellen je Server, Umstieg ohne Altdaten. [Plan](concepts/server-data.md) vor dem
-   Bauen mit dem User durchgehen.
+   sich `s6_cyberente` und überschreiben sich Inventare, Homes und Flaggen. Gebaut und getestet (Servertests Core 121, CyberEnte 102, Space 560), PRs offen: Core #34 (6.0.0), CyberEnte #112
+   (5.3.0), Space #46 (2.6.0); Reihenfolge Core → CyberEnte → Space. Danach live: Backup im Panel, nach Freigabe installieren
+   und prüfen, dass die Bank übernommen ist. [Plan](concepts/server-data.md).
 2. **3D-Modelle** (User, 2026-12-29), Modelle fertig (Pack 5.1.0), fliegende Bolzen gebaut (Space 2.5.0), installiert, im Spiel noch nicht gesehen: Laser Gun, Lasergewehr, Gravitationslaser, Bohrer und Mining-Laser im Stil der Raumschiffe, bisher flache Bilder. Lasergeschosse werden
    fliegende Bolzen, Treffer und Schaden bleiben. Erst nur Java.
 3. **Abnutzung** (User, 2026-12-29), noch nicht begonnen: Lasergun, Lasergewehr, Bohrer, Mining-Laser und ähnliche Geräte nutzen sich ab und lassen sich reparieren,
