@@ -122,8 +122,9 @@ final class InventoryChecks {
     /** ADR-074: this server by its name is the same as none, an unknown one is named. */
     private void knowsTheServers() throws Exception {
         String own = this.serverName;
-        String question = this.test.answer("player Nobody " + own + " clear");
-        CyberEnteServerTest.isTrue(question.contains("Nobody"), question);
+        // Asking comes right away; a player would be looked up in the database first
+        String question = this.test.answer("player all " + own + " clear");
+        CyberEnteServerTest.isTrue(question.contains("/player all clear confirm"), question);
         String unknown = this.test.answer("player Nobody no_such_server");
         CyberEnteServerTest.isTrue(unknown.contains("no_such_server") && unknown.contains(own), unknown);
     }

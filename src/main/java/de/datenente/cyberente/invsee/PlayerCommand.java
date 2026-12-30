@@ -310,9 +310,14 @@ public final class PlayerCommand extends Command implements TreeCommand {
 
     @Override
     public void arguments(LiteralArgumentBuilder<CommandSourceStack> root, Nodes nodes) {
-        // Emptying only here, so not after a server
-        var server = views(nodes.word("server", sender -> this.servers.names()), nodes);
-        root.then(nodes.literal(ALL, CLEAR_PERMISSION).then(nodes.literal(CLEAR).then(nodes.literal(CONFIRM))))
+        // Emptying works only for this server; another one gets a message that says so
+        var server = views(nodes.word("server", sender -> this.servers.names()), nodes)
+                .then(nodes.literal(CLEAR, CLEAR_PERMISSION).then(nodes.literal(CONFIRM)));
+        var clearAll = nodes.literal(CLEAR).then(nodes.literal(CONFIRM));
+        root.then(nodes.literal(ALL, CLEAR_PERMISSION)
+                        .then(clearAll)
+                        .then(nodes.word("server", sender -> this.servers.names())
+                                .then(nodes.literal(CLEAR).then(nodes.literal(CONFIRM)))))
                 .then(views(nodes.player("spieler", this::known), nodes)
                         .then(server)
                         .then(nodes.literal(CLEAR, CLEAR_PERMISSION).then(nodes.literal(CONFIRM))));
