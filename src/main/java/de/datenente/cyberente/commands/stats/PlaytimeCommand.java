@@ -24,15 +24,17 @@
 package de.datenente.cyberente.commands.stats;
 
 import de.datenente.cyberente.hibernate.database.PlayerDatabase;
+import de.datenente.cyberente.hibernate.database.PlayerStats;
 import de.datenente.cyberente.hibernate.mappings.SQLPlayer;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.scheduler.TaskScheduler;
+import de.datenente.cyberente.stats.Totals;
 import de.datenente.cyberente.utils.TimeFormat;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import org.bukkit.command.CommandSender;
 
-/** {@code /playtime [spieler|top]}: playtime, counted every minute by {@code PlayTime}. */
+/** {@code /playtime [spieler|top]}: playtime here, counted every minute by {@code PlayTime}, and on all servers. */
 public class PlaytimeCommand extends PlayerStatsCommand {
 
     public PlaytimeCommand(PlayerDatabase database, TaskScheduler scheduler, Messages messages, int topLimit) {
@@ -49,13 +51,17 @@ public class PlaytimeCommand extends PlayerStatsCommand {
     }
 
     @Override
-    void show(CommandSender sender, SQLPlayer player) {
+    void show(CommandSender sender, SQLPlayer player, PlayerStats stats) {
+        Totals playtime = Totals.playtime(stats);
         this.messages.send(
                 sender,
                 "playtime.show",
                 player.getName(),
-                TimeFormat.minutes(player.getPlaytime()),
+                TimeFormat.minutes(playtime.here()),
                 TimeFormat.date(player.getFirstJoin()));
+        if (playtime.hasOthers()) {
+            this.messages.send(sender, "playtime.everywhere", TimeFormat.minutes(playtime.everywhere()));
+        }
     }
 
     @Override
