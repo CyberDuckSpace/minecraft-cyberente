@@ -128,10 +128,10 @@ class FeatureTest {
     }
 
     @Test
-    void wordsForCommandsAreLowerCaseAndUnique() {
+    void wordsForCommandsAreSnakeCaseAndUnique() {
         Switches<Feature> features = load();
         assertEquals(Feature.values().length, new HashSet<>(features.words()).size());
-        for (String word : features.words()) assertTrue(word.matches("[a-z]+"), word);
+        for (String word : features.words()) assertTrue(word.matches("[a-z]+(_[a-z]+)*"), word);
         assertEquals(Feature.DAY_NIGHT, features.find("dayNight").orElseThrow());
         assertTrue(features.find("moon").isEmpty());
     }
