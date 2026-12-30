@@ -8,27 +8,29 @@ fortgesetzt werden. Pfade relativ zu `src/main/java/de/datenente/cyberente/`.
 Auf die Frage „Was sind die nächsten Punkte?“ gilt diese Liste, in dieser Reihenfolge. Erledigte
 Punkte entfernen und den Stand anpassen.
 
-1. **Abnutzung** (User, 2026-12-29), noch nicht begonnen: Lasergun, Lasergewehr, Bohrer, Mining-Laser und ähnliche Geräte nutzen sich ab und lassen sich reparieren,
+1. **3D-Modelle** (User, 2026-12-29), Modelle fertig (Pack 5.1.0), fliegende Bolzen gebaut (Space 2.5.0): Laser Gun, Lasergewehr, Gravitationslaser, Bohrer und Mining-Laser im Stil der Raumschiffe, bisher flache Bilder. Lasergeschosse werden
+   fliegende Bolzen, Treffer und Schaden bleiben. Erst nur Java.
+2. **Abnutzung** (User, 2026-12-29), noch nicht begonnen: Lasergun, Lasergewehr, Bohrer, Mining-Laser und ähnliche Geräte nutzen sich ab und lassen sich reparieren,
    aufladen oder beides. Auch das Jetpack nutzt die Rüstung ab. Vorher mit dem User klären, was repariert und was geladen wird, wo und womit.
-2. **3D-Modelle** (User, 2026-12-29), noch nicht begonnen: Waffen (Laser Gun, Lasergewehr, Gravitationslaser), Lasergeschosse und Miner bekommen 3D-Modelle, bisher sind die Items flache
-   Bilder. Annahme: Mit „Miner“ sind Bohrer und Mining-Laser gemeint.
-3. Weitere Planeten nach Verdania: [concepts/space.md](concepts/space.md).
-4. Hinten angestellt (User, 2026-12-29):
+3. **Updater-Signatur** (User, 2026-12-29): Jar und Pack in der Release-CI signieren und vor dem Ablegen prüfen, siehe [TODO](../TODO.md).
+4. **Absturz** (User, 2026-12-29): Fällt ein harter Absturz genau auf eine Missionsabgabe, kann die Belohnung fehlen. Ein eben hingestelltes Schiff kann weg sein, seine Boxen holt man nach 24 Stunden zurück.
+5. Hinten angestellt (User, 2026-12-29):
+   - 3D-Modelle und Bolzen auch auf Bedrock, wenn sie auf Java gefallen.
    - Panzerwagen auf Bedrock: Der Turm dreht sich im Modell nicht mit, nur der Schuss folgt.
-   - Fällt ein harter Absturz genau auf eine Missionsabgabe, kann die Belohnung fehlen. Ein eben hingestelltes Schiff kann weg sein, seine Boxen holt man nach 24 Stunden zurück.
    - Flaggen-Shop: eigener Skin für Iris (trägt den von Gaia). In der Auswahl fehlt das Muster der Flagge, `MenuIcon` in Core kopiert keine Banner-Muster.
-5. Zurückgestellt: New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
+   - Weitere Planeten nach Verdania: [concepts/space.md](concepts/space.md).
+6. Zurückgestellt: New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
 
 ## Stand
 
-Veröffentlicht: CyberEnte **5.1.1**, Core **5.3.0**, Space **2.4.0**, Resource Pack **5.0.0** (wie 4.3.0, nur mit der Hauptversion von CyberEnte), Java-Addon **2.3.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
+Veröffentlicht: CyberEnte **5.1.1**, Core **5.3.0**, Space **2.4.0**, Resource Pack **5.1.0** (3D-Modelle), Java-Addon **2.3.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
 Offene Prüfungen zu Fahrzeugen, Mond, UFO, Missionen, Hühnern und Zufallsrezepten:
 `docs/next-steps.md` in CyberEnte-Space. Was das Plugin kann, steht in [features.md](features.md), die Entscheidungen in
 [decisions.md](decisions.md).
 
 ## Übergabe (2026-12-29)
 
-**Offen:** Core 5.3.0 und Space 2.4.0 (Upgrade-Bank) sind noch auf keinem Server installiert, beide im selben Neustart.
+**Offen:** Core 5.4.0, Space 2.5.0 und CyberEnte 5.2.0 (`/player`, `/tpo`, `/tphere`, [ADR-072](decisions.md)) sind noch auf keinem Server installiert, alle im selben Neustart. Sie enthalten auch die Upgrade-Bank aus Core 5.3.0 und Space 2.4.0.
 
 Beide Server sind sonst auf diesem Stand (2026-12-29, Backups „vor Space 2.2.0“ und „vor CyberEnte 5.1.0“ im Panel). Was neu ist, steht im [Plan](concepts/gear-upgrades.md#umgesetzt).
 
@@ -85,7 +87,7 @@ Verkaufsfenster fallen normal zu Boden oder kommen beim Tod in den Kopf. Mission
 
 1. Folia läuft in keiner CI.
 2. Bedrock-Zweige in Space und CyberEnte sind gar nicht geprüft.
-3. Inventare je Weltgruppe, `/invsee`-Fenster, Truhen im Vanish und Kopf nach dem Tod laufen nicht mit simulierten Spielern.
+3. Inventare je Weltgruppe, `/player`-Fenster, Truhen im Vanish und Kopf nach dem Tod laufen nicht mit simulierten Spielern.
 
 ## Später auf dem Live-Server umstellen
 
@@ -117,11 +119,16 @@ Geprüft auf Paper 26.2 mit MariaDB und simulierten Spielern: jede Funktion aus 
 Flaggen, AFK, Tag/Nacht und `/tpa`, Neustart, Umstieg mit eigener Welt und geänderten Texten. Offen: echte Clients (Java und
 Bedrock), Folia, Quick Actions nach dem Neustart, Schild-Farben beim Umschalten.
 
-## Zu prüfen: `/invsee` (ADR-051)
+## Zu prüfen: `/player` (ADR-051)
 
 Geprüft auf Paper 26.2 mit MariaDB und simulierten Spielern: Nehmen, Ablegen, Teilen, Shift-Klick, gleichzeitige
 Änderung, Endertruhe, andere Weltgruppe, offline bearbeiten und beitreten, nur ansehen, Datenbank-Ausfall,
 Absturz und Stopp mitten in einer Änderung. Offen: echte Clients (Java und Bedrock), Aussehen des Fensters, Folia.
+
+## Zu prüfen: `/player … clear` (ADR-072)
+
+Geprüft auf Paper und Folia mit MariaDB und simulierten Spielern: Rückfrage, alle, einzelne, tot, offline mit späterem Join, kein zweites Leeren. Offen: echte
+Clients, andere Weltgruppen auf einem echten Server (nur Unit-Tests).
 
 ## Arbeitsweise im Repo
 

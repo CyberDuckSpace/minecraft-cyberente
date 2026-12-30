@@ -61,6 +61,8 @@ public class TpaService implements Listener {
     private static final int MAX_DEPTH = 64;
 
     public static final String PERMISSION = "cyberente.tpa";
+    /** {@code /tpahere all}. */
+    static final String ALL_PERMISSION = "cyberente.tpa.all";
 
     static final long TICKS_PER_SECOND = 20L;
 
@@ -115,25 +117,47 @@ public class TpaService implements Listener {
             this.messages.send(requester, "teleport.self");
             return;
         }
-        long now = System.nanoTime();
-        long wait = this.book.cooldownLeft(requester.getUniqueId(), now);
-        if (wait > 0) {
-            this.messages.send(
-                    requester, "teleport.cooldown", Math.max(1, TimeUnit.NANOSECONDS.toSeconds(wait + 999_999_999L)));
-            return;
-        }
-        TpaBook.Request request =
-                this.book.add(requester.getUniqueId(), requester.getName(), target.getUniqueId(), direction, now);
+        if (mustWait(requester)) return;
         this.messages.send(
                 requester,
                 direction == TpaBook.Direction.HERE ? "teleport.sent-here" : "teleport.sent",
                 target.getName(),
                 this.settings.timeoutSeconds());
+        send(requester, target, direction, true);
+    }
+
+    /** {@code /tpahere all}: everybody decides for themselves. On the requester's thread. */
+    void requestAll(Player requester) {
+        List<? extends Player> targets = Bukkit.getOnlinePlayers().stream()
+                .filter(target -> !target.equals(requester) && requester.canSee(target))
+                .toList();
+        if (targets.isEmpty()) {
+            this.messages.send(requester, "teleport.nobody");
+            return;
+        }
+        if (mustWait(requester)) return;
+        this.messages.send(requester, "teleport.sent-all", targets.size(), this.settings.timeoutSeconds());
+        for (Player target : targets) send(requester, target, TpaBook.Direction.HERE, false);
+    }
+
+    /** With a message if so. */
+    private boolean mustWait(Player requester) {
+        long wait = this.book.cooldownLeft(requester.getUniqueId(), System.nanoTime());
+        if (wait <= 0) return false;
+        this.messages.send(
+                requester, "teleport.cooldown", Math.max(1, TimeUnit.NANOSECONDS.toSeconds(wait + 999_999_999L)));
+        return true;
+    }
+
+    /** @param tellsExpiry whether the requester hears that nobody answered */
+    private void send(Player requester, Player target, TpaBook.Direction direction, boolean tellsExpiry) {
+        TpaBook.Request request = this.book.add(
+                requester.getUniqueId(), requester.getName(), target.getUniqueId(), direction, System.nanoTime());
         this.scheduler.runOn(target, () -> ask(target, request), null);
         this.scheduler.runGlobalLater(
                 () -> {
                     if (!this.book.expire(request, System.nanoTime())) return;
-                    tell(request.requester(), "teleport.expired-requester", target.getName());
+                    if (tellsExpiry) tell(request.requester(), "teleport.expired-requester", target.getName());
                     tell(request.target(), "teleport.expired-target", request.requesterName());
                 },
                 this.settings.timeoutSeconds() * TICKS_PER_SECOND + 1);

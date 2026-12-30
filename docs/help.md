@@ -72,6 +72,8 @@ Weitere in der [Hilfe von Space](https://github.com/keksgauner/minecraft-cyberen
 
 - `/tp <spieler>`, `/tp <spieler> <ziel>`, `/tp [spieler] <x> <y> <z> [welt]` – auch in andere Welten; mit `@p`, `~`
   oder `^` gilt der Vanilla-Befehl.
+- `/tpo <spieler>` bringt dich sofort zu einem Spieler, `/tphere <spieler>` holt ihn sofort zu dir, `/tphere all` alle. Mit
+  Anfrage: `/tpahere all`.
 - `/setspawn` verschiebt den Spawn des Servers an deine Position, auch in eine andere Welt.
 - `/setwarp <name> [item]` legt hier einen Warp an oder verschiebt ihn, das Item ist sein Symbol in Kisten-Menüs.
 - `/npc create warp <name>` stellt eine Figur auf, die beim Klick zu diesem Warp führt.
@@ -82,5 +84,8 @@ Weitere in der [Hilfe von Space](https://github.com/keksgauner/minecraft-cyberen
 - `/vanish` macht dich für alle unsichtbar, die nicht selbst unsichtbar sind, auch in der Tab-Liste und ohne
   Join-Meldung. Unsichtbare sehen sich leuchtend, Truhen öffnen leise, Druckplatten und Mobs reagieren nicht. Es bleibt
   nach Rejoin und Neustart an, bis du es ausschaltest.
+- `/player <spieler>` zeigt und ändert das Inventar eines Spielers, auch offline; `ender` dahinter die Endertruhe, `log`
+  alle Änderungen. `/player <spieler> clear` leert Inventar, Endertruhe und XP in allen Weltgruppen, `/player all clear`
+  die von allen. Erst nach `confirm`, dann endgültig.
 - `[God]` hinter einem Namen heißt unverwundbar, `[Vanish]` unsichtbar. Das Erste sieht nur das Team, das Zweite nur, wer selbst
   unsichtbar ist. Dafür muss `staffMarks` an sein.

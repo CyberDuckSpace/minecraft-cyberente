@@ -137,12 +137,12 @@ brauchen einen Neustart, und gespeichert. Änderungen in der Datei gelten ab dem
 | `deathLocation` | Der Ort des Todes wird nicht angezeigt |
 | `deathMessages` | Kein Spruch unter der Todesmeldung, `/deathmessages` fehlt |
 | `gameMode` | `/gm` fehlt |
-| `teleport` | `/tp` ist der Befehl von Minecraft |
+| `teleport` | `/tp` ist der Befehl von Minecraft, `/tpo` und `/tphere` fehlen |
 | `heal` | `/heal` und `/feed` fehlen |
 | `god` | `/god` fehlt, niemand ist mehr unverwundbar. Beim Einschalten sind es dieselben Spieler wieder |
 | `vanish` | `/vanish` fehlt, alle sind sichtbar. Beim Einschalten sind dieselben Spieler wieder unsichtbar (mit Hinweis) |
 | `staffMarks` | Standard. Keine Zeichen am Namen. **Eingeschaltet** steht hinter dem Namen `[God]` für alle, die `/god` oder `/vanish` benutzen dürfen, und `[Vanish]` für alle, die selbst unsichtbar sind |
-| `invsee` | `/invsee` fehlt, offene Fenster bleiben bis zum Schließen |
+| `invsee` | `/player` fehlt, offene Fenster bleiben bis zum Schließen |
 | `cheatBlock` | Standard. **Eingeschaltet** verhindert sie für alle Spieler Spielmodus-Wechsel außer zu Survival, Gamerule-Änderungen und Teleports per Befehl. Kollidiert mit Creative-Welten und mit `/gm` |
 
 Befehle, Hilfe-Themen und Menüknöpfe verschwinden mit ihrer Funktion. Nicht schaltbar sind Hilfe, Updater, Neustart und die Inventare
@@ -212,12 +212,13 @@ Sie liegen in der Tabelle `group_inventories`, je Spieler und Gruppe eine Zeile.
 | Datei | Bedeutung |
 |---|---|
 | `journal/<uuid>.<version>.<gruppe>.json` | noch nicht in der Datenbank; wird beim nächsten Join nachgeholt. **Nie löschen** |
-| `owed/<uuid>.<nummer>.json` | Item aus einer unterbrochenen Änderung mit `/invsee`; der Bearbeiter bekommt es beim nächsten Join. **Nie löschen** |
+| `owed/<uuid>.<nummer>.json` | Item aus einer unterbrochenen Änderung mit `/player`; der Bearbeiter bekommt es beim nächsten Join. **Nie löschen** |
+| `wipes.json` | Wann `/player … clear` zuletzt alle oder einen Spieler geleert hat; alles Ältere zählt nicht mehr. **Nie löschen**, sonst kommen alte Items zurück |
 | `conflicts/…` | Kopien, die durch neuere Items ersetzt wurden; nur zum Nachsehen |
 | `<gruppe>_<uuid>.json.imported` | alte Datei, schon übernommen |
 | `database-used` | die Datenbank wurde benutzt: antwortet sie nicht, wartet der Wechsel. Ohne diese Datei gelten nur die lokalen Dateien, ein Server ohne Datenbank wechselt also weiter |
 
-Dazu kommen zwei Tabellen für `/invsee`: `inventory_copies` (Kopie der getragenen Items und der Endertruhe, maßgeblich
+Dazu kommen zwei Tabellen für `/player`: `inventory_copies` (Kopie der getragenen Items und der Endertruhe, maßgeblich
 bleibt die Spielerdatei) und `inventory_edits` (Protokoll; Zeilen mit `PENDING` folgen beim nächsten Join). Eine Kopie
 von Hand zu ändern bewirkt nichts.
 

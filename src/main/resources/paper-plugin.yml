@@ -74,10 +74,13 @@ permissions:
     description: /info zeigt die Position anderer Spieler.
     default: op
   cyberente.invsee:
-    description: Erlaubt /invsee - Inventar und Endertruhe anderer Spieler ansehen, auch offline.
+    description: Erlaubt /player - Inventar und Endertruhe anderer Spieler ansehen, auch offline.
     default: op
   cyberente.invsee.modify:
-    description: /invsee darf fremde Inventare und Endertruhen bearbeiten.
+    description: /player darf fremde Inventare und Endertruhen bearbeiten.
+    default: op
+  cyberente.invsee.clear:
+    description: Erlaubt /player <spieler|all> clear - Inventar, Endertruhe und XP eines oder aller Spieler endgültig leeren.
     default: op
   cyberente.deathmessages:
     description: Erlaubt /deathmessages - Todesnachrichten für die eigenen Tode an- oder abschalten.
@@ -115,6 +118,15 @@ permissions:
   cyberente.tpa:
     description: Erlaubt /tpa, /tpahere, /tpaccept, /tpdeny - Teleport-Anfragen zwischen Spielern.
     default: true
+  cyberente.tpa.all:
+    description: Erlaubt /tpahere all - alle Spieler auf einmal fragen.
+    default: op
+  cyberente.tpo:
+    description: Erlaubt /tpo - ohne Anfrage zu einem Spieler teleportieren.
+    default: op
+  cyberente.tphere:
+    description: Erlaubt /tphere - einen oder alle Spieler ohne Anfrage zu sich holen.
+    default: op
   cyberente.heal:
     description: Erlaubt /heal - sich oder andere heilen.
     default: op

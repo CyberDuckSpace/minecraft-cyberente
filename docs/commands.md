@@ -49,8 +49,11 @@ Auf dem Server gibt es **kein Permission-Plugin** – `default: op` bedeutet dah
 | `/delwarp <name>` | – | Löscht einen Warp | `cyberente.warp.manage` | OP |
 | `/tpa [spieler]` | – | Fragt den Spieler, ob du dich zu ihm teleportieren darfst. Er bekommt **[Annehmen]**/**[Ablehnen]** zum Klicken (Bedrock: Formular). Ohne Namen öffnet sich eine Spielerauswahl. Nach dem Annehmen 3 s Countdown in der Actionbar, Gehen (anderer Block) oder Schaden bricht ab. Ziel ist immer ein sicherer Platz: neben dem Spieler oder auf dem Boden unter ihm (bis 64 Blöcke), nie in Lava, Feuer oder über einem Abgrund; gibt es keinen, bleibt man stehen. Anfrage gilt 60 s, 10 s Wartezeit zwischen Anfragen (alles in [config.json](configuration.md#configjson), `teleport`) | `cyberente.tpa` | alle |
 | `/tpahere [spieler]` | – | Wie `/tpa`, aber der Spieler kommt zu dir | `cyberente.tpa` | alle |
+| `/tpahere all` | – | Fragt alle, die online sind; jeder entscheidet selbst | `cyberente.tpa.all` | OP |
 | `/tpaccept [spieler]`, `/tpdeny [spieler]` | – | Nimmt die Anfrage des Spielers (ohne Namen die neueste) an bzw. lehnt sie ab. Die Knöpfe hängen die Nummer der Anfrage an (`/tpaccept <spieler> <nummer>`): Hat der Spieler seine Anfrage inzwischen ersetzt (z. B. `/tpa` durch `/tpahere`), passiert nichts und es kommt „Anfrage wurde geändert“ | `cyberente.tpa` | alle |
 | `/tp <ziel>`, `/tp <spieler> <ziel>`, `/tp [spieler] <x> <y> <z> [welt]` | – | Teleport zu einem Spieler oder zu Koordinaten, auch in andere Welten (Folia: `teleportAsync`). Ersetzt den Vanilla-`/tp`: mit Selektoren (`@p`, `@a` …) oder `~`/`^` wird der Vanilla-Befehl `minecraft:tp` ausgeführt; `/teleport` bleibt Vanilla | `cyberente.tp` | OP |
+| `/tpo <spieler>` | – | Bringt dich sofort zum Spieler, ohne Anfrage und Countdown. Schalter `teleport` | `cyberente.tpo` | OP |
+| `/tphere <spieler\|all>` | – | Holt einen oder alle Spieler sofort zu dir, ohne Anfrage und Countdown. Schalter `teleport` | `cyberente.tphere` | OP |
 | `/heal [spieler]` | – | Volle Leben, Feuer und Vereisung weg, schlechte Effekte entfernt | `cyberente.heal` | OP |
 | `/feed [spieler]` | – | Hunger und Sättigung voll | `cyberente.feed` | OP |
 | `/god [spieler]` | – | Unverwundbarkeit an/aus: kein Schaden, kein Hunger (Leere und `/kill` wirken weiter). Bleibt über Rejoin und Neustart (im Spieler gespeichert). Mit `staffMarks` sieht das Team `[God]` am Namen | `cyberente.god` | OP |
@@ -64,7 +67,8 @@ Auf dem Server gibt es **kein Permission-Plugin** – `default: op` bedeutet dah
 | `/playtime [spieler\|top]` | – | Spielzeit und erster Besuch; `top` = Bestenliste | `cyberente.playtime` | alle (eigene Werte) |
 | `/death [spieler\|top]` | `/deaths` | Wie oft ein Spieler gestorben ist; `top` = Bestenliste | `cyberente.death` | alle (eigene Werte) |
 | `/info [spieler]` | – | Ohne Name: Server (Version, Plattform, Spieler, TPS, Uhrzeit); mit Name: Spieler (erster Besuch, zuletzt online, Spielzeit, Tode, Homes, online: Welt, Ping, Java/Bedrock, AFK) | `cyberente.info` | alle (eigene Werte) |
-| `/invsee <spieler> [ender\|log [seite]]` | – | Inventar, Endertruhe und andere Weltgruppen eines Spielers ansehen und bearbeiten, auch offline (kommt beim nächsten Join an) und auf Folia; `log` zeigt, wer was geändert hat | `cyberente.invsee` | OP |
+| `/player <spieler> [inventory\|ender\|log [seite]]` | – | Inventar, Endertruhe und andere Weltgruppen eines Spielers ansehen und bearbeiten, auch offline (kommt beim nächsten Join an) und auf Folia; `log` zeigt, wer was geändert hat. Schlägt auch Offline-Spieler vor. Ersetzt `/invsee` | `cyberente.invsee` | OP |
+| `/player <spieler\|all> clear [confirm]` | – | Leert Inventar, Rüstung, Endertruhe und XP in allen Weltgruppen, für einen oder alle Spieler, auch von der Konsole. Ohne `confirm` kommt nur die Rückfrage. Wer offline ist, hat beim nächsten Join nichts mehr. Konto, Lager und Auktionshaus bleiben. Gilt nur auf diesem Server und lässt sich nicht rückgängig machen | `cyberente.invsee.clear` | OP |
 | `/deathmessages [on\|off]` | – | Lustige Todesnachrichten für die eigenen Tode an- oder abschalten (ohne Argument umschalten) | `cyberente.deathmessages` | alle |
 | `/afk` | – | AFK-Modus umschalten | `cyberente.afk` | alle |
 | `/ping [spieler]` | – | Zeigt den eigenen Ping oder den eines Spielers; bei Bedrock-Spielern samt der Strecke vom Bedrock-Gerät zu Geyser (Geyser-API, nur wenn Geyser auf diesem Server läuft) | `cyberente.ping` | alle |
@@ -87,7 +91,7 @@ Auf dem Server gibt es **kein Permission-Plugin** – `default: op` bedeutet dah
 | `cyberente.sign.color` | Farbig auf Schildern schreiben (`&`-Codes, MiniMessage-Style-Tags) | alle |
 | `cyberente.stats.others` | `/seen`, `/playtime`, `/death`, `/info` für andere Spieler und die Bestenlisten (`top`) | OP |
 | `cyberente.info.location` | `/info <spieler>` zeigt die Position | OP |
-| `cyberente.invsee.modify` | `/invsee` darf fremde Inventare und Endertruhen bearbeiten | OP |
+| `cyberente.invsee.modify` | `/player` darf fremde Inventare und Endertruhen bearbeiten | OP |
 | `cyberente.chat.advanced` | Voller MiniMessage-Tag-Satz im Chat (click, hover, insertion …) | OP |
 | `cyberente.chatimage.bypasscooldown` | Umgeht den Cooldown von `/ci` (Standard 30 s) | OP |
 | `cyberente.update` | Neben `/update`: mit `notify: true` (Standard) Hinweis beim Join, wenn ein Update verfügbar ist (nur diese Einträge, je eine Zeile), und nach einer Installation bis zum Neustart ein Neustart-Hinweis mit Klick auf `/cyberente restart`; mit `notify: false` nur in der Konsole | OP |
