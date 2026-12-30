@@ -12,12 +12,13 @@ Beide Live-Server nutzen `s6_cyberente`, ohne sich Daten zu überschreiben. Jede
 
 ```json
 "network": {
-  "server":  { "name": "cyberente", "id": "3f2a9c1e-…", "sync": { "bank": "bank" } },
-  "servers": [ { "name": "space", "id": "b71d04aa-…", "sync": { "bank": "bank" } } ]
+  "server":  { "name": "cyberente", "id": "3f2a9c1e-…", "sync": { "bank": ["bank"] } },
+  "servers": [ { "name": "space", "id": "b71d04aa-…", "sync": { "bank": ["bank"] } } ]
 }
 ```
 
-Datenarten: `inventories`, `homes`, `friends`, `party`, `settings`, `stats`, `wallet`, `bank`, `missions`, `space`. Standard ist nur `"bank": "bank"`.
+`sync`: Gruppe → Liste der Datenarten; was in keiner Gruppe steht, ist getrennt. Datenarten: `inventories`, `homes`, `friends`, `party`, `settings`,
+`stats`, `wallet`, `bank`, `missions`, `space`. Standard ist nur `"bank": ["bank"]`.
 
 ## Vorschlag: Umsetzung
 
@@ -28,7 +29,7 @@ Datenarten: `inventories`, `homes`, `friends`, `party`, `settings`, `stats`, `wa
 - **`DataKind`** (Enum der Datenarten) und **`DataScopes`**: `scopes.key(DataKind.HOMES)` liefert den Schlüssel, also `group:<name>` oder die eigene ID.
   Jedes Plugin holt seinen Schlüssel nur hier, keiner baut ihn selbst.
 - **Netzwerk:** `network_servers` bekommt die Spalten `serverId` und `sync` (JSON). `servers` in der Config füllt Core aus dieser Tabelle; neue Server
-  kommen mit `"sync": { "bank": "bank" }` dazu. Passt die Kopie nicht zu dem, was der Server selbst meldet, warnt Core beim Start mit Namen und Datenart.
+  kommen mit `"sync": { "bank": ["bank"] }` dazu. Passt die Kopie nicht zu dem, was der Server selbst meldet, warnt Core beim Start mit Namen und Datenart.
 - **`ServerNames`** zeigt zu jeder ID den Namen, für `/player` und die Logs.
 
 ### 2. Neue Tabellen
