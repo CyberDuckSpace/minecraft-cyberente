@@ -1199,5 +1199,7 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
     hat. So kommen keine Stände vom Space-Server auf den CyberEnte-Server, und kein aktuelles Inventar wird überschrieben.
 - **Vorschlag, noch offen:** UUID in `plugins/CyberEnte-Core/server-id`, Tabelle `servers` mit UUID und Name. Getrennt: Gruppeninventare und Endertruhe,
   Kopien, offene `/player`-Änderungen, Homes, Flaggen, Truhen von Stationen und Lagern. Gemeinsam: Geld, Bank, Party, Freunde, Einstellungen, Whitelist,
-  Netzwerk. Wie Homes, Flaggen und Truhen umziehen, ist noch zu klären.
+  Netzwerk.
+- **Homes und Space-Daten (User, 2026-12-30):** Homes sind je Server getrennt, beide Server nutzen sie. Flaggen, Truhen, Lager und Fracht (Space) ebenso.
+  Wie die alten Zeilen verteilt werden (Vorschlag: nach Weltname, `world` an den CyberEnte-Server), klärt der Plan vor dem Bauen.
 - **Status:** entschieden, nicht begonnen
