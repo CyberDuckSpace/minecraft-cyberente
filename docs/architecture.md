@@ -148,6 +148,10 @@ gespeichert.
   ersetzt, wenn er noch so aussieht wie im Fenster, dann bekommt er das Item. So lange steht es als `TradeReceipt` in `OwedItems` auf der Platte. `Layout` kennt die Plätze.
 - **`SlotChange`** entscheidet beim Join: Passt der Slot nicht mehr, kommt ein neues Item auf einen freien Platz, und was
   weggenommen werden sollte, bleibt.
+- **Andere Server (ADR-074):** `InventoryServers` liest den Server aus `/player <spieler> [server] …`, `GroupInventories#access(scope)`
+  von Core gibt den Zugriff auf dessen Schlüssel für `inventories`. Dort zählt jeder als offline: Das Fenster zeigt die Kopie jenes
+  Servers mit seinen offenen Änderungen, neue Änderungen warten in `inventory_edits` unter seinem Schlüssel. Jener Server macht sie beim
+  Join und alle 5 Minuten (zusammen mit der Kopie). Leeren (`clear`) geht nur auf dem eigenen Server, weil `wipes.json` dort liegt.
 
 ## Spawn und Warps (`places/`, `warps/`)
 
