@@ -79,6 +79,7 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
 | [069](#adr-069-flaggen-in-cyberente-space) | Flaggen in CyberEnte-Space | umgesetzt |
 | [070](#adr-070-space-coins-als-item-und-coins) | Space Coins als Item und `/coins` | umgesetzt |
 | [071](#adr-071-befehle-beim-passenden-plugin-ein-fenster-für-alle-schalter) | Befehle beim passenden Plugin, ein Fenster für alle Schalter | umgesetzt |
+| [074](#adr-074-eigene-daten-je-server-in-der-gemeinsamen-datenbank) | Eigene Daten je Server in der gemeinsamen Datenbank | entschieden |
 
 ## ADR-001: Ein Scheduler-Interface für Paper und Folia
 
@@ -1185,3 +1186,18 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
   - `/tpo` und `/tphere <spieler|all>` teleportieren sofort, `/tpahere all` fragt alle. Nur OPs, je mit eigener Permission.
   - Upgrade-Bank im Kreativmodus: nichts wird verlangt, der Preis steht trotzdem da.
 - **Status:** umgesetzt, noch nicht installiert
+
+## ADR-074: Eigene Daten je Server in der gemeinsamen Datenbank
+
+- **Kontext:** Der CyberEnte- und der Space-Server nutzen beide `s6_cyberente` als eigene Datenbank, `network.database` ist leer. Inventare, Homes, Flaggen und
+  Truhen kennen keinen Server; weil `worldGroups` auf beiden leer ist, teilen sich beide Server je Spieler die Zeile `default` und überschreiben sich.
+- **Entscheidung (User, 2026-12-30):**
+  - Jeder Server bekommt eine feste UUID, mit der er seine Daten verknüpft. Alles bleibt in einer Datenbank.
+  - Inventare bleiben in der Datenbank (für `/player`), aber getrennt je Server. `/player` kann den Server wählen, Standard ist der eigene.
+  - Neue Tabellen mit Server-UUID statt neuer Spalten, die alten bleiben unverändert als Sicherung (Datenbank nur additiv).
+  - Umstieg: Die neuen Tabellen starten leer, die alten Zeilen werden nicht übernommen. Jeder Server speichert beim ersten Join, was der Spieler dort gerade
+    hat. So kommen keine Stände vom Space-Server auf den CyberEnte-Server, und kein aktuelles Inventar wird überschrieben.
+- **Vorschlag, noch offen:** UUID in `plugins/CyberEnte-Core/server-id`, Tabelle `servers` mit UUID und Name. Getrennt: Gruppeninventare und Endertruhe,
+  Kopien, offene `/player`-Änderungen, Homes, Flaggen, Truhen von Stationen und Lagern. Gemeinsam: Geld, Bank, Party, Freunde, Einstellungen, Whitelist,
+  Netzwerk. Wie Homes, Flaggen und Truhen umziehen, ist noch zu klären.
+- **Status:** entschieden, nicht begonnen
