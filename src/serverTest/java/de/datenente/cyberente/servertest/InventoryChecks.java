@@ -45,10 +45,12 @@ final class InventoryChecks {
 
     private final CyberEnteServerTest test;
     private final GroupInventories inventories;
+    private final String serverName;
 
     InventoryChecks(CyberEnteServerTest test, CyberEnteServices services) {
         this.test = test;
         this.inventories = services.getCore().getGroupInventories();
+        this.serverName = services.getCore().getCoreConfig().getServerName();
     }
 
     /** A player with items, an ender chest and levels. */
@@ -114,6 +116,17 @@ final class InventoryChecks {
         this.test.check("/player all clear asks first", this::asksFirst);
         this.test.check("/player all clear empties everybody, once", this::emptiesAll);
         this.test.check("emptying one player leaves the others alone", this::emptiesOne);
+        this.test.check("/player knows the servers", this::knowsTheServers);
+    }
+
+    /** ADR-074: this server by its name is the same as none, an unknown one is named. */
+    private void knowsTheServers() throws Exception {
+        String own = this.serverName;
+        // Asking comes right away; a player would be looked up in the database first
+        String question = this.test.answer("player all " + own + " clear");
+        CyberEnteServerTest.isTrue(question.contains("/player all clear confirm"), question);
+        String unknown = this.test.answer("player Nobody no_such_server");
+        CyberEnteServerTest.isTrue(unknown.contains("no_such_server") && unknown.contains(own), unknown);
     }
 
     private void asksFirst() throws Exception {

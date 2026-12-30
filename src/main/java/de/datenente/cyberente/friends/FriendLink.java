@@ -114,7 +114,7 @@ final class FriendLink implements SharedState.Reader {
                 this.transactions.run(session -> this.tables.events(session, cursor.last(), cursor.gaps(), BATCH));
         List<FriendEvent> fresh = new ArrayList<>(read.size());
         for (FriendEvent event : read) {
-            if (cursor.read(event.id())) fresh.add(event);
+            if (cursor.read(event.id()) && event.ours()) fresh.add(event);
         }
         if (fresh.isEmpty()) return;
         List<RelationChange> changed = readAgain(fresh);

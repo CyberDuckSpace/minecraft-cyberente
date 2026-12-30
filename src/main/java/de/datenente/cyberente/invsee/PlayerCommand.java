@@ -23,6 +23,7 @@
  */
 package de.datenente.cyberente.invsee;
 
+import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import de.datenente.cyberente.commands.brigadier.Nodes;
 import de.datenente.cyberente.commands.brigadier.TreeCommand;
@@ -32,6 +33,8 @@ import de.datenente.cyberente.inventories.GroupInventories;
 import de.datenente.cyberente.inventories.InventoryAccess;
 import de.datenente.cyberente.inventories.ItemContainer;
 import de.datenente.cyberente.inventories.LogEntry;
+import de.datenente.cyberente.invsee.InventoryServers.Choice;
+import de.datenente.cyberente.invsee.InventoryServers.Chosen;
 import de.datenente.cyberente.invsee.InvseeWindow.Target;
 import de.datenente.cyberente.messages.ChatList;
 import de.datenente.cyberente.messages.Messages;
@@ -42,7 +45,9 @@ import java.io.IOException;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Locale;
+import java.util.Optional;
 import java.util.OptionalInt;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
@@ -59,9 +64,10 @@ import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.Nullable;
 
 /**
- * {@code /player <spieler> inventory|ender|log|clear}: shows, changes and empties the items of a player, online or offline,
- * and lists who changed what. {@code /player all clear} empties everybody. Nothing brings emptied items back, so it takes a
- * second word.
+ * {@code /player <spieler> [server] inventory|ender|log|clear}: shows, changes and empties the items of a player, online or
+ * offline, and lists who changed what. {@code /player all clear} empties everybody. Nothing brings emptied items back, so it
+ * takes a second word. With a server, the inventories saved under its key (ADR-074): changes wait there like those of an
+ * offline player; emptying works only here.
  */
 public final class PlayerCommand extends Command implements TreeCommand {
 
@@ -73,6 +79,8 @@ public final class PlayerCommand extends Command implements TreeCommand {
     private static final String CLEAR = "clear";
     private static final String CONFIRM = "confirm";
     private static final String ALL = "all";
+    /** Words after the player that are no server. */
+    private static final Set<String> ACTIONS = Set.of(INVENTORY, ENDER, LOG, CLEAR);
     /** Names of players who are offline. */
     private static final int MAX_SUGGESTIONS = 20;
 
@@ -82,7 +90,7 @@ public final class PlayerCommand extends Command implements TreeCommand {
 
     private final PlayerDatabase players;
     private final GroupInventories inventories;
-    private final InventoryAccess access;
+    private final InventoryServers servers;
     private final TaskScheduler scheduler;
     private final Messages messages;
     private final Logger logger;
@@ -90,6 +98,7 @@ public final class PlayerCommand extends Command implements TreeCommand {
     public PlayerCommand(
             PlayerDatabase players,
             GroupInventories inventories,
+            InventoryServers servers,
             TaskScheduler scheduler,
             Messages messages,
             Logger logger) {
@@ -97,7 +106,7 @@ public final class PlayerCommand extends Command implements TreeCommand {
         this.setPermission("cyberente.invsee");
         this.players = players;
         this.inventories = inventories;
-        this.access = inventories.access();
+        this.servers = servers;
         this.scheduler = scheduler;
         this.messages = messages;
         this.logger = logger;
@@ -107,13 +116,24 @@ public final class PlayerCommand extends Command implements TreeCommand {
     public boolean execute(
             @NotNull CommandSender sender, @NotNull String commandLabel, @NotNull String @NotNull [] args) {
         if (!this.testPermission(sender)) return true;
-        String part = args.length >= 2 ? args[1].toLowerCase(Locale.ROOT) : INVENTORY;
         if (args.length == 0) {
             usage(sender);
-        } else if (part.equals(CLEAR) && sender.hasPermission(CLEAR_PERMISSION)) {
-            clear(sender, args);
+            return true;
+        }
+        Optional<Chosen> chosen = this.servers.choose(args, ACTIONS);
+        if (chosen.isEmpty()) {
+            String server = args[1];
+            this.messages.send(sender, "invsee.unknown-server", server, String.join(", ", this.servers.names()));
+            return true;
+        }
+        Choice server = chosen.get().server();
+        String[] rest = chosen.get().args();
+        String part = rest.length >= 2 ? rest[1].toLowerCase(Locale.ROOT) : INVENTORY;
+        if (part.equals(CLEAR) && sender.hasPermission(CLEAR_PERMISSION)) {
+            if (server.own()) clear(sender, rest);
+            else this.messages.send(sender, "invsee.clear.only-here");
         } else if (sender instanceof Player viewer) {
-            show(viewer, part, args);
+            show(viewer, part, rest, server);
         } else {
             this.messages.send(sender, "common.player-only");
         }
@@ -127,7 +147,7 @@ public final class PlayerCommand extends Command implements TreeCommand {
         this.messages.send(sender, "common.usage", usage);
     }
 
-    private void show(Player viewer, String part, String[] args) {
+    private void show(Player viewer, String part, String[] args, Choice server) {
         boolean isLog = part.equals(LOG);
         OptionalInt page = args.length >= 3 ? page(args[2]) : OptionalInt.of(1);
         boolean isKnown = isLog || part.equals(INVENTORY) || part.equals(ENDER);
@@ -135,9 +155,16 @@ public final class PlayerCommand extends Command implements TreeCommand {
             usage(viewer);
             return;
         }
+        InventoryAccess access = this.inventories.access(server.key());
         find(viewer, args[0], target -> {
-            if (isLog) showLog(viewer, target, page.getAsInt());
-            else openWindow(viewer, target, part.equals(ENDER) ? ItemContainer.ENDER_CHEST : ItemContainer.INVENTORY);
+            if (isLog) showLog(viewer, target, server, access, page.getAsInt());
+            else
+                openWindow(
+                        viewer,
+                        target,
+                        server,
+                        access,
+                        part.equals(ENDER) ? ItemContainer.ENDER_CHEST : ItemContainer.INVENTORY);
         });
     }
 
@@ -209,36 +236,40 @@ public final class PlayerCommand extends Command implements TreeCommand {
     }
     // endregion
 
-    private void openWindow(Player viewer, Target target, ItemContainer container) {
+    private void openWindow(
+            Player viewer, Target target, Choice server, InventoryAccess access, ItemContainer container) {
         new InvseeWindow(
                         viewer,
                         target,
+                        server,
                         container,
                         viewer.hasPermission(MODIFY_PERMISSION),
-                        this.access,
+                        access,
                         this.scheduler,
                         this.messages)
                 .open();
     }
 
     // region Log
-    private void showLog(Player viewer, Target target, int page) {
-        this.access
-                .log(viewer, target.uuid(), (page - 1) * LOG_PAGE_SIZE, LOG_PAGE_SIZE + 1)
+    private void showLog(Player viewer, Target target, Choice server, InventoryAccess access, int page) {
+        // Typed again for the next page
+        String who = target.name() + server.argument();
+        access.log(viewer, target.uuid(), (page - 1) * LOG_PAGE_SIZE, LOG_PAGE_SIZE + 1)
                 .thenAccept(entries -> {
                     if (entries == null) {
                         this.messages.send(viewer, "common.database-unavailable");
                     } else if (entries.isEmpty()) {
                         this.messages.send(viewer, "invsee.log.nothing-changed", target.name());
                     } else {
-                        viewer.sendMessage(new ChatList(this.messages)
-                                .title(this.messages.text("invsee.log.header", target.name(), page)));
+                        Component title = server.own()
+                                ? this.messages.text("invsee.log.header", target.name(), page)
+                                : this.messages.text("invsee.log.header-elsewhere", target.name(), page, server.name());
+                        viewer.sendMessage(new ChatList(this.messages).title(title));
                         entries.stream().limit(LOG_PAGE_SIZE).forEach(entry -> this.showEntry(viewer, entry));
                         if (entries.size() > LOG_PAGE_SIZE) {
                             viewer.sendMessage(this.messages
-                                    .text("invsee.log.next", target.name(), page + 1)
-                                    .clickEvent(
-                                            ClickEvent.runCommand("/player " + target.name() + " log " + (page + 1))));
+                                    .text("invsee.log.next", who, page + 1)
+                                    .clickEvent(ClickEvent.runCommand("/player " + who + " log " + (page + 1))));
                         }
                     }
                 });
@@ -279,11 +310,22 @@ public final class PlayerCommand extends Command implements TreeCommand {
 
     @Override
     public void arguments(LiteralArgumentBuilder<CommandSourceStack> root, Nodes nodes) {
-        root.then(nodes.literal(ALL, CLEAR_PERMISSION).then(nodes.literal(CLEAR).then(nodes.literal(CONFIRM))))
-                .then(nodes.player("spieler", this::known)
-                        .then(nodes.literal(INVENTORY))
-                        .then(nodes.literal(ENDER))
-                        .then(nodes.literal(LOG).then(nodes.integer("seite", 1, MAX_LOG_PAGE)))
+        // Emptying works only for this server; another one gets a message that says so
+        var server = views(nodes.word("server", sender -> this.servers.names()), nodes)
+                .then(nodes.literal(CLEAR, CLEAR_PERMISSION).then(nodes.literal(CONFIRM)));
+        var clearAll = nodes.literal(CLEAR).then(nodes.literal(CONFIRM));
+        root.then(nodes.literal(ALL, CLEAR_PERMISSION)
+                        .then(clearAll)
+                        .then(nodes.word("server", sender -> this.servers.names())
+                                .then(nodes.literal(CLEAR).then(nodes.literal(CONFIRM)))))
+                .then(views(nodes.player("spieler", this::known), nodes)
+                        .then(server)
                         .then(nodes.literal(CLEAR, CLEAR_PERMISSION).then(nodes.literal(CONFIRM))));
+    }
+
+    private static <T extends ArgumentBuilder<CommandSourceStack, T>> T views(T parent, Nodes nodes) {
+        return parent.then(nodes.literal(INVENTORY))
+                .then(nodes.literal(ENDER))
+                .then(nodes.literal(LOG).then(nodes.integer("seite", 1, MAX_LOG_PAGE)));
     }
 }

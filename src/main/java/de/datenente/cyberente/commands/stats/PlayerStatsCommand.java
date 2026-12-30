@@ -27,6 +27,7 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import de.datenente.cyberente.commands.brigadier.Nodes;
 import de.datenente.cyberente.commands.brigadier.TreeCommand;
 import de.datenente.cyberente.hibernate.database.PlayerDatabase;
+import de.datenente.cyberente.hibernate.database.PlayerStats;
 import de.datenente.cyberente.hibernate.mappings.SQLPlayer;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.scheduler.TaskScheduler;
@@ -34,6 +35,7 @@ import de.datenente.cyberente.utils.PlayerLookup;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
@@ -79,8 +81,13 @@ abstract class PlayerStatsCommand extends Command implements TreeCommand {
         this.messages = messages;
     }
 
-    /** Shows the values of one player. Runs on the sender's thread. */
-    abstract void show(CommandSender sender, SQLPlayer player);
+    /**
+     * Shows the values of one player. Runs on the sender's thread.
+     *
+     * @param player with playtime and deaths of this server
+     * @param stats playtime and deaths here and on all servers (ADR-074)
+     */
+    abstract void show(CommandSender sender, SQLPlayer player, PlayerStats stats);
 
     /** Whether the command has a top list ({@code /<befehl> top}). */
     boolean hasTop() {
@@ -132,19 +139,30 @@ abstract class PlayerStatsCommand extends Command implements TreeCommand {
         if (!name.equalsIgnoreCase(sender.getName()) && denyOthers(sender, this.messages)) return true;
 
         PlayerLookup.find(this.database, name)
+                .thenCompose(this::withStats)
                 .whenComplete((found, error) -> reply(sender, () -> {
                     if (error != null) {
                         this.messages.send(sender, "common.database-unavailable");
                         return;
                     }
-                    Optional<SQLPlayer> player = found;
-                    if (player.isEmpty()) {
+                    if (found.isEmpty()) {
                         this.messages.send(sender, "stats.never-joined", name);
                         return;
                     }
-                    show(sender, player.get());
+                    show(sender, found.get().player(), found.get().stats());
                 }));
         return true;
+    }
+
+    /** A player with his playtime and deaths here and everywhere. */
+    private record Found(SQLPlayer player, PlayerStats stats) {}
+
+    private CompletableFuture<Optional<Found>> withStats(Optional<SQLPlayer> found) {
+        if (found.isEmpty()) return CompletableFuture.completedFuture(Optional.empty());
+        SQLPlayer player = found.get();
+        return this.database
+                .getStats(UUID.fromString(player.getUuid()))
+                .thenApply(stats -> Optional.of(new Found(player, stats)));
     }
 
     static boolean denyOthers(CommandSender sender, Messages messages) {

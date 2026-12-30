@@ -24,14 +24,16 @@
 package de.datenente.cyberente.commands.stats;
 
 import de.datenente.cyberente.hibernate.database.PlayerDatabase;
+import de.datenente.cyberente.hibernate.database.PlayerStats;
 import de.datenente.cyberente.hibernate.mappings.SQLPlayer;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.scheduler.TaskScheduler;
+import de.datenente.cyberente.stats.Totals;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import org.bukkit.command.CommandSender;
 
-/** {@code /death [spieler|top]}: how often a player died. */
+/** {@code /death [spieler|top]}: how often a player died here and on all servers. */
 public class DeathCommand extends PlayerStatsCommand {
 
     public DeathCommand(PlayerDatabase database, TaskScheduler scheduler, Messages messages, int topLimit) {
@@ -48,13 +50,14 @@ public class DeathCommand extends PlayerStatsCommand {
     }
 
     @Override
-    void show(CommandSender sender, SQLPlayer player) {
-        long deaths = player.getDeaths();
-        if (deaths == 0) {
-            this.messages.send(sender, "death.never", player.getName());
-            return;
+    void show(CommandSender sender, SQLPlayer player, PlayerStats stats) {
+        Totals deaths = Totals.deaths(stats);
+        if (deaths.here() == 0) {
+            this.messages.send(sender, "death.never-here", player.getName());
+        } else {
+            this.messages.send(sender, "death.show", player.getName(), deaths.here());
         }
-        this.messages.send(sender, "death.show", player.getName(), deaths);
+        if (deaths.hasOthers()) this.messages.send(sender, "death.everywhere", deaths.everywhere());
     }
 
     @Override

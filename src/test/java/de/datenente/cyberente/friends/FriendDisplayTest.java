@@ -104,8 +104,8 @@ class FriendDisplayTest {
     }
 
     private void happens(FriendEventKind kind, Person actor, @Nullable Person target) {
-        this.display.show(
-                List.of(new FriendEvent(1, kind, actor.id(), target == null ? null : target.id(), Duration.ZERO)));
+        this.display.show(List.of(
+                new FriendEvent(1, kind, actor.id(), target == null ? null : target.id(), Duration.ZERO, true)));
     }
 
     @Test

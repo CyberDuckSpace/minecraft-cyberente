@@ -32,13 +32,15 @@ import org.jspecify.annotations.Nullable;
  *
  * @param kind null for one of a newer version: then both players are only read again
  * @param age by the clock of the database
+ * @param ours of the friends of this server or group (ADR-074); the others are only counted as read
  */
 record FriendEvent(
         long id,
         @Nullable FriendEventKind kind,
         UUID actor,
         @Nullable UUID target,
-        Duration age) {
+        Duration age,
+        boolean ours) {
 
     boolean changesRelation() {
         return this.target != null && (this.kind == null || this.kind.changesRelation());

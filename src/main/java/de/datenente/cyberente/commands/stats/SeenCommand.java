@@ -24,6 +24,7 @@
 package de.datenente.cyberente.commands.stats;
 
 import de.datenente.cyberente.hibernate.database.PlayerDatabase;
+import de.datenente.cyberente.hibernate.database.PlayerStats;
 import de.datenente.cyberente.hibernate.mappings.SQLPlayer;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.scheduler.TaskScheduler;
@@ -57,7 +58,7 @@ public class SeenCommand extends PlayerStatsCommand {
     }
 
     @Override
-    void show(CommandSender sender, SQLPlayer player) {
+    void show(CommandSender sender, SQLPlayer player, PlayerStats stats) {
         Instant now = Instant.now();
         UUID uuid = UUID.fromString(player.getUuid());
         Instant lastJoin = player.getLastJoin();

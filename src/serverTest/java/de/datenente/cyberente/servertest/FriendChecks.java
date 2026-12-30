@@ -37,8 +37,10 @@ import de.datenente.cyberente.network.Network;
 import de.datenente.cyberente.network.NetworkSettings;
 import de.datenente.cyberente.network.Person;
 import de.datenente.cyberente.network.ServerAddress;
+import de.datenente.cyberente.serverdata.DataKind;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -57,6 +59,10 @@ final class FriendChecks {
     private final PluginDatabase database;
     private final Command command;
     private final List<String> heard = new CopyOnWriteArrayList<>();
+
+    /** Key of the friends of this server (ADR-074). */
+    private final String scope;
+
     private Friends second;
 
     FriendChecks(CyberEnteServerTest test, CyberEnteServices services) {
@@ -65,6 +71,7 @@ final class FriendChecks {
         this.core = services.getCore();
         this.friends = services.getFriends().orElseThrow();
         this.actions = this.friends.actions();
+        this.scope = this.core.getCoreConfig().getDataScopes().key(DataKind.FRIENDS);
         this.database =
                 this.core.getDatabases().openShared(this.core.getCoreConfig().getSharedDatabase(), test);
         this.command = this.friends.getCommands().getFirst();
@@ -104,22 +111,38 @@ final class FriendChecks {
                         this.test.getServer().getCommandMap().getCommand(name) != null, "no /" + name);
             }
         });
-        this.second = server("second");
+        // Shares the friends with this server, as in a group of sync
+        this.second = server("second", this.scope);
         this.test.check("ask, accept, deny, cancel and remove", this::livesItsLife);
         this.test.check("friends hear of the other server", this::hearsTheOtherServer);
         this.test.check("two servers that ask at once make one friendship", this::asksAtOnce);
         this.test.check("only one of accept and cancel works", this::acceptsOrCancels);
         this.test.check("settings of friends count on both servers", this::keepsSettings);
         this.test.check("old requests are forgotten", this::forgetsOldRequests);
+        this.test.check("a server with its own friends stays apart", this::staysApart);
         new FriendPlayerChecks(this.test, this.core, this).run();
         this.second.stop();
     }
 
-    /** Without its own timer: it reads after everything it does. */
-    private Friends server(String name) {
+    /**
+     * Without its own timer: it reads after everything it does.
+     *
+     * @param scope key of its friends
+     */
+    private Friends server(String name, String scope) {
         ServerAddress nowhere = new ServerAddress("", 0);
-        NetworkSettings settings =
-                new NetworkSettings(false, name, nowhere, nowhere, false, false, false, false, false);
+        NetworkSettings settings = new NetworkSettings(
+                false,
+                name,
+                UUID.randomUUID().toString(),
+                Map.of(),
+                nowhere,
+                nowhere,
+                false,
+                false,
+                false,
+                false,
+                false);
         String shared = this.core.getCoreConfig().getSharedDatabase();
         Network network = new Network(
                 this.core,
@@ -141,7 +164,8 @@ final class FriendChecks {
                 this.core.getMenus(),
                 this.core.getPlayerSettings(),
                 this.core.getBedrockPlayers(),
-                this.core.getPlayerNames());
+                this.core.getPlayerNames(),
+                scope);
     }
 
     private void livesItsLife() throws Exception {
@@ -182,8 +206,8 @@ final class FriendChecks {
         CyberEnteServerTest.eventually(() -> !this.friends.areFriends(anna.id(), ben.id()), "still friends here");
         CyberEnteServerTest.eventually(() -> this.heard.contains("removed Anna Ben"), "heard " + this.heard);
         // A newer version may tell what this one does not know
-        sql("INSERT INTO friend_events (kind, actorUuid, created) VALUES ('FROM_THE_FUTURE', '" + anna.id()
-                + "', UTC_TIMESTAMP(3))");
+        sql("INSERT INTO friend_events (scope, kind, actorUuid, created) VALUES ('" + this.scope
+                + "', 'FROM_THE_FUTURE', '" + anna.id() + "', UTC_TIMESTAMP(3))");
         gives(FriendAnswer.REQUESTED, this.actions.add(anna, ben));
         CyberEnteServerTest.isTrue(this.friends.isReady(), "an unknown event broke the friends");
     }
@@ -199,8 +223,7 @@ final class FriendChecks {
                     answers.containsAll(List.of(FriendAnswer.REQUESTED, FriendAnswer.FRIENDS)), "got " + answers);
             areFriends(this.friends, lea, tom);
             CyberEnteServerTest.isTrue(
-                    number("SELECT COUNT(*) FROM friend_relations WHERE '" + lea.id() + "' IN (firstUuid, secondUuid)")
-                            == 1,
+                    number(ours("friend_relations") + " AND '" + lea.id() + "' IN (firstUuid, secondUuid)") == 1,
                     "not one line");
         }
     }
@@ -228,7 +251,7 @@ final class FriendChecks {
         gives(FriendAnswer.NOT_WANTED, this.actions.add(tom, lea));
         gives(FriendAnswer.REQUESTED, this.actions.add(lea, tom));
         CyberEnteServerTest.await(this.actions.set(lea, FriendSetting.REQUESTS, true));
-        String off = text("SELECT switchedOff FROM friend_players WHERE playerUuid = '" + lea.id() + "'");
+        String off = text("SELECT switchedOff" + of("friend_players") + " AND playerUuid = '" + lea.id() + "'");
         CyberEnteServerTest.isTrue(off.equals("JUMP"), "off is " + off);
     }
 
@@ -236,18 +259,60 @@ final class FriendChecks {
         Person lea = person("Lea");
         Person tom = person("Tom");
         gives(FriendAnswer.REQUESTED, this.actions.add(lea, tom));
-        sql("UPDATE friend_relations SET changed = changed - INTERVAL 31 DAY WHERE requesterUuid = '" + lea.id() + "'");
+        sql("UPDATE friend_relations SET changed = changed - INTERVAL 31 DAY WHERE scope = '" + this.scope
+                + "' AND requesterUuid = '" + lea.id() + "'");
         // Tidies up when it starts
-        Friends third = server("third");
+        Friends third = server("third", this.scope);
         gives(FriendAnswer.REQUESTED, third.actions().add(person("Anna"), tom));
         third.stop();
         CyberEnteServerTest.isTrue(
-                number("SELECT COUNT(*) FROM friend_relations WHERE requesterUuid = '" + lea.id() + "'") == 0,
-                "still there");
+                number(ours("friend_relations") + " AND requesterUuid = '" + lea.id() + "'") == 0, "still there");
         gives(FriendAnswer.NO_REQUEST, this.actions.accept(tom, lea.id()));
     }
 
+    /** Friends of another server or group: neither sees those of the other, and its events leave no gaps here. */
+    private void staysApart() throws Exception {
+        Friends apart = server("apart", "server:apart-" + UUID.randomUUID());
+        try {
+            Person lea = person("Lea");
+            Person mia = person("Mia");
+            this.heard.clear();
+            gives(FriendAnswer.REQUESTED, apart.actions().add(lea, mia));
+            gives(FriendAnswer.FRIENDS, apart.actions().accept(mia, lea.id()));
+            areFriends(apart, lea, mia);
+            // Its events are read here, but not told
+            gives(FriendAnswer.REQUESTED, this.actions.add(lea, mia));
+            CyberEnteServerTest.isTrue(!this.friends.areFriends(lea.id(), mia.id()), "friends of the other server");
+            CyberEnteServerTest.isTrue(
+                    this.heard.stream().noneMatch(line -> line.startsWith("added")), "heard " + this.heard);
+            gives(FriendAnswer.FRIENDS, this.second.actions().accept(mia, lea.id()));
+            areFriends(this.friends, lea, mia);
+            CyberEnteServerTest.eventually(() -> this.heard.contains("added Lea Mia"), "heard " + this.heard);
+            gives(FriendAnswer.REMOVED, apart.actions().remove(lea, mia.id()));
+            CyberEnteServerTest.eventually(() -> !apart.areFriends(lea.id(), mia.id()), "still friends apart");
+            gives(FriendAnswer.ALREADY_FRIENDS, this.actions.add(lea, mia));
+            CyberEnteServerTest.isTrue(this.friends.areFriends(lea.id(), mia.id()), "removed by the other server");
+        } finally {
+            apart.stop();
+        }
+    }
+
     // region Helpers
+    /** {@code SELECT COUNT(*)} of the lines of this server. */
+    private String ours(String table) {
+        return "SELECT COUNT(*)" + of(table);
+    }
+
+    /** {@code FROM} the table, only the lines of this server. */
+    String of(String table) {
+        return " FROM " + table + " WHERE scope = '" + this.scope + "'";
+    }
+
+    /** Key of the friends of this server. */
+    String scope() {
+        return this.scope;
+    }
+
     Friends friends() {
         return this.friends;
     }

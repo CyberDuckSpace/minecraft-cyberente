@@ -23,7 +23,10 @@
  */
 package de.datenente.cyberente.friends;
 
+import de.datenente.cyberente.hibernate.DataOf;
+import de.datenente.cyberente.hibernate.Scoped;
 import de.datenente.cyberente.hibernate.SharedColumns;
+import de.datenente.cyberente.serverdata.DataKind;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -38,9 +41,15 @@ import java.time.LocalDateTime;
  * Only describes the table.
  */
 @Entity
-@Table(name = "friend_relations", indexes = @Index(name = "friend_relations_second", columnList = "secondUuid"))
+@DataOf(DataKind.FRIENDS)
+@Table(name = "friend_relations", indexes = @Index(name = "friend_relations_second", columnList = "scope, secondUuid"))
 @IdClass(SQLFriendRelation.Key.class)
-public class SQLFriendRelation {
+public class SQLFriendRelation implements Scoped {
+
+    /** {@link Scoped}: server or group the friends belong to (ADR-074). */
+    @Id
+    @Column(length = Scoped.LENGTH)
+    String scope;
 
     @Id
     @Column(columnDefinition = SharedColumns.UUID)
@@ -60,6 +69,6 @@ public class SQLFriendRelation {
     @Column(nullable = false, columnDefinition = SharedColumns.TIME)
     LocalDateTime changed;
 
-    /** Both columns together. */
-    public record Key(String firstUuid, String secondUuid) implements Serializable {}
+    /** The three columns together. */
+    public record Key(String scope, String firstUuid, String secondUuid) implements Serializable {}
 }

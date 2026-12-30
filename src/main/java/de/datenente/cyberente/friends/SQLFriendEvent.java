@@ -23,7 +23,10 @@
  */
 package de.datenente.cyberente.friends;
 
+import de.datenente.cyberente.hibernate.DataOf;
+import de.datenente.cyberente.hibernate.Scoped;
 import de.datenente.cyberente.hibernate.SharedColumns;
+import de.datenente.cyberente.serverdata.DataKind;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -34,8 +37,13 @@ import java.time.LocalDateTime;
 
 /** What happened between friends, for all servers; kept for some minutes. Only describes the table. */
 @Entity
+@DataOf(value = DataKind.FRIENDS, copy = false)
 @Table(name = "friend_events")
-public class SQLFriendEvent {
+public class SQLFriendEvent implements Scoped {
+
+    /** {@link Scoped}: server or group the friends belong to (ADR-074); the others only count it as read. */
+    @Column(nullable = false, length = Scoped.LENGTH)
+    String scope;
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

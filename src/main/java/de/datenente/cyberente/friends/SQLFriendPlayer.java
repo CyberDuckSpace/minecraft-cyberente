@@ -23,17 +23,29 @@
  */
 package de.datenente.cyberente.friends;
 
+import de.datenente.cyberente.hibernate.DataOf;
+import de.datenente.cyberente.hibernate.Scoped;
 import de.datenente.cyberente.hibernate.SharedColumns;
+import de.datenente.cyberente.serverdata.DataKind;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.IdClass;
 import jakarta.persistence.Table;
+import java.io.Serializable;
 import java.time.LocalDateTime;
 
 /** A player and what he decided. Only describes the table, {@link FriendTables} reads and writes it; the row is his lock. */
 @Entity
+@DataOf(DataKind.FRIENDS)
 @Table(name = "friend_players")
-public class SQLFriendPlayer {
+@IdClass(SQLFriendPlayer.Key.class)
+public class SQLFriendPlayer implements Scoped {
+
+    /** {@link Scoped}: server or group the friends belong to (ADR-074). */
+    @Id
+    @Column(length = Scoped.LENGTH)
+    String scope;
 
     @Id
     @Column(columnDefinition = SharedColumns.UUID)
@@ -57,4 +69,7 @@ public class SQLFriendPlayer {
     /** When he last left a server; he has seen all requests from before. */
     @Column(columnDefinition = SharedColumns.TIME)
     LocalDateTime leftAt;
+
+    /** Both columns together. */
+    public record Key(String scope, String playerUuid) implements Serializable {}
 }
