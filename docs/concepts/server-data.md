@@ -74,7 +74,6 @@ Unverändert und gemeinsam (Technik oder Protokoll): `whitelist_*`, `network_*`,
   zurück auf eine alte Plugin-Version geht danach nicht ohne Weiteres.
 - Gruppe wechseln: Core merkt sich je Datenart den zuletzt genutzten Schlüssel. Ist der neue leer, kopiert er beim Join die aktuellste Version dorthin,
   die alte bleibt als Sicherung (alle Datenarten, `/player` kann die alte zeigen).
+- `chat`, `playerList`, `joinMessages`, `switching` und `switchEffect` bleiben Schalter je Server wie heute, nicht in `sync`.
 
-## Offen
-
-1. **Netzwerk-Features** (`chat`, `playerList`, `joinMessages`) ebenfalls als Datenarten in `sync`, Standard-Gruppe `network`? Wird noch erklärt.
+Alle Fragen sind geklärt. Vor dem Bauen gibt der User den Start frei.
