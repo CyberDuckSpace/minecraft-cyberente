@@ -38,7 +38,7 @@ import org.jspecify.annotations.Nullable;
 public final class CyberEnte extends JavaPlugin {
 
     private static final String CORE = "CyberEnte-Core";
-    private static final String CORE_REPOSITORY = "keksgauner/minecraft-cyberente-core";
+    private static final String CORE_REPOSITORY = "CyberDuckSpace/minecraft-cyberente-core";
 
     private @Nullable CyberEnteServices services;
 

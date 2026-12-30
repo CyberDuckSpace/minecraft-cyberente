@@ -7,7 +7,7 @@ stehen die übrigen Zusätze.
 
 `/core` und `/update` gehören zu Core, `/server` und `/settings` auch. `/core`, `/cyberente` und `/space` haben alle `features` und `version`.
 
-`/worlds` gehört zu [CyberEnte-Space](https://github.com/keksgauner/minecraft-cyberente-space/blob/master/docs/commands.md).
+`/worlds` gehört zu [CyberEnte-Space](https://github.com/CyberDuckSpace/minecraft-cyberente-space/blob/master/docs/commands.md).
 Befehle einer ausgeschalteten Funktion gibt es nicht, auch nicht in Tab-Vervollständigung und Hilfe.
 
 Auf dem Server gibt es **kein Permission-Plugin** – `default: op` bedeutet daher: alle OPs, `default: true`: alle Spieler.
@@ -18,7 +18,7 @@ Auf dem Server gibt es **kein Permission-Plugin** – `default: op` bedeutet dah
 |---|---|---|---|---|
 | `/help [cyberente\|space\|core]` | – | Alle Befehle nach Plugin, nur die, die du benutzen darfst; als Menü mit Suche. Die Liste von Minecraft und fremden Plugins: `/minecraft:help` | `cyberente.help` | alle |
 | `/cyberente help [gruppe\|thema]` | `/ce` | Menü mit allem, worauf du Zugriff hast, mit Suche. Die Gruppen: `general`, `travel`, `economy`, `network`, `space`, `building`, `team` (deutsch `allgemein`, `reisen`, `wirtschaft`, `mitspieler`, `weltraum`, `bauen`, `verwaltung`). Eine Gruppe hat ihre Anleitungen und Befehle; ein Klick auf einen Befehl zeigt im Chat, wie man ihn tippt. Wer die Hilfe lieber im Chat liest, stellt das in `/settings` ein (Bereich „Hilfe“). Die Konsole bekommt Listen. Welche Gruppe ein Befehl oder Thema hat, steht in `help.json` jedes Plugins (`group`, `commands`); ohne Eintrag stehen Befehle für OPs unter Team, die übrigen unter Allgemein | `cyberente.help` | alle |
-| `/whitelist [add\|remove <spieler>\|list\|on\|off\|reload]` | – | Wer auf den Server darf, aus der Datenbank von Core und für alle Server gleich. Ohne Angabe das Menü mit allen Spielern. Nur mit der Funktion [`whitelist`](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/whitelist.md) von Core, sonst ist es der Befehl von Minecraft | `cyberente.whitelist` | OP |
+| `/whitelist [add\|remove <spieler>\|list\|on\|off\|reload]` | – | Wer auf den Server darf, aus der Datenbank von Core und für alle Server gleich. Ohne Angabe das Menü mit allen Spielern. Nur mit der Funktion [`whitelist`](https://github.com/CyberDuckSpace/minecraft-cyberente-core/blob/master/docs/whitelist.md) von Core, sonst ist es der Befehl von Minecraft | `cyberente.whitelist` | OP |
 | `/update` | – | Menü mit dem, was es seit der letzten Prüfung zu tun gibt (keine neue Abfrage): je Eintrag `Name alt → neu`, Zustand und Quelle im Hover, dazu **Alle installieren**, **Jetzt prüfen** (Hover: was automatisch installiert wird, Zeitplan, automatischer Neustart) und ggf. der Neustart-Hinweis. Ein Klick auf einen Eintrag öffnet `/update info` mit einem Knopf zum Installieren. In der Konsole Text. Updater aus: nur der Hinweis | `cyberente.update` | OP |
 | `/update list [seite]` | – | Dasselbe Menü, Reiter mit allen Einträgen der letzten Prüfung. In der Konsole Text, 8 Einträge je Seite. Eine Seite hinter der letzten zeigt die letzte | `cyberente.update` | OP |
 | `/update help` | – | Übersicht aller Update-Unterbefehle, die der Absender benutzen darf (die Schalter nur mit `cyberente.update.manage`, `/cyberente restart` nur mit `cyberente.restart`), dazu die Ziele für `install` (bzw. der Hinweis, dass der Updater aus ist), die Einträge und die Plugins für `installmissing`. Ein falscher oder unvollständiger Unterbefehl zeigt dieselbe Übersicht unter „So geht's:“ | `cyberente.update` | OP |
@@ -78,11 +78,11 @@ Auf dem Server gibt es **kein Permission-Plugin** – `default: op` bedeutet dah
 | `/gm <modus> [spieler]` | – | Spielmodus ändern: `survival`, `creative`, `adventure`, `spectator` (auch `0`–`3`, `s`, `c`, `a`, `sp`); ohne Spieler der eigene, auch Auswahlen wie `@a` oder `@p` | `cyberente.gamemode` | OP |
 | `/chatimage <url> [breite höhe]` | `/ci` | Zeigt ein Bild aus dem Internet im Chat (nur http(s), max. 60×40); 30 s Cooldown (beides in `config.json`, `chatImage`) | `cyberente.chatimage` | OP |
 | `/clearchat` | `/cc` | Leert den Chat für alle Spieler | `cyberente.clearchat` | OP |
-| `/coins`, `/pay`, `/bank` | `/money` | Geld und Bank, aus Core: [Geld](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/money.md#befehle) | `cyberente.money`, `cyberente.pay` | alle |
-| `/server [name\|list]` | – | Server ansehen und wechseln, aus Core, nur mit verbundenen Servern: [Server verbinden](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/network.md#befehle) | `cyberente.server` | OP |
-| `/party`, `/pc` | `/p` | Zusammen spielen, auch über mehrere Server, aus Core: [Party](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/party.md) | `cyberente.party` | alle |
+| `/coins`, `/pay`, `/bank` | `/money` | Geld und Bank, aus Core: [Geld](https://github.com/CyberDuckSpace/minecraft-cyberente-core/blob/master/docs/money.md#befehle) | `cyberente.money`, `cyberente.pay` | alle |
+| `/server [name\|list]` | – | Server ansehen und wechseln, aus Core, nur mit verbundenen Servern: [Server verbinden](https://github.com/CyberDuckSpace/minecraft-cyberente-core/blob/master/docs/network.md#befehle) | `cyberente.server` | OP |
+| `/party`, `/pc` | `/p` | Zusammen spielen, auch über mehrere Server, aus Core: [Party](https://github.com/CyberDuckSpace/minecraft-cyberente-core/blob/master/docs/party.md) | `cyberente.party` | alle |
 | `/friend` | `/friends` | Freunde dieses Servers oder seiner Gruppe: Anfragen, Liste, Nachspringen auf den Server: [Freunde](friends.md) | `cyberente.friends` | alle |
-| `/npc` | – | Figuren, die beim Klick etwas tun, aus Core: [NPCs](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/npc.md). CyberEnte ergänzt `/npc create warp <name>`: führt zu einem Warp, mit Countdown und der Permission von `/warp` | `cyberente.npc` | OP |
+| `/npc` | – | Figuren, die beim Klick etwas tun, aus Core: [NPCs](https://github.com/CyberDuckSpace/minecraft-cyberente-core/blob/master/docs/npc.md). CyberEnte ergänzt `/npc create warp <name>`: führt zu einem Warp, mit Countdown und der Permission von `/warp` | `cyberente.npc` | OP |
 
 ## Weitere Berechtigungen
 

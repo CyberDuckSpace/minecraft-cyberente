@@ -5,7 +5,7 @@
 
 ## 🐣 Features
 
-- [ ] **Zufallsrezepte-Welt, Phase 2** – Shift-Klick nachbauen, Konzept: [random-recipes.md](https://github.com/keksgauner/minecraft-cyberente-space/blob/master/docs/random-recipes.md) (CyberEnte-Space)
+- [ ] **Zufallsrezepte-Welt, Phase 2** – Shift-Klick nachbauen, Konzept: [random-recipes.md](https://github.com/CyberDuckSpace/minecraft-cyberente-space/blob/master/docs/random-recipes.md) (CyberEnte-Space)
 - [ ] **3D-Modelle** für Waffen, Lasergeschosse und Miner, erst Java
 - [ ] **3D-Modelle auf Bedrock**, danach
 - [ ] **New Dimensions** – weitere Planeten-Welten wie Mond und Mars

@@ -6,8 +6,8 @@ stellt das in `/settings` ein (Bereich „Hilfe“). Ist eine Funktion ausgescha
 Die Themen heißen englisch wie die Befehle, die deutschen Namen (z. B. `schilder`) gehen auch. Die Texte gelten für Java und Bedrock und nennen
 Aktionen statt Java-Tasten (Schleichen statt Shift, „Rechtsklick bzw. Benutzen“). Die Übersicht aller Befehle mit Berechtigungen steht in
 [commands.md](commands.md). Geld, Server wechseln und Updates stehen in der
-[Hilfe von Core](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/help.md), Flaggen, Fahrzeuge und alles
-Weitere in der [Hilfe von Space](https://github.com/keksgauner/minecraft-cyberente-space/blob/master/docs/help.md).
+[Hilfe von Core](https://github.com/CyberDuckSpace/minecraft-cyberente-core/blob/master/docs/help.md), Flaggen, Fahrzeuge und alles
+Weitere in der [Hilfe von Space](https://github.com/CyberDuckSpace/minecraft-cyberente-space/blob/master/docs/help.md).
 
 ## 🪧 Farbige Schilder – `/cyberente help signs` (oder `schilder`)
 

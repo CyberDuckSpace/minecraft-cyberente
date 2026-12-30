@@ -101,7 +101,7 @@ Verkaufsfenster fallen normal zu Boden oder kommen beim Tod in den Kopf. Mission
 
 Gebaut (User, 2026-12-28): Code, Hilfe und Schalter der Flaggen gehören zu Space, das Schalter, Grenzen und eigene Entwürfe einmal von hier übernimmt. Neues
 CyberEnte und neues Space am besten im selben Neustart installieren, sonst ruhen die Flaggen bis zum nächsten. Prüfstand:
-[next-steps von Space](https://github.com/keksgauner/minecraft-cyberente-space/blob/master/docs/next-steps.md).
+[next-steps von Space](https://github.com/CyberDuckSpace/minecraft-cyberente-space/blob/master/docs/next-steps.md).
 
 ## Zu prüfen: `/back`, kurz blind beim Reisen, Warps je Welt
 

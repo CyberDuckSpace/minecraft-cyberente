@@ -6,7 +6,7 @@ Jedes Plugin hat seinen eigenen Ordner. Die Dateien entstehen beim ersten Start 
 |---|---|
 | `plugins/CyberEnte-Core/` | [`config.json`](#configjson-von-core), [`mysql.json`](#mysqljson), `worlds.json`, `updater.json`, `updater.secrets`, `messages.json`, `inventory/`, `backup/` |
 | `plugins/CyberEnte/` | [`config.json`](#configjson), [`places.json`](#placesjson), `death-messages.json`, `messages.json` |
-| `plugins/CyberEnte-Space/` | [eigene Seite](https://github.com/keksgauner/minecraft-cyberente-space/blob/master/docs/configuration.md) |
+| `plugins/CyberEnte-Space/` | [eigene Seite](https://github.com/CyberDuckSpace/minecraft-cyberente-space/blob/master/docs/configuration.md) |
 
 **Umzug:** Bis Core 3.1.0 lagen die Dateien von Core in `plugins/CyberEnte/`, seine `config.json` hieß `core.json` und seine Texte
 `core-messages.json`. Core verschiebt sie beim ersten Start. Wer zu einer älteren Version zurück will, muss sie zurücklegen.
@@ -52,14 +52,14 @@ Datenbank-Verbindung:
 |---|---|---|---|
 | `restart.mode` | `stop` | `stop`, `auto`, `restart` | Wie `/cyberente restart` den Server beendet: `stop` = immer Stopp (das Panel startet den Server danach neu); `auto` = Neustart über das Restart-Skript, wenn in `spigot.yml` `settings.restart-script` gesetzt ist und die Datei existiert, sonst Stopp; `restart` = immer `Bukkit.restart()` (ohne Skript stoppt der Server). Unbekannte Werte → `stop` |
 | `restart.countdownSeconds` | `30` | 1–3600 | Countdown von `/cyberente restart` ohne Zahl |
-| `money` | an | – | [Geld](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/money.md#einstellungen) |
-| `network` | aus | – | [Server verbinden](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/network.md#einstellungen) |
-| `whitelist` | aus | – | [Whitelist für alle Server](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/whitelist.md) |
-| `party`, `names`, `npc`, `coins` | aus | – | [Party](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/party.md), [Namen](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/names.md), [NPCs](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/npc.md), [Geld als Item](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/money.md#geld-als-item). Schalten mit `/core features enable\|disable <funktion>`, gilt nach einem Neustart |
-| `bedrockForms` | aus | – | Dunkle Formulare für Bedrock-Spieler, die das Formular-Pack haben: [Bedrock](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/bedrock.md). Wirkt ohne Neustart |
+| `money` | an | – | [Geld](https://github.com/CyberDuckSpace/minecraft-cyberente-core/blob/master/docs/money.md#einstellungen) |
+| `network` | aus | – | [Server verbinden](https://github.com/CyberDuckSpace/minecraft-cyberente-core/blob/master/docs/network.md#einstellungen) |
+| `whitelist` | aus | – | [Whitelist für alle Server](https://github.com/CyberDuckSpace/minecraft-cyberente-core/blob/master/docs/whitelist.md) |
+| `party`, `names`, `npc`, `coins` | aus | – | [Party](https://github.com/CyberDuckSpace/minecraft-cyberente-core/blob/master/docs/party.md), [Namen](https://github.com/CyberDuckSpace/minecraft-cyberente-core/blob/master/docs/names.md), [NPCs](https://github.com/CyberDuckSpace/minecraft-cyberente-core/blob/master/docs/npc.md), [Geld als Item](https://github.com/CyberDuckSpace/minecraft-cyberente-core/blob/master/docs/money.md#geld-als-item). Schalten mit `/core features enable\|disable <funktion>`, gilt nach einem Neustart |
+| `bedrockForms` | aus | – | Dunkle Formulare für Bedrock-Spieler, die das Formular-Pack haben: [Bedrock](https://github.com/CyberDuckSpace/minecraft-cyberente-core/blob/master/docs/bedrock.md). Wirkt ohne Neustart |
 
 `party`, `names`, `npc`, `coins` und `bedrockForms` sind einfache Schalter (`true`/`false`), `whitelist` und `money` Abschnitte mit `enabled`.
-In `network.server` steht alles zu diesem Server (Name, ID, Adressen, `features`, `sync`), siehe [Server verbinden](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/network.md#einstellungen).
+In `network.server` steht alles zu diesem Server (Name, ID, Adressen, `features`, `sync`), siehe [Server verbinden](https://github.com/CyberDuckSpace/minecraft-cyberente-core/blob/master/docs/network.md#einstellungen).
 Den Aufbau bis `configVersion` 1 stellt Core beim Start selbst um, die Werte bleiben ([ADR-074](decisions.md#adr-074-eigene-daten-je-server-in-der-gemeinsamen-datenbank)).
 
 ## `config.json`
@@ -166,7 +166,7 @@ der Welt-Gruppen.
 `friends` und `blindness` standen bis Core 4.3.0 in dessen `config.json`. CyberEnte übernimmt sie beim ersten Start so, wie sie dort waren, ebenso
 geänderte Texte.
 
-**Flaggen:** Schalter, Grenzen und `flags.json` gehören zu [CyberEnte-Space](https://github.com/keksgauner/minecraft-cyberente-space/blob/master/docs/configuration.md#flaggen). Space übernimmt sie einmal von hier; was in
+**Flaggen:** Schalter, Grenzen und `flags.json` gehören zu [CyberEnte-Space](https://github.com/CyberDuckSpace/minecraft-cyberente-space/blob/master/docs/configuration.md#flaggen). Space übernimmt sie einmal von hier; was in
 einer vorhandenen Datei steht (`features.flags`, Abschnitt `flags`), bleibt dafür auch nach der Umstellung auf `configVersion` 2 ohne Wirkung stehen, ebenso
 `plugins/CyberEnte/flags.json`. Neue Dateien haben beides nicht.
 
@@ -291,15 +291,15 @@ bleibt erhalten.
   "checkIntervalMinutes": 480,
   "backupRetentionDays": 7,
   "cyberente": [
-    { "plugin": "CyberEnte", "source": "github", "repo": "keksgauner/minecraft-cyberente",
+    { "plugin": "CyberEnte", "source": "github", "repo": "CyberDuckSpace/minecraft-cyberente",
       "asset": "CyberEnte-paper.jar",
       "notify": true, "autoUpdate": true, "installMissing": true, "preReleases": [],
       "majorUpdates": true, "requireChecksum": true },
-    { "plugin": "CyberEnte-Core", "source": "github", "repo": "keksgauner/minecraft-cyberente-core",
+    { "plugin": "CyberEnte-Core", "source": "github", "repo": "CyberDuckSpace/minecraft-cyberente-core",
       "asset": "CyberEnte-Core-paper.jar",
       "notify": true, "autoUpdate": true, "preReleases": [],
       "majorUpdates": true, "requireChecksum": true },
-    { "plugin": "CyberEnte-Space", "source": "github", "repo": "keksgauner/minecraft-cyberente-space",
+    { "plugin": "CyberEnte-Space", "source": "github", "repo": "CyberDuckSpace/minecraft-cyberente-space",
       "asset": "CyberEnte-Space-paper.jar",
       "notify": true, "autoUpdate": true, "installMissing": true, "preReleases": [],
       "majorUpdates": true, "requireChecksum": true }
@@ -335,7 +335,7 @@ bleibt erhalten.
   ],
   "resourcePack": {
     "notify": true,
-    "repo": "keksgauner/minecraft-cyberente-resource-pack",
+    "repo": "CyberDuckSpace/minecraft-cyberente-resource-pack",
     "preReleases": [],
     "majorUpdates": true,
     "java": { "enabled": true, "autoUpdate": true, "required": false, "prompt": ["…"] },
@@ -515,7 +515,7 @@ Vorabversionen gibt es erst mit Arten in `preReleases`, z. B. `["beta", "rc"]`.
     nächsten Befehl; `prereleases all` ändert `server` nicht).
 
 Ablauf Plugins: GitHub-API `api.github.com/repos/<repo>/releases` bzw. Modrinth-API
-`api.modrinth.com/v2/project/<slug>/version` (HTTPS, ohne Token, User-Agent `CyberEnte-Updater (+https://github.com/keksgauner/minecraft-cyberente)`).
+`api.modrinth.com/v2/project/<slug>/version` (HTTPS, ohne Token, User-Agent `CyberEnte-Updater (+https://github.com/CyberDuckSpace/minecraft-cyberente)`).
 Entwürfe werden übersprungen, Pre-Releases und Tags mit Suffix (`v3.2.0-SNAPSHOT`) ebenso, außer ihre Art steht
 in `preReleases`. Eine neue Hauptversion wird installiert (Standard `majorUpdates: true`), mit
 `majorUpdates: false` nur gemeldet; ist die installierte Version nicht lesbar, gibt es
@@ -614,7 +614,7 @@ eintragen und im Eintrag in `updater.json` mit `useSecret` + `secretKey` verwend
 ```
 
 ```json
-{ "plugin": "MeinPlugin", "source": "github", "repo": "keksgauner/mein-plugin", "asset": "MeinPlugin-*.jar",
+{ "plugin": "MeinPlugin", "source": "github", "repo": "CyberDuckSpace/mein-plugin", "asset": "MeinPlugin-*.jar",
   "useSecret": true, "secretKey": "github-privat" }
 ```
 

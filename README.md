@@ -2,9 +2,9 @@
 
 > CyberEnte – Paper-Plugin für Minecraft: Grundlage für den Server. Für den CyberEnte-Server.
 
-[![Release](https://img.shields.io/github/v/release/keksgauner/minecraft-cyberente?label=Release&style=for-the-badge)](https://github.com/keksgauner/minecraft-cyberente/releases/latest)
-[![Build](https://img.shields.io/github/actions/workflow/status/keksgauner/minecraft-cyberente/ci.yaml?branch=master&label=Build&style=for-the-badge)](https://github.com/keksgauner/minecraft-cyberente/actions)
-[![Lizenz](https://img.shields.io/github/license/keksgauner/minecraft-cyberente?label=Lizenz&style=for-the-badge)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/CyberDuckSpace/minecraft-cyberente?label=Release&style=for-the-badge)](https://github.com/CyberDuckSpace/minecraft-cyberente/releases/latest)
+[![Build](https://img.shields.io/github/actions/workflow/status/CyberDuckSpace/minecraft-cyberente/ci.yaml?branch=master&label=Build&style=for-the-badge)](https://github.com/CyberDuckSpace/minecraft-cyberente/actions)
+[![Lizenz](https://img.shields.io/github/license/CyberDuckSpace/minecraft-cyberente?label=Lizenz&style=for-the-badge)](LICENSE)
 
 ![So hängt alles zusammen](docs/images/architecture.svg)
 
@@ -12,9 +12,9 @@ Java- und Bedrock-Spieler spielen zusammen auf einem Server. Die Mods sind optio
 
 ## 📥 Installation
 
-1. Lege nur [`CyberEnte-Core-paper.jar`](https://github.com/keksgauner/minecraft-cyberente-core/releases/latest) in den
+1. Lege nur [`CyberEnte-Core-paper.jar`](https://github.com/CyberDuckSpace/minecraft-cyberente-core/releases/latest) in den
    `plugins`-Ordner deines Paper-Servers (Minecraft 26.2, Java 25).
-2. Starte den Server. Core lädt CyberEnte und [Space](https://github.com/keksgauner/minecraft-cyberente-space) herunter und hält
+2. Starte den Server. Core lädt CyberEnte und [Space](https://github.com/CyberDuckSpace/minecraft-cyberente-space) herunter und hält
    alle aktuell.
 3. Trage deine MariaDB-Datenbank in `plugins/CyberEnte-Core/mysql.json` ein und starte neu.
 

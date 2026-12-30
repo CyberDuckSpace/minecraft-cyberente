@@ -40,7 +40,7 @@ import org.jspecify.annotations.Nullable;
 /** The newest version of one of our mods, looked up on GitHub when somebody joins who could use it. */
 public final class NewestMod {
 
-    private static final String RELEASES = "https://api.github.com/repos/keksgauner/%s/releases?per_page=10";
+    private static final String RELEASES = "https://api.github.com/repos/CyberDuckSpace/%s/releases?per_page=10";
 
     /** A lookup counts for this long, also a failed one: GitHub only allows a few per hour. */
     static final long LIFETIME_NANOS = Duration.ofHours(1).toNanos();
