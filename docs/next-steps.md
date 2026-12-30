@@ -18,6 +18,7 @@ Punkte entfernen und den Stand anpassen.
 4. **Updater-Signatur** (User, 2026-12-29): Jar und Pack in der Release-CI signieren und vor dem Ablegen prüfen, siehe [TODO](../TODO.md).
 5. **Absturz** (User, 2026-12-29): Fällt ein harter Absturz genau auf eine Missionsabgabe, kann die Belohnung fehlen. Ein eben hingestelltes Schiff kann weg sein, seine Boxen holt man nach 24 Stunden zurück.
 6. Hinten angestellt (User, 2026-12-29):
+   - Entenstadt auf `earth` mit echten Enten als Bewohnern (User, 2026-12-30), [Konzept](concepts/duck-town.md).
    - 3D-Modelle und Bolzen auch auf Bedrock, wenn sie auf Java gefallen.
    - Panzerwagen auf Bedrock: Der Turm dreht sich im Modell nicht mit, nur der Schuss folgt.
    - Flaggen-Shop: eigener Skin für Iris (trägt den von Gaia). In der Auswahl fehlt das Muster der Flagge, `MenuIcon` in Core kopiert keine Banner-Muster.
