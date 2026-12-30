@@ -70,9 +70,11 @@ Unverändert und gemeinsam (Technik oder Protokoll): `whitelist_*`, `network_*`,
 - Freunde und Party sind getrennt wie alles andere.
 - Geld auf dem Server (`wallet`) startet neu.
 - Auktion, Rennen und Auszahlungen gehören zur Datenart `bank`.
+- Alte Tabellen werden umbenannt (`homes` → `old_homes`), die neuen bekommen die sauberen Namen. Ausnahme von „nur additiv“, vorher Backup im Panel;
+  zurück auf eine alte Plugin-Version geht danach nicht ohne Weiteres.
+- Gruppe wechseln: Core merkt sich je Datenart den zuletzt genutzten Schlüssel. Ist der neue leer, kopiert er beim Join die aktuellste Version dorthin,
+  die alte bleibt als Sicherung (alle Datenarten, `/player` kann die alte zeigen).
 
 ## Offen
 
-1. **Tabellennamen:** Die neuen Tabellen brauchen Namen neben den alten, zum Beispiel `homes` → `homes_scoped`.
-2. **Gruppe wechseln:** Ändert ein Admin `sync`, liegen die alten Daten unter dem alten Schlüssel und sind nicht mehr sichtbar. Hinweis in der Doku oder
-   kopieren?
+1. **Netzwerk-Features** (`chat`, `playerList`, `joinMessages`) ebenfalls als Datenarten in `sync`, Standard-Gruppe `network`? Wird noch erklärt.
