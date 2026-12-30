@@ -38,8 +38,9 @@ Aussehen darf einfacher sein. Die Mods sind optional.
 - **Texte** in `storage/messages.json` (MiniMessage), im Code `this.messages.send(spieler, "bereich.name", werte…)`. Spielereingaben nur als Platzhalter `{0}`.
 - **Menüs** über `Menus` von Core ([Vertrag](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/menus.md)), auch wenn man sie im Chat liest.
 - **Befehle** über Paper-Brigadier in `registerCommands()`, bei festen Werten `TreeCommand`. `args[x]` zuerst einer benannten Variable zuweisen.
-- **Config-Schlüssel und Feature-Namen** in `camelCase`, auch in Befehlen (User, 2026-12-30). Eine Funktion ohne Werte ist ein Schalter `true`/`false`,
-  eine mit Werten ein Abschnitt mit `enabled`.
+- **Config-Schlüssel und Feature-Namen** im JSON in `camelCase`; alles im Spiel (Befehle, Hilfethemen) in `snake_case` wie
+  Minecraft, z. B. `armoredCar` in der Datei, `armored_car` im Befehl (User, 2026-12-30). Eine Funktion ohne Werte ist ein
+  Schalter `true`/`false`, eine mit Werten ein Abschnitt mit `enabled`.
 - **JSON** über `utils/configuration/JsonFiles`. Sonderzeichen in Literalen und JSON als Unicode-Escape, Umlaute dürfen bleiben.
 - **Adventure** statt Legacy (`§`, `setDisplayName`, `setLore`), Items über `setItemModel(...)`.
 - **Folia:** Welt und Entities nur im Thread ihrer Region, DB nur asynchron ([folia.md](../folia.md)).
