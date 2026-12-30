@@ -12,4 +12,4 @@
 
 <img src="images/recipes/cola_potion.svg" alt="Rezept: cola potion" width="420">
 
-UFO, Laser, Raumanzug, Autos und Boote: [Rezepte in Space](https://github.com/keksgauner/minecraft-cyberente-space/blob/master/docs/recipes.md).
+UFO, Laser, Raumanzug, Autos und Boote: [Rezepte in Space](https://github.com/CyberDuckSpace/minecraft-cyberente-space/blob/master/docs/recipes.md).

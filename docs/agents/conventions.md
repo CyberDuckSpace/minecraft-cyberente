@@ -36,7 +36,7 @@ Aussehen darf einfacher sein. Die Mods sind optional.
   Registry statt langer `switch`-Ketten, Records, `Optional`, frühe Returns, sprechende Namen. Felder `private`, package-private nur mit Grund.
 - **Pakete** nach Fachbereich (`inventories/`, `menu/`), keine neuen Klassen in `commands/`, `listeners/`, `utils/`. Größere Klassen mit `// region Name` gliedern.
 - **Texte** in `storage/messages.json` (MiniMessage), im Code `this.messages.send(spieler, "bereich.name", werte…)`. Spielereingaben nur als Platzhalter `{0}`.
-- **Menüs** über `Menus` von Core ([Vertrag](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/menus.md)), auch wenn man sie im Chat liest.
+- **Menüs** über `Menus` von Core ([Vertrag](https://github.com/CyberDuckSpace/minecraft-cyberente-core/blob/master/docs/menus.md)), auch wenn man sie im Chat liest.
 - **Befehle** über Paper-Brigadier in `registerCommands()`, bei festen Werten `TreeCommand`. `args[x]` zuerst einer benannten Variable zuweisen.
 - **JSON** über `utils/configuration/JsonFiles`. Sonderzeichen in Literalen und JSON als Unicode-Escape, Umlaute dürfen bleiben.
 - **Adventure** statt Legacy (`§`, `setDisplayName`, `setLore`), Items über `setItemModel(...)`.

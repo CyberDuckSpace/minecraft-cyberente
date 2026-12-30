@@ -37,7 +37,7 @@ repositories {
         forRepository {
             ivy {
                 name = "CyberEnte-Core releases"
-                url = uri("https://github.com/keksgauner/minecraft-cyberente-core/releases/download")
+                url = uri("https://github.com/CyberDuckSpace/minecraft-cyberente-core/releases/download")
                 patternLayout {
                     artifact("v[revision]/[module]-paper.[ext]")
                 }
@@ -100,7 +100,7 @@ tasks.withType(xyz.jpenilla.runpaper.task.RunServer).configureEach {
     jvmArgs("-Dcom.mojang.eula.agree=true")
     if (localCore) pluginJars.from(core)
     downloadPlugins {
-        if (!localCore) github("keksgauner", "minecraft-cyberente-core", "v${coreVersion}", "CyberEnte-Core-paper.jar")
+        if (!localCore) github("CyberDuckSpace", "minecraft-cyberente-core", "v${coreVersion}", "CyberEnte-Core-paper.jar")
     }
 }
 
