@@ -36,6 +36,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 import java.util.logging.Logger;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -60,11 +61,12 @@ class PluginConfigTest {
         JsonObject json = written(folder);
         assertEquals(PluginConfig.CONFIG_VERSION, json.get("configVersion").getAsInt());
         for (String section : new String[] {
-            "features", "homes", "afk", "chatImage", "sign", "dropChest", "stats", "teleport", "vanish"
+            "homes", "afk", "chatImage", "signs", "dropChest", "stats", "tpa", "spawn", "vanish", "back", "death"
         }) {
-            assertTrue(json.has(section), section);
+            assertTrue(json.get(section).isJsonObject(), section);
         }
         assertFalse(json.has("flags"), "a new installation has no limits of flags");
+        assertFalse(json.has("features"), "nor the switches of layout 1");
         assertFalse(config.isOn(Feature.CHEAT_BLOCK));
         assertTrue(config.isOn(Feature.DEATH_MESSAGES));
         assertEquals(3, config.getMaxHomes());
@@ -75,6 +77,44 @@ class PluginConfigTest {
         assertEquals(5, config.getSignRange());
         assertEquals(10, config.getDropChestRange());
         assertEquals(10, config.getStatsTopLimit());
+        assertEquals(60, config.getTpaTimeoutSeconds());
+        assertEquals(10, config.getTpaCooldownSeconds());
+        assertEquals(3, config.getTpaWarmupSeconds());
+        assertEquals(3, config.getSpawnWarmupSeconds());
+        assertFalse(config.isVanishItemPickup());
+        assertTrue(config.isVanishSilentContainers());
+        assertTrue(config.isVanishGlow());
+    }
+
+    @Test
+    void theLiveFileOfLayoutOneKeepsEveryValue(@TempDir Path folder) throws IOException {
+        write(folder, PluginConfig.FILE_NAME, ConfigLayouts.LIVE_V1);
+
+        PluginConfig config = new PluginConfig(LOGGER, folder);
+
+        JsonObject expected = ConfigLayouts.parse(ConfigLayouts.LIVE_V2);
+        assertEquals(expected, written(folder));
+        assertEquals(List.copyOf(expected.keySet()), List.copyOf(written(folder).keySet()), "order of the keys");
+        assertTrue(config.isOn(Feature.BACK_DEATH));
+        assertFalse(config.isOn(Feature.PLAYER));
+        assertFalse(config.isOn(Feature.CHAT_IMAGE));
+        assertTrue(config.isOn(Feature.SIGNS));
+        assertEquals(3, config.getMaxHomes());
+        assertEquals(5, config.getSignRange());
+        assertEquals(60, config.getTpaTimeoutSeconds());
+        assertEquals(3, config.getSpawnWarmupSeconds());
+    }
+
+    @Test
+    void aFileOfLayoutTwoStaysAsItIs(@TempDir Path folder) throws IOException {
+        String file = ConfigLayouts.LIVE_V2.replace("\"max\": 3", "\"max\": 7").replace("\"range\": 5", "\"range\": 2");
+        write(folder, PluginConfig.FILE_NAME, file);
+
+        PluginConfig config = new PluginConfig(LOGGER, folder);
+
+        assertEquals(ConfigLayouts.parse(file), written(folder));
+        assertEquals(7, config.getMaxHomes());
+        assertEquals(2, config.getSignRange());
     }
 
     @Test
@@ -102,7 +142,7 @@ class PluginConfigTest {
     @Test
     void existingConfigJsonIsNotOverwrittenFromStorageJson(@TempDir Path folder) throws IOException {
         write(folder, "storage.json", "{\"cheatBlockEnabled\": true, \"flagMaxPerChunk\": 4}");
-        write(folder, PluginConfig.FILE_NAME, "{\"configVersion\": 1}");
+        write(folder, PluginConfig.FILE_NAME, "{\"configVersion\": 2}");
 
         assertFalse(new PluginConfig(LOGGER, folder).isOn(Feature.CHEAT_BLOCK));
         assertFalse(written(folder).has("flags"));
@@ -128,14 +168,15 @@ class PluginConfigTest {
         write(
                 folder,
                 PluginConfig.FILE_NAME,
-                "{\"configVersion\": 1, \"teleport\": {\"tpaTimeoutSeconds\": 90}, \"homes\": null}");
+                "{\"configVersion\": 2, \"tpa\": {\"timeoutSeconds\": 90}, \"homes\": null}");
 
         PluginConfig config = new PluginConfig(LOGGER, folder);
 
         assertEquals(3, config.getMaxHomes());
         assertEquals(90, config.getTpaTimeoutSeconds());
-        assertTrue(written(folder).getAsJsonObject("teleport").has("tpaCooldownSeconds"));
-        assertTrue(written(folder).getAsJsonObject("homes").has("maxHomes"));
+        assertTrue(config.isOn(Feature.TPA));
+        assertTrue(written(folder).getAsJsonObject("tpa").has("cooldownSeconds"));
+        assertTrue(written(folder).getAsJsonObject("homes").has("max"));
     }
 
     @Test
@@ -143,7 +184,7 @@ class PluginConfigTest {
         write(
                 folder,
                 PluginConfig.FILE_NAME,
-                "{\"configVersion\": 1, \"homes\": {\"maxHomes\": 1000},"
+                "{\"configVersion\": 2, \"homes\": {\"max\": 1000},"
                         + " \"afk\": {\"timeoutSeconds\": 5},"
                         + " \"chatImage\": {\"cooldownSeconds\": -1}}");
 
@@ -152,7 +193,6 @@ class PluginConfigTest {
         assertEquals(PluginConfig.MAX_HOMES, config.getMaxHomes());
         assertEquals(PluginConfig.MIN_AFK_SECONDS, config.getAfkTimeoutSeconds());
         assertEquals(0, config.getChatImageCooldownSeconds());
-        assertEquals(
-                1000, written(folder).getAsJsonObject("homes").get("maxHomes").getAsInt());
+        assertEquals(1000, written(folder).getAsJsonObject("homes").get("max").getAsInt());
     }
 }

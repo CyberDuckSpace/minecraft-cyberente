@@ -285,7 +285,7 @@ final class CommandSetup {
                         Feature.VANISH,
                         new VanishCommand(this.services.getVanish(), this.taskScheduler, this.messages)),
                 switched(
-                        Feature.INVSEE,
+                        Feature.PLAYER,
                         new PlayerCommand(
                                 this.core.getDatabases().getPlayerDatabase(),
                                 this.core.getGroupInventories(),

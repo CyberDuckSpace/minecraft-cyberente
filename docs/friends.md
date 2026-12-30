@@ -3,7 +3,7 @@
 Wer mit wem befreundet ist, gilt auf allen Servern. Gespeichert wird in der gemeinsamen Datenbank (`network.database` in der
 `config.json` von Core, leer = die eigene), in den Tabellen `friend_…`. Ohne Verbindung zu anderen Servern geht alles auf dem einen Server.
 
-Anfangs aus. Einschalten mit `/cyberente features enable friends` (Permission `cyberente.features`) oder `"friends": true` unter `features` in
+Anfangs aus. Einschalten mit `/cyberente features enable friends` (Permission `cyberente.features`) oder `"friends": true` in
 `plugins/CyberEnte/config.json`, auf jedem Server, dann neu starten. Solange es aus ist, gibt es keine Befehle und keine Tabellen.
 
 ## Befehle
