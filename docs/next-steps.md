@@ -30,9 +30,7 @@ Offene Prüfungen zu Fahrzeugen, Mond, UFO, Missionen, Hühnern und Zufallsrezep
 
 ## Übergabe (2026-12-29)
 
-**Zu mergen, in dieser Reihenfolge:** Core 5.4.0 und Space 2.5.0, dann CyberEnte 5.2.0 (`/player`, `/tpo`, `/tphere`, [ADR-072](decisions.md); braucht das Release von Core 5.4.0, vorher schlägt der Build fehl). Danach die Referenzen der Submodule.
-
-**Offen:** Core 5.3.0 und Space 2.4.0 (Upgrade-Bank) sind noch auf keinem Server installiert, beide im selben Neustart.
+**Offen:** Core 5.4.0, Space 2.5.0 und CyberEnte 5.2.0 (`/player`, `/tpo`, `/tphere`, [ADR-072](decisions.md)) sind noch auf keinem Server installiert, alle im selben Neustart. Sie enthalten auch die Upgrade-Bank aus Core 5.3.0 und Space 2.4.0.
 
 Beide Server sind sonst auf diesem Stand (2026-12-29, Backups „vor Space 2.2.0“ und „vor CyberEnte 5.1.0“ im Panel). Was neu ist, steht im [Plan](concepts/gear-upgrades.md#umgesetzt).
 
