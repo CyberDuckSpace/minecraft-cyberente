@@ -58,6 +58,10 @@ Datenbank-Verbindung:
 | `party`, `names`, `npc`, `coins` | aus | – | [Party](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/party.md), [Namen](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/names.md), [NPCs](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/npc.md), [Geld als Item](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/money.md#geld-als-item). Schalten mit `/core features enable\|disable <funktion>`, gilt nach einem Neustart |
 | `bedrockForms` | aus | – | Dunkle Formulare für Bedrock-Spieler, die das Formular-Pack haben: [Bedrock](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/bedrock.md). Wirkt ohne Neustart |
 
+`party`, `names`, `npc`, `coins` und `bedrockForms` sind einfache Schalter (`true`/`false`), `whitelist` und `money` Abschnitte mit `enabled`.
+In `network.server` steht alles zu diesem Server (Name, ID, Adressen, `features`, `sync`), siehe [Server verbinden](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/network.md#einstellungen).
+Den Aufbau bis `configVersion` 1 stellt Core beim Start selbst um, die Werte bleiben ([ADR-074](decisions.md#adr-074-eigene-daten-je-server-in-der-gemeinsamen-datenbank)).
+
 ## `config.json`
 
 Einstellbare Werte – Grenzen, Zeiten, Abklingzeiten, Reichweiten und Schalter (ADR-035). Die Standardwerte sind die

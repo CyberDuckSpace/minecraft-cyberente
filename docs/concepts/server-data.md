@@ -47,20 +47,21 @@ Datenbank. Alte Configs stellt Core über eine neue `configVersion` selbst um.
 
 ### 2. Neue Tabellen
 
-Jede neue Tabelle hat die Spalte `scope varchar(64)` im eindeutigen Schlüssel. Die alten Tabellen bleiben unverändert stehen und werden nicht mehr beschrieben.
+Jede neue Tabelle hat die Spalte `scope varchar(64)` im eindeutigen Schlüssel. Eine Tabelle von vorher ohne `scope` benennt
+Core beim Start in `old_<name>` um; sie bleibt unverändert stehen und wird nicht mehr beschrieben.
 
 | Datenart | Alte Tabelle | Neu | Plugin | Umstieg |
 |---|---|---|---|---|
-| `inventories` | `group_inventories`, `inventory_edits`, `inventory_copies` | gleiche Namen mit Endung `_scoped` | Core | leer, beim ersten Join speichern |
-| `settings` | `player_settings` | `player_settings_scoped` | Core | neu |
-| `party` | `party_parties`, `party_members`, `party_invites`, `party_events` | Spalte `scope` in neuen `party_*_scoped` | Core | neu |
-| `wallet` | `money_wallets` (Schlüssel Name) | `money_wallets_scoped` | Core | neu (User, 2026-12-30) |
-| `bank` | `money_accounts`; dazu `space_auction`, `space_race_stakes`, `space_payouts` (User, 2026-12-30) | `money_bank`, Space-Tabellen je `_scoped` | Core, Space | Bank übernehmen nach `group:bank`, Rest neu |
-| `stats` | `players` (Spielzeit, Tode) | `player_stats` | Core | neu; `players` bleibt das gemeinsame Namensregister |
-| `homes` | `homes` | `homes_scoped` | Core, CyberEnte | neu |
-| `friends` | `friend_players`, `friend_relations`, `friend_events` | `friend_*_scoped` | CyberEnte | neu |
-| `missions` | `space_missions`, `space_daily_missions`, `space_points`, `space_sales`, `space_sale_days`, `space_party_*`, `space_coin_rewards` | je `_scoped` | Space | neu |
-| `space` | `flags`, `space_storage`, `space_storage_deliveries`, `space_station_chest`, `space_crates`, `space_cargo_boxes`, `space_orders`, `space_vehicle_controls` | je `_scoped` | Space | neu |
+| `inventories` | `group_inventories`, `inventory_edits`, `inventory_copies` | gleiche Namen | Core | leer, beim ersten Join speichern |
+| `settings` | `player_settings` | gleicher Name | Core | neu |
+| `party` | `party_parties`, `party_members`, `party_invites`, `party_events` | gleiche Namen | Core | neu |
+| `wallet` | `money_wallets` (Schlüssel Name) | gleicher Name, Schlüssel `scope` | Core | neu (User, 2026-12-30) |
+| `bank` | `money_accounts`; dazu `space_auction`, `space_race_stakes`, `space_payouts` (User, 2026-12-30) | gleiche Namen | Core, Space | Konten übernimmt der erste Server unter seinen Schlüssel für `bank`, Rest neu |
+| `stats` | `players` (Spielzeit, Tode) | `player_stats` (neu) | Core | neu; `players` bleibt das gemeinsame Namensregister, seine Spalten `playtime` und `deaths` bleiben stehen |
+| `homes` | `homes` | gleicher Name | Core, CyberEnte | neu |
+| `friends` | `friend_players`, `friend_relations`, `friend_events` | gleiche Namen | CyberEnte | neu |
+| `missions` | `space_missions`, `space_daily_missions`, `space_points`, `space_sales`, `space_sale_days`, `space_party_*`, `space_coin_rewards` | gleiche Namen | Space | neu |
+| `space` | `flags`, `space_storage`, `space_storage_deliveries`, `space_station_chest`, `space_crates`, `space_cargo_boxes`, `space_orders`, `space_vehicle_controls` | gleiche Namen | Space | neu |
 
 Unverändert und gemeinsam (Technik oder Protokoll): `network_*`, `money_log`, `money_coins` (behalten den Namen in `server`).
 
