@@ -1224,8 +1224,10 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
     `inventories`, `homes`, `friends`, `party`, `settings`, `stats`, `wallet`, `bank`, `missions`, `space`, `whitelist`. Dazu Config-Umbau aller Plugins, siehe Plan.
   - Spielzeit und Tode je Server, die Befehle zeigen zusätzlich die Summe. Missionsfortschritt je Server.
   - Freunde und Party getrennt, Geld auf dem Server startet neu, Auktion, Rennen und Auszahlungen gehören zur Datenart `bank`.
-  - Alte Tabellen umbenennen (`old_…`), neue mit sauberen Namen; Ausnahme von „nur additiv“, vorher Backup. Beim Wechsel der Gruppe kopiert Core die
-    aktuellste Version, die alte bleibt als Sicherung.
+  - Alte Tabellen umbenennen (`old_…`), neue mit sauberen Namen; Ausnahme von „nur additiv“, vorher Backup. Beim Wechsel der Gruppe kopiert Core vom
+    alten Schlüssel nur, was der neue noch nicht hat; die Gruppe behält ihre Daten, die alten bleiben als Sicherung (User,
+    2026-12-30, statt „aktuellste Version“). Umsetzung: `@DataOf` an den Entities, `ScopeMoves`, letzter Schlüssel je Tabelle in
+    `data-keys.json` von Core; Party, offene Inventar-Änderungen und Ereignisse werden nicht kopiert.
   - Umstieg: Nur Inventare zählen (beim ersten Join speichern, siehe oben). Alles andere startet neu, die alten Tabellen bleiben als Sicherung.
     Die Bank bleibt erhalten.
 - **Status:** entschieden, nicht begonnen
