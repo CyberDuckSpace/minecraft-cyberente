@@ -9,6 +9,7 @@
 - [ ] **3D-Modelle** für Waffen, Lasergeschosse und Miner, erst Java
 - [ ] **3D-Modelle auf Bedrock**, danach
 - [ ] **New Dimensions** – weitere Planeten-Welten wie Mond und Mars
+- [ ] **Entenstadt** auf der Erde mit echten Enten als Bewohnern, ganz zum Schluss, Konzept: [duck-town.md](docs/concepts/duck-town.md) (CyberEnte-Space)
 
 ## 🧹 Technik
 
