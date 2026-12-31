@@ -27,4 +27,6 @@ Veröffentlicht: CyberEnte **5.3.3**, Core **6.0.6**, Space **2.7.0**, Resource 
 
 **E – zum Schluss**
 - Weitere Planeten nach Verdania (New Dimensions): [concepts/space.md](concepts/space.md).
-- **Tutorial für den ganzen Server** (User, 2026-12-31): mit Kamerafahrten und der Geschichte. Umfang, Geschichte und Ablauf vor dem Bau mit dem User klären.
+- **Tutorial für den ganzen Server** (User, 2026-12-31): mit Kamerafahrten und der Geschichte. Man kommt als neuer Rekrut in der Hauptstation an, die Leiter der
+  Stationen zeigen Mond, Mars und die anderen Welten, am Ende gibt es die erste Mission. Startet beim ersten Beitritt, jederzeit überspringbar, mit einem Befehl noch
+  einmal. Den genauen Ablauf vor dem Bau mit dem User klären.
