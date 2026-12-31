@@ -25,7 +25,15 @@ package de.datenente.cyberente.staff;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
+import de.datenente.cyberente.messages.Messages;
+import de.datenente.cyberente.scheduler.TaskScheduler;
+import java.util.UUID;
+import org.bukkit.command.ConsoleCommandSender;
+import org.bukkit.entity.Player;
+import org.bukkit.plugin.Plugin;
 import org.junit.jupiter.api.Test;
 
 class VanishTest {
@@ -36,5 +44,39 @@ class VanishTest {
         assertTrue(Vanish.canSee(true, false));
         assertTrue(Vanish.canSee(true, true));
         assertFalse(Vanish.canSee(false, true));
+    }
+
+    @Test
+    void hiddenFromThoseWhoDoNotSeeHimInTheWorld() {
+        Vanish vanish = vanish();
+        Player hidden = player();
+        Player guest = player();
+        Player staff = player();
+        vanish.vanished.add(hidden.getUniqueId());
+        vanish.vanished.add(staff.getUniqueId());
+
+        assertTrue(vanish.hiddenFrom(guest, hidden.getUniqueId()));
+        assertFalse(vanish.hiddenFrom(staff, hidden.getUniqueId()));
+        assertFalse(vanish.hiddenFrom(hidden, hidden.getUniqueId()));
+        assertFalse(vanish.hiddenFrom(mock(ConsoleCommandSender.class), hidden.getUniqueId()));
+        assertFalse(vanish.hiddenFrom(hidden, guest.getUniqueId()));
+    }
+
+    private static Vanish vanish() {
+        Plugin plugin = mock(Plugin.class);
+        when(plugin.namespace()).thenReturn("cyberente");
+        return new Vanish(
+                plugin,
+                mock(TaskScheduler.class),
+                new Vanish.Settings(false, true, true),
+                mock(SilentContainers.class),
+                mock(Messages.class),
+                () -> true);
+    }
+
+    private static Player player() {
+        Player player = mock(Player.class);
+        when(player.getUniqueId()).thenReturn(UUID.randomUUID());
+        return player;
     }
 }

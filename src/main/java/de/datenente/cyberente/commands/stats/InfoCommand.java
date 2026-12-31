@@ -35,6 +35,7 @@ import de.datenente.cyberente.platform.ServerPlatform;
 import de.datenente.cyberente.scheduler.TaskScheduler;
 import de.datenente.cyberente.special.AFKDetector;
 import de.datenente.cyberente.special.DayNight;
+import de.datenente.cyberente.stats.Presence;
 import de.datenente.cyberente.stats.Totals;
 import de.datenente.cyberente.utils.PlayerLookup;
 import de.datenente.cyberente.utils.TimeFormat;
@@ -57,13 +58,17 @@ import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.Nullable;
 
-/** {@code /info}: server info; {@code /info <spieler>}: player info (others need stats.others). */
+/**
+ * {@code /info}: server info; {@code /info <spieler>}: player info (others need stats.others). Vanished players look
+ * offline and are not counted, see {@link Presence}.
+ */
 public class InfoCommand extends Command implements TreeCommand {
 
     static final String LOCATION_PERMISSION = "cyberente.info.location";
 
     /** What is read from an online player on its own thread (Folia). */
-    record OnlineState(String world, int ping, @Nullable Location location, boolean bedrock, boolean afk) {}
+    record OnlineState(
+            String world, int ping, @Nullable Location location, boolean bedrock, boolean afk, boolean vanished) {}
 
     /** All values of one player, collected before the answer. */
     record PlayerInfo(
@@ -78,6 +83,7 @@ public class InfoCommand extends Command implements TreeCommand {
     final ServerPlatform platform;
     final AFKDetector afkDetector;
     final BedrockPlayers bedrockPlayers;
+    final Presence presence;
 
     final Messages messages;
 
@@ -88,6 +94,7 @@ public class InfoCommand extends Command implements TreeCommand {
             ServerPlatform platform,
             AFKDetector afkDetector,
             BedrockPlayers bedrockPlayers,
+            Presence presence,
             Messages messages) {
         super("info", messages.raw("command.info.description"), messages.raw("command.info.usage"), List.of());
         this.setPermission("cyberente.info");
@@ -97,6 +104,7 @@ public class InfoCommand extends Command implements TreeCommand {
         this.platform = platform;
         this.afkDetector = afkDetector;
         this.bedrockPlayers = bedrockPlayers;
+        this.presence = presence;
         this.messages = messages;
     }
 
@@ -121,7 +129,7 @@ public class InfoCommand extends Command implements TreeCommand {
     void serverInfo(CommandSender sender) {
         // Read on the sender's thread now, the player count comes from the database
         String tps = tps(sender);
-        int online = Bukkit.getOnlinePlayers().size();
+        long online = this.presence.count(sender, Bukkit.getOnlinePlayers());
         int worlds = Bukkit.getWorlds().size();
         String clock = DayNight.clock(Bukkit.getWorlds().getFirst().getTime());
 
@@ -165,7 +173,7 @@ public class InfoCommand extends Command implements TreeCommand {
                             .thenCompose(stats -> this.databases
                                     .getHomeDatabase()
                                     .getHomes(uuid)
-                                    .thenCompose(homes -> onlineState(uuid)
+                                    .thenCompose(homes -> onlineState(sender, uuid)
                                             .thenApply(online -> new PlayerInfo(player, stats, homes.size(), online))));
                 })
                 .whenComplete((info, error) -> reply(sender, () -> {
@@ -179,9 +187,9 @@ public class InfoCommand extends Command implements TreeCommand {
                 }));
     }
 
-    /** Reads world, ping, location … of an online player on its own thread; null if offline. */
-    CompletableFuture<@Nullable OnlineState> onlineState(UUID uuid) {
-        Player target = Bukkit.getPlayer(uuid);
+    /** Reads world, ping, location … of an online player on its own thread; null if offline for the sender. */
+    CompletableFuture<@Nullable OnlineState> onlineState(CommandSender sender, UUID uuid) {
+        Player target = this.presence.online(sender, uuid).orElse(null);
         if (target == null) return CompletableFuture.completedFuture(null);
         CompletableFuture<@Nullable OnlineState> state = new CompletableFuture<>();
         var handle = this.scheduler.runOn(
@@ -191,7 +199,8 @@ public class InfoCommand extends Command implements TreeCommand {
                         this.bedrockPlayers.ping(target),
                         target.getLocation(),
                         this.bedrockPlayers.isBedrock(target),
-                        this.afkDetector.status(uuid))),
+                        this.afkDetector.status(uuid),
+                        this.presence.isVanished(uuid))),
                 () -> state.complete(null));
         if (handle == null) state.complete(null);
         return state;
@@ -212,8 +221,12 @@ public class InfoCommand extends Command implements TreeCommand {
             Instant join = player.getLastJoin();
             this.messages.send(
                     sender, "info.online-since", join == null ? "?" : TimeFormat.duration(Duration.between(join, now)));
-        } else if (player.getLastLeave() != null) {
-            this.messages.send(sender, "info.last-online", TimeFormat.agoWithDate(player.getLastLeave(), now));
+        } else {
+            UUID uuid = UUID.fromString(player.getUuid());
+            this.presence
+                    .lastSeen(uuid, player.getLastJoin(), player.getLastLeave())
+                    .ifPresent(last ->
+                            this.messages.send(sender, "info.last-online", TimeFormat.agoWithDate(last.time(), now)));
         }
         PlayerStats stats = info.stats();
         this.messages.send(sender, "info.stats", TimeFormat.minutes(stats.playtime()), stats.deaths(), info.homes());
@@ -231,6 +244,7 @@ public class InfoCommand extends Command implements TreeCommand {
         details.add(this.messages.text("info.detail.ping", online.ping()));
         details.add(this.messages.text(online.bedrock() ? "info.detail.bedrock" : "info.detail.java"));
         if (online.afk()) details.add(this.messages.text("info.detail.afk"));
+        if (online.vanished()) details.add(this.messages.text("info.detail.vanished"));
         Component separator = this.messages.text("info.detail.separator");
         this.messages.send(sender, "info.details", Component.join(JoinConfiguration.separator(separator), details));
         Location location = online.location();

@@ -166,6 +166,7 @@ public final class CyberEnteServerTest extends ServerTestPlugin {
             isTrue(words.equals(List.of("Offline_Olga")), "" + words);
             isTrue(!clientSuggestions("tpa off").contains("Offline_Olga"), "/tpa knows only who is online");
         });
+        new PresenceChecks(this, services).run();
         new FriendChecks(this, services).run();
     }
 

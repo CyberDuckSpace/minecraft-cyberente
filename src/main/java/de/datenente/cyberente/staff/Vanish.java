@@ -25,6 +25,9 @@ package de.datenente.cyberente.staff;
 
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.scheduler.TaskScheduler;
+import java.time.Instant;
+import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -33,6 +36,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.NamespacedKey;
 import org.bukkit.block.Block;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
@@ -53,7 +57,8 @@ import org.bukkit.plugin.Plugin;
  * {@code /vanish}: hidden from all players who are not vanished themselves (also in the tab list), no join and quit
  * messages, mobs do not target, no pressure plates, tripwires or sculk sensors, no item pickup (switch), containers
  * open silently ({@link SilentContainers}, switch). Vanished players see each other, glowing (switch): the glow flag
- * is set on the vanished player, and only other vanished players can see him at all, so only they see the glow.
+ * is set on the vanished player, and only other vanished players can see him at all, so only they see the glow. For
+ * {@code /seen} and {@code /info} he looks offline to the same players ({@link #hiddenFrom}).
  *
  * <p>The state is kept in the player's PersistentDataContainer (survives rejoins and restarts); the set of vanished
  * online players is shared between region threads. Hiding a player touches the tracker of the hidden entity, so it
@@ -81,6 +86,9 @@ public class Vanish implements Listener {
 
     private volatile Runnable changed = () -> {};
     final Set<UUID> vanished = ConcurrentHashMap.newKeySet();
+    /** When a player vanished while others could see him; not for those who came back vanished. */
+    private final Map<UUID, Instant> vanishedAt = new ConcurrentHashMap<>();
+
     private final BooleanSupplier enabled;
 
     public Vanish(
@@ -105,7 +113,28 @@ public class Vanish implements Listener {
     }
 
     public boolean isVanished(Player player) {
-        return this.vanished.contains(player.getUniqueId());
+        return isVanished(player.getUniqueId());
+    }
+
+    /** Thread-safe. */
+    public boolean isVanished(UUID player) {
+        return this.vanished.contains(player);
+    }
+
+    /**
+     * Whether {@code subject} is hidden from {@code viewer}: the same rule as for the world and the tab list. The
+     * console sees everybody. Thread-safe.
+     */
+    public boolean hiddenFrom(CommandSender viewer, UUID subject) {
+        return viewer instanceof Player player && !canSee(isVanished(player), isVanished(subject));
+    }
+
+    /**
+     * When the online player vanished, as the last time the others saw him. Empty if he is not vanished or came back
+     * vanished: then his last quit counts. Thread-safe.
+     */
+    public Optional<Instant> vanishedAt(UUID player) {
+        return Optional.ofNullable(this.vanishedAt.get(player));
     }
 
     /** Switches vanish; returns the new state. On the player's thread. */
@@ -113,10 +142,12 @@ public class Vanish implements Listener {
         boolean on = !isVanished(player);
         if (on) {
             player.getPersistentDataContainer().set(this.key, PersistentDataType.BOOLEAN, true);
+            this.vanishedAt.put(player.getUniqueId(), Instant.now());
             this.vanished.add(player.getUniqueId());
         } else {
             player.getPersistentDataContainer().remove(this.key);
             this.vanished.remove(player.getUniqueId());
+            this.vanishedAt.remove(player.getUniqueId());
         }
         refresh(player);
         this.changed.run();
@@ -128,7 +159,10 @@ public class Vanish implements Listener {
      * global region.
      */
     public void switched(boolean on) {
-        if (!on) this.vanished.clear();
+        if (!on) {
+            this.vanished.clear();
+            this.vanishedAt.clear();
+        }
         for (Player player : Bukkit.getOnlinePlayers()) {
             this.scheduler.runOn(player, () -> restore(player), null);
         }
@@ -137,6 +171,8 @@ public class Vanish implements Listener {
     private void restore(Player player) {
         this.silentContainers.close(player);
         boolean hidden = restoreState(player);
+        // Everybody saw him while the feature was off
+        if (hidden) this.vanishedAt.put(player.getUniqueId(), Instant.now());
         refresh(player);
         this.changed.run();
         if (hidden) this.messages.send(player, "vanish.reminder");
@@ -205,7 +241,9 @@ public class Vanish implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH)
     public void onQuit(PlayerQuitEvent quitEvent) {
-        if (this.vanished.remove(quitEvent.getPlayer().getUniqueId())) quitEvent.quitMessage(null);
+        UUID player = quitEvent.getPlayer().getUniqueId();
+        this.vanishedAt.remove(player);
+        if (this.vanished.remove(player)) quitEvent.quitMessage(null);
     }
     // endregion
 

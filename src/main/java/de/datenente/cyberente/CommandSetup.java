@@ -75,6 +75,7 @@ import de.datenente.cyberente.scheduler.TaskScheduler;
 import de.datenente.cyberente.serverdata.DataKind;
 import de.datenente.cyberente.settings.PlayerSettings;
 import de.datenente.cyberente.settings.PluginConfig;
+import de.datenente.cyberente.stats.Presence;
 import de.datenente.cyberente.summon.SummonCommand;
 import de.datenente.cyberente.warps.WarpCommand;
 import de.datenente.cyberente.warps.WarpCommands;
@@ -261,9 +262,14 @@ final class CommandSetup {
     private List<Command> statsCommands() {
         PlayerDatabase playerDatabase = this.core.getDatabases().getPlayerDatabase();
         int topLimit = this.config.getStatsTopLimit();
+        Presence presence = new Presence(this.services.getVanish(), Bukkit::getPlayer);
         return Stream.of(
                         new SeenCommand(
-                                playerDatabase, this.taskScheduler, this.services.getAfkDetector(), this.messages),
+                                playerDatabase,
+                                this.taskScheduler,
+                                this.services.getAfkDetector(),
+                                presence,
+                                this.messages),
                         new PlaytimeCommand(playerDatabase, this.taskScheduler, this.messages, topLimit),
                         new DeathCommand(playerDatabase, this.taskScheduler, this.messages, topLimit),
                         new InfoCommand(
@@ -273,6 +279,7 @@ final class CommandSetup {
                                 this.core.getPlatform(),
                                 this.services.getAfkDetector(),
                                 this.core.getBedrockPlayers(),
+                                presence,
                                 this.messages))
                 .map(command -> switched(Feature.STATS, command))
                 .toList();
