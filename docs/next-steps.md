@@ -9,7 +9,6 @@ Auf die Frage „Was sind die nächsten Punkte?“ gilt diese Liste, Gruppe für
 steht, geht parallel (höchstens 4 Agenten). Erledigte Punkte entfernen und den Stand anpassen.
 
 **A – schnelle, unabhängige Punkte**
-- `/vanish`: `/seen`, `/info` und Chat verraten unsichtbare Spieler (CyberEnte, [findings](findings.md)).
 - `/player` offline: Bricht die Verbindung zwischen Speichern und Antwort ab, kann ein Item fehlen (Core).
 - **Absturz** (User, 2026-12-29): Fällt ein harter Absturz genau auf eine Missionsabgabe, kann die Belohnung fehlen. Ein eben hingestelltes Schiff kann
   weg sein, seine Boxen holt man nach 24 Stunden zurück (Space).
