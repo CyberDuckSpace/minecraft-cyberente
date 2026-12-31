@@ -1,17 +1,22 @@
 # Konzept: Entenstadt auf der Erde
 
-Status: **Idee, nicht begonnen** (2026-12-30). Gehört zu Space (Welt `earth`). Was unter „Entschieden“ steht, kommt vom User, der Rest ist Vorschlag.
+Status: **Idee, nicht begonnen** (2026-12-30, Entscheidungen ergänzt 2026-12-31). Gehört zu Space (Welt `earth`). Was unter „Entschieden“ steht, kommt vom User, der Rest ist Vorschlag.
 
-## Entschieden (User, 2026-12-30)
+## Entschieden (User, 2026-12-30 und 2026-12-31)
 
 | Thema | Entscheidung |
 |---|---|
 | Ort | Welt `earth` von Space |
-| Bewohner | echte Enten (Tiere, keine Comicfiguren), eigenes 3D-Modell im Resource Pack, vom Agenten gebaut |
+| Bewohner | eigene Comic-Enten als 3D-Modelle im Resource Pack, laufen herum, mit 3D-Animationen; vom Agenten gebaut (2026-12-31) |
 | Aufgaben | Handel und Shops, Missionen, Leben in der Stadt, Dienste |
 | Bau | automatisch wie die Stationen, geschützt |
 | Größe | Kleinstadt: mehrere Viertel, 15–20 Bewohner |
-| Vorbild | eigenes Design, keine bekannte Entenstadt oder Figuren nachbauen |
+| Vorbild | eigenes Design, keine bekannte Entenstadt oder Figuren nachbauen. Comic-Stil (bunte Giebel- und Fachwerkhäuser, Teich) mit eigenen Namen, Figuren und eigenem Aussehen (2026-12-31) |
+| Waren | eigene Waren der Stadt |
+| Sprache | kurze Sätze |
+| Missionen | Liefern, Suchen, Rennen auf dem Teich, Reparieren |
+| Erfinder | eigener Erfinder mit Werkstatt (Zahnräder, Apparate als 3D-Modelle): Erfindungen bauen oder Zutaten dafür bringen |
+| Leit-Ente | mit eigenem Namen, führt durch die Stadt, für jeden Spieler abschaltbar |
 
 ## Vorschlag
 
@@ -31,7 +36,4 @@ Status: **Idee, nicht begonnen** (2026-12-30). Gehört zu Space (Welt `earth`). 
 
 ## Offen
 
-1. Was verkaufen die Händler: eigene Waren der Stadt (z. B. Brot, Federn, Teichpflanzen) oder dasselbe wie Vega?
-2. Sprechen die Enten (kurze Sätze) oder nur quaken mit Untertitel?
-3. Eigene Missionen der Stadt: welche Art (Liefern, Suchen, Rennen auf dem Teich)?
-4. Soll es eine Stadt-Ente mit Namen geben, die durch die Stadt führt?
+1. Namen von Stadt, Erfinder und Leit-Ente (Vorschlag des Agenten, Entscheidung beim User).
