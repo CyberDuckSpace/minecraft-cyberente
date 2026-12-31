@@ -12,6 +12,9 @@ Zwei Server, eine Datenbank (`s6_cyberente`), Daten je Server getrennt, nur Bank
 
 Alles andere braucht eine Freigabe. Neue Funktionen schaltet der User selbst ein (`/space features`).
 
+**Stand:** Der Space-Server wurde am 2026-12-31 mit Space 2.7.0 komplett zurückgesetzt, dort ist jede Funktion von Space an. Auf dem CyberEnte-Server bleiben
+Quakenburg und Akku aus, bis der User sie freigibt.
+
 ## Ablauf
 
 - **Backups** über die Backup-Funktion im Panel, nicht als Datei im Server-Ordner. Ist das Limit erreicht, das älteste nicht gesperrte löschen und ein neues
@@ -20,11 +23,15 @@ Alles andere braucht eine Freigabe. Neue Funktionen schaltet der User selbst ein
   selben Neustart aktualisieren.
 - **Welten neu erstellen,** wenn ein Release sie ändert, zusammen mit diesem Release. Eine fertige Stadt oder Station baut Space nicht um, ein neuer Bauplan
   braucht also eine neue Welt.
+- **Lobby, Mond und Mars** legt Space nicht selbst an: nach dem Löschen aller Welten in der Konsole `worlds generate lobby NORMAL LOBBY`, ebenso `moon NORMAL MOON`
+  und `mars NORMAL MARS`. Die übrigen Welten kommen von allein.
+- **Einstellungen gelöscht?** Ohne `flag-settings.json` übernimmt Space den Flaggen-Schalter aus dem Ordner von CyberEnte und schaltet ihn aus. Danach
+  `space features enable flags`.
 - **Nach einem Neustart** Log und Bedrock-Verbindung prüfen, der Updater aktualisiert auch Geyser.
 
 ## Zugang
 
 - **Panel:** Client-API von `panel.privategsm.de`, der Schlüssel liegt auf der Dev-VM. Hochladen geht nicht, der Knoten ist von dort nicht erreichbar.
 - **Dateien holen** mit `files/pull` und immer mit `filename`: Sonst heißt die Datei von GitHub nach einer UUID, und Paper lädt sie nicht.
-- **Datenbank:** von der Dev-VM aus nicht erreichbar.
+- **Datenbank:** von der Dev-VM aus nicht erreichbar. Der Admin-Zugang für den Reset war einmalig und gilt nicht mehr.
 - **Geyser-Erweiterung** (`CyberEnte-Space-Geyser.jar`, für `bedrock_cars`) von Hand nach `plugins/Geyser-Spigot/extensions/`, der Updater kennt sie nicht.
