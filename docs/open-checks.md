@@ -25,9 +25,10 @@ passt. Erledigtes entfernen. Alles zu Welten, Fahrzeugen und Missionen steht in 
 - Aussehen und Bedienung unserer Menüs. Die Verbindung klappt mit Geyser 2.13.0 (NetherNet).
 - Stehen Autos, Boote und Schiffe seit Pack 4.1.1 wieder richtig? Vorher steckten sie im Boden.
 - Dunkle Formulare (`bedrockForms`) und Kampfauto mit eigenem Modell (`bedrock_cars`): auf keinem Gerät getestet.
+- Kommt die TPA-Frage auch, wenn gerade ein Inventar oder der Chat offen ist? Geyser könnte sie dann von selbst ablehnen.
 - Im Addon: Helligkeit der Lichtkegel, Bremslichter, Auspuff, Lenkrad.
 
 ## Testlücken
 
 - Folia läuft in der CI für Core und CyberEnte, für Space noch nicht. Ein roter Folia-Job blockiert noch keinen Merge.
-- Die Bedrock-Zweige in Space und CyberEnte sind gar nicht geprüft.
+- Bedrock: Der Servertest beantwortet Formulare und tippt wie Geyser (`BedrockPlayer`). Aussehen, Lenken der Fahrzeuge und 3D-Ersatz sieht nur ein echtes Gerät.

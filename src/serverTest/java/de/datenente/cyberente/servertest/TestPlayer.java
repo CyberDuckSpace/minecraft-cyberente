@@ -67,19 +67,25 @@ final class TestPlayer implements AutoCloseable {
     private static final int STORAGE = 36;
 
     private final ServerTestPlugin test;
-    private final UUID id = UUID.randomUUID();
+    private final UUID id;
     private final String name;
 
     private @Nullable Object connection;
     private @Nullable Object channel;
 
-    private TestPlayer(ServerTestPlugin test, String name) {
+    private TestPlayer(ServerTestPlugin test, String name, UUID id) {
         this.test = test;
         this.name = name;
+        this.id = id;
     }
 
     static TestPlayer joined(ServerTestPlugin test, String name) throws Exception {
-        TestPlayer player = new TestPlayer(test, name);
+        return joined(test, name, UUID.randomUUID());
+    }
+
+    /** @param id also says whether he plays on Bedrock, see {@link BedrockPlayer} */
+    static TestPlayer joined(ServerTestPlugin test, String name, UUID id) throws Exception {
+        TestPlayer player = new TestPlayer(test, name, id);
         player.join();
         return player;
     }
@@ -343,7 +349,7 @@ final class TestPlayer implements AutoCloseable {
         return String.join("\n", lines);
     }
 
-    private Stream<Object> packets() throws ReflectiveOperationException {
+    Stream<Object> packets() throws ReflectiveOperationException {
         return ((Queue<?>) call(this.channel, "outboundMessages")).stream().map(Object.class::cast);
     }
 
@@ -381,11 +387,11 @@ final class TestPlayer implements AutoCloseable {
             float.class, Float.class,
             double.class, Double.class);
 
-    private Object handle() throws ReflectiveOperationException {
+    Object handle() throws ReflectiveOperationException {
         return call(player(), "getHandle");
     }
 
-    private Object listener() throws ReflectiveOperationException {
+    Object listener() throws ReflectiveOperationException {
         Object handle = handle();
         return field(handle.getClass(), "connection").get(handle);
     }
@@ -403,15 +409,15 @@ final class TestPlayer implements AutoCloseable {
         return Class.forName(name);
     }
 
-    private static Object constant(String type, String name) throws ReflectiveOperationException {
+    static Object constant(String type, String name) throws ReflectiveOperationException {
         return field(type(type), name).get(null);
     }
 
-    private static Field field(Class<?> type, String name) throws NoSuchFieldException {
+    static Field field(Class<?> type, String name) throws NoSuchFieldException {
         return type.getField(name);
     }
 
-    private static Object create(String type, Object... args) throws ReflectiveOperationException {
+    static Object create(String type, Object... args) throws ReflectiveOperationException {
         for (Constructor<?> constructor : type(type).getConstructors()) {
             if (takes(constructor, args)) return unwrapped(() -> constructor.newInstance(args));
         }
@@ -419,7 +425,7 @@ final class TestPlayer implements AutoCloseable {
     }
 
     /** @param target an object, or a class for a static method */
-    private static Object call(Object target, String name, Object... args) throws ReflectiveOperationException {
+    static Object call(Object target, String name, Object... args) throws ReflectiveOperationException {
         Class<?> type = target instanceof Class<?> itself ? itself : target.getClass();
         Method found = Stream.of(type.getMethods())
                 .filter(method -> method.getName().equals(name) && takes(method, args))
