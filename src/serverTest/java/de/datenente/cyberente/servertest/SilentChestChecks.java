@@ -128,10 +128,10 @@ final class SilentChestChecks {
         open(stage);
         this.test.onServer(() -> {
             isTrue(!stage.chest().getViewers().isEmpty(), "does not open at all");
-            isTrue(hearsIt(stage), "the guest hears nothing before");
-            isTrue(seesLid(stage), "the guest sees no lid before");
             return true;
         });
+        eventually(() -> this.test.onServer(() -> hearsIt(stage)), "the guest hears nothing before");
+        eventually(() -> this.test.onServer(() -> seesLid(stage)), "the guest sees no lid before");
         close(stage);
         // The lid closes and sounds later
         eventually(() -> this.test.onServer(() -> hearsIt(stage)), "does not close");

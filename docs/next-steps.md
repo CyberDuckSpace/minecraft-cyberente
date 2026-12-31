@@ -16,7 +16,7 @@ Veröffentlicht: CyberEnte **5.3.3**, Core **6.0.5**, Space **2.7.0**, Resource 
   ([ADR-025](decisions/updater.md#adr-025-updater-über-github-releases)).
 
 **C – große Funktionen auf Java**
-- **Doku schlanker** (User, 2026-12-31), als Nächstes: die Doku von Space und `configuration.md` hier nach Themen aufteilen und kürzen.
+- **Doku schlanker** (User, 2026-12-31), als Nächstes: die Doku von Space nach Themen aufteilen und kürzen.
 - **Core:** Bilder der sieben Waren aus Quakenburg (`town/pillow` …) in `own-menu-icons.txt` eintragen.
 - **Quakenburg, zweite Version** ([Konzept](concepts/duck-town.md)): Erfindungen, fahrende Seilbahn, Bank-Ente, Werkstatt-Dienste, Bestzeiten.
 - **Zufallsrezepte Phase 2:** Shift-Klick nachbauen, [Konzept](https://github.com/CyberDuckSpace/minecraft-cyberente-space/blob/master/docs/random-recipes.md).

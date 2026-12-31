@@ -134,7 +134,7 @@ gespeichert.
 - **`InventoryRepository`** (DB-Executor): Journal nachholen, Zeilen laden, alte Dateien importieren. `PlayerQueue`
   hält die Reihenfolge je Spieler ein, `WriteRule` entscheidet über die Version, ob geschrieben wird.
 - **Dateien** im Ordner `inventory/`: `InventoryJournal`, `LegacyInventories`, `DatabaseMarker`, siehe
-  [Konfiguration](configuration.md#inventare-der-welt-gruppen).
+  [Konfiguration](configuration/database.md#inventare-der-welt-gruppen).
 - Alles außer `GroupInventories`, `PlayerCarrier` und den Listenern läuft ohne Bukkit und wird mit einer Datenbank im
   Speicher getestet.
 

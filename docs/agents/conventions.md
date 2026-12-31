@@ -44,7 +44,7 @@ Daten einer einzelnen Funktion bleiben bei ihr und nutzen die Verbindung von Cor
 - **Klein halten:** nur, was ein Betreiber wirklich ändert, mit sicherem Standard; der Rest als Konstante.
 - **Namen:** Schlüssel und Features im JSON in `camelCase`, alles im Spiel (Befehle, Hilfethemen) in `snake_case`: `armoredCar` in der Datei, `armored_car` im Befehl.
 - **Schalter:** ohne Werte `true`/`false`, mit Werten ein Abschnitt mit `enabled`.
-- **Ort:** Jedes Plugin hat seine Dateien im eigenen Ordner, Erweiterbares steht als Liste darin. Erklärung in `docs/configuration.md`, nicht in der JSON.
+- **Ort:** Jedes Plugin hat seine Dateien im eigenen Ordner, Erweiterbares steht als Liste darin. Erklärung in `docs/configuration/<thema>.md`, nicht in der JSON.
 - **Logs** nennen Datei und Schlüssel, nie Werte.
 
 ## Tests
