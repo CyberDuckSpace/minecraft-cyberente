@@ -3,7 +3,7 @@
 Stand: 2026-12-31. Nur Plan und Stand; was im Spiel noch zu prüfen ist, steht in [open-checks.md](open-checks.md).
 Auf „Was sind die nächsten Punkte?“ gilt diese Liste, Gruppe für Gruppe. Was in einer Gruppe steht, geht parallel. Erledigtes entfernen.
 
-Veröffentlicht: CyberEnte **5.3.3**, Core **6.0.7**, Space **2.7.0**, Resource Pack **6.3.1**, Java-Addon **2.3.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
+Veröffentlicht: CyberEnte **5.3.4**, Core **6.0.7**, Space **2.7.0**, Resource Pack **6.3.1**, Java-Addon **2.3.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
 
 ## Reihenfolge
 
