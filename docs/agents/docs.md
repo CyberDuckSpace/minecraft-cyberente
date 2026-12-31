@@ -5,8 +5,10 @@
 - **Klein halten:** Die Doku beschreibt den aktuellen Zustand, Erledigtes entfernen. Jede Regel steht nur einmal, die Submodule verweisen hierher.
   Woher etwas kommt, steht in Git.
 - **Ein Thema pro Datei.** Was nicht passt, bekommt eine eigene Datei und eine Zeile in [docs/README.md](../README.md).
-- **Mitpflegen:** `commands.md`, `features.md`, `configuration.md`, `next-steps.md`, `findings.md` (nur Offenes), `open-checks.md`, Konzept-Status. Bei
+- **Mitpflegen:** `commands.md`, `features.md`, `configuration/<thema>.md`, `next-steps.md`, `findings.md` (nur Offenes), `open-checks.md`, Konzept-Status. Bei
   Architektur-Änderungen [architecture.md](../architecture.md) und ein ADR im passenden Thema unter [decisions](../decisions.md).
+- **Einstellungen:** Jede steht mit Standard und Grenzen nur einmal, in `configuration/<thema>.md`; andere Seiten verlinken dorthin. Neue Dateien und Themen kommen
+  zusätzlich in die Übersicht [configuration.md](../configuration.md).
 - **Funktionen von Space:** in `features.md` nur eine Zeile, Einzelheiten dort in `docs/features/<thema>.md`.
 - **Konzepte,** die umgesetzt sind, kommen ins Archiv; was gilt, steht dann in der Doku der Funktion.
 
