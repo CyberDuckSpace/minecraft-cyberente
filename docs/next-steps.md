@@ -17,7 +17,7 @@ Punkte entfernen und den Stand anpassen.
 5. Hinten angestellt (User, 2026-12-29):
    - 3D-Modelle und Bolzen auch auf Bedrock, wenn sie auf Java gefallen.
    - Panzerwagen auf Bedrock: Der Turm dreht sich im Modell nicht mit, nur der Schuss folgt.
-   - Flaggen-Shop: eigener Skin für Iris (trägt den von Gaia). In der Auswahl fehlt das Muster der Flagge, `MenuIcon` in Core kopiert keine Banner-Muster.
+   - Flaggen-Shop: eigener Skin für Iris (trägt den von Gaia).
    - Weitere Planeten nach Verdania: [concepts/space.md](concepts/space.md).
 6. Zurückgestellt: New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
 7. Ganz am Ende (User, 2026-12-30): Entenstadt auf `earth` mit echten Enten als Bewohnern, [Konzept](concepts/duck-town.md).
@@ -39,9 +39,8 @@ UUID-Namen hatten (siehe Stolperfallen).
 
 Aufgefallen beim Start:
 
-- Core warnt bei leerem `network.database` noch, Server mit derselben Datenbank „überschreiben sich ihre Daten“. Das stimmt seit ADR-074 nicht mehr, der Text ist
-  zu ändern (`network/Network#warnAboutSettings`).
-- Space meldet `features.station_building` in `config.json` als unbekannt (Altwert, wird ignoriert).
+- Behoben in Core 6.0.2 (PR #36): Hinweis statt falscher Warnung bei leerem `network.database`, Muster der Flaggen in Menüs, Home-Namen nach
+  einem Datenbank-Ausfall beim Join. `features.station_building` hat Space beim Umstellen der Config selbst entfernt.
 - Der Updater hat Geyser 2.13.0 (Build 1360) installiert: Bedrock-Verbindung prüfen.
 
 ## Übergabe (2026-12-30)
