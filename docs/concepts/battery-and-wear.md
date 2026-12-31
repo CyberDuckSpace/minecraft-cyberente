@@ -1,6 +1,6 @@
 # Konzept: Akku und Abnutzung
 
-Status: **in Arbeit** (2026-12-31), kommt mit Space 2.7.0. Modelle für Pad und Zelle: Pack 6.2.0. Gehört zu Space. Was unter „Entschieden“ steht, kommt vom User, der Rest ist Vorschlag.
+Status: **umgesetzt** (Space 2.7.0, Pack 6.3.0, 2026-12-31). Gehört zu Space. Was unter „Entschieden“ steht, kommt vom User, der Rest ist Vorschlag.
 
 ## Entschieden (User, 2026-12-31)
 

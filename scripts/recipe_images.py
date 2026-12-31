@@ -132,6 +132,12 @@ ICONS = {
     "mining_laser": '<path d="M36 5 43 12 33 22 26 15Z" fill="#555e73"/><path d="M27 12 36 21 18 41 6 30Z" fill="#e4e9ee"/>'
                     '<path d="M20 21 27 28 21 34 14 27Z" fill="#ff8a1e"/><path d="M26 32H35V46H26Z" fill="#3a4152"/><circle cx="40" cy="8" r="6" fill="#ff8a1e"/>'
                     '<circle cx="40" cy="8" r="3" fill="#ffe2a8"/>',
+    "energy_cell": '<rect x="18" y="4" width="12" height="5" fill="#ffd84a"/><rect x="10" y="9" width="28" height="34" rx="3" fill="#141a26"/>'
+                   '<rect x="13" y="12" width="22" height="4" fill="#b8c4d6"/><rect x="13" y="36" width="22" height="4" fill="#b8c4d6"/>'
+                   '<rect x="13" y="19" width="22" height="14" fill="#1fb8e0"/><path d="M26 19 18 27H23L21 33 30 25H25Z" fill="#f2ffff"/>',
+    "charging_pad": '<path d="M24 8 44 18 24 28 4 18Z" fill="#748299"/><path d="M4 18 24 28V42L4 32Z" fill="#2b3344"/><path d="M44 18 24 28V42L44 32Z" fill="#141a26"/>'
+                    '<path d="M24 11 38 18 24 25 10 18Z" fill="#0f4e6e" stroke="#1fb8e0" stroke-width="2"/><path d="M27 13 19 18H24L20 23 30 17H25Z" fill="#f2ffff"/>'
+                    '<path d="M4 22 24 32 44 22" fill="none" stroke="#1fb8e0" stroke-width="2"/>',
     "WHITE_WOOL": block("#ffffff", "#dfe3e6", "#c6ccd1"),
     "crystal": '<path d="M24 4 34 16 30 42H18L14 16Z" fill="#7fd8ff"/><path d="M24 4 24 42H18L14 16Z" fill="#c9f1ff"/>',
     "SLIME_BALL": '<circle cx="24" cy="25" r="14" fill="#7cc65c"/><circle cx="20" cy="20" r="4" fill="#b9ec9f"/>',
@@ -270,6 +276,8 @@ PICTURES = [
         "med_kit": "Med-Kit"}),
     (SPACE, f"{JAVA}/space/guns/LaserRifle.java", {"laser_rifle": "Lasergewehr"}),
     (SPACE, f"{JAVA}/space/mining/MiningRecipes.java", {"mining_drill": "Bohrer", "mining_laser": "Mining-Laser"}),
+    (SPACE, f"{JAVA}/space/battery/charging/EnergyCell.java", {
+        "energy_cell": "Energiezelle (2 Stück)", "charging_pad": "Ladepad"}),
     (ROOT, f"{JAVA}/recipes/BreadRecipe.java", {
         "half_bread": "half bread", "quarter_bread": "quarter bread", "rett_bread": "rett bread",
         "drill_bread": "drill", "bire_bread": "bire bread"}),

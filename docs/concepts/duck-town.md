@@ -1,6 +1,6 @@
 # Konzept: Entenstadt auf der Erde
 
-Status: **in Arbeit** (seit 2026-12-31). Gehört zu Space (Welt `earth`). Was unter „Entschieden“ steht, kommt vom User, der Rest ist Vorschlag.
+Status: **Version 1 umgesetzt** (Space 2.7.0, 2026-12-31), Version 2 geplant. Gehört zu Space (Welt `earth`). Was unter „Entschieden“ steht, kommt vom User, der Rest ist Vorschlag.
 
 ## Entschieden (User, 2026-12-30 und 2026-12-31)
 
