@@ -178,6 +178,7 @@ public final class CyberEnteServerTest extends ServerTestPlugin {
             new PlayerWindowChecks(this).run();
         }
         new FriendChecks(this, services).run();
+        if (canJoin) new BedrockChecks(this, services).run();
     }
 
     /** Off and on again through the command: at once and in the file. */
