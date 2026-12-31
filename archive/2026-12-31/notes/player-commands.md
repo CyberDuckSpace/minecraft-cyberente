@@ -75,7 +75,7 @@ Ohne Argument: **Server-Info**, mit Spielername: **Spieler-Info**.
 
 ## `/invsee <spieler>`
 
-Siehe ADR-051 in [decisions.md](../decisions.md).
+Siehe ADR-051 in [decisions.md](../../../docs/decisions.md).
 
 ## Rechte
 

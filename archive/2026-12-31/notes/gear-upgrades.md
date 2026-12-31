@@ -160,3 +160,14 @@ Ohne andere Antwort gilt der Vorschlag.
 | Kette und Kupfer bis Stufe 3, Eisen bis 4? | ja |
 | Schüsse mit dem Panzerturm auch nach hinten, ohne Einschränkung? | ja, rundum |
 | Passen Preise und Werte der neuen Geräte? | ja, nach dem Spielen anpassen |
+
+## Antworten des Users zum installierten Plan
+
+Alle Fragen zum installierten Plan sind durchgesprochen (User, 2026-12-29). Es bleibt, wie es gebaut ist, außer dem, was in
+[Entschieden](#entschieden) steht.
+
+**Entschieden** (User, 2026-12-29): Raider selten auch auf dem Mond. In Schutzzonen ist jeder Schaden aus. Die Party darf mit einem Fahrzeug alles wie der Besitzer. Frei wird es 30 Minuten
+nach dem Verlassen. Menüs einheitlich, je Bereich einstellbar. `/update`, `/coins history`, `/server list`, `/party list` und `/home list` werden auch Menüs. Drei getrennte Schalter beim
+Verkaufen. Die alten Whitelists werden übernommen. Im Kreativmodus kann man weder kaufen noch verkaufen. Aus der Schutzzone darf man nach
+draußen schießen. Wachen greifen auch Wither und Wärter an (den Enderdrachen nicht, Annahme). Wachen (`guards`) und Schutz vor Schaden (`safe_zones`) sind zwei Features. Sachen im
+Verkaufsfenster fallen normal zu Boden oder kommen beim Tod in den Kopf. Missionen liegen teilweise weiter weg von der Basis, das Tempo der Schiffe bleibt.

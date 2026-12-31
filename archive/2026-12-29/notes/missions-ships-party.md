@@ -1,6 +1,6 @@
 # Missionen, Raumschiffe, Shop, Party und Einstellungen
 
-Status: **umgesetzt und installiert** (Stand 2026-12-29), vorher „in Arbeit“ (User, 2026-12-27). Offenes: [space.md](../../../docs/concepts/space.md#offen-aus-dem-plan-bis-500). Was entschieden ist, steht ohne Zusatz da. Zahlen und Namen mit „(Vorschlag)“ sind Annahmen.
+Status: **umgesetzt und installiert** (Stand 2026-12-29), vorher „in Arbeit“ (User, 2026-12-27). Offenes: [space.md](../../../docs/concepts/space.md#weitere-offene-punkte). Was entschieden ist, steht ohne Zusatz da. Zahlen und Namen mit „(Vorschlag)“ sind Annahmen.
 
 ## Überblick
 
@@ -831,7 +831,7 @@ voneinander abhängt, geht mit mehreren Agenten gleichzeitig.
 | 25 | `earth`, `nether`, `end` mit eigener Basis | sehr groß | Space | 7 |
 | 26 | Verdania mit eigenem Leiter | sehr groß | Space, Pack | 7 |
 | 27 | [Wachen an den Basen](#wachen-an-den-basen) | mittel | Space | 7, 17; nach den Kampf-Sachen |
-| 28 | [Rennstrecken](../../../docs/concepts/race-track.md) | sehr groß | Space | Party |
+| 28 | [Rennstrecken](../../2026-12-31/notes/race-track.md) | sehr groß | Space | Party |
 | 29 | Keine Plünderer-Patrouillen und fahrenden Händler auf den eigenen Welten, per Gamerule; `world` bleibt, wie sie ist (User, 2026-12-28) | klein | Core | fertig |
 | 30 | [Eigene Menüs in Mod und Addon](#eigene-menüs-in-mod-und-addon), Standard für alle, die sie haben | groß | Core, Java-Addon, Pack, Bedrock-Addon | Schritt 1 vor 23, der Rest danach |
 | 33 | [Addon-Fahrzeuge über Geyser](#addon-fahrzeuge-über-geyser), Versuch mit einem Auto | mittel | Space, Pack, Bedrock-Addon | nach 32, zusammen mit 30 |
