@@ -12,13 +12,13 @@ steht, geht parallel (höchstens 4 Agenten). Erledigte Punkte entfernen und den 
 - **3D-Modelle** im Spiel ansehen (Laser Gun, Lasergewehr, Gravitationslaser, Bohrer, Mining-Laser, fliegende Bolzen; installiert).
 
 **B – Grundlagen**
-- In Arbeit: Spielzeit bei `/vanish` verbergen, `/player` offline über einen Serverstopp retten, Absturz genau beim Abgeben für eine Mission (User, 2026-12-31).
 - Folia in der CI auch für CyberEnte und Space (Core läuft seit 2026-12-31, blockiert noch keinen Merge). Dafür `TestPlayer` auf Folia lauffähig machen.
 - Danach **Updater-Signatur** (User, 2026-12-29): Jar und Pack in der Release-CI signieren und vor dem Ablegen prüfen, siehe [TODO](../TODO.md).
 
 **C – große Funktionen auf Java**
-- **Entenstadt Quakenburg** (in Arbeit), [Konzept](concepts/duck-town.md). Zuerst nur auf dem Space-Server einschalten (User, 2026-12-31). Danach die zweite
-  Version mit den Erfindungen.
+- **Entenstadt Quakenburg** (in Arbeit), [Konzept](concepts/duck-town.md). In `master` von Space, noch ohne Release: Stadt mit Comic-Look, Entenmarkt und
+  Missionen. Es fehlen die Bewohner und Fridolin, dann Space 2.7.0. Zuerst nur auf dem Space-Server einschalten (User, 2026-12-31). Danach die zweite
+  Version mit den Erfindungen und der fahrenden Seilbahn.
 - **Akku und Abnutzung** mit Ladepads, alles entschieden: [Konzept](concepts/battery-and-wear.md) (User, 2026-12-31).
 - Zufallsrezepte Phase 2 (Shift-Klick, in Space).
 - 3D-Modelle auf Java nachbessern, je nachdem, was der User in A findet.
@@ -32,7 +32,7 @@ steht, geht parallel (höchstens 4 Agenten). Erledigte Punkte entfernen und den 
 
 ## Stand
 
-Veröffentlicht: CyberEnte **5.3.2**, Core **6.0.4**, Space **2.6.2**, Resource Pack **6.1.0** (Enten von Quakenburg), Java-Addon **2.3.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
+Veröffentlicht: CyberEnte **5.3.3**, Core **6.0.5**, Space **2.6.2**, Resource Pack **6.1.0** (Enten von Quakenburg), Java-Addon **2.3.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
 Offene Prüfungen zu Fahrzeugen, Mond, UFO, Missionen, Hühnern und Zufallsrezepten:
 `docs/next-steps.md` in CyberEnte-Space. Was das Plugin kann, steht in [features.md](features.md), die Entscheidungen in
 [decisions.md](decisions.md).
@@ -47,8 +47,7 @@ UUID-Namen hatten (siehe Stolperfallen).
 
 Gruppe A (2026-12-31, mit Agenten): Core 6.0.3 (`/player` offline wartet auf die Datenbank), CyberEnte 5.3.1 (`/vanish` in `/seen` und `/info`),
 Space 2.6.1 und 2.6.2 (Iris mit eigenem Skin; Belohnungen und eben hingestellte Fahrzeuge überstehen einen Absturz) auf beiden Servern installiert.
-Offen dazu: In Space kann ein Absturz beim Abgeben von Items die Items zurückgeben, obwohl der Fortschritt zählt (zugunsten des Spielers);
-`vehicles/Fleet` hat jetzt 613 Zeilen. Pack 5.2.0 bot Core nie an (Hauptversion unter Core 6), daher Pack 6.0.0, ebenfalls installiert.
+Offen dazu: `vehicles/Fleet` hat jetzt 613 Zeilen. Pack 5.2.0 bot Core nie an (Hauptversion unter Core 6), daher Pack 6.0.0, ebenfalls installiert.
 
 Aufgefallen beim Start:
 
@@ -122,6 +121,11 @@ Verkaufsfenster fallen normal zu Boden oder kommen beim Tod in den Kopf. Mission
   - Bank: alle Konten auf null, **auch auf dem CyberEnte-Server** (gemeinsame Konten). Sonst bleibt der CyberEnte-Server unberührt.
   - Vorher: Backup im Panel **und** die Datenbank getrennt sichern, denn das Panel-Backup enthält sie nicht. In der Datenbank nur Zeilen mit der Server-ID von
     Space löschen, dazu die Konten.
+  - Tabellen: Fast alle haben `scope`. Einzeln behandeln: `space_auction`, `space_race_stakes` und `space_payouts` (liegen bei der Bank, gehören aber nur zu
+    Space), `money_coins` und `space_station_chest_payments` (Spalte `server`). Gelten für beide
+    Server, nicht anfassen: `players`, `vanish_state`, `network_*`, `whitelist_*`, `money_log`.
+  - Zugang: Die Datenbank ist von der Dev-VM aus nicht erreichbar. Der Agent darf dafür **einmalig** den Admin-Zugang nutzen (User, 2026-12-31): nur
+    `s6_cyberente`, erst wenn Space 2.7.0 fertig ist, beide Server leer sind und die Sicherung geprüft ist. Danach gilt die Erlaubnis nicht mehr.
   - Danach: `duck_town` nur dort einschalten.
 - Space-Server: Welten neu erstellen, wenn sich an ihnen etwas geändert hat (User, 2026-12-28), zusammen mit dem Release, das die Änderung bringt. Gemeint sind
   **alle** Welten, auch `world` (User, 2026-12-31). Vorher Backup im Panel, danach ohne weitere Rückfrage und dem User berichten: Bauten und Kisten darin gehen

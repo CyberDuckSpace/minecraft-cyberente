@@ -21,7 +21,7 @@ Status: **in Arbeit** (seit 2026-12-31). Gehört zu Space (Welt `earth`). Was un
 | Aussehen | Entwurf der vier Enten bestätigt (2026-12-31): Bewohner in wechselnden Farben, Händlerin mit Strohhut, Fridolin mit Brille und Rucksack, Professor Zahnrad mit Schutzbrille |
 | Stadtbild | bestätigt (2026-12-31), dazu: schiefe Häuser, lustige Läden, verrückte Technik (Rohrpost, Seilbahn, Rauch), Stadtleben (Kiosk, Bühne, Wäscheleinen). Alles eigene Ideen |
 | Erfindungen | Federleicht-Schirm (langsam fallen), Teichtreter-Stiefel (schneller im Wasser), Aufzieh-Entchen (läuft hinterher), Quakophon (quakt für alle) |
-| Versionen | erste: Stadt, Bewohner, Fridolin, Markt, Missionen, Werkstatt als Kulisse; zweite: Erfindungen, Bank-Ente, Werkstatt-Dienste, Bestzeiten; dritte: 3D-Enten auf Bedrock, Küken |
+| Versionen | erste: Stadt, Bewohner, Fridolin, Markt, Missionen, Werkstatt als Kulisse; zweite: Erfindungen, fahrende Seilbahn über den Teich (User, 2026-12-31), Bank-Ente, Werkstatt-Dienste, Bestzeiten; dritte: 3D-Enten auf Bedrock, Küken |
 
 ## Vorschlag
 
