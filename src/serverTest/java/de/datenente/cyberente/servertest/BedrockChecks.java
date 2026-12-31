@@ -28,22 +28,25 @@ import static de.datenente.cyberente.servertest.ServerTestPlugin.eventually;
 import static de.datenente.cyberente.servertest.ServerTestPlugin.isTrue;
 
 import de.datenente.cyberente.CyberEnteServices;
+import de.datenente.cyberente.features.Feature;
 import de.datenente.cyberente.hibernate.database.HomeDatabase;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.Sign;
 import org.bukkit.block.sign.Side;
+import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.inventory.ItemStack;
 
 /**
  * What is different on Bedrock: menus are forms, the X in their corner is the way out, and nothing in the chat can be clicked.
- * With real players and a database, so Paper only.
+ * With real players and a database.
  */
 final class BedrockChecks {
 
@@ -78,7 +81,7 @@ final class BedrockChecks {
     private void check(String name, String player, Scene scene) {
         this.test.check("Bedrock: " + name, () -> {
             try (BedrockPlayer bedrock = BedrockPlayer.joined(this.test, "Bed" + player)) {
-                this.test.onServer(() -> {
+                bedrock.client().act(() -> {
                     bedrock.player().setOp(true);
                     return true;
                 });
@@ -92,12 +95,12 @@ final class BedrockChecks {
         player.reads("Bedrock");
         try (BedrockPlayer linked = BedrockPlayer.linked(this.test, "BedLinked");
                 TestPlayer java = TestPlayer.joined(this.test, "JavaKnown")) {
-            isTrue(this.test.onServer(() -> isBedrock(linked.player())), "not with a linked account");
-            isTrue(!this.test.onServer(() -> isBedrock(java.player())), "also on Java");
+            isTrue(linked.client().act(() -> isBedrock(linked.player())), "not with a linked account");
+            isTrue(!java.act(() -> isBedrock(java.player())), "also on Java");
         }
     }
 
-    private boolean isBedrock(org.bukkit.entity.Player player) {
+    private boolean isBedrock(Player player) {
         return this.services.getCore().getBedrockPlayers().isBedrock(player);
     }
 
@@ -125,12 +128,12 @@ final class BedrockChecks {
 
     private void tapsMenuItem(BedrockPlayer player) throws Exception {
         player.command("menu item");
-        ItemStack clock = this.test.onServer(
-                () -> Arrays.stream(player.player().getInventory().getContents())
+        ItemStack clock = player.client()
+                .act(() -> Arrays.stream(player.player().getInventory().getContents())
                         .filter(Objects::nonNull)
                         .findFirst()
                         .orElseThrow());
-        this.test.onServer(() -> {
+        player.client().act(() -> {
             player.player().getInventory().clear();
             player.player().getInventory().setItemInMainHand(clock);
             player.client().forgetPackets();
@@ -146,7 +149,7 @@ final class BedrockChecks {
         floor.setYaw(-90);
         player.client().teleport(floor);
         Block block = floor.getBlock().getRelative(2, 1, 0);
-        this.test.onServer(() -> {
+        player.client().act(() -> {
             block.setType(Material.OAK_SIGN, false);
             return true;
         });
@@ -161,19 +164,21 @@ final class BedrockChecks {
         player.form("Zeile 1").type("line0", "Nein").close();
         player.form("Mülleimer");
         isTrue(line(block, 0).equals("Quak"), "written by closing");
-        this.test.onServer(() -> {
+        player.client().act(() -> {
             block.setType(Material.AIR);
             return true;
         });
     }
 
     private String line(Block block, int line) throws Exception {
-        return this.test.onServer(() -> PlainTextComponentSerializer.plainText()
-                .serialize(((Sign) block.getState()).getSide(Side.FRONT).line(line)));
+        return this.test.onRegion(
+                block.getLocation(),
+                () -> PlainTextComponentSerializer.plainText()
+                        .serialize(((Sign) block.getState()).getSide(Side.FRONT).line(line)));
     }
 
     private void readsTabList(BedrockPlayer player) throws Exception {
-        String list = this.test.onServer(() -> {
+        String list = player.client().act(() -> {
             StringBuilder headers = new StringBuilder();
             for (Object sent : player.client().packets().toList()) {
                 if (!sent.getClass().getSimpleName().equals("ClientboundTabListPacket")) continue;
@@ -186,7 +191,7 @@ final class BedrockChecks {
     }
 
     private InventoryType opened(BedrockPlayer player) throws Exception {
-        return this.test.onServer(() -> player.player().getOpenInventory().getType());
+        return player.client().act(() -> player.player().getOpenInventory().getType());
     }
 
     private void readsEveryForm(BedrockPlayer player) throws Exception {
@@ -243,14 +248,12 @@ final class BedrockChecks {
     // region Others
     /** So far away from the spawn, and on something solid. */
     private Location ground(int distance) throws Exception {
-        return this.test.onServer(() -> {
-            Location place = this.test.getServer().getWorlds().getFirst().getSpawnLocation();
-            return place.add(distance, 0, 0).toHighestLocation().add(0.5, 1, 0.5);
-        });
+        Location place = Bukkit.getWorlds().getFirst().getSpawnLocation().add(distance, 0, 0);
+        return this.test.onRegion(place, () -> place.toHighestLocation().add(0.5, 1, 0.5));
     }
 
     private void travels(BedrockPlayer player) throws Exception {
-        this.test.answer("cyberente features enable warps");
+        this.test.switches(this.services, Feature.WARPS, true);
         try {
             Location far = ground(40);
             player.client().teleport(far);
@@ -265,7 +268,7 @@ final class BedrockChecks {
             player.form("teich").press("teich");
             player.reads("Du bist jetzt hier");
             isTrue(
-                    this.test.onServer(() -> player.player().getLocation().distance(far)) < 2,
+                    player.client().act(() -> player.player().getLocation().distance(far)) < 2,
                     "somewhere else than " + far);
             player.command("warp");
             BedrockForm old = player.form("teich");
@@ -273,7 +276,7 @@ final class BedrockChecks {
             old.press("teich");
             player.reads("gibt es nicht");
         } finally {
-            this.test.answer("cyberente features disable warps");
+            this.test.switches(this.services, Feature.WARPS, false);
         }
     }
 
@@ -298,14 +301,14 @@ final class BedrockChecks {
             player.reads("angenommen");
             player.reads("Du bist jetzt bei");
             isTrue(
-                    this.test.onServer(() -> player.player().getLocation().distance(place)) < 3,
+                    player.client().act(() -> player.player().getLocation().distance(place)) < 3,
                     "not at the one who asked");
         }
     }
 
     private void ask(TestPlayer asks, BedrockPlayer asked, String command) throws Exception {
         asked.forget();
-        this.test.onServer(() -> {
+        asks.act(() -> {
             asks.player().setOp(true);
             return asks.player().performCommand(command + " " + asked.player().getName());
         });
@@ -313,12 +316,12 @@ final class BedrockChecks {
 
     private void answersFriends(BedrockPlayer player) throws Exception {
         try (TestPlayer friend = TestPlayer.joined(this.test, "JavaFriend")) {
-            this.test.onServer(() -> {
+            friend.act(() -> {
                 friend.player().setOp(true);
                 return true;
             });
             player.forget();
-            this.test.onServer(() -> friend.player().performCommand("friend add BedFriend"));
+            friend.act(() -> friend.player().performCommand("friend add BedFriend"));
             player.reads("/friend accept JavaFriend");
             player.command("friend");
             player.form("Anfragen (1 an dich)").press("Anfragen (1 an dich)");

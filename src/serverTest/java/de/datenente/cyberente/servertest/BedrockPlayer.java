@@ -51,25 +51,23 @@ final class BedrockPlayer implements AutoCloseable {
     /** Longer than any answer that needs no database. */
     private static final long QUIET_MILLIS = 400;
 
-    private final ServerTestPlugin test;
     private final TestPlayer client;
 
     private volatile @Nullable BedrockForm back;
 
-    private BedrockPlayer(ServerTestPlugin test, TestPlayer client) {
-        this.test = test;
+    private BedrockPlayer(TestPlayer client) {
         this.client = client;
     }
 
     static BedrockPlayer joined(ServerTestPlugin test, String name) throws Exception {
         UUID id = new UUID(0, XUID | ThreadLocalRandom.current().nextLong(1L << 48));
-        return new BedrockPlayer(test, TestPlayer.joined(test, name, id));
+        return new BedrockPlayer(TestPlayer.joined(test, name, id));
     }
 
     /** With a Java account that is linked to his: only Geyser itself says that he plays on Bedrock. */
     static BedrockPlayer linked(ServerTestPlugin test, String name) throws Exception {
-        BedrockPlayer player = new BedrockPlayer(test, TestPlayer.joined(test, name));
-        test.onServer(() -> {
+        BedrockPlayer player = new BedrockPlayer(TestPlayer.joined(test, name));
+        player.client.act(() -> {
             // As a client writes it: the length and the text
             byte[] brand = "\u0006Geyser".getBytes(StandardCharsets.UTF_8);
             Object id =
@@ -87,7 +85,7 @@ final class BedrockPlayer implements AutoCloseable {
         return this.client;
     }
 
-    /** On the server. */
+    /** On his thread. */
     Player player() {
         return this.client.player();
     }
@@ -97,7 +95,7 @@ final class BedrockPlayer implements AutoCloseable {
         this.client.close();
     }
 
-    /** On the server. */
+    /** On his thread. */
     private void send(String handler, String packet, Object... content) throws ReflectiveOperationException {
         TestPlayer.call(this.client.listener(), handler, TestPlayer.create(NETWORK + packet, content));
     }
@@ -105,7 +103,7 @@ final class BedrockPlayer implements AutoCloseable {
     /** From here on {@link #form} and {@link #chat} only know what is new. */
     void forget() throws Exception {
         this.back = null;
-        this.test.onServer(() -> {
+        this.client.act(() -> {
             this.client.forgetPackets();
             return true;
         });
@@ -115,7 +113,7 @@ final class BedrockPlayer implements AutoCloseable {
     /** Runs the command as if he had typed it. */
     void command(String command) throws Exception {
         forget();
-        this.test.onServer(() -> player().performCommand(command));
+        this.client.act(() -> player().performCommand(command));
     }
 
     /** Waits for a form with this text, that can be used on Bedrock; only a newer one than his last answer. */
@@ -124,7 +122,7 @@ final class BedrockPlayer implements AutoCloseable {
         try {
             ServerTestPlugin.eventually(
                     () -> {
-                        found[0] = this.test.onServer(this::last);
+                        found[0] = this.client.act(this::last);
                         return found[0] != null && found[0].all("\n").contains(text);
                     },
                     "");
@@ -135,8 +133,7 @@ final class BedrockPlayer implements AutoCloseable {
         List<String> problems = found[0].problems();
         ServerTestPlugin.isTrue(problems.isEmpty(), "\"" + found[0].title() + "\" has " + problems);
         // Bedrock shows no form in front of a chest, so Geyser would close it
-        InventoryType open =
-                this.test.onServer(() -> player().getOpenInventory().getType());
+        InventoryType open = this.client.act(() -> player().getOpenInventory().getType());
         ServerTestPlugin.isTrue(
                 open == InventoryType.CRAFTING || open == InventoryType.CREATIVE, "a form in front of " + open);
         return found[0];
@@ -156,7 +153,7 @@ final class BedrockPlayer implements AutoCloseable {
     @Nullable BedrockForm newest() throws Exception {
         long end = System.nanoTime() + QUIET_MILLIS * 1_000_000;
         while (System.nanoTime() < end) {
-            BedrockForm form = this.test.onServer(this::last);
+            BedrockForm form = this.client.act(this::last);
             if (form != null) return form;
             if (!chat().isEmpty()) return null;
             Thread.sleep(20);
@@ -167,7 +164,7 @@ final class BedrockPlayer implements AutoCloseable {
     /** After an answer that must not lead anywhere. */
     void noForm() throws Exception {
         Thread.sleep(QUIET_MILLIS);
-        BedrockForm form = this.test.onServer(this::last);
+        BedrockForm form = this.client.act(this::last);
         ServerTestPlugin.isTrue(form == null, form == null ? "" : "another form: " + form.all(" | "));
     }
 
@@ -179,7 +176,7 @@ final class BedrockPlayer implements AutoCloseable {
         forget();
         this.back = back;
         if (click == null) return;
-        this.test.onServer(() -> {
+        this.client.act(() -> {
             send(
                     "handleCustomClickAction",
                     "common.ServerboundCustomClickActionPacket",
@@ -191,7 +188,7 @@ final class BedrockPlayer implements AutoCloseable {
 
     /** Since his last answer or command. */
     String chat() throws Exception {
-        return this.test.onServer(() -> {
+        return this.client.act(() -> {
             List<String> lines = new ArrayList<>();
             for (Object sent : this.client.packets().toList()) {
                 if (!sent.getClass().getSimpleName().equals(CHAT)) continue;
@@ -212,24 +209,24 @@ final class BedrockPlayer implements AutoCloseable {
     // endregion
 
     // region Taps and windows
-    /** A tap into the air: Bedrock only tells that he moves his arm. On the server. */
+    /** A tap into the air: Bedrock only tells that he moves his arm. On his thread. */
     void tap() throws ReflectiveOperationException {
         send("handleAnimate", "game.ServerboundSwingPacket", mainHand());
     }
 
-    /** A tap on a block: a click with what he holds, and he moves his arm. On the server. */
+    /** A tap on a block: a click with what he holds, and he moves his arm. On his thread. */
     void tap(Block block) throws ReflectiveOperationException {
         this.client.rightClick(block);
         tap();
     }
 
-    /** A tap on somebody is an attack. On the server. */
+    /** A tap on somebody is an attack. On his thread. */
     void tap(Entity entity) throws ReflectiveOperationException {
         send("handleAttack", "game.ServerboundAttackPacket", entity.getEntityId());
         tap();
     }
 
-    /** The button for somebody or something he looks at, while he sneaks. On the server. */
+    /** The button for somebody or something he looks at, while he sneaks. On his thread. */
     void useSneaking(Entity entity) throws ReflectiveOperationException {
         Object middle = TestPlayer.create("net.minecraft.world.phys.Vec3", 0.0, entity.getHeight() / 2, 0.0);
         sneak(true);
@@ -237,12 +234,12 @@ final class BedrockPlayer implements AutoCloseable {
         sneak(false);
     }
 
-    /** A tap on a slot of the hotbar. On the server. */
+    /** A tap on a slot of the hotbar. On his thread. */
     void tapSlot(int slot) throws ReflectiveOperationException {
         send("handleSetCarriedItem", "game.ServerboundSetCarriedItemPacket", slot);
     }
 
-    /** The X of a chest. On the server. */
+    /** The X of a chest. On his thread. */
     void closeWindow() throws ReflectiveOperationException {
         Object handle = this.client.handle();
         Object window = TestPlayer.field(handle.getClass(), "containerMenu").get(handle);
@@ -250,7 +247,7 @@ final class BedrockPlayer implements AutoCloseable {
         send("handleContainerClose", "game.ServerboundContainerClosePacket", id);
     }
 
-    /** The button to sneak; in a vehicle it gets out. On the server. */
+    /** The button to sneak; in a vehicle it gets out. On his thread. */
     void sneak(boolean isPressed) throws ReflectiveOperationException {
         Object keys = TestPlayer.create(
                 "net.minecraft.world.entity.player.Input", false, false, false, false, false, isPressed, false);
