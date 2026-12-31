@@ -114,6 +114,7 @@ final class MarkChecks {
             this.test.check("marks: a shared scoreboard shows nothing", () -> onBoards(this::sparesSharedBoards));
             this.test.check("marks: vanished players see each other", () -> onBoards(this::showsVanished));
         } else {
+            this.test.skip("marks: above the head and in the tab list", "Folia has no scoreboard teams");
             this.test.check("marks: below the tab list on Folia", this::showsLines);
         }
     }

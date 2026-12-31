@@ -70,9 +70,12 @@ final class PlayerWindowChecks {
         this.test.check(name, () -> {
             try (TestPlayer staff = TestPlayer.joined(this.test, "Staff" + players);
                     TestPlayer target = TestPlayer.joined(this.test, "Target" + players)) {
-                this.test.onServer(() -> {
+                staff.act(() -> {
                     staff.player().setOp(true);
                     staff.player().getInventory().setItem(GOLD_SLOT, GOLD.clone());
+                    return true;
+                });
+                target.act(() -> {
                     target.player().getInventory().setItem(DIAMOND_SLOT, DIAMONDS.clone());
                     target.player().getEnderChest().setItem(DIAMOND_SLOT, DIAMONDS.clone());
                     return true;
@@ -95,7 +98,7 @@ final class PlayerWindowChecks {
         isTrue(slot(staff, BACKPACK_SLOT).equals(DIAMONDS), "not in the own inventory");
 
         // In: with a shift click, into the first free slot
-        this.test.onServer(() -> {
+        staff.act(() -> {
             staff.shiftClick(staff.ownSlot(GOLD_SLOT));
             return true;
         });
@@ -120,7 +123,7 @@ final class PlayerWindowChecks {
         open(staff, "TargetRace");
         shows(staff, HOTBAR_PLACE + DIAMOND_SLOT, DIAMONDS);
         ItemStack fewer = DIAMONDS.asQuantity(1);
-        this.test.onServer(() -> {
+        target.act(() -> {
             target.player().getInventory().setItem(DIAMOND_SLOT, fewer.clone());
             staff.click(HOTBAR_PLACE + DIAMOND_SLOT);
             return true;
@@ -132,7 +135,7 @@ final class PlayerWindowChecks {
         // Somebody else fills the slot he puts something into
         ItemStack dirt = ItemStack.of(Material.DIRT);
         click(staff, ownSlot(staff, GOLD_SLOT));
-        this.test.onServer(() -> {
+        target.act(() -> {
             target.player().getInventory().setItem(BACKPACK_SLOT, dirt.clone());
             staff.click(BACKPACK_SLOT);
             return true;
@@ -144,18 +147,18 @@ final class PlayerWindowChecks {
 
     private void onlyShows(TestPlayer staff, TestPlayer target) throws Exception {
         PermissionAttachment denied =
-                this.test.onServer(() -> staff.player().addAttachment(this.test, "cyberente.invsee.modify", false));
+                staff.act(() -> staff.player().addAttachment(this.test, "cyberente.invsee.modify", false));
         open(staff, "TargetView");
         shows(staff, HOTBAR_PLACE + DIAMOND_SLOT, DIAMONDS);
         click(staff, HOTBAR_PLACE + DIAMOND_SLOT);
-        this.test.onServer(() -> {
+        staff.act(() -> {
             staff.shiftClick(staff.ownSlot(GOLD_SLOT));
             return true;
         });
         TimeUnit.MILLISECONDS.sleep(LATER_MILLIS);
         owns(staff, 0, GOLD.getAmount());
         owns(target, 2 * DIAMONDS.getAmount(), 0);
-        this.test.onServer(denied::remove);
+        staff.act(denied::remove);
     }
 
     private void changesTheEnderChest(TestPlayer staff, TestPlayer target) throws Exception {
@@ -180,7 +183,7 @@ final class PlayerWindowChecks {
         eventually(() -> onCursor(staff).equals(DIAMONDS), "the diamonds are not on the cursor");
         click(staff, ownSlot(staff, BACKPACK_SLOT));
         shows(staff, HOTBAR_PLACE + DIAMOND_SLOT, ItemStack.empty());
-        this.test.onServer(() -> {
+        staff.act(() -> {
             staff.shiftClick(staff.ownSlot(GOLD_SLOT));
             return true;
         });
@@ -192,7 +195,7 @@ final class PlayerWindowChecks {
         owns(target, DIAMONDS.getAmount(), GOLD.getAmount());
         isTrue(slot(target, DIAMOND_SLOT).isEmpty(), "still has the diamonds");
         // The open window goes on with the player himself
-        this.test.onServer(() -> {
+        target.act(() -> {
             target.player().getInventory().setItem(BACKPACK_SLOT, ItemStack.of(Material.DIRT));
             return true;
         });
@@ -207,9 +210,9 @@ final class PlayerWindowChecks {
 
     // region Players
     private void open(TestPlayer staff, String arguments) throws Exception {
-        isTrue(this.test.onServer(() -> staff.player().performCommand("player " + arguments)), "no /player");
+        isTrue(staff.act(() -> staff.player().performCommand("player " + arguments)), "no /player");
         eventually(
-                () -> this.test.onServer(() -> {
+                () -> staff.act(() -> {
                     Object holder = staff.window().getHolder(false);
                     return holder != null && holder.getClass().getSimpleName().equals("InvseeWindow");
                 }),
@@ -217,37 +220,36 @@ final class PlayerWindowChecks {
     }
 
     private void close(TestPlayer staff) throws Exception {
-        this.test.onServer(() -> {
+        staff.act(() -> {
             staff.player().closeInventory();
             return true;
         });
     }
 
     private void click(TestPlayer player, int place) throws Exception {
-        this.test.onServer(() -> {
+        player.act(() -> {
             player.click(place);
             return true;
         });
     }
 
     private int ownSlot(TestPlayer player, int slot) throws Exception {
-        return this.test.onServer(() -> player.ownSlot(slot));
+        return player.act(() -> player.ownSlot(slot));
     }
 
     private void shows(TestPlayer staff, int place, ItemStack item) throws Exception {
         eventually(
-                () -> this.test.onServer(
-                        () -> orEmpty(staff.window().getItem(place)).equals(item)),
+                () -> staff.act(() -> orEmpty(staff.window().getItem(place)).equals(item)),
                 "the window does not show " + item + " at " + place);
     }
 
     private ItemStack slot(TestPlayer player, int slot) throws Exception {
-        return this.test.onServer(
+        return player.act(
                 () -> orEmpty(player.player().getInventory().getItem(slot)).clone());
     }
 
     private ItemStack onCursor(TestPlayer player) throws Exception {
-        return this.test.onServer(() -> player.player().getItemOnCursor().clone());
+        return player.act(() -> player.player().getItemOnCursor().clone());
     }
 
     private static ItemStack orEmpty(ItemStack item) {
@@ -255,11 +257,11 @@ final class PlayerWindowChecks {
     }
 
     private int count(TestPlayer player, ItemStack item) throws Exception {
-        return this.test.onServer(() -> player.count(item));
+        return player.act(() -> player.count(item));
     }
 
     private void owns(TestPlayer player, int diamonds, int gold) throws Exception {
-        String name = this.test.onServer(player::player).getName();
+        String name = player.act(player::player).getName();
         int foundDiamonds = count(player, DIAMONDS);
         int foundGold = count(player, GOLD);
         isTrue(

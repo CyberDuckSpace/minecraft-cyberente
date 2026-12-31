@@ -36,6 +36,7 @@ import java.util.logging.Handler;
 import java.util.logging.Level;
 import java.util.logging.LogRecord;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
+import org.bukkit.Location;
 import org.bukkit.command.CommandSender;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -116,6 +117,11 @@ public abstract class ServerTestPlugin extends JavaPlugin {
         }
     }
 
+    /** A check this server cannot do; the result names it, so nobody takes it for done. */
+    protected final void skip(String name, String reason) {
+        this.results.add("SKIP " + name + ": " + reason);
+    }
+
     protected static void isTrue(boolean condition, String otherwise) {
         if (!condition) throw new AssertionError(otherwise);
     }
@@ -123,14 +129,23 @@ public abstract class ServerTestPlugin extends JavaPlugin {
     /** Runs {@code action} on the global region and waits for it. */
     protected final <T> T onServer(Callable<T> action) throws Exception {
         CompletableFuture<T> result = new CompletableFuture<>();
-        getServer().getGlobalRegionScheduler().execute(this, () -> {
-            try {
-                result.complete(action.call());
-            } catch (Exception | LinkageError | AssertionError failure) {
-                result.completeExceptionally(failure);
-            }
-        });
+        getServer().getGlobalRegionScheduler().execute(this, () -> complete(result, action));
         return await(result);
+    }
+
+    /** Runs {@code action} on the region of the place and waits for it. */
+    protected final <T> T onRegion(Location place, Callable<T> action) throws Exception {
+        CompletableFuture<T> result = new CompletableFuture<>();
+        getServer().getRegionScheduler().execute(this, place, () -> complete(result, action));
+        return await(result);
+    }
+
+    private static <T> void complete(CompletableFuture<T> result, Callable<T> action) {
+        try {
+            result.complete(action.call());
+        } catch (Exception | LinkageError | AssertionError failure) {
+            result.completeExceptionally(failure);
+        }
     }
 
     /** What the sender of a command with all permissions is told at once. */

@@ -152,12 +152,8 @@ public final class CyberEnteServerTest extends ServerTestPlugin {
         check("the main spawn is in the home world and moves", () -> movesSpawn(services.getMainSpawn()));
         check("a fixed warp comes and goes and cannot be deleted", () -> fixedWarp(services.getWarps()));
         new InventoryChecks(this, services).run();
-        // Folia has no way to let somebody join without a client
-        boolean canJoin = !services.getCore().getPlatform().isFolia();
-        if (canJoin) {
-            new SilentChestChecks(this).run();
-            new DeathSkullChecks(this).run();
-        }
+        new SilentChestChecks(this).run();
+        new DeathSkullChecks(this, services).run();
         if (!DATABASE) {
             check("friends without a database", () -> FriendChecks.failsWithoutDatabase(this, services));
             return;
@@ -173,10 +169,9 @@ public final class CyberEnteServerTest extends ServerTestPlugin {
             isTrue(!clientSuggestions("tpa off").contains("Offline_Olga"), "/tpa knows only who is online");
         });
         new PresenceChecks(this, services).run();
-        if (canJoin) {
-            new VanishTimeChecks(this, services).run();
-            new PlayerWindowChecks(this).run();
-        }
+        new VanishTimeChecks(this, services).run();
+        new PlayerWindowChecks(this).run();
+        new DistanceChecks(this, services).run();
         new FriendChecks(this, services).run();
     }
 
@@ -195,6 +190,12 @@ public final class CyberEnteServerTest extends ServerTestPlugin {
                 isTrue(listed == on, "/" + command + " in the help with the feature " + (on ? "on" : "off"));
             }
         }
+    }
+
+    /** Through the command, and waits until it works: on Folia that is not in the same tick. */
+    void switches(CyberEnteServices services, Feature feature, boolean on) throws Exception {
+        String answer = answer("cyberente features " + (on ? "enable " : "disable ") + feature.word());
+        eventually(() -> services.getFeatures().isOn(feature) == on, "not switched: " + answer);
     }
 
     private List<String> suggestions(String line) throws Exception {
