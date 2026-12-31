@@ -5,26 +5,41 @@ fortgesetzt werden. Pfade relativ zu `src/main/java/de/datenente/cyberente/`.
 
 ## Nächste Punkte
 
-Auf die Frage „Was sind die nächsten Punkte?“ gilt diese Liste, in dieser Reihenfolge. Erledigte
-Punkte entfernen und den Stand anpassen.
+Auf die Frage „Was sind die nächsten Punkte?“ gilt diese Liste, Gruppe für Gruppe (User, 2026-12-31). Was in einer Gruppe
+steht, geht parallel (höchstens 4 Agenten). Erledigte Punkte entfernen und den Stand anpassen.
 
-1. **3D-Modelle** (User, 2026-12-29), Modelle fertig (Pack 5.1.0), fliegende Bolzen gebaut (Space 2.5.0), installiert, im Spiel noch nicht gesehen: Laser Gun, Lasergewehr, Gravitationslaser, Bohrer und Mining-Laser im Stil der Raumschiffe, bisher flache Bilder. Lasergeschosse werden
-   fliegende Bolzen, Treffer und Schaden bleiben. Erst nur Java.
-2. **Abnutzung** (User, 2026-12-29), noch nicht begonnen: Lasergun, Lasergewehr, Bohrer, Mining-Laser und ähnliche Geräte nutzen sich ab und lassen sich reparieren,
-   aufladen oder beides. Auch das Jetpack nutzt die Rüstung ab. Vorher mit dem User klären, was repariert und was geladen wird, wo und womit.
-3. **Updater-Signatur** (User, 2026-12-29): Jar und Pack in der Release-CI signieren und vor dem Ablegen prüfen, siehe [TODO](../TODO.md).
-4. **Absturz** (User, 2026-12-29): Fällt ein harter Absturz genau auf eine Missionsabgabe, kann die Belohnung fehlen. Ein eben hingestelltes Schiff kann weg sein, seine Boxen holt man nach 24 Stunden zurück.
-5. Hinten angestellt (User, 2026-12-29):
-   - 3D-Modelle und Bolzen auch auf Bedrock, wenn sie auf Java gefallen.
-   - Panzerwagen auf Bedrock: Der Turm dreht sich im Modell nicht mit, nur der Schuss folgt.
-   - Flaggen-Shop: eigener Skin für Iris (trägt den von Gaia).
-   - Weitere Planeten nach Verdania: [concepts/space.md](concepts/space.md).
-6. Zurückgestellt: New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
-7. Ganz am Ende (User, 2026-12-30): Entenstadt auf `earth` mit echten Enten als Bewohnern, [Konzept](concepts/duck-town.md).
+**A – schnelle, unabhängige Punkte**
+- `/vanish`: `/seen`, `/info` und Chat verraten unsichtbare Spieler (CyberEnte, [findings](findings.md)).
+- `/player` offline: Bricht die Verbindung zwischen Speichern und Antwort ab, kann ein Item fehlen (Core).
+- **Absturz** (User, 2026-12-29): Fällt ein harter Absturz genau auf eine Missionsabgabe, kann die Belohnung fehlen. Ein eben hingestelltes Schiff kann
+  weg sein, seine Boxen holt man nach 24 Stunden zurück (Space).
+- Flaggen-Shop: Iris bekommt einen eigenen Skin, der zum NPC passt (User, 2026-12-31; trägt bisher den von Gaia).
+- Beim User: **3D-Modelle** im Spiel ansehen (Laser Gun, Lasergewehr, Gravitationslaser, Bohrer, Mining-Laser, fliegende Bolzen; Pack 5.1.0,
+  Space 2.5.0, installiert) und die **Abnutzung** entscheiden: was repariert und was geladen wird, wo und womit.
+
+**B – Grundlagen**
+- Große Klassen schneiden (`CyberEnte`, `utils/ChatImage`, Core `updater/PluginEntry`).
+- Folia in der CI.
+- Mit simulierten Spielern: Inventare je Weltgruppe, `/player`-Fenster, Truhen im Vanish, Kopf nach dem Tod.
+- Danach **Updater-Signatur** (User, 2026-12-29): Jar und Pack in der Release-CI signieren und vor dem Ablegen prüfen, siehe [TODO](../TODO.md).
+
+**C – große Funktionen auf Java**
+- **Abnutzung** (User, 2026-12-29): Lasergun, Lasergewehr, Bohrer, Mining-Laser und ähnliche Geräte nutzen sich ab und lassen sich reparieren,
+  aufladen oder beides. Auch das Jetpack nutzt die Rüstung ab. Braucht die Entscheidungen aus A.
+- Zufallsrezepte Phase 2 (Shift-Klick, in Space).
+- 3D-Modelle auf Java nachbessern, je nachdem, was der User in A findet.
+
+**D – Bedrock**
+- Erst die Bedrock-Zweige in Space und CyberEnte testen.
+- Dann parallel: Panzerwagen (der Turm dreht sich im Modell nicht mit, nur der Schuss folgt) und 3D-Modelle mit Bolzen auf Bedrock.
+
+**E – zum Schluss**
+- Entenstadt auf `earth` mit echten Enten als Bewohnern, [Konzept](concepts/duck-town.md) (User, 2026-12-31: vor den Planeten).
+- Weitere Planeten nach Verdania (New Dimensions): [concepts/space.md](concepts/space.md).
 
 ## Stand
 
-Veröffentlicht: CyberEnte **5.3.0**, Core **6.0.1**, Space **2.6.0** (auf beiden Servern, Core 6.0.1 kommt per `autoUpdate`), Resource Pack **5.1.0** (3D-Modelle), Java-Addon **2.3.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
+Veröffentlicht: CyberEnte **5.3.0**, Core **6.0.2**, Space **2.6.0** (alle drei auf beiden Servern installiert), Resource Pack **5.1.0** (3D-Modelle), Java-Addon **2.3.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
 Offene Prüfungen zu Fahrzeugen, Mond, UFO, Missionen, Hühnern und Zufallsrezepten:
 `docs/next-steps.md` in CyberEnte-Space. Was das Plugin kann, steht in [features.md](features.md), die Entscheidungen in
 [decisions.md](decisions.md).
@@ -39,7 +54,7 @@ UUID-Namen hatten (siehe Stolperfallen).
 
 Aufgefallen beim Start:
 
-- Behoben in Core 6.0.2 (PR #36): Hinweis statt falscher Warnung bei leerem `network.database`, Muster der Flaggen in Menüs, Home-Namen nach
+- Behoben in Core 6.0.2 (installiert 2026-12-31): Hinweis statt falscher Warnung bei leerem `network.database`, Muster der Flaggen in Menüs, Home-Namen nach
   einem Datenbank-Ausfall beim Join. `features.station_building` hat Space beim Umstellen der Config selbst entfernt.
 - Der Updater hat Geyser 2.13.0 (Build 1360) installiert: Bedrock-Verbindung prüfen.
 
