@@ -26,25 +26,11 @@ package de.datenente.cyberente.chat;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.awt.image.PixelGrabber;
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.net.Inet6Address;
-import java.net.InetAddress;
-import java.net.URI;
-import java.net.UnknownHostException;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
-import java.time.Duration;
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
-import java.util.Locale;
 import javax.imageio.ImageIO;
-import javax.imageio.ImageReader;
-import javax.imageio.stream.ImageInputStream;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TextComponent;
 import net.kyori.adventure.text.format.TextColor;
@@ -52,47 +38,12 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 /**
- * Renders images as chat lines. Downloading is blocking I/O: call {@link #imageFromURL(String)}
- * (and everything taking a URL) only from an async thread.
- *
- * <p>Downloads are hardened against SSRF and resource exhaustion: only http/https, no
- * loopback/private/link-local targets (checked again on every redirect), connect/read timeouts, a
- * size limit and a pixel limit checked before decoding.
+ * Renders images as chat lines. Downloading (see {@link ImageDownload}) is blocking I/O: call
+ * {@link #imageFromURL(String)} (and everything taking a URL) only from an async thread.
  */
 public class ChatImage {
 
-    public static final int MAX_DOWNLOAD_BYTES = 5 * 1024 * 1024;
-    public static final int MAX_IMAGE_DIMENSION = 4096;
-    static final int MAX_REDIRECTS = 3;
-    static final Duration CONNECT_TIMEOUT = Duration.ofSeconds(5);
-    static final Duration REQUEST_TIMEOUT = Duration.ofSeconds(10);
-
-    static final HttpClient HTTP_CLIENT = HttpClient.newBuilder()
-            .connectTimeout(CONNECT_TIMEOUT)
-            .followRedirects(HttpClient.Redirect.NEVER)
-            .build();
-
-    /** Thrown when an image is rejected; the message is meant for the player. */
-    public static class ImageRejectedException extends IOException {
-        /** Key in messages.json for the player. */
-        final String key;
-
-        final Object[] replacements;
-
-        public ImageRejectedException(String key, Object... replacements) {
-            super(key);
-            this.key = key;
-            this.replacements = replacements;
-        }
-
-        public String key() {
-            return this.key;
-        }
-
-        public Object[] replacements() {
-            return this.replacements.clone();
-        }
-    }
+    private static final ImageDownload DOWNLOAD = new ImageDownload();
 
     // region Sending
     /**
@@ -152,7 +103,7 @@ public class ChatImage {
     }
     // endregion
 
-    // region Download and validation
+    // region Conversion
     /**
      * Download and decode an image. Blocking, call async.
      * @param imageUrl the image URL (http or https, public host only)
@@ -161,165 +112,9 @@ public class ChatImage {
      * @throws IOException if the download fails
      */
     public static BufferedImage imageFromURL(String imageUrl) throws IOException {
-        URI uri;
-        try {
-            uri = URI.create(imageUrl);
-        } catch (IllegalArgumentException ex) {
-            throw new ImageRejectedException("chatimage.reject.invalid-url");
-        }
-
-        for (int redirects = 0; ; redirects++) {
-            validateUri(uri);
-            HttpRequest request = HttpRequest.newBuilder(uri)
-                    .timeout(REQUEST_TIMEOUT)
-                    .header("Accept", "image/*")
-                    .GET()
-                    .build();
-
-            HttpResponse<InputStream> response;
-            try {
-                response = HTTP_CLIENT.send(request, HttpResponse.BodyHandlers.ofInputStream());
-            } catch (InterruptedException ex) {
-                Thread.currentThread().interrupt();
-                throw new IOException("Image download interrupted.", ex);
-            }
-
-            int status = response.statusCode();
-            if (status >= 300 && status < 400) {
-                response.body().close();
-                String location = response.headers().firstValue("Location").orElse(null);
-                if (location == null || redirects >= MAX_REDIRECTS) {
-                    throw new ImageRejectedException("chatimage.reject.redirects");
-                }
-                try {
-                    uri = uri.resolve(location);
-                } catch (IllegalArgumentException ex) {
-                    throw new ImageRejectedException("chatimage.reject.redirect");
-                }
-                continue;
-            }
-            if (status != 200) {
-                response.body().close();
-                throw new ImageRejectedException("chatimage.reject.http-status", status);
-            }
-
-            long contentLength =
-                    response.headers().firstValueAsLong("Content-Length").orElse(-1);
-            if (contentLength > MAX_DOWNLOAD_BYTES) {
-                response.body().close();
-                throw tooLarge();
-            }
-
-            try (InputStream body = response.body()) {
-                return decodeBounded(readBounded(body));
-            }
-        }
+        return DOWNLOAD.image(imageUrl);
     }
 
-    /**
-     * Rejects non-http(s) URLs and hosts that resolve to local or private addresses (SSRF).
-     *
-     * <p>Known limitation (DNS rebinding): the host is resolved here and again by the
-     * {@link HttpClient} when it connects, so a DNS server answering with a public address first
-     * and an internal one second could bypass this check. Pinning the checked address is not
-     * possible with the JDK client (the {@code Host} header is restricted and TLS needs the host
-     * name). Accepted because {@code /ci} is restricted to OPs ({@code cyberente.chatimage}).
-     */
-    static void validateUri(URI uri) throws ImageRejectedException {
-        String scheme = uri.getScheme() == null ? "" : uri.getScheme().toLowerCase(Locale.ROOT);
-        if (!scheme.equals("http") && !scheme.equals("https")) {
-            throw new ImageRejectedException("chatimage.reject.scheme");
-        }
-        String host = uri.getHost();
-        if (host == null || host.isBlank() || uri.getUserInfo() != null) {
-            throw new ImageRejectedException("chatimage.reject.invalid-url");
-        }
-
-        InetAddress[] addresses;
-        try {
-            addresses = InetAddress.getAllByName(host);
-        } catch (UnknownHostException ex) {
-            throw new ImageRejectedException("chatimage.reject.unknown-host");
-        }
-        for (InetAddress address : addresses) {
-            if (isInternalAddress(address)) {
-                throw new ImageRejectedException("chatimage.reject.internal");
-            }
-        }
-    }
-
-    static boolean isInternalAddress(InetAddress address) {
-        if (address.isLoopbackAddress()
-                || address.isSiteLocalAddress()
-                || address.isLinkLocalAddress()
-                || address.isAnyLocalAddress()
-                || address.isMulticastAddress()) {
-            return true;
-        }
-        byte[] bytes = address.getAddress();
-        if (address instanceof Inet6Address) {
-            // Unique local addresses fc00::/7
-            if ((bytes[0] & 0xFE) == 0xFC) return true;
-            // IPv4-mapped / -compatible: check the embedded IPv4 address
-            boolean mapped = true;
-            for (int i = 0; i < 10; i++) mapped &= bytes[i] == 0;
-            if (mapped
-                    && ((bytes[10] == (byte) 0xFF && bytes[11] == (byte) 0xFF) || (bytes[10] == 0 && bytes[11] == 0))) {
-                try {
-                    return isInternalAddress(
-                            InetAddress.getByAddress(new byte[] {bytes[12], bytes[13], bytes[14], bytes[15]}));
-                } catch (UnknownHostException ex) {
-                    return true;
-                }
-            }
-            return false;
-        }
-        int first = bytes[0] & 0xFF;
-        int second = bytes[1] & 0xFF;
-        // 0.0.0.0/8, carrier-grade NAT 100.64.0.0/10
-        return first == 0 || (first == 100 && second >= 64 && second <= 127);
-    }
-
-    static byte[] readBounded(InputStream body) throws IOException {
-        ByteArrayOutputStream out = new ByteArrayOutputStream();
-        byte[] buffer = new byte[8192];
-        int read;
-        while ((read = body.read(buffer)) != -1) {
-            if (out.size() + read > MAX_DOWNLOAD_BYTES) throw tooLarge();
-            out.write(buffer, 0, read);
-        }
-        return out.toByteArray();
-    }
-
-    /** Decodes the image, checking its dimensions from the header first (no decompression bombs). */
-    static BufferedImage decodeBounded(byte[] data) throws IOException {
-        try (ImageInputStream input = ImageIO.createImageInputStream(new ByteArrayInputStream(data))) {
-            Iterator<ImageReader> readers = input == null ? null : ImageIO.getImageReaders(input);
-            if (readers == null || !readers.hasNext()) {
-                throw new ImageRejectedException("chatimage.reject.format");
-            }
-            ImageReader reader = readers.next();
-            try {
-                reader.setInput(input, true, true);
-                int width = reader.getWidth(0);
-                int height = reader.getHeight(0);
-                if (width <= 0 || height <= 0 || width > MAX_IMAGE_DIMENSION || height > MAX_IMAGE_DIMENSION) {
-                    throw new ImageRejectedException("chatimage.reject.dimensions", MAX_IMAGE_DIMENSION);
-                }
-                return reader.read(0);
-            } finally {
-                reader.dispose();
-            }
-        }
-    }
-
-    static ImageRejectedException tooLarge() {
-        long megabytes = MAX_DOWNLOAD_BYTES / (1024 * 1024);
-        return new ImageRejectedException("chatimage.reject.file-size", megabytes);
-    }
-    // endregion
-
-    // region Conversion
     /**
      * Get the image from the input stream
      * @param inputStream the input stream
