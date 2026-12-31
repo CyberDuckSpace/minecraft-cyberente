@@ -22,8 +22,7 @@ Veröffentlicht: CyberEnte **5.3.3**, Core **6.0.6**, Space **2.7.0**, Resource 
   Schuss, Bohrkopf dreht sich und Mining-Laser glüht beim Arbeiten, leichtes Pulsieren in Ruhe (beim Gravitationslaser kreist der Ring).
 
 **D – Bedrock**
-- Erst die Bedrock-Zweige in Space und CyberEnte testen.
-- Dann parallel: Panzerwagen (der Turm dreht sich im Modell nicht mit, nur der Schuss folgt) und 3D-Modelle der Waffen mit Animationen und Bolzen auf Bedrock.
+- Parallel: Panzerwagen (der Turm dreht sich im Modell nicht mit, nur der Schuss folgt) und 3D-Modelle der Waffen mit Animationen und Bolzen auf Bedrock.
 
 **E – zum Schluss**
 - Weitere Planeten nach Verdania (New Dimensions): [concepts/space.md](concepts/space.md).
