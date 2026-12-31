@@ -3,7 +3,7 @@
 Stand: 2026-12-31. Nur Plan und Stand; was im Spiel noch zu prüfen ist, steht in [open-checks.md](open-checks.md).
 Auf „Was sind die nächsten Punkte?“ gilt diese Liste, Gruppe für Gruppe. Was in einer Gruppe steht, geht parallel. Erledigtes entfernen.
 
-Veröffentlicht: CyberEnte **5.3.3**, Core **6.0.6**, Space **2.7.0**, Resource Pack **6.3.1**, Java-Addon **2.3.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
+Veröffentlicht: CyberEnte **5.3.3**, Core **6.0.7**, Space **2.7.0**, Resource Pack **6.3.1**, Java-Addon **2.3.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
 
 ## Reihenfolge
 
@@ -27,4 +27,6 @@ Veröffentlicht: CyberEnte **5.3.3**, Core **6.0.6**, Space **2.7.0**, Resource 
 
 **E – zum Schluss**
 - Weitere Planeten nach Verdania (New Dimensions): [concepts/space.md](concepts/space.md).
-- **Tutorial für den ganzen Server** (User, 2026-12-31): mit Kamerafahrten und der Geschichte. Umfang, Geschichte und Ablauf vor dem Bau mit dem User klären.
+- **Tutorial für den ganzen Server** (User, 2026-12-31): mit Kamerafahrten und der Geschichte. Man kommt als neuer Rekrut in der Hauptstation an, die Leiter der
+  Stationen zeigen Mond, Mars und die anderen Welten, am Ende gibt es die erste Mission. Startet beim ersten Beitritt, jederzeit überspringbar, mit einem Befehl noch
+  einmal. Den genauen Ablauf vor dem Bau mit dem User klären.
