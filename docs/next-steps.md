@@ -20,6 +20,7 @@ Veröffentlicht: CyberEnte **5.3.3**, Core **6.0.5**, Space **2.6.2**, Resource 
   - **Quakenburg** ([Konzept](concepts/duck-town.md)): Stadt, Bewohner, Fridolin, Entenmarkt und Missionen sind in `master`. Offen: Die Straße zur Stadt fehlt
     in manchen Welten.
   - **Akku und Abnutzung** ([Konzept](concepts/battery-and-wear.md)): mit Ladepads und einer Upgrade-Bank auf jeder Hauptbasis.
+- **Doku schlanker,** direkt nach Space 2.7.0 und dem Reset (User, 2026-12-31): die Doku von Space und `configuration.md` hier nach Themen aufteilen und kürzen.
 - **Quakenburg, zweite Version:** Erfindungen, fahrende Seilbahn, Bank-Ente, Werkstatt-Dienste, Bestzeiten.
 - **Zufallsrezepte Phase 2:** Shift-Klick nachbauen, [Konzept](https://github.com/CyberDuckSpace/minecraft-cyberente-space/blob/master/docs/random-recipes.md).
 - 3D-Modelle auf Java nachbessern, je nachdem, was der User in A findet.
