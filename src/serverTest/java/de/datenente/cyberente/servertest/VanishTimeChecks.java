@@ -102,6 +102,8 @@ final class VanishTimeChecks {
             CyberEnteServerTest.eventually(
                     () -> this.told.stream().anyMatch(line -> line.contains(last)),
                     "/" + command + " " + argument + " without " + last + ": " + this.told);
+            // The rest of a list comes in the same tick; it must not end up in the next answer
+            VanishTimeChecks.this.test.onServer(() -> true);
             return String.join("\n", this.told);
         }
 
@@ -187,7 +189,7 @@ final class VanishTimeChecks {
     }
 
     private void vanishes(TestPlayer player) throws Exception {
-        this.test.onServer(() -> this.services.getVanish().toggle(player.player()));
+        player.act(() -> this.services.getVanish().toggle(player.player()));
     }
 
     private void joinedStored(TestPlayer player) throws Exception {

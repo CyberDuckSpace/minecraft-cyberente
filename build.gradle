@@ -13,7 +13,7 @@ version = project.property("version")
 // Versions shared by compileOnly and the test server (runServer/runFolia)
 def serverVersion = "26.2"
 // Release of CyberEnte-Core: the library and the plugin the test server downloads
-def coreVersion = "6.0.6"
+def coreVersion = "6.0.7"
 // A jar built locally instead of the release: ./gradlew build -PcoreJar=/path/CyberEnte-Core-paper.jar
 def localCore = providers.gradleProperty("coreJar").orNull
 def core = localCore ? files(localCore) : "de.datenente:CyberEnte-Core:${coreVersion}@jar"
@@ -147,6 +147,11 @@ tasks.register("serverTest", xyz.jpenilla.runpaper.task.RunServer) {
         new File(folder, "server.properties").text = "server-port=0\nonline-mode=false\nlevel-type=flat\naccepts-transfers=true\n"
         new File(data, "config.json").text = '{"configVersion": 1, "installSpace": false}'
         new File(data, "updater.json").text = '{"enabled": false}'
+        // One region at a time would hide what goes wrong between two of them
+        if (folia) {
+            new File(folder, "config").mkdirs()
+            new File(folder, "config/paper-global.yml").text = "threaded-regions:\n  threads: 4\n"
+        }
         // As the core left it when friends and the blindness were there
         def settings = [configVersion: 1, friends: [enabled: true], blindness: [enabled: false]]
         if (database != null) {
@@ -162,6 +167,15 @@ tasks.register("serverTest", xyz.jpenilla.runpaper.task.RunServer) {
         def result = new File(folder, "server-test.txt")
         if (!result.exists()) throw new GradleException("The server stopped before the checks were done")
         def lines = result.readLines()
+        // The server catches these itself, so no check fails: a wrong thread (Folia), a task, a listener or a step of the stop that throws
+        def caught = ~/^\[[^]]*] (.*(Thread failed main thread check|generated an exception|Could not pass event|Error during .* on disable).*)/
+        new File(folder, "logs/latest.log").readLines().collect {
+            (it =~ caught).with { found ->
+                found.find() ? found.group(1).take(200) : null
+            }
+        }.findAll().unique().each {
+            lines.add("FAIL error in the log of the server: " + it)
+        }
         lines.each { logger.lifecycle(it) }
         if (lines.any {
                     it.startsWith("FAIL")

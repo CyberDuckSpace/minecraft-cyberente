@@ -26,6 +26,7 @@ package de.datenente.cyberente.servertest;
 import static de.datenente.cyberente.servertest.ServerTestPlugin.eventually;
 import static de.datenente.cyberente.servertest.ServerTestPlugin.isTrue;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 import org.bukkit.Bukkit;
@@ -49,6 +50,7 @@ final class SilentChestChecks {
     private static final String LID = "ClientboundBlockEventPacket";
     private static final int GOLD_SLOT = 30;
     private static final int OWN_SLOT = 20;
+    private static final int NEAR = 16;
     /** Enough for the lid and for a few syncs. */
     private static final long TICKS_MILLIS = 300;
 
@@ -91,8 +93,9 @@ final class SilentChestChecks {
         this.test.check(name, () -> {
             try (TestPlayer staff = TestPlayer.joined(this.test, "ChestStaff");
                     TestPlayer guest = TestPlayer.joined(this.test, "ChestGuest")) {
-                Stage stage = this.test.onServer(() -> {
-                    World world = Bukkit.getWorlds().getFirst();
+                World world = Bukkit.getWorlds().getFirst();
+                Location place = new Location(world, 20, 0, 20);
+                Stage stage = this.test.onRegion(place, () -> {
                     Block block = world.getHighestBlockAt(20, 20).getRelative(0, 1, 0);
                     block.setType(kind);
                     return new Stage(staff, guest, block);
@@ -101,7 +104,7 @@ final class SilentChestChecks {
                 staff.teleport(beside);
                 guest.teleport(beside);
                 try {
-                    this.test.onServer(() -> {
+                    staff.act(() -> {
                         staff.player().setOp(true);
                         staff.player().getInventory().setItem(GOLD_SLOT, GOLD.clone());
                         if (kind != Material.ENDER_CHEST) stage.chest().setItem(0, DIAMONDS.clone());
@@ -109,12 +112,12 @@ final class SilentChestChecks {
                     });
                     scene.play(stage);
                 } finally {
-                    this.test.onServer(() -> {
+                    this.test.onRegion(place, () -> {
                         if (stage.block.getState(false) instanceof Container container) {
                             container.getInventory().clear();
                         }
                         stage.block.setType(Material.AIR);
-                        stage.block.getWorld().getEntitiesByClass(Item.class).forEach(Item::remove);
+                        items(stage).forEach(Item::remove);
                         return true;
                     });
                 }
@@ -126,19 +129,19 @@ final class SilentChestChecks {
     private void opensSilently(Stage stage) throws Exception {
         // First as everybody, so it is certain that the guest would notice
         open(stage);
-        this.test.onServer(() -> {
+        stage.staff.act(() -> {
             isTrue(!stage.chest().getViewers().isEmpty(), "does not open at all");
             return true;
         });
-        eventually(() -> this.test.onServer(() -> hearsIt(stage)), "the guest hears nothing before");
-        eventually(() -> this.test.onServer(() -> seesLid(stage)), "the guest sees no lid before");
+        eventually(() -> stage.staff.act(() -> hearsIt(stage)), "the guest hears nothing before");
+        eventually(() -> stage.staff.act(() -> seesLid(stage)), "the guest sees no lid before");
         close(stage);
         // The lid closes and sounds later
-        eventually(() -> this.test.onServer(() -> hearsIt(stage)), "does not close");
+        eventually(() -> stage.staff.act(() -> hearsIt(stage)), "does not close");
 
         vanish(stage);
         open(stage);
-        this.test.onServer(() -> {
+        stage.staff.act(() -> {
             isTrue(DIAMONDS.equals(stage.staff.window().getItem(0)), "he does not see the items");
             return true;
         });
@@ -149,7 +152,7 @@ final class SilentChestChecks {
 
     private void noticesNothing(Stage stage) throws Exception {
         TimeUnit.MILLISECONDS.sleep(TICKS_MILLIS);
-        this.test.onServer(() -> {
+        stage.staff.act(() -> {
             isTrue(!hearsIt(stage), "the guest hears it");
             isTrue(!seesLid(stage), "the guest sees the lid");
             isTrue(
@@ -173,14 +176,14 @@ final class SilentChestChecks {
     }
 
     private void opensTheEnderChest(Stage stage) throws Exception {
-        this.test.onServer(() -> {
+        stage.staff.act(() -> {
             stage.staff.player().getEnderChest().setItem(0, DIAMONDS.clone());
             return true;
         });
         vanish(stage);
         open(stage);
         noticesNothing(stage);
-        this.test.onServer(() -> {
+        stage.staff.act(() -> {
             isTrue(DIAMONDS.equals(stage.staff.window().getItem(0)), "not his ender chest");
             stage.staff.shiftClick(0);
             isTrue(stage.staff.player().getEnderChest().isEmpty(), "took nothing out");
@@ -192,13 +195,13 @@ final class SilentChestChecks {
     private void changesTheChest(Stage stage) throws Exception {
         vanish(stage);
         open(stage);
-        this.test.onServer(() -> {
+        stage.staff.act(() -> {
             stage.staff.click(0);
             stage.staff.click(stage.staff.ownSlot(OWN_SLOT));
             return true;
         });
-        eventually(() -> this.test.onServer(() -> stage.chest().isEmpty()), "the chest still has the diamonds");
-        this.test.onServer(() -> {
+        eventually(() -> stage.staff.act(() -> stage.chest().isEmpty()), "the chest still has the diamonds");
+        stage.staff.act(() -> {
             stage.staff.shiftClick(stage.staff.ownSlot(GOLD_SLOT));
             // Right away: the last change must not wait for the next tick
             stage.staff.player().closeInventory();
@@ -207,19 +210,19 @@ final class SilentChestChecks {
         });
         TimeUnit.MILLISECONDS.sleep(TICKS_MILLIS);
         has(stage, DIAMONDS.getAmount(), 0, 0);
-        isTrue(this.test.onServer(() -> stage.staff.count(GOLD)) == 0, "the gold is there twice");
+        isTrue(stage.staff.act(() -> stage.staff.count(GOLD)) == 0, "the gold is there twice");
     }
 
     private void showsChanges(Stage stage) throws Exception {
         vanish(stage);
         open(stage);
-        this.test.onServer(() -> {
+        stage.staff.act(() -> {
             stage.chest().setItem(0, null);
             stage.chest().setItem(5, GOLD.clone());
             return true;
         });
         eventually(
-                () -> this.test.onServer(() -> stage.staff.window().getItem(0) == null
+                () -> stage.staff.act(() -> stage.staff.window().getItem(0) == null
                         && GOLD.equals(stage.staff.window().getItem(5))),
                 "still shows the old items");
     }
@@ -228,7 +231,7 @@ final class SilentChestChecks {
     private void takesNothingTwice(Stage stage) throws Exception {
         vanish(stage);
         open(stage);
-        this.test.onServer(() -> {
+        stage.staff.act(() -> {
             stage.chest().setItem(0, DIAMONDS.asQuantity(4));
             stage.staff.click(0);
             isTrue(stage.staff.count(DIAMONDS) == DIAMONDS.getAmount(), "took nothing");
@@ -242,24 +245,24 @@ final class SilentChestChecks {
     private void losesTheChest(Stage stage) throws Exception {
         vanish(stage);
         open(stage);
-        this.test.onServer(() -> {
+        stage.staff.act(() -> {
             stage.staff.click(0);
             stage.staff.click(stage.staff.ownSlot(OWN_SLOT));
             isTrue(stage.guest.player().breakBlock(stage.block), "not broken");
             return true;
         });
         TimeUnit.MILLISECONDS.sleep(TICKS_MILLIS);
-        this.test.onServer(() -> {
+        stage.staff.act(() -> {
             isTrue(!stage.staff.window().contains(Material.DIAMOND), "the window is still open");
             isTrue(stage.staff.count(DIAMONDS) == 0, "he has them, too");
             return true;
         });
-        int left = this.test.onServer(() -> stage.guest.count(DIAMONDS) + onGround(stage));
+        int left = stage.staff.act(() -> stage.guest.count(DIAMONDS) + onGround(stage));
         isTrue(left == DIAMONDS.getAmount(), left + " diamonds are left");
     }
 
     private void rollsLoot(Stage stage) throws Exception {
-        this.test.onServer(() -> {
+        stage.staff.act(() -> {
             stage.chest().clear();
             Chest chest = (Chest) stage.block.getState();
             chest.setLootTable(LootTables.SIMPLE_DUNGEON.getLootTable());
@@ -267,7 +270,7 @@ final class SilentChestChecks {
         });
         vanish(stage);
         open(stage);
-        this.test.onServer(() -> {
+        stage.staff.act(() -> {
             isTrue(!stage.chest().getViewers().isEmpty(), "not the chest itself");
             isTrue(!((Chest) stage.block.getState(false)).hasLootTable(), "no loot");
             return true;
@@ -277,12 +280,12 @@ final class SilentChestChecks {
 
     // region Players
     private void vanish(Stage stage) throws Exception {
-        isTrue(this.test.onServer(() -> stage.staff.player().performCommand("vanish")), "no /vanish");
-        eventually(() -> this.test.onServer(() -> !stage.guest.player().canSee(stage.staff.player())), "not vanished");
+        isTrue(stage.staff.act(() -> stage.staff.player().performCommand("vanish")), "no /vanish");
+        eventually(() -> stage.staff.act(() -> !stage.guest.player().canSee(stage.staff.player())), "not vanished");
     }
 
     private void open(Stage stage) throws Exception {
-        this.test.onServer(() -> {
+        stage.staff.act(() -> {
             stage.guest.forgetPackets();
             stage.staff.rightClick(stage.block);
             return true;
@@ -292,15 +295,19 @@ final class SilentChestChecks {
     }
 
     private void close(Stage stage) throws Exception {
-        this.test.onServer(() -> {
+        stage.staff.act(() -> {
             stage.guest.forgetPackets();
             stage.staff.player().closeInventory();
             return true;
         });
     }
 
+    private static Collection<Item> items(Stage stage) {
+        return stage.block.getWorld().getNearbyEntitiesByType(Item.class, stage.block.getLocation(), NEAR);
+    }
+
     private static int onGround(Stage stage) {
-        return stage.block.getWorld().getEntitiesByClass(Item.class).stream()
+        return items(stage).stream()
                 .map(Item::getItemStack)
                 .filter(DIAMONDS::isSimilar)
                 .mapToInt(ItemStack::getAmount)
@@ -308,7 +315,7 @@ final class SilentChestChecks {
     }
 
     private void has(Stage stage, int staff, int chest, int ground) throws Exception {
-        this.test.onServer(() -> {
+        stage.staff.act(() -> {
             int inChest = TestPlayer.count(stage.chest(), DIAMONDS);
             int onGround = onGround(stage);
             int withStaff = stage.staff.count(DIAMONDS);

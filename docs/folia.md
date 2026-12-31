@@ -25,6 +25,7 @@ Im Plugin abstrahiert durch `scheduler/TaskScheduler` (siehe [architecture.md](a
 2. **Delay ≥ 1 Tick** bei Global/Region/Entity-Scheduler (`runDelayed`, `runAtFixedRate`). `0` → `IllegalArgumentException`. Nur der `AsyncScheduler` akzeptiert 0.
 3. **Keine eigenen Executors** (`Executors.newScheduledThreadPool`) für Bukkit-Arbeit – deren Threads besitzen keine Region.
 4. **`teleportAsync` nie mit `.get()`** blockieren – auf Paper friert das den Main-Thread ein (Deadlock-Gefahr beim Chunk-Laden), auf Folia den Region-Thread. Stattdessen `.thenAccept(...)`. Arbeit im Callback, die die Welt anfasst, wieder über Region-/Entity-Scheduler einplanen.
+   Wer in einem Fahrzeug sitzt, wird auf Folia nicht teleportiert (`false`): vorher `leaveVehicle()`, wie in `back/Teleports`.
 5. **Entity-Scheduler hat einen `retired`-Callback** – wird aufgerufen, wenn die Entity entfernt wurde. Ersetzt `isValid()`-Prüfungen aus fremden Threads.
 6. **Geteilter Zustand thread-sicher**: Maps, die aus Events geschrieben werden (`AFKDetector`, `DeathSkullListener`), als `ConcurrentHashMap`. Events kommen auf Folia aus verschiedenen Region-Threads.
 7. **Welt-weite Entity-Iteration** (`world.getEntities()` + `remove()`) ist auf Folia nicht erlaubt – Entities selbst tracken und über ihren Scheduler entfernen.
@@ -97,6 +98,10 @@ Im Plugin abstrahiert durch `scheduler/TaskScheduler` (siehe [architecture.md](a
 | Todesnachrichten, `/cyberente help`, Befehle allgemein | im Thread des Spielers (Event bzw. Befehl), kein Scheduler nötig | – |
 
 ## Auf Folia testen
+
+`./gradlew serverTest -PtestFolia -PtestServer=26.3 -PtestDatabase=<host:port>` prüft Core und CyberEnte auf Folia, auch in der CI (Job `folia`). Simulierte
+Spieler (`TestPlayer`) laufen dort in ihrer Region: Zugriffe auf sie über `act()`, auf Blöcke ohne Spieler über `onRegion()`. Jede Region hat einen eigenen
+Thread, falsche Zugriffe lassen den Test scheitern. Was Folia nicht kann, steht als `SKIP` mit Grund im Ergebnis.
 
 `build.gradle` nutzt `xyz.jpenilla.run-paper`: `./gradlew runServer` startet Paper (Ordner `run/`),
 `./gradlew runFolia` Folia (Ordner `run-folia/`), beide mit Minecraft 26.2 und

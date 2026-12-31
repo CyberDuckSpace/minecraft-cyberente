@@ -13,7 +13,7 @@ Zwei Server, eine Datenbank (`s6_cyberente`), Daten je Server getrennt, nur Bank
 Alles andere braucht eine Freigabe. Neue Funktionen schaltet der User selbst ein (`/space features`).
 
 **Stand:** Der Space-Server wurde am 2026-12-31 mit Space 2.7.0 komplett zurückgesetzt, dort ist jede Funktion von Space an. Auf dem CyberEnte-Server bleiben
-Quakenburg und Akku aus, bis der User sie freigibt.
+Quakenburg und Akku aus, bis die zweite Version von Quakenburg fertig ist (User, 2026-12-31).
 
 ## Ablauf
 
@@ -30,7 +30,8 @@ Quakenburg und Akku aus, bis der User sie freigibt.
 
 ## Zugang
 
-- **Panel:** Client-API von `panel.privategsm.de`, der Schlüssel liegt auf der Dev-VM. Hochladen geht nicht, der Knoten ist von dort nicht erreichbar.
+- **Panel:** Client-API von `panel.privategsm.de`, der Schlüssel liegt auf der Dev-VM. Hoch- und Herunterladen geht über den WireGuard-Tunnel der VM
+  (seit 2026-12-31); ist er weg, bleibt nur `files/pull`.
 - **Dateien holen** mit `files/pull` und immer mit `filename`: Sonst heißt die Datei von GitHub nach einer UUID, und Paper lädt sie nicht.
 - **Datenbank:** von der Dev-VM aus nicht erreichbar. Der Admin-Zugang für den Reset war einmalig und gilt nicht mehr.
 - **Geyser-Erweiterung** (`CyberEnte-Space-Geyser.jar`, für `bedrock_cars`) von Hand nach `plugins/Geyser-Spigot/extensions/`, der Updater kennt sie nicht.

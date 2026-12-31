@@ -64,6 +64,9 @@ public class StairSittingListener implements Listener {
      */
     static final double STAND_UP_HEIGHT = 1.0;
 
+    /** Further away than this the game does not put anybody who gets up. */
+    private static final double NEXT_TO_SEAT = 4;
+
     static final BlockFace[] SIDES = {BlockFace.NORTH, BlockFace.EAST, BlockFace.SOUTH, BlockFace.WEST};
 
     final Plugin plugin;
@@ -197,6 +200,8 @@ public class StairSittingListener implements Listener {
     /** Puts the player on top of the stair, keeping their view, if there is room for them. */
     static void standUp(Player player, Location target) {
         if (!player.isOnline() || player.isInsideVehicle() || player.getWorld() != target.getWorld()) return;
+        // He got up because he travels: he is somewhere else by now
+        if (player.getLocation().distanceSquared(target) > NEXT_TO_SEAT * NEXT_TO_SEAT) return;
         Block feet = target.getBlock();
         if (!feet.isPassable() || !feet.getRelative(BlockFace.UP).isPassable()) return;
         Location location = target.clone();
