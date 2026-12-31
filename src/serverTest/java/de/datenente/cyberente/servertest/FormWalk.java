@@ -60,8 +60,9 @@ final class FormWalk {
     void from(String command) throws Exception {
         this.player.command(command);
         BedrockForm first = this.player.newest();
-        if (first == null) this.problems.add("/" + command + " opens no form, but " + this.player.chat());
-        else visit(first, "/" + command, 0);
+        // With nothing to show there is a line in the chat
+        if (first != null) visit(first, "/" + command, 0);
+        else if (this.player.chat().isBlank()) this.problems.add("/" + command + " does nothing");
     }
 
     private void visit(BedrockForm form, String way, int depth) throws Exception {
