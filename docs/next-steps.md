@@ -8,32 +8,41 @@ fortgesetzt werden. Pfade relativ zu `src/main/java/de/datenente/cyberente/`.
 Auf die Frage „Was sind die nächsten Punkte?“ gilt diese Liste, in dieser Reihenfolge. Erledigte
 Punkte entfernen und den Stand anpassen.
 
-1. **Daten je Server** (User, 2026-12-30, [ADR-074](decisions.md#adr-074-eigene-daten-je-server-in-der-gemeinsamen-datenbank)): Beide Live-Server teilen
-   sich `s6_cyberente` und überschreiben sich Inventare, Homes und Flaggen. Gebaut und getestet (Servertests Core 121, CyberEnte 102, Space 560), veröffentlicht: Core 6.0.0, CyberEnte
-   5.3.0, Space 2.6.0 (2026-12-31), noch nicht installiert. Auf beiden Servern ist `autoUpdate` für die drei
-   Plugins aus (2026-12-30, `/update autoupdate <plugin> off`), weil beide Server zugleich umstellen müssen: Der erste benennt die gemeinsamen
-   Tabellen in `old_*` um. Nach dem Merge: Backup im Panel (ältestes löschen, Limit 5), beide Server stoppen, alle drei Jars ablegen,
-   in `updater.json` die Pack-Adresse auf `CyberDuckSpace/…` setzen, starten, Bank prüfen, `autoUpdate` wieder an. [Plan](concepts/server-data.md).
-2. **3D-Modelle** (User, 2026-12-29), Modelle fertig (Pack 5.1.0), fliegende Bolzen gebaut (Space 2.5.0), installiert, im Spiel noch nicht gesehen: Laser Gun, Lasergewehr, Gravitationslaser, Bohrer und Mining-Laser im Stil der Raumschiffe, bisher flache Bilder. Lasergeschosse werden
+1. **3D-Modelle** (User, 2026-12-29), Modelle fertig (Pack 5.1.0), fliegende Bolzen gebaut (Space 2.5.0), installiert, im Spiel noch nicht gesehen: Laser Gun, Lasergewehr, Gravitationslaser, Bohrer und Mining-Laser im Stil der Raumschiffe, bisher flache Bilder. Lasergeschosse werden
    fliegende Bolzen, Treffer und Schaden bleiben. Erst nur Java.
-3. **Abnutzung** (User, 2026-12-29), noch nicht begonnen: Lasergun, Lasergewehr, Bohrer, Mining-Laser und ähnliche Geräte nutzen sich ab und lassen sich reparieren,
+2. **Abnutzung** (User, 2026-12-29), noch nicht begonnen: Lasergun, Lasergewehr, Bohrer, Mining-Laser und ähnliche Geräte nutzen sich ab und lassen sich reparieren,
    aufladen oder beides. Auch das Jetpack nutzt die Rüstung ab. Vorher mit dem User klären, was repariert und was geladen wird, wo und womit.
-4. **Updater-Signatur** (User, 2026-12-29): Jar und Pack in der Release-CI signieren und vor dem Ablegen prüfen, siehe [TODO](../TODO.md).
-5. **Absturz** (User, 2026-12-29): Fällt ein harter Absturz genau auf eine Missionsabgabe, kann die Belohnung fehlen. Ein eben hingestelltes Schiff kann weg sein, seine Boxen holt man nach 24 Stunden zurück.
-6. Hinten angestellt (User, 2026-12-29):
+3. **Updater-Signatur** (User, 2026-12-29): Jar und Pack in der Release-CI signieren und vor dem Ablegen prüfen, siehe [TODO](../TODO.md).
+4. **Absturz** (User, 2026-12-29): Fällt ein harter Absturz genau auf eine Missionsabgabe, kann die Belohnung fehlen. Ein eben hingestelltes Schiff kann weg sein, seine Boxen holt man nach 24 Stunden zurück.
+5. Hinten angestellt (User, 2026-12-29):
    - 3D-Modelle und Bolzen auch auf Bedrock, wenn sie auf Java gefallen.
    - Panzerwagen auf Bedrock: Der Turm dreht sich im Modell nicht mit, nur der Schuss folgt.
    - Flaggen-Shop: eigener Skin für Iris (trägt den von Gaia). In der Auswahl fehlt das Muster der Flagge, `MenuIcon` in Core kopiert keine Banner-Muster.
    - Weitere Planeten nach Verdania: [concepts/space.md](concepts/space.md).
-7. Zurückgestellt: New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
-8. Ganz am Ende (User, 2026-12-30): Entenstadt auf `earth` mit echten Enten als Bewohnern, [Konzept](concepts/duck-town.md).
+6. Zurückgestellt: New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
+7. Ganz am Ende (User, 2026-12-30): Entenstadt auf `earth` mit echten Enten als Bewohnern, [Konzept](concepts/duck-town.md).
 
 ## Stand
 
-Veröffentlicht: CyberEnte **5.3.0**, Core **6.0.0**, Space **2.6.0** (installiert sind 5.2.0, 5.4.0 und 2.5.0), Resource Pack **5.1.0** (3D-Modelle), Java-Addon **2.3.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
+Veröffentlicht: CyberEnte **5.3.0**, Core **6.0.0**, Space **2.6.0** (alle drei auf beiden Servern installiert), Resource Pack **5.1.0** (3D-Modelle), Java-Addon **2.3.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
 Offene Prüfungen zu Fahrzeugen, Mond, UFO, Missionen, Hühnern und Zufallsrezepten:
 `docs/next-steps.md` in CyberEnte-Space. Was das Plugin kann, steht in [features.md](features.md), die Entscheidungen in
 [decisions.md](decisions.md).
+
+## Übergabe (2026-12-31)
+
+Daten je Server ([ADR-074](decisions.md#adr-074-eigene-daten-je-server-in-der-gemeinsamen-datenbank)) ist auf beiden Servern installiert: Backup im Panel
+(„vor Daten je Server“), beide gestoppt, Core 6.0.0, CyberEnte 5.3.0 und Space 2.6.0 abgelegt, in `updater.json` das Pack auf `CyberDuckSpace/…`, erst der
+CyberEnte-Server, dann der Space-Server gestartet, `autoUpdate` wieder an. Die alten Tabellen heißen `old_*`, die Bankkonten sind übernommen (`/coins top` auf
+dem Space-Server), die Server-IDs stammen aus `storage-server.txt`. Die Server waren dabei rund 8,5 Stunden aus, weil die Jars nach dem Pull einen
+UUID-Namen hatten (siehe Stolperfallen).
+
+Aufgefallen beim Start:
+
+- Core warnt bei leerem `network.database` noch, Server mit derselben Datenbank „überschreiben sich ihre Daten“. Das stimmt seit ADR-074 nicht mehr, der Text ist
+  zu ändern (`network/Network#warnAboutSettings`).
+- Space meldet `features.station_building` in `config.json` als unbekannt (Altwert, wird ignoriert).
+- Der Updater hat Geyser 2.13.0 (Build 1360) installiert: Bedrock-Verbindung prüfen.
 
 ## Übergabe (2026-12-30)
 
@@ -192,6 +201,8 @@ Regeln und Konventionen stehen in [agents/rules.md](agents/rules.md) und
   filtern. Folia hat nicht für jede Version stabile Builds (26.2 nur `BETA`). Fill verlangt einen User-Agent mit
   Kontakt-Link. `./gradlew runServer`/`runFolia` starten die Server-Jar aus dem Gradle-Cache
   (`~/.gradle/caches/run-task-jars/…`) – `/update server install` dort nicht ausführen.
+- **Pull im Panel:** Ohne Dateinamen benennt `files/pull` eine Datei von GitHub-Releases nach der UUID im Weiterleitungsziel, Paper lädt
+  sie dann nicht. Immer `filename` mitgeben oder danach umbenennen. Hochladen geht von der Dev-VM nicht, der Knoten ist von dort nicht erreichbar.
 - **`List.of(...).contains(null)`** wirft NPE (auch in `ResourcePackTarget#oldest` getroffen) –
   `stream().anyMatch(Objects::isNull)` nehmen.
 - **`settings.restart-script`:** Paper hat dafür keine API (`Bukkit.spigot().getConfig()` ist zum Entfernen
