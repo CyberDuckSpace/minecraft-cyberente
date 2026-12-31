@@ -230,6 +230,7 @@ Sie liegen in der Tabelle `group_inventories`, je Spieler und Gruppe eine Zeile.
 |---|---|
 | `journal/<uuid>.<version>.<gruppe>.json` | noch nicht in der Datenbank; wird beim nächsten Join nachgeholt. **Nie löschen** |
 | `owed/<uuid>.<nummer>.json` | Item aus einer unterbrochenen Änderung mit `/player`; der Bearbeiter bekommt es beim nächsten Join. **Nie löschen** |
+| `edits/<nummer>.<spieler>.<schlüssel>.….json` | Änderung mit `/player` an einem Offline-Spieler, deren Ausgang noch offen ist; wird beim nächsten Start geklärt, erst dann bekommt der Bearbeiter sein Item aus `owed/`. **Nie löschen** (ab Core 6.0.5) |
 | `wipes.json` | Wann `/player … clear` zuletzt alle oder einen Spieler geleert hat; alles Ältere zählt nicht mehr. **Nie löschen**, sonst kommen alte Items zurück |
 | `conflicts/…` | Kopien, die durch neuere Items ersetzt wurden; nur zum Nachsehen |
 | `<gruppe>_<uuid>.json.imported` | alte Datei, schon übernommen |

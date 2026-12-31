@@ -890,8 +890,10 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
   - Beim Join gilt „lieber doppelt als weg“ (ADR-050). Erledigte Nummern stehen im PDC, also in derselben Datei wie die
     Items: Nach einem Absturz wird nichts zweimal gemacht.
   - Vor jeder Änderung stehen die Items des Bearbeiters in einer Datei (`inventory/owed/`), bis er sie sicher hat. So
-    gehen sie auch bei Absturz, Serverstopp oder Quit nicht verloren. Mitten in einer Änderung kann ein Item dadurch
-    doppelt entstehen.
+    gehen sie auch bei Absturz, Serverstopp oder Quit nicht verloren. Mitten in einer Änderung an einem Online-Spieler
+    kann ein Item dadurch doppelt entstehen.
+  - Offline-Änderungen stehen vor dem Senden in `inventory/edits/` (Core 6.0.5). Bleibt der Ausgang durch Stopp oder
+    Absturz offen, fragt Core beim nächsten Start mit demselben Schlüssel nach; bis dahin bekommt der Bearbeiter nichts.
 - **Konsequenzen:** Spieler, die seit dem Update nicht da waren, haben noch keine Kopie und sind offline nicht sichtbar.
   Nach einem Absturz ist die Kopie bis zu 5 Minuten alt. Das Protokoll wird nicht gelöscht. Level und XP zeigt
   `/invsee` nicht.
