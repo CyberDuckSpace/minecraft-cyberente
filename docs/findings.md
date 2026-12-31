@@ -5,7 +5,7 @@ hier eintragen, behobene wieder entfernen. Pfade relativ zu `src/main/java/de/da
 
 | Punkt | Details | Status |
 |---|---|---|
-| Cheat-Sperre | `CheatBlockListener` nur mit `features.cheatBlock` in `config.json` (Standard aus): bricht jeden Spielmodus-Wechsel außer Survival ab und kollidiert mit Creative-Welten und `/gm`. | bewusst |
+| Cheat-Sperre | `CheatBlockListener` nur mit `cheatBlock` in `config.json` (Standard aus): bricht jeden Spielmodus-Wechsel außer Survival ab und kollidiert mit Creative-Welten und `/gm`. | bewusst |
 | Home-Tab-Cache | Ist die DB beim Join nicht erreichbar, bleibt der Cache der Home-Namen bis zum nächsten Join oder `set`/`delete` leer. | offen |
 | `/ci` DNS-Rebinding | Host wird vor dem Verbinden geprüft, `HttpClient` löst erneut auf – theoretisch umgehbar. Nur OPs (`utils/ChatImage#validateUri`). | akzeptiert |
 | Alte Home-Namen | Homes mit Zeichen außerhalb `[\p{L}\p{N}_-]` sind per `/home` nicht erreichbar (ADR-014). | akzeptiert |

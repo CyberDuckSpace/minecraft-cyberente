@@ -79,6 +79,7 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
 | [069](#adr-069-flaggen-in-cyberente-space) | Flaggen in CyberEnte-Space | umgesetzt |
 | [070](#adr-070-space-coins-als-item-und-coins) | Space Coins als Item und `/coins` | umgesetzt |
 | [071](#adr-071-befehle-beim-passenden-plugin-ein-fenster-für-alle-schalter) | Befehle beim passenden Plugin, ein Fenster für alle Schalter | umgesetzt |
+| [074](#adr-074-eigene-daten-je-server-in-der-gemeinsamen-datenbank) | Eigene Daten je Server in der gemeinsamen Datenbank | entschieden |
 
 ## ADR-001: Ein Scheduler-Interface für Paper und Folia
 
@@ -184,7 +185,7 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
 
 ## ADR-017: Flaggen aus Block-Display-Spalten, Daten in der DB
 
-- **Kontext:** Länderflaggen sollen im Wind wehen, ohne Resource Pack und auf Paper, Folia und Canvas. Details: [concepts/flags.md](https://github.com/keksgauner/minecraft-cyberente-space/blob/master/docs/concepts/flags.md) in Space.
+- **Kontext:** Länderflaggen sollen im Wind wehen, ohne Resource Pack und auf Paper, Folia und Canvas. Details: [concepts/flags.md](https://github.com/CyberDuckSpace/minecraft-cyberente-space/blob/master/docs/concepts/flags.md) in Space.
 - **Entscheidung:** Pro Spalte und Farbe ein `BlockDisplay`, die Spalten werden als Kette alle `flagUpdatePeriod` Ticks neu ausgerichtet, der Client interpoliert. Animiert wird nur, wenn ein Spieler die Flagge trackt. Platziert wird mit einem Flaggen-Item (Banner mit PDC-Daten), abgebaut per Linksklick auf unsichtbare `Interaction`-Entities. Entities sind nicht persistent (wie ADR-013); die Flaggen liegen in der Tabelle `flags` und werden bei `ChunkLoadEvent` gespawnt (Folia: `runAt`, Animation per `runOnTimer` am Anker-Display). Bedrock-Spieler sehen einen unsichtbaren Marker-Rüstungsständer an der Mast-Spitze, der das Item `cyberente:flag_<id>` trägt; Geyser zeigt dafür ein wehendes Modell aus dem Resource Pack (ab v2.2.0). Nur für mitgelieferte Entwürfe. Ein Fake-Banner per `sendBlockChange` geht nicht (Geyser-Spigot zeigt es schwarz).
 - **Konsequenzen:** 15–45 Displays pro Flagge (Limit `flagMaxDisplays`, `flagMaxPerChunk`). Ohne DB keine neuen Flaggen. Bedrock-Modell und Abbauen per Hand müssen noch mit Geyser getestet werden. Eigene Entwürfe aus `plugins/CyberEnte/flags.json` sind auf Bedrock nicht zu sehen.
 - **Ergänzung:** Die Flaggen gehören seit ADR-069 zu Space.
@@ -255,7 +256,7 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
   - Eigene Datei `plugins/CyberEnte/updater.json` (`notify`, Liste `plugins`, Block `resourcePack`); `notify` wandert aus `storage.json` dorthin (der alte Schlüssel `updater` in `storage.json` wird ignoriert und beim Speichern entfernt). Fehlende Felder werden ergänzt.
   - Quellen als **Strategy** `UpdateSource`: `GitHubSource` (SHA-256 aus `SHA256SUMS.txt`, sonst nur Hinweis „ohne Prüfsumme nicht installierbar“), `ModrinthSource` (`/v2/project/<slug>/version`, Filter Loader + laufende MC-Version, nur `version_type` `release`, SHA-512 aus `files[].hashes`), `ManualSource` (keine verlässliche Quelle, nur Link). Gleiche Regeln wie ADR-025: HTTPS, User-Agent `CyberEnte-Updater`, Größenlimits, gleiche Hauptversion installierbar, höhere nur Hinweis, Temp-Datei, Prüfsumme, Backup, atomarer Move unter dem Jar-Namen des laufenden Plugins, kein Auto-Neustart. Installierte Version über `getPluginMeta().getVersion()`, locker gelesen (führende Zahlen + Build-Nummer); unvergleichbar → nur Hinweis. Nicht installierte Plugins werden übersprungen.
   - Standardliste: Geyser-Spigot (Modrinth `geyser`, dort nur `beta`-Builds → `versionTypes` mit `beta`), floodgate (für Paper weder auf Modrinth noch als GitHub-Release → `source: none`, nur Link), ViaVersion, ViaBackwards, ViaRewind, InteractionVisualizer, NBTAPI, Plan, BlueMap (Modrinth, installierbar). Calculator ist ein eigenes Plugin ohne Quelle und steht nicht in der Liste.
-  - **Resource Pack** (`keksgauner/minecraft-cyberente-resource-pack`, gleiche Hauptversion wie CyberEnte): Java – das Plugin sendet das Pack beim Join selbst (`Player#sendResourcePacks`, feste Pack-UUID, Release-Link, SHA-1, Prompt aus `messages.json`, `required` aus der Config); die SHA-1 kommt aus der Release-Beschreibung und wird gegen das einmal geladene Zip geprüft (bei Abweichung kein Wechsel, Warnung). Der aktive Stand (Link, SHA-1, Version) steht in `updater-state.json` und wird nach dem Neustart ohne API-Aufruf gesendet; ein neuer Hash lässt den Client neu laden. Bedrock – `.mcpack` nach `<geyserFolder>/packs/`, `geyser_mappings.json` nach `<geyserFolder>/custom_mappings/` (Backup, atomar), **nur mit `SHA256SUMS.txt`**, sonst nur Hinweis; installierte Version aus `manifest.json` im `.mcpack`. `server.properties` bleibt unverändert, ein gesetztes `resource-pack` gibt eine Warnung im Log.
+  - **Resource Pack** (`CyberDuckSpace/minecraft-cyberente-resource-pack`, gleiche Hauptversion wie CyberEnte): Java – das Plugin sendet das Pack beim Join selbst (`Player#sendResourcePacks`, feste Pack-UUID, Release-Link, SHA-1, Prompt aus `messages.json`, `required` aus der Config); die SHA-1 kommt aus der Release-Beschreibung und wird gegen das einmal geladene Zip geprüft (bei Abweichung kein Wechsel, Warnung). Der aktive Stand (Link, SHA-1, Version) steht in `updater-state.json` und wird nach dem Neustart ohne API-Aufruf gesendet; ein neuer Hash lässt den Client neu laden. Bedrock – `.mcpack` nach `<geyserFolder>/packs/`, `geyser_mappings.json` nach `<geyserFolder>/custom_mappings/` (Backup, atomar), **nur mit `SHA256SUMS.txt`**, sonst nur Hinweis; installierte Version aus `manifest.json` im `.mcpack`. `server.properties` bleibt unverändert, ein gesetztes `resource-pack` gibt eine Warnung im Log.
   - **Neustart-Hinweis:** Nach jeder Installation, die einen Neustart braucht (Plugin, Fremd-Plugin, Bedrock-Pack), bekommen OPs (`cyberente.update`) bei jedem Join einen Hinweis mit Klick (`suggest_command`), bis der Server neu startet.
   - **`/cyberente restart [sekunden|cancel]`** (Permission `cyberente.restart`, OP): Countdown (Standard 30 s, 1–3600) mit Broadcasts auf dem Global-Scheduler, `cancel` bricht ab. `restart.mode` in `storage.json`: Standard `stop` (Panel startet den Server nach dem Stopp selbst neu; Entscheidung des Users), alternativ `auto` (Neustart über `Bukkit.restart()`, wenn `settings.restart-script` aus `spigot.yml` gesetzt ist und die Datei existiert, sonst `Bukkit.shutdown()`), `restart`, `stop`.
 - **Konsequenzen:** Ein Ziel = `UpdateTarget` (`PluginTarget`, `ResourcePackTarget`), der `Updater` kennt nur das Interface. Reine Logik (Versionsvergleich, Modrinth-/Release-Parsing, SHA-1 aus der Beschreibung, `manifest.json`, Auswahl, Zustände, Restart-Modus, Countdown, Config) ist ohne Server getestet. `spigot.yml` wird selbst gelesen, weil Paper `settings.restart-script` nicht als API anbietet (`Bukkit.spigot().getConfig()` ist zum Entfernen markiert). Sicherheitsgrenze wie ADR-025: Prüfsummen schützen vor kaputten Downloads, nicht vor einem kompromittierten Konto oder Release; Signierung bleibt offen.
@@ -473,7 +474,7 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
     (`api.papermc.io`) wird nicht mehr gepflegt. Builds ohne gültige SHA-256 werden nicht angeboten; ein Opt-out wie
     `requireChecksum: false` gibt es für die Server-Jar nicht. Der Parameter `?channel=` wird nicht genutzt
     (`builds/latest` ignoriert ihn), gefiltert wird im Plugin. Fill verlangt einen User-Agent mit Kontakt: der
-    Updater schickt jetzt überall `CyberEnte-Updater (+https://github.com/keksgauner/minecraft-cyberente)`.
+    Updater schickt jetzt überall `CyberEnte-Updater (+https://github.com/CyberDuckSpace/minecraft-cyberente)`.
   - **Kanal** wie `preReleases`: `server.preReleases` in `updater.json` (Standard `[]` = `STABLE`/`RECOMMENDED`),
     `beta` → `BETA`, `alpha` → `ALPHA`, `any` beide; `rc`/`snapshot` ohne Wirkung. Pre-Release-Versionen von
     Minecraft (mit `-`, z. B. `26.4-rc-1`) werden nur mit `alpha` gelistet. Im Spiel
@@ -757,7 +758,7 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
 
 ## ADR-045: Zufallsrezepte-Welt mit fester Vertauschung
 
-- **Kontext:** In einer eigenen Welt soll jedes Rezept etwas anderes ergeben ([Konzept](https://github.com/keksgauner/minecraft-cyberente-space/blob/master/docs/random-recipes.md)).
+- **Kontext:** In einer eigenen Welt soll jedes Rezept etwas anderes ergeben ([Konzept](https://github.com/CyberDuckSpace/minecraft-cyberente-space/blob/master/docs/random-recipes.md)).
 - **Entscheidung:**
   - Die Ergebnisse aller Rezepte werden mit einem Seed gemischt und reihum abgebildet. So entsteht nichts, was vorher
     nicht herstellbar war, und die Zuordnung bleibt bis zum nächsten `/recipes reshuffle` gleich.
@@ -1185,3 +1186,48 @@ Format: Kontext → Entscheidung → Konsequenzen. Datum: 2026-11-29.
   - `/tpo` und `/tphere <spieler|all>` teleportieren sofort, `/tpahere all` fragt alle. Nur OPs, je mit eigener Permission.
   - Upgrade-Bank im Kreativmodus: nichts wird verlangt, der Preis steht trotzdem da.
 - **Status:** umgesetzt, noch nicht installiert
+
+## ADR-074: Eigene Daten je Server in der gemeinsamen Datenbank
+
+- **Kontext:** Der CyberEnte- und der Space-Server nutzen beide `s6_cyberente` als eigene Datenbank, `network.database` ist leer. Inventare, Homes, Flaggen und
+  Truhen kennen keinen Server; weil `worldGroups` auf beiden leer ist, teilen sich beide Server je Spieler die Zeile `default` und überschreiben sich.
+- **Entscheidung (User, 2026-12-30):**
+  - Jeder Server bekommt eine feste UUID, mit der er seine Daten verknüpft. Alles bleibt in einer Datenbank.
+  - Inventare bleiben in der Datenbank (für `/player`), aber getrennt je Server. `/player` kann den Server wählen, Standard ist der eigene.
+  - Neue Tabellen mit Server-UUID statt neuer Spalten, die alten bleiben unverändert als Sicherung (Datenbank nur additiv).
+  - Umstieg: Die neuen Tabellen starten leer, die alten Zeilen werden nicht übernommen. Jeder Server speichert beim ersten Join, was der Spieler dort gerade
+    hat. So kommen keine Stände vom Space-Server auf den CyberEnte-Server, und kein aktuelles Inventar wird überschrieben.
+- **Struktur (User, 2026-12-30):** Die beiden Server sind getrennte Konzepte (CyberEnte Vanilla und aktiv gespielt, Space bisher nur getestet).
+  - Die Server-UUID ist in allen Spielerdaten ein zusätzlicher Schlüssel: Inventare, Homes, Freunde, Party, Einstellungen, Spielzeit und Tode,
+    Geld, Missionen und alle Space-Daten (Flaggen, Lager, Truhen, Fracht, Fahrzeuge). Gemeinsam bleiben nur Technik-Tabellen (Whitelist, Netzwerk).
+  - Config je Server (User, 2026-12-30), Entwurf in `CyberEnte-Core/config.json`:
+    ```json
+    "network": {
+      "enabled": true,
+      "database": "",
+      "server": {
+        "name": "cyberente",
+        "id": "3f2a9c1e-…",
+        "java":    { "host": "mc.cookieplanet.de", "port": 27010 },
+        "bedrock": { "host": "", "port": 27013 },
+        "features": { "sharedChat": true, "sharedPlayers": true, "sharedJoins": true, "switching": true, "switchEffect": true },
+        "sync": { "bank": ["bank"] }
+      },
+      "servers": [ { "name": "space", "id": "b71d04aa-…", "sync": { "bank": ["bank"] } } ]
+    }
+    ```
+    Aufbau (User, 2026-12-30): Alles zum eigenen Server steht in `server`; `features` ersetzt `chat`, `playerList`, `joinMessages`, `switching` und
+    `switchEffect` (bleiben Schalter, nicht in `sync`). In `servers` stehen nur Name, ID und `sync`, Adressen und Features der anderen holt Core aus der
+    Datenbank. Alte Configs stellt Core über eine neue `configVersion` selbst um.
+    `sync` ordnet Gruppen ihre Datenarten zu; was in keiner Gruppe steht, liegt unter der eigenen ID, also getrennt. Gleiche Gruppe für dieselbe
+    Datenart heißt geteilt, eine Datenart doppelt meldet Core. Standard ist `"bank": ["bank"], "whitelist": ["whitelist"]`, neue Server kommen so in die Liste. Datenarten:
+    `inventories`, `homes`, `friends`, `party`, `settings`, `stats`, `wallet`, `bank`, `missions`, `space`, `whitelist`. Dazu Config-Umbau aller Plugins, siehe Plan.
+  - Spielzeit und Tode je Server, die Befehle zeigen zusätzlich die Summe. Missionsfortschritt je Server.
+  - Freunde und Party getrennt, Geld auf dem Server startet neu, Auktion, Rennen und Auszahlungen gehören zur Datenart `bank`.
+  - Alte Tabellen umbenennen (`old_…`), neue mit sauberen Namen; Ausnahme von „nur additiv“, vorher Backup. Beim Wechsel der Gruppe kopiert Core vom
+    alten Schlüssel nur, was der neue noch nicht hat; die Gruppe behält ihre Daten, die alten bleiben als Sicherung (User,
+    2026-12-30, statt „aktuellste Version“). Umsetzung: `@DataOf` an den Entities, `ScopeMoves`, letzter Schlüssel je Tabelle in
+    `data-keys.json` von Core; Party, offene Inventar-Änderungen und Ereignisse werden nicht kopiert.
+  - Umstieg: Nur Inventare zählen (beim ersten Join speichern, siehe oben). Alles andere startet neu, die alten Tabellen bleiben als Sicherung.
+    Die Bank bleibt erhalten.
+- **Status:** entschieden, nicht begonnen

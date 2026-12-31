@@ -1,15 +1,15 @@
 [submodule "other/minecraft-cyberente-resource-pack"]
 	path = other/minecraft-cyberente-resource-pack
-	url = https://github.com/keksgauner/minecraft-cyberente-resource-pack
+	url = https://github.com/CyberDuckSpace/minecraft-cyberente-resource-pack
 [submodule "other/minecraft-cyberente-core"]
 	path = other/minecraft-cyberente-core
-	url = https://github.com/keksgauner/minecraft-cyberente-core
+	url = https://github.com/CyberDuckSpace/minecraft-cyberente-core
 [submodule "other/minecraft-cyberente-space"]
 	path = other/minecraft-cyberente-space
-	url = https://github.com/keksgauner/minecraft-cyberente-space
+	url = https://github.com/CyberDuckSpace/minecraft-cyberente-space
 [submodule "other/minecraft-cyberente-java-addon"]
 	path = other/minecraft-cyberente-java-addon
-	url = https://github.com/keksgauner/minecraft-cyberente-java-addon
+	url = https://github.com/CyberDuckSpace/minecraft-cyberente-java-addon
 [submodule "other/minecraft-cyberente-bedrock-addon"]
 	path = other/minecraft-cyberente-bedrock-addon
-	url = https://github.com/keksgauner/minecraft-cyberente-bedrock-addon
+	url = https://github.com/CyberDuckSpace/minecraft-cyberente-bedrock-addon

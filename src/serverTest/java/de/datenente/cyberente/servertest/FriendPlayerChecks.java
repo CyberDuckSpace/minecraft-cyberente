@@ -221,7 +221,7 @@ final class FriendPlayerChecks {
 
     /** What the servers told each other about him. */
     private List<String> told(FakePlayer player) throws Exception {
-        return this.checks.texts("SELECT kind FROM friend_events WHERE actorUuid = '" + id(player)
+        return this.checks.texts("SELECT kind" + this.checks.of("friend_events") + " AND actorUuid = '" + id(player)
                 + "' AND kind IN ('ONLINE', 'OFFLINE') ORDER BY id");
     }
 
@@ -231,8 +231,8 @@ final class FriendPlayerChecks {
     }
 
     private String server(FakePlayer player) throws Exception {
-        List<String> found =
-                this.checks.texts("SELECT server FROM friend_players WHERE playerUuid = '" + id(player) + "'");
+        List<String> found = this.checks.texts(
+                "SELECT server" + this.checks.of("friend_players") + " AND playerUuid = '" + id(player) + "'");
         return found.isEmpty() ? "?" : found.getFirst();
     }
 
@@ -270,7 +270,8 @@ final class FriendPlayerChecks {
         this.hidden.add(id(vanishes));
         for (FakePlayer player : List.of(goes, switches, vanishes, hides)) quit(player);
         // Arrived on the other server
-        this.checks.sql("UPDATE friend_players SET server = '" + OTHER + "' WHERE playerUuid = '" + id(switches) + "'");
+        this.checks.sql("UPDATE friend_players SET server = '" + OTHER + "' WHERE scope = '" + this.checks.scope()
+                + "' AND playerUuid = '" + id(switches) + "'");
         CyberEnteServerTest.eventually(() -> server(vanishes).isEmpty(), "still online for the friends");
         told(goes, "ONLINE", "OFFLINE");
         TimeUnit.SECONDS.sleep(1);

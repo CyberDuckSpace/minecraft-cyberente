@@ -92,7 +92,7 @@ permissions:
     description: Erlaubt /menu (/m) - Schnellmenü mit Knöpfen für die wichtigsten Befehle (auch über die Quick Actions).
     default: true
   cyberente.spawn:
-    description: Erlaubt /spawn - zum Spawn des Servers teleportieren (nach dem Countdown teleport.spawnWarmupSeconds).
+    description: Erlaubt /spawn - zum Spawn des Servers teleportieren (nach dem Countdown spawn.warmupSeconds).
     default: true
   cyberente.spawn.nowarmup:
     description: /spawn, /warp und /back ohne Countdown.

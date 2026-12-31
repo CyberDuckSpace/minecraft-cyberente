@@ -49,6 +49,7 @@ import de.datenente.cyberente.recipes.PotionRecipe;
 import de.datenente.cyberente.root.RootCommand;
 import de.datenente.cyberente.scheduler.PaperFoliaTaskScheduler;
 import de.datenente.cyberente.scheduler.TaskScheduler;
+import de.datenente.cyberente.serverdata.DataKind;
 import de.datenente.cyberente.settings.MovedTexts;
 import de.datenente.cyberente.settings.PluginConfig;
 import de.datenente.cyberente.sitting.StairSittingListener;
@@ -242,7 +243,8 @@ public final class CyberEnteServices {
                 this.core.getPeopleMenus(),
                 this.core.getPlayerSettings(),
                 this.core.getBedrockPlayers(),
-                this.core.getPlayerNames());
+                this.core.getPlayerNames(),
+                this.core.getCoreConfig().getDataScopes().key(DataKind.FRIENDS));
         this.friends.start();
     }
 

@@ -27,6 +27,7 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import de.datenente.cyberente.commands.brigadier.Nodes;
 import de.datenente.cyberente.commands.brigadier.TreeCommand;
 import de.datenente.cyberente.hibernate.Databases;
+import de.datenente.cyberente.hibernate.database.PlayerStats;
 import de.datenente.cyberente.hibernate.mappings.SQLPlayer;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.platform.BedrockPlayers;
@@ -34,6 +35,7 @@ import de.datenente.cyberente.platform.ServerPlatform;
 import de.datenente.cyberente.scheduler.TaskScheduler;
 import de.datenente.cyberente.special.AFKDetector;
 import de.datenente.cyberente.special.DayNight;
+import de.datenente.cyberente.stats.Totals;
 import de.datenente.cyberente.utils.PlayerLookup;
 import de.datenente.cyberente.utils.TimeFormat;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
@@ -64,7 +66,11 @@ public class InfoCommand extends Command implements TreeCommand {
     record OnlineState(String world, int ping, @Nullable Location location, boolean bedrock, boolean afk) {}
 
     /** All values of one player, collected before the answer. */
-    record PlayerInfo(SQLPlayer player, int homes, @Nullable OnlineState online) {}
+    record PlayerInfo(
+            SQLPlayer player,
+            PlayerStats stats,
+            int homes,
+            @Nullable OnlineState online) {}
 
     final Plugin plugin;
     final Databases databases;
@@ -154,10 +160,13 @@ public class InfoCommand extends Command implements TreeCommand {
                     SQLPlayer player = found.get();
                     UUID uuid = UUID.fromString(player.getUuid());
                     return this.databases
-                            .getHomeDatabase()
-                            .getHomes(uuid)
-                            .thenCompose(homes -> onlineState(uuid)
-                                    .thenApply(online -> new PlayerInfo(player, homes.size(), online)));
+                            .getPlayerDatabase()
+                            .getStats(uuid)
+                            .thenCompose(stats -> this.databases
+                                    .getHomeDatabase()
+                                    .getHomes(uuid)
+                                    .thenCompose(homes -> onlineState(uuid)
+                                            .thenApply(online -> new PlayerInfo(player, stats, homes.size(), online))));
                 })
                 .whenComplete((info, error) -> reply(sender, () -> {
                     if (error != null) {
@@ -206,8 +215,15 @@ public class InfoCommand extends Command implements TreeCommand {
         } else if (player.getLastLeave() != null) {
             this.messages.send(sender, "info.last-online", TimeFormat.agoWithDate(player.getLastLeave(), now));
         }
-        this.messages.send(
-                sender, "info.stats", TimeFormat.minutes(player.getPlaytime()), player.getDeaths(), info.homes());
+        PlayerStats stats = info.stats();
+        this.messages.send(sender, "info.stats", TimeFormat.minutes(stats.playtime()), stats.deaths(), info.homes());
+        if (Totals.hasOthers(stats)) {
+            this.messages.send(
+                    sender,
+                    "info.stats-everywhere",
+                    TimeFormat.minutes(stats.playtimeEverywhere()),
+                    stats.deathsEverywhere());
+        }
 
         if (online == null) return;
         List<Component> details = new ArrayList<>();

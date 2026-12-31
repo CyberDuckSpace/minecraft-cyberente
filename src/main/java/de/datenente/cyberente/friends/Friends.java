@@ -84,6 +84,7 @@ public final class Friends {
      * Opens the database, blocks until connected or failed.
      *
      * @param sharedDatabase see {@link Databases#openShared}
+     * @param scope key of the friends of this server, from {@code DataScopes} (ADR-074)
      */
     public Friends(
             Plugin plugin,
@@ -95,7 +96,8 @@ public final class Friends {
             Menus menus,
             PlayerSettings playerSettings,
             BedrockPlayers bedrockPlayers,
-            PlayerNames names) {
+            PlayerNames names,
+            String scope) {
         this.plugin = plugin;
         this.logger = plugin.getLogger();
         this.network = network;
@@ -103,7 +105,7 @@ public final class Friends {
         this.playerSettings = playerSettings;
         PluginDatabase database = databases.openShared(sharedDatabase, plugin, FriendTables.ENTITIES);
         Transactions transactions = new Transactions(database.getHibernateConnection());
-        FriendTables tables = new FriendTables();
+        FriendTables tables = new FriendTables(scope);
         FriendChanges changes = new FriendChanges(tables, network.serverName());
         FriendLink link = new FriendLink(transactions, tables, changes, this.book, this::here, this::tell);
         this.state = new SharedState(this.logger, "Friends", database, transactions, link);

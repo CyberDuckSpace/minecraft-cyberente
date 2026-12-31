@@ -1,6 +1,6 @@
 # Weitermachen – Stand und nächste Schritte
 
-Stand: 2026-12-29. Diese Datei ist die Übergabe: Mit Verweis auf sie kann die Arbeit direkt
+Stand: 2026-12-30. Diese Datei ist die Übergabe: Mit Verweis auf sie kann die Arbeit direkt
 fortgesetzt werden. Pfade relativ zu `src/main/java/de/datenente/cyberente/`.
 
 ## Nächste Punkte
@@ -8,31 +8,37 @@ fortgesetzt werden. Pfade relativ zu `src/main/java/de/datenente/cyberente/`.
 Auf die Frage „Was sind die nächsten Punkte?“ gilt diese Liste, in dieser Reihenfolge. Erledigte
 Punkte entfernen und den Stand anpassen.
 
-1. **3D-Modelle** (User, 2026-12-29), Modelle fertig (Pack 5.1.0), fliegende Bolzen gebaut (Space 2.5.0): Laser Gun, Lasergewehr, Gravitationslaser, Bohrer und Mining-Laser im Stil der Raumschiffe, bisher flache Bilder. Lasergeschosse werden
+1. **Daten je Server** (User, 2026-12-30, [ADR-074](decisions.md#adr-074-eigene-daten-je-server-in-der-gemeinsamen-datenbank)): Beide Live-Server teilen
+   sich `s6_cyberente` und überschreiben sich Inventare, Homes und Flaggen. Gebaut und getestet (Servertests Core 121, CyberEnte 102, Space 560), PRs offen: Core #34 (6.0.0), CyberEnte #112
+   (5.3.0), Space #46 (2.6.0); Reihenfolge Core → CyberEnte → Space. Auf beiden Servern ist `autoUpdate` für die drei
+   Plugins aus (2026-12-30, `/update autoupdate <plugin> off`), weil beide Server zugleich umstellen müssen: Der erste benennt die gemeinsamen
+   Tabellen in `old_*` um. Nach dem Merge: Backup im Panel (ältestes löschen, Limit 5), beide Server stoppen, alle drei Jars ablegen,
+   in `updater.json` die Pack-Adresse auf `CyberDuckSpace/…` setzen, starten, Bank prüfen, `autoUpdate` wieder an. [Plan](concepts/server-data.md).
+2. **3D-Modelle** (User, 2026-12-29), Modelle fertig (Pack 5.1.0), fliegende Bolzen gebaut (Space 2.5.0), installiert, im Spiel noch nicht gesehen: Laser Gun, Lasergewehr, Gravitationslaser, Bohrer und Mining-Laser im Stil der Raumschiffe, bisher flache Bilder. Lasergeschosse werden
    fliegende Bolzen, Treffer und Schaden bleiben. Erst nur Java.
-2. **Abnutzung** (User, 2026-12-29), noch nicht begonnen: Lasergun, Lasergewehr, Bohrer, Mining-Laser und ähnliche Geräte nutzen sich ab und lassen sich reparieren,
+3. **Abnutzung** (User, 2026-12-29), noch nicht begonnen: Lasergun, Lasergewehr, Bohrer, Mining-Laser und ähnliche Geräte nutzen sich ab und lassen sich reparieren,
    aufladen oder beides. Auch das Jetpack nutzt die Rüstung ab. Vorher mit dem User klären, was repariert und was geladen wird, wo und womit.
-3. **Updater-Signatur** (User, 2026-12-29): Jar und Pack in der Release-CI signieren und vor dem Ablegen prüfen, siehe [TODO](../TODO.md).
-4. **Absturz** (User, 2026-12-29): Fällt ein harter Absturz genau auf eine Missionsabgabe, kann die Belohnung fehlen. Ein eben hingestelltes Schiff kann weg sein, seine Boxen holt man nach 24 Stunden zurück.
-5. Hinten angestellt (User, 2026-12-29):
+4. **Updater-Signatur** (User, 2026-12-29): Jar und Pack in der Release-CI signieren und vor dem Ablegen prüfen, siehe [TODO](../TODO.md).
+5. **Absturz** (User, 2026-12-29): Fällt ein harter Absturz genau auf eine Missionsabgabe, kann die Belohnung fehlen. Ein eben hingestelltes Schiff kann weg sein, seine Boxen holt man nach 24 Stunden zurück.
+6. Hinten angestellt (User, 2026-12-29):
    - 3D-Modelle und Bolzen auch auf Bedrock, wenn sie auf Java gefallen.
    - Panzerwagen auf Bedrock: Der Turm dreht sich im Modell nicht mit, nur der Schuss folgt.
    - Flaggen-Shop: eigener Skin für Iris (trägt den von Gaia). In der Auswahl fehlt das Muster der Flagge, `MenuIcon` in Core kopiert keine Banner-Muster.
    - Weitere Planeten nach Verdania: [concepts/space.md](concepts/space.md).
-6. Zurückgestellt: New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
+7. Zurückgestellt: New Dimensions, Zufallsrezepte Phase 2 (Shift-Klick, in Space).
+8. Ganz am Ende (User, 2026-12-30): Entenstadt auf `earth` mit echten Enten als Bewohnern, [Konzept](concepts/duck-town.md).
 
 ## Stand
 
-Veröffentlicht: CyberEnte **5.1.1**, Core **5.3.0**, Space **2.4.0**, Resource Pack **5.1.0** (3D-Modelle), Java-Addon **2.3.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
+Veröffentlicht: CyberEnte **5.2.0**, Core **5.4.0**, Space **2.5.0** (alle drei auf beiden Servern installiert), Resource Pack **5.1.0** (3D-Modelle), Java-Addon **2.3.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
 Offene Prüfungen zu Fahrzeugen, Mond, UFO, Missionen, Hühnern und Zufallsrezepten:
 `docs/next-steps.md` in CyberEnte-Space. Was das Plugin kann, steht in [features.md](features.md), die Entscheidungen in
 [decisions.md](decisions.md).
 
-## Übergabe (2026-12-29)
+## Übergabe (2026-12-30)
 
-**Offen:** Core 5.4.0, Space 2.5.0 und CyberEnte 5.2.0 (`/player`, `/tpo`, `/tphere`, [ADR-072](decisions.md)) sind noch auf keinem Server installiert, alle im selben Neustart. Sie enthalten auch die Upgrade-Bank aus Core 5.3.0 und Space 2.4.0.
-
-Beide Server sind sonst auf diesem Stand (2026-12-29, Backups „vor Space 2.2.0“ und „vor CyberEnte 5.1.0“ im Panel). Was neu ist, steht im [Plan](concepts/gear-upgrades.md#umgesetzt).
+Core 5.4.0, Space 2.5.0 und CyberEnte 5.2.0 hat der Updater am 2026-12-30 auf beiden Servern selbst installiert und neu gestartet (ohne eigenes
+Backup davor, das nächtliche von 00:00 ist älter). Das Panel erreicht der Agent über die Client-API (`panel.privategsm.de`, Schlüssel liegt auf der Dev-VM). Was neu ist, steht im [Plan](concepts/gear-upgrades.md#umgesetzt).
 
 - Space-Server: Mond und Mars neu, `earth`, `nether`, `end` und `verdania` an, neue `shop.json` (alte als Kopie daneben), Coins in `missions.json` und Preis der
   Lagerseite angehoben, `recipes` in `vehicle.json` an. Blindheit bei Reisen ist auf beiden Servern an.
@@ -98,7 +104,7 @@ Verkaufsfenster fallen normal zu Boden oder kommen beim Tod in den Kopf. Mission
 
 Gebaut (User, 2026-12-28): Code, Hilfe und Schalter der Flaggen gehören zu Space, das Schalter, Grenzen und eigene Entwürfe einmal von hier übernimmt. Neues
 CyberEnte und neues Space am besten im selben Neustart installieren, sonst ruhen die Flaggen bis zum nächsten. Prüfstand:
-[next-steps von Space](https://github.com/keksgauner/minecraft-cyberente-space/blob/master/docs/next-steps.md).
+[next-steps von Space](https://github.com/CyberDuckSpace/minecraft-cyberente-space/blob/master/docs/next-steps.md).
 
 ## Zu prüfen: `/back`, kurz blind beim Reisen, Warps je Welt
 

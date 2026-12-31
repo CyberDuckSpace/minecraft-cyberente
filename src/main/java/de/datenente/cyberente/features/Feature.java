@@ -25,7 +25,10 @@ package de.datenente.cyberente.features;
 
 import java.util.Optional;
 
-/** What a server admin can switch on and off, in {@code config.json} or with {@code /cyberente features}. */
+/**
+ * What a server admin can switch on and off, in {@code config.json} or with {@code /cyberente features}. Where each
+ * switch is in the file and its default: {@code settings/FeatureKeys} and {@code settings/PluginObject}.
+ */
 public enum Feature implements Switch<Feature> {
     // Chat
     /** Colors, pings, links and the look of chat messages. */
@@ -40,17 +43,16 @@ public enum Feature implements Switch<Feature> {
     // Players
     HOMES("homes", "feature.homes", Group.TRAVEL),
     SPAWN("spawn", "feature.spawn", Group.TRAVEL),
-    /** Off unless switched on: fixed places are not wanted on every server. */
-    WARPS("warps", "feature.warps", Group.TRAVEL, false),
+    WARPS("warps", "feature.warps", Group.TRAVEL),
     TPA("tpa", "feature.tpa", Group.TRAVEL),
-    /** {@code /back} to the place before a teleport. Off unless switched on, like the next one. */
-    BACK_TELEPORT("backTeleport", "feature.back-teleport", Group.TRAVEL, false),
-    /** {@code /back} to the place of a death: the way there would be part of the game. */
-    BACK_DEATH("backDeath", "feature.back-death", Group.TRAVEL, false),
+    /** {@code /back} to the place before a teleport. */
+    BACK_TELEPORT("backTeleport", "feature.back-teleport", Group.TRAVEL),
+    /** {@code /back} to the place of a death. */
+    BACK_DEATH("backDeath", "feature.back-death", Group.TRAVEL),
     /** Blind for a moment when travelling; each player can switch it off in {@code /settings}. */
     BLINDNESS("blindness", "feature.blindness", Group.TRAVEL),
-    /** Friends on all servers; needs the database. Off unless switched on. */
-    FRIENDS("friends", "feature.friends", Group.PEOPLE, false),
+    /** Friends on all servers; needs the database. */
+    FRIENDS("friends", "feature.friends", Group.PEOPLE),
     MENU("menu", "feature.menu", Group.PEOPLE),
     AFK("afk", "feature.afk", Group.PEOPLE),
     /** The commands; the numbers are always counted. */
@@ -75,12 +77,11 @@ public enum Feature implements Switch<Feature> {
     HEAL("heal", "feature.heal", Group.ADMIN),
     GOD("god", "feature.god", Group.ADMIN),
     VANISH("vanish", "feature.vanish", Group.ADMIN),
-    /** Marks for the two above, only for the staff. Off unless switched on. */
-    STAFF_MARKS("staffMarks", "feature.staff-marks", Group.ADMIN, false),
+    /** Marks for the two above, only for the staff. */
+    STAFF_MARKS("staffMarks", "feature.staff-marks", Group.ADMIN),
     /** {@code /player}, which was {@code /invsee}. */
-    INVSEE("invsee", "feature.player", Group.ADMIN),
-    /** Off unless switched on: it breaks the creative mode in creative worlds and {@code /gm}. */
-    CHEAT_BLOCK("cheatBlock", "feature.cheat-block", Group.ADMIN, false);
+    PLAYER("player", "feature.player", Group.ADMIN),
+    CHEAT_BLOCK("cheatBlock", "feature.cheat-block", Group.ADMIN);
 
     /** In the window of the switches; some names are in the core. */
     private enum Group {
@@ -102,18 +103,10 @@ public enum Feature implements Switch<Feature> {
     private final String messageKey;
     private final Group group;
 
-    /** What a missing entry in the file means. */
-    private final boolean onByDefault;
-
     Feature(String id, String messageKey, Group group) {
-        this(id, messageKey, group, true);
-    }
-
-    Feature(String id, String messageKey, Group group, boolean onByDefault) {
         this.id = id;
         this.messageKey = messageKey;
         this.group = group;
-        this.onByDefault = onByDefault;
     }
 
     @Override
@@ -135,9 +128,5 @@ public enum Feature implements Switch<Feature> {
     @Override
     public boolean needsRestart() {
         return this == FRIENDS;
-    }
-
-    public boolean isOnByDefault() {
-        return this.onByDefault;
     }
 }

@@ -50,7 +50,7 @@ class TabListTextsTest {
         Map<UUID, String> named =
                 List.of(names).stream().collect(Collectors.toMap(player -> UUID.randomUUID(), player -> player));
         ServerAddress address = new ServerAddress("localhost", 25565);
-        return new NetworkServer(name, address, address, true, online, players, 20, named);
+        return new NetworkServer(name, "", Map.of(), address, address, true, online, players, 20, named);
     }
 
     static String plain(Component text) {

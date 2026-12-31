@@ -54,7 +54,7 @@ import org.jetbrains.annotations.NotNull;
  * scheduler before touching the Bukkit API (messages, teleport).
  */
 public class HomeCommand extends Command implements TreeCommand {
-    /** Homes per player (config.json homes.maxHomes). */
+    /** Homes per player (config.json homes.max). */
     final int maxHomes;
     /** Subcommand names; a home with one of these names could never be teleported to. */
     static final Set<String> RESERVED_NAMES = Set.of("set", "delete", "list");

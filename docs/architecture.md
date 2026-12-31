@@ -148,6 +148,10 @@ gespeichert.
   ersetzt, wenn er noch so aussieht wie im Fenster, dann bekommt er das Item. So lange steht es als `TradeReceipt` in `OwedItems` auf der Platte. `Layout` kennt die Plätze.
 - **`SlotChange`** entscheidet beim Join: Passt der Slot nicht mehr, kommt ein neues Item auf einen freien Platz, und was
   weggenommen werden sollte, bleibt.
+- **Andere Server (ADR-074):** `InventoryServers` liest den Server aus `/player <spieler> [server] …`, `GroupInventories#access(scope)`
+  von Core gibt den Zugriff auf dessen Schlüssel für `inventories`. Dort zählt jeder als offline: Das Fenster zeigt die Kopie jenes
+  Servers mit seinen offenen Änderungen, neue Änderungen warten in `inventory_edits` unter seinem Schlüssel. Jener Server macht sie beim
+  Join und alle 5 Minuten (zusammen mit der Kopie). Leeren (`clear`) geht nur auf dem eigenen Server, weil `wipes.json` dort liegt.
 
 ## Spawn und Warps (`places/`, `warps/`)
 
@@ -180,7 +184,7 @@ sicheren Platz.
 ## Menüs und Einstellungen (Core `menu/`, `settings/`)
 
 - **`Menus`** ist der eine Baustein für Menüs aller Plugins: einmal beschreiben, gezeigt wird es, wie der Spieler es will (Formular, Inventar oder
-  Chat). Regeln und Beispiel: [Menüs in Core](https://github.com/keksgauner/minecraft-cyberente-core/blob/master/docs/menus.md). CyberEnte hat den Bereich `help` und benutzt
+  Chat). Regeln und Beispiel: [Menüs in Core](https://github.com/CyberDuckSpace/minecraft-cyberente-core/blob/master/docs/menus.md). CyberEnte hat den Bereich `help` und benutzt
   `people` (Freunde) und `travel` (Homes, Warps, `/tpa`).
 - **`PlayerSettings`** (`core.getPlayerSettings()`) ist `/settings`. Andere Plugins melden Punkte mit `add(new PlayerSetting(…))` an:
   Name, Item, aktueller Wert, für wen sichtbar und was der Klick macht.
@@ -211,7 +215,7 @@ sicheren Platz.
   `.new` bleibt liegen), `ServerView` (Zeilen mit Klick-Befehlen, Versionen nur nach `FillApi.VERSION`) und
   `ServerCommands` (Befehle async, Antwort über `UpdateOutput`, Join-Hinweis). `UpdaterModule` baut sie einmal mit
   eigenem HTTP-Client; Änderungen per Befehl bauen sie nicht neu, `server.preReleases` wird bei jedem Lauf gelesen.
-- **`UpdateHttp`** / `JavaUpdateHttp`: JDK-HttpClient, nur HTTPS (jede Weiterleitung geprüft, selbst verfolgt), User-Agent `CyberEnte-Updater (+https://github.com/keksgauner/minecraft-cyberente)`, Timeouts, Größenlimit; GitHub-Header nur an `api.github.com`; Anfragen als `UpdateRequest` (URI, `Credential`, Accept); in Tests ersetzt.
+- **`UpdateHttp`** / `JavaUpdateHttp`: JDK-HttpClient, nur HTTPS (jede Weiterleitung geprüft, selbst verfolgt), User-Agent `CyberEnte-Updater (+https://github.com/CyberDuckSpace/minecraft-cyberente)`, Timeouts, Größenlimit; GitHub-Header nur an `api.github.com`; Anfragen als `UpdateRequest` (URI, `Credential`, Accept); in Tests ersetzt.
 - **Geheimnisse** (ADR-028): `configuration/SecretsConfig` liest `updater.secrets` zu `Credentials`; `PluginEntry#createSource` holt daraus mit `useSecret`/`secretKey` das `Credential` des Eintrags (Header nur für einen Host).
 - **`pack/ResourcePackSender`** schickt das aktive Java-Pack beim Join (`listeners/ResourcePackListener`, feste Pack-UUID, `required` aus der Config, Prompt aus `messages.json`), Bedrock-Spieler ausgenommen; warnt beim Start, wenn `server.properties` auch ein Pack setzt.
 

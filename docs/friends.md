@@ -1,9 +1,13 @@
 # Freunde
 
-Wer mit wem befreundet ist, gilt auf allen Servern. Gespeichert wird in der gemeinsamen Datenbank (`network.database` in der
-`config.json` von Core, leer = die eigene), in den Tabellen `friend_…`. Ohne Verbindung zu anderen Servern geht alles auf dem einen Server.
+Freunde gelten je Server: Jeder Server hat seine eigenen, außer er teilt die Datenart `friends` mit anderen in einer Gruppe von `sync`
+(`config.json` von Core, ADR-074). Gespeichert wird in der gemeinsamen Datenbank (`network.database`, leer = die eigene), in den Tabellen
+`friend_…` mit der Spalte `scope` (ID des Servers oder `group:<name>`). Ohne Verbindung zu anderen Servern geht alles auf dem einen Server.
 
-Anfangs aus. Einschalten mit `/cyberente features enable friends` (Permission `cyberente.features`) oder `"friends": true` unter `features` in
+Kommt der Server mit `friends` in eine andere Gruppe, kopiert Core Spieler und Freundschaften, die der Gruppe fehlen; was sie schon hat,
+bleibt. Die Tabellen von vorher heißen nach dem Umstieg `old_friend_…` und werden nicht übernommen, alle starten ohne Freunde.
+
+Anfangs aus. Einschalten mit `/cyberente features enable friends` (Permission `cyberente.features`) oder `"friends": true` in
 `plugins/CyberEnte/config.json`, auf jedem Server, dann neu starten. Solange es aus ist, gibt es keine Befehle und keine Tabellen.
 
 ## Befehle
@@ -22,7 +26,7 @@ Permission für alles: `cyberente.friends` (Standard: jeder).
 | `/friend jump <spieler>` | wechselt auf den Server des Freundes, auch ohne `cyberente.server`. Zum Spieler selbst geht es mit `/tpa` |
 | `/friend toggle [<einstellung>]` | schaltet eine Einstellung um, ohne Namen kommt `/settings` |
 
-Jeder stellt für sich ein, in `/settings` oder mit `toggle`. Es gilt auf allen Servern, anfangs ist alles an.
+Jeder stellt für sich ein, in `/settings` oder mit `toggle`. Es gilt auf allen Servern mit denselben Freunden, anfangs ist alles an.
 
 | Einstellung | Bedeutung, wenn sie an ist |
 |---|---|
@@ -40,7 +44,8 @@ Jeder stellt für sich ein, in `/settings` oder mit `toggle`. Es gilt auf allen 
   deshalb 20 Sekunden später. Stoppt der ganze Server, gibt es keine Meldung.
 - **Unsichtbar (`/vanish`):** zählt überall als offline und sieht genauso aus wie wirklich offline oder ein verborgener Online-Status. Ein- und
   Ausschalten bleibt still. Wer unsichtbar selbst eine Anfrage schickt oder annimmt, verrät sich damit: Der andere bekommt sie sofort.
-- Spieler anderer Server sieht man nur, wenn diese ihre Spieler melden (`playerList`).
+- Spieler anderer Server sieht man nur, wenn diese ihre Spieler melden (`playerList`). Online heißt online auf einem Server mit
+  denselben Freunden.
 - **Datenbank weg:** Nichts geht verloren, aber bis sie wieder da ist, antwortet `/friend` nur mit einem Hinweis.
 
 ## Für andere Plugins
@@ -53,5 +58,5 @@ List<Person> all = friends.of(player.getUniqueId());        // nach Namen, auch 
 friends.addListener(new FriendListener() { … });            // added, removed: auf jedem Server
 ```
 
-Die Meldungen kommen auf dem globalen Thread. Was passiert, während ein Server aus ist, meldet er nicht nach. Wer anzeigt, ob ein Freund
+Die Meldungen kommen auf dem globalen Thread, nur für Freunde dieses Servers oder seiner Gruppe. Was passiert, während ein Server aus ist, meldet er nicht nach. Wer anzeigt, ob ein Freund
 online ist, muss selbst auf unsichtbare Spieler achten (`core.getNetwork().isHidden(player)`).

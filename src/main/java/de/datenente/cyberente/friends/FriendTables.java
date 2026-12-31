@@ -38,7 +38,8 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * The statements for the tables {@code friend_…}. All times are those of the database, so the clocks of the servers do not
- * matter. Everything runs in the transaction of the caller, who holds the {@link #lock} of all players he changes.
+ * matter. Everything runs in the transaction of the caller, who holds the {@link #lock} of all players he changes. Only the
+ * lines of {@link #scope} count; events of other servers are read too, so that the cursor has no gaps (ADR-074).
  */
 final class FriendTables {
 
@@ -57,15 +58,24 @@ final class FriendTables {
 
     private static final String NOW = "UTC_TIMESTAMP(3)";
     private static final String PLAYERS = "SELECT playerUuid, name, " + micros("named") + ", switchedOff, server, "
-            + "COALESCE(" + micros("leftAt") + ", 0) FROM friend_players";
-    private static final String RELATIONS =
-            "SELECT firstUuid, secondUuid, state, requesterUuid, " + micros("changed") + " FROM friend_relations";
-    private static final String OF_PAIR = " WHERE firstUuid = :first AND secondUuid = :second";
+            + "COALESCE(" + micros("leftAt") + ", 0) FROM friend_players WHERE scope = :scope";
+    private static final String RELATIONS = "SELECT firstUuid, secondUuid, state, requesterUuid, " + micros("changed")
+            + " FROM friend_relations WHERE scope = :scope";
+    private static final String OF_PAIR = " AND firstUuid = :first AND secondUuid = :second";
     private static final String IS_OVER = "(state = 'REQUESTED' AND changed < " + before(FriendRules.REQUEST_TIME)
             + ") OR (state IN ('DENIED', 'WITHDRAWN') AND changed < " + before(FriendRules.DENIED_TIME) + ")";
 
     /** No event has it; {@code IN ()} is no valid SQL. */
     private static final long NO_ID = -1;
+
+    private static final String SCOPE = "scope";
+
+    /** Server or group whose friends these are, from {@code DataScopes}. */
+    private final String scope;
+
+    FriendTables(String scope) {
+        this.scope = scope;
+    }
 
     private static String micros(String column) {
         return "TIMESTAMPDIFF(MICROSECOND, '1970-01-01', " + column + ")";
@@ -77,12 +87,12 @@ final class FriendTables {
 
     // region Players
     List<FriendPlayer> allPlayers(Session session) {
-        return players(session.createNativeQuery(PLAYERS, Object[].class));
+        return players(scoped(session.createNativeQuery(PLAYERS, Object[].class)));
     }
 
     List<FriendPlayer> players(Session session, Set<UUID> ids) {
         if (ids.isEmpty()) return List.of();
-        return players(session.createNativeQuery(PLAYERS + " WHERE playerUuid IN (:ids)", Object[].class)
+        return players(scoped(session.createNativeQuery(PLAYERS + " AND playerUuid IN (:ids)", Object[].class))
                 .setParameterList("ids", texts(ids)));
     }
 
@@ -97,9 +107,8 @@ final class FriendTables {
 
     /** Always in the same order, so two servers do not wait for each other. */
     List<PlayerRow> lock(Session session, Collection<UUID> players) {
-        return session
-                .createNativeQuery(
-                        PLAYERS + " WHERE playerUuid IN (:ids) ORDER BY playerUuid FOR UPDATE", Object[].class)
+        return scoped(session.createNativeQuery(
+                        PLAYERS + " AND playerUuid IN (:ids) ORDER BY playerUuid FOR UPDATE", Object[].class))
                 .setParameterList("ids", texts(players))
                 .getResultList()
                 .stream()
@@ -115,44 +124,55 @@ final class FriendTables {
     }
 
     void addPlayer(Session session, Person player) {
-        session.createNativeMutationQuery("INSERT INTO friend_players (playerUuid, name, named, switchedOff, server)"
-                        + " VALUES (:player, :name, " + NOW + ", '', '')")
+        session.createNativeMutationQuery(
+                        "INSERT INTO friend_players (scope, playerUuid, name, named, switchedOff, server)"
+                                + " VALUES (:scope, :player, :name, " + NOW + ", '', '')")
+                .setParameter(SCOPE, this.scope)
                 .setParameter("player", player.id().toString())
                 .setParameter("name", player.name())
                 .executeUpdate();
     }
 
     void rename(Session session, Person player) {
-        session.createNativeMutationQuery(
-                        "UPDATE friend_players SET name = :name, named = " + NOW + " WHERE playerUuid = :player")
+        session.createNativeMutationQuery("UPDATE friend_players SET name = :name, named = " + NOW
+                        + " WHERE scope = :scope AND playerUuid = :player")
+                .setParameter(SCOPE, this.scope)
                 .setParameter("name", player.name())
                 .setParameter("player", player.id().toString())
                 .executeUpdate();
     }
 
     void setSwitchedOff(Session session, UUID player, Set<FriendSetting> off) {
-        session.createNativeMutationQuery("UPDATE friend_players SET switchedOff = :off WHERE playerUuid = :player")
+        session.createNativeMutationQuery(
+                        "UPDATE friend_players SET switchedOff = :off WHERE scope = :scope AND playerUuid = :player")
+                .setParameter(SCOPE, this.scope)
                 .setParameter("off", FriendSetting.toText(off))
                 .setParameter("player", player.toString())
                 .executeUpdate();
     }
 
     void setServer(Session session, UUID player, String server) {
-        session.createNativeMutationQuery("UPDATE friend_players SET server = :server WHERE playerUuid = :player")
+        session.createNativeMutationQuery(
+                        "UPDATE friend_players SET server = :server WHERE scope = :scope AND playerUuid = :player")
+                .setParameter(SCOPE, this.scope)
                 .setParameter("server", server)
                 .setParameter("player", player.toString())
                 .executeUpdate();
     }
 
     void setLeft(Session session, UUID player) {
-        session.createNativeMutationQuery("UPDATE friend_players SET leftAt = " + NOW + " WHERE playerUuid = :player")
+        session.createNativeMutationQuery(
+                        "UPDATE friend_players SET leftAt = " + NOW + " WHERE scope = :scope AND playerUuid = :player")
+                .setParameter(SCOPE, this.scope)
                 .setParameter("player", player.toString())
                 .executeUpdate();
     }
 
     /** Nobody is on this server anymore. */
     void clearServer(Session session, String server) {
-        session.createNativeMutationQuery("UPDATE friend_players SET server = '' WHERE server = :server")
+        session.createNativeMutationQuery(
+                        "UPDATE friend_players SET server = '' WHERE scope = :scope AND server = :server")
+                .setParameter(SCOPE, this.scope)
                 .setParameter("server", server)
                 .executeUpdate();
     }
@@ -160,13 +180,15 @@ final class FriendTables {
 
     // region Relations
     List<Relation> allRelations(Session session) {
-        return session.createNativeQuery(RELATIONS, Object[].class).getResultList().stream()
+        return scoped(session.createNativeQuery(RELATIONS, Object[].class)).getResultList().stream()
                 .map(FriendTables::relation)
                 .toList();
     }
 
     Optional<Relation> relation(Session session, Pair pair) {
-        return ofPair(session.createNativeQuery(RELATIONS + OF_PAIR, Object[].class), pair).getResultList().stream()
+        return ofPair(scoped(session.createNativeQuery(RELATIONS + OF_PAIR, Object[].class)), pair)
+                .getResultList()
+                .stream()
                 .findFirst()
                 .map(FriendTables::relation);
     }
@@ -193,8 +215,9 @@ final class FriendTables {
 
     void setRelation(Session session, Pair pair, RelationState state, UUID requester) {
         session.createNativeMutationQuery(
-                        "REPLACE INTO friend_relations (firstUuid, secondUuid, state, requesterUuid, changed)"
-                                + " VALUES (:first, :second, :state, :requester, " + NOW + ")")
+                        "REPLACE INTO friend_relations (scope, firstUuid, secondUuid, state, requesterUuid, changed)"
+                                + " VALUES (:scope, :first, :second, :state, :requester, " + NOW + ")")
+                .setParameter(SCOPE, this.scope)
                 .setParameter("first", pair.first().toString())
                 .setParameter("second", pair.second().toString())
                 .setParameter("state", state.name())
@@ -203,7 +226,8 @@ final class FriendTables {
     }
 
     void removeRelation(Session session, Pair pair) {
-        session.createNativeMutationQuery("DELETE FROM friend_relations" + OF_PAIR)
+        session.createNativeMutationQuery("DELETE FROM friend_relations WHERE scope = :scope" + OF_PAIR)
+                .setParameter(SCOPE, this.scope)
                 .setParameter("first", pair.first().toString())
                 .setParameter("second", pair.second().toString())
                 .executeUpdate();
@@ -220,17 +244,16 @@ final class FriendTables {
                 player);
     }
 
-    private static int count(Session session, String condition, UUID player) {
-        return (int) number(
-                session.createNativeQuery("SELECT COUNT(*) FROM friend_relations WHERE " + condition, Object.class)
-                        .setParameter("player", player.toString())
-                        .getSingleResult());
+    private int count(Session session, String condition, UUID player) {
+        return (int) number(scoped(session.createNativeQuery(
+                        "SELECT COUNT(*) FROM friend_relations WHERE scope = :scope AND " + condition, Object.class))
+                .setParameter("player", player.toString())
+                .getSingleResult());
     }
 
     /** Requests nobody has answered for long, and answers nobody needs anymore. Holds them back from others. */
     List<Relation> lockOld(Session session) {
-        return session
-                .createNativeQuery(RELATIONS + " WHERE " + IS_OVER + " FOR UPDATE", Object[].class)
+        return scoped(session.createNativeQuery(RELATIONS + " AND (" + IS_OVER + ") FOR UPDATE", Object[].class))
                 .getResultList()
                 .stream()
                 .map(FriendTables::relation)
@@ -240,8 +263,9 @@ final class FriendTables {
 
     // region Events
     void addEvent(Session session, FriendEventKind kind, UUID actor, @Nullable UUID target) {
-        session.createNativeMutationQuery("INSERT INTO friend_events (kind, actorUuid, targetUuid, created)"
-                        + " VALUES (:kind, :actor, :target, " + NOW + ")")
+        session.createNativeMutationQuery("INSERT INTO friend_events (scope, kind, actorUuid, targetUuid, created)"
+                        + " VALUES (:scope, :kind, :actor, :target, " + NOW + ")")
+                .setParameter(SCOPE, this.scope)
                 .setParameter("kind", kind.name())
                 .setParameter("actor", actor.toString())
                 .setParameter("target", target == null ? null : target.toString(), String.class)
@@ -253,13 +277,14 @@ final class FriendTables {
                 .getSingleResult());
     }
 
-    /** Events above {@code last} and those of {@code gaps}, lowest id first. */
+    /** Events above {@code last} and those of {@code gaps}, lowest id first; also those of other servers. */
     List<FriendEvent> events(Session session, long last, Set<Long> gaps, int limit) {
         return session
                 .createNativeQuery(
-                        "SELECT id, kind, actorUuid, targetUuid, TIMESTAMPDIFF(MICROSECOND, created, " + NOW + ")"
-                                + " FROM friend_events WHERE id > :last OR id IN (:gaps) ORDER BY id LIMIT :limit",
+                        "SELECT id, kind, actorUuid, targetUuid, TIMESTAMPDIFF(MICROSECOND, created, " + NOW
+                                + "), IF(scope = :scope, 1, 0) FROM friend_events WHERE id > :last OR id IN (:gaps) ORDER BY id LIMIT :limit",
                         Object[].class)
+                .setParameter(SCOPE, this.scope)
                 .setParameter("last", last)
                 .setParameterList("gaps", gaps.isEmpty() ? List.of(NO_ID) : new ArrayList<>(gaps))
                 .setParameter("limit", limit)
@@ -270,11 +295,16 @@ final class FriendTables {
                         FriendEventKind.parse((String) row[1]).orElse(null),
                         UUID.fromString((String) row[2]),
                         row[3] == null ? null : UUID.fromString((String) row[3]),
-                        Duration.of(number(row[4]), ChronoUnit.MICROS)))
+                        Duration.of(number(row[4]), ChronoUnit.MICROS),
+                        number(row[5]) != 0))
                 .toList();
     }
 
-    /** @param last the newest event this server has read; it stays as the start for new servers */
+    /**
+     * Old events of all servers: each reads them within minutes.
+     *
+     * @param last the newest event this server has read; it stays as the start for new servers
+     */
     void removeOldEvents(Session session, long last) {
         session.createNativeMutationQuery("DELETE FROM friend_events WHERE id < :last AND created < " + NOW
                         + " - INTERVAL " + KEEP_EVENTS_MINUTES + " MINUTE")
@@ -282,6 +312,10 @@ final class FriendTables {
                 .executeUpdate();
     }
     // endregion
+
+    private <T> NativeQuery<T> scoped(NativeQuery<T> query) {
+        return query.setParameter(SCOPE, this.scope);
+    }
 
     private static List<String> texts(Collection<UUID> ids) {
         return ids.stream().map(UUID::toString).toList();

@@ -52,7 +52,8 @@ public final class PluginInstaller {
     private static final Duration REQUEST_TIMEOUT = Duration.ofMinutes(5);
     private static final int STATUS_OK = 200;
     private static final String CHECKSUMS = "SHA256SUMS.txt";
-    private static final String USER_AGENT = "CyberEnte-Installer (+https://github.com/keksgauner/minecraft-cyberente)";
+    private static final String USER_AGENT =
+            "CyberEnte-Installer (+https://github.com/CyberDuckSpace/minecraft-cyberente)";
 
     private final Logger logger;
     private final Path pluginsFolder;
