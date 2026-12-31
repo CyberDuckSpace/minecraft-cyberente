@@ -28,7 +28,10 @@ import de.datenente.cyberente.hibernate.database.PlayerStats;
 import de.datenente.cyberente.hibernate.mappings.SQLPlayer;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.scheduler.TaskScheduler;
+import de.datenente.cyberente.stats.Presence;
 import de.datenente.cyberente.stats.Totals;
+import de.datenente.cyberente.stats.VanishTables;
+import de.datenente.cyberente.stats.VanishTimes;
 import de.datenente.cyberente.utils.TimeFormat;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -37,7 +40,13 @@ import org.bukkit.command.CommandSender;
 /** {@code /playtime [spieler|top]}: playtime here, counted every minute by {@code PlayTime}, and on all servers. */
 public class PlaytimeCommand extends PlayerStatsCommand {
 
-    public PlaytimeCommand(PlayerDatabase database, TaskScheduler scheduler, Messages messages, int topLimit) {
+    public PlaytimeCommand(
+            PlayerDatabase database,
+            VanishTables vanishTables,
+            Presence presence,
+            TaskScheduler scheduler,
+            Messages messages,
+            int topLimit) {
         super(
                 "playtime",
                 messages.raw("command.playtime.description"),
@@ -45,13 +54,15 @@ public class PlaytimeCommand extends PlayerStatsCommand {
                 List.of(),
                 "cyberente.playtime",
                 database,
+                vanishTables,
+                presence,
                 scheduler,
                 messages,
                 topLimit);
     }
 
     @Override
-    void show(CommandSender sender, SQLPlayer player, PlayerStats stats) {
+    void show(CommandSender sender, SQLPlayer player, PlayerStats stats, VanishTimes times) {
         Totals playtime = Totals.playtime(stats);
         this.messages.send(
                 sender,
@@ -70,8 +81,10 @@ public class PlaytimeCommand extends PlayerStatsCommand {
     }
 
     @Override
-    CompletableFuture<List<SQLPlayer>> loadTop() {
-        return this.database.topByPlaytime(this.topLimit);
+    CompletableFuture<List<SQLPlayer>> loadTop(CommandSender sender) {
+        return this.presence.knowsAll(sender)
+                ? this.vanishTables.topByWholePlaytime(this.topLimit)
+                : this.database.topByPlaytime(this.topLimit);
     }
 
     @Override

@@ -44,11 +44,22 @@ public record LastSeen(Instant time, boolean unsure) {
     }
 
     /**
-     * Online, but vanished for the viewer: the moment he vanished, or the quit before this join if he came back
-     * vanished. Empty if neither is known.
+     * Offline for somebody who does not see vanished players: a join, quit or time online while vanished never happened
+     * for him.
+     *
+     * @param state null if he was never vanished
      */
-    public static Optional<LastSeen> vanished(@Nullable Instant vanishedAt, @Nullable Instant lastLeave) {
-        Instant time = vanishedAt != null ? vanishedAt : lastLeave;
-        return Optional.ofNullable(time).map(seen -> new LastSeen(seen, false));
+    public static Optional<LastSeen> forOthers(
+            @Nullable VanishState state, @Nullable Instant lastJoin, @Nullable Instant lastLeave) {
+        if (state != null && state.vanished()) {
+            return Optional.ofNullable(state.since()).map(seen -> new LastSeen(seen, false));
+        }
+        return offline(joinForOthers(state, lastJoin), lastLeave);
+    }
+
+    /** Since when the others see a visible player: if he joined vanished, he came when he became visible. */
+    static @Nullable Instant joinForOthers(@Nullable VanishState state, @Nullable Instant lastJoin) {
+        if (state == null || state.vanished() || state.since() == null) return lastJoin;
+        return lastJoin == null || state.since().isAfter(lastJoin) ? state.since() : lastJoin;
     }
 }

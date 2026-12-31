@@ -31,6 +31,9 @@ import de.datenente.cyberente.hibernate.database.PlayerStats;
 import de.datenente.cyberente.hibernate.mappings.SQLPlayer;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.scheduler.TaskScheduler;
+import de.datenente.cyberente.stats.Presence;
+import de.datenente.cyberente.stats.VanishTables;
+import de.datenente.cyberente.stats.VanishTimes;
 import de.datenente.cyberente.utils.PlayerLookup;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.util.List;
@@ -43,7 +46,8 @@ import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
 /**
- * Base for {@code /seen}, {@code /playtime}, {@code /death}: {@code /<befehl> [spieler|top]}.
+ * Base for {@code /seen}, {@code /playtime}, {@code /death}: {@code /<befehl> [spieler|top]}. What a player did while
+ * vanished is left out for those who may not know it, see {@link Presence}.
  *
  * <ul>
  *   <li>Without a name the command shows the sender's own values.
@@ -59,6 +63,8 @@ abstract class PlayerStatsCommand extends Command implements TreeCommand {
     final int topLimit;
 
     final PlayerDatabase database;
+    final VanishTables vanishTables;
+    final Presence presence;
     final TaskScheduler scheduler;
 
     final Messages messages;
@@ -70,6 +76,8 @@ abstract class PlayerStatsCommand extends Command implements TreeCommand {
             List<String> aliases,
             String permission,
             PlayerDatabase database,
+            VanishTables vanishTables,
+            Presence presence,
             TaskScheduler scheduler,
             Messages messages,
             int topLimit) {
@@ -77,6 +85,8 @@ abstract class PlayerStatsCommand extends Command implements TreeCommand {
         this.topLimit = topLimit;
         this.setPermission(permission);
         this.database = database;
+        this.vanishTables = vanishTables;
+        this.presence = presence;
         this.scheduler = scheduler;
         this.messages = messages;
     }
@@ -84,10 +94,9 @@ abstract class PlayerStatsCommand extends Command implements TreeCommand {
     /**
      * Shows the values of one player. Runs on the sender's thread.
      *
-     * @param player with playtime and deaths of this server
-     * @param stats playtime and deaths here and on all servers (ADR-074)
+     * @param stats playtime and deaths here and on all servers (ADR-074), as the sender may know them
      */
-    abstract void show(CommandSender sender, SQLPlayer player, PlayerStats stats);
+    abstract void show(CommandSender sender, SQLPlayer player, PlayerStats stats, VanishTimes times);
 
     /** Whether the command has a top list ({@code /<befehl> top}). */
     boolean hasTop() {
@@ -95,7 +104,7 @@ abstract class PlayerStatsCommand extends Command implements TreeCommand {
     }
 
     /** Loads the top list; only called if {@link #hasTop()}. */
-    CompletableFuture<List<SQLPlayer>> loadTop() {
+    CompletableFuture<List<SQLPlayer>> loadTop(CommandSender sender) {
         return CompletableFuture.failedFuture(new UnsupportedOperationException("no top list"));
     }
 
@@ -114,7 +123,7 @@ abstract class PlayerStatsCommand extends Command implements TreeCommand {
         String playerName = args.length == 1 ? args[0] : null;
         if ("top".equalsIgnoreCase(playerName) && hasTop()) {
             if (denyOthers(sender, this.messages)) return true;
-            loadTop()
+            loadTop(sender)
                     .whenComplete((players, error) -> reply(sender, () -> {
                         if (error != null) {
                             this.messages.send(sender, "common.database-unavailable");
@@ -149,20 +158,29 @@ abstract class PlayerStatsCommand extends Command implements TreeCommand {
                         this.messages.send(sender, "stats.never-joined", name);
                         return;
                     }
-                    show(sender, found.get().player(), found.get().stats());
+                    SQLPlayer player = found.get().player();
+                    VanishTimes times = found.get().times();
+                    UUID uuid = UUID.fromString(player.getUuid());
+                    show(
+                            sender,
+                            player,
+                            this.presence.stats(sender, uuid, found.get().stats(), times),
+                            times);
                 }));
         return true;
     }
 
-    /** A player with his playtime and deaths here and everywhere. */
-    private record Found(SQLPlayer player, PlayerStats stats) {}
+    /** A player with his playtime and deaths here and everywhere, and what was hidden. */
+    private record Found(SQLPlayer player, PlayerStats stats, VanishTimes times) {}
 
     private CompletableFuture<Optional<Found>> withStats(Optional<SQLPlayer> found) {
         if (found.isEmpty()) return CompletableFuture.completedFuture(Optional.empty());
         SQLPlayer player = found.get();
+        UUID uuid = UUID.fromString(player.getUuid());
         return this.database
-                .getStats(UUID.fromString(player.getUuid()))
-                .thenApply(stats -> Optional.of(new Found(player, stats)));
+                .getStats(uuid)
+                .thenCompose(stats ->
+                        this.vanishTables.of(uuid).thenApply(times -> Optional.of(new Found(player, stats, times))));
     }
 
     static boolean denyOthers(CommandSender sender, Messages messages) {

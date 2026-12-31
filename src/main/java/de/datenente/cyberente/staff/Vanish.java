@@ -77,6 +77,12 @@ public class Vanish implements Listener {
      */
     public record Settings(boolean itemPickup, boolean silentContainers, boolean glow) {}
 
+    /** Told when a player vanishes or becomes visible again while he is online, from any thread. */
+    @FunctionalInterface
+    public interface Turn {
+        void turned(UUID player, boolean vanished, Instant at);
+    }
+
     final Plugin plugin;
     final TaskScheduler scheduler;
     final Settings settings;
@@ -85,9 +91,10 @@ public class Vanish implements Listener {
     final NamespacedKey key;
 
     private volatile Runnable changed = () -> {};
+    private volatile Turn turn = (player, vanished, at) -> {};
     final Set<UUID> vanished = ConcurrentHashMap.newKeySet();
-    /** When a player vanished while others could see him; not for those who came back vanished. */
-    private final Map<UUID, Instant> vanishedAt = new ConcurrentHashMap<>();
+    /** When an online player vanished or became visible again; not for those who are as they joined. */
+    private final Map<UUID, Instant> turnedAt = new ConcurrentHashMap<>();
 
     private final BooleanSupplier enabled;
 
@@ -112,6 +119,10 @@ public class Vanish implements Listener {
         this.changed = listener;
     }
 
+    public void onTurn(Turn listener) {
+        this.turn = listener;
+    }
+
     public boolean isVanished(Player player) {
         return isVanished(player.getUniqueId());
     }
@@ -126,15 +137,20 @@ public class Vanish implements Listener {
      * console sees everybody. Thread-safe.
      */
     public boolean hiddenFrom(CommandSender viewer, UUID subject) {
-        return viewer instanceof Player player && !canSee(isVanished(player), isVanished(subject));
+        return isVanished(subject) && !seesVanished(viewer);
+    }
+
+    /** Vanished players and the console see vanished players. Thread-safe. */
+    public boolean seesVanished(CommandSender viewer) {
+        return !(viewer instanceof Player player) || canSee(isVanished(player), true);
     }
 
     /**
-     * When the online player vanished, as the last time the others saw him. Empty if he is not vanished or came back
-     * vanished: then his last quit counts. Thread-safe.
+     * When the online player vanished, or became visible if he is not vanished. Empty if that did not change since he
+     * joined. Thread-safe.
      */
-    public Optional<Instant> vanishedAt(UUID player) {
-        return Optional.ofNullable(this.vanishedAt.get(player));
+    public Optional<Instant> turnedAt(UUID player) {
+        return Optional.ofNullable(this.turnedAt.get(player));
     }
 
     /** Switches vanish; returns the new state. On the player's thread. */
@@ -142,16 +158,21 @@ public class Vanish implements Listener {
         boolean on = !isVanished(player);
         if (on) {
             player.getPersistentDataContainer().set(this.key, PersistentDataType.BOOLEAN, true);
-            this.vanishedAt.put(player.getUniqueId(), Instant.now());
             this.vanished.add(player.getUniqueId());
         } else {
             player.getPersistentDataContainer().remove(this.key);
             this.vanished.remove(player.getUniqueId());
-            this.vanishedAt.remove(player.getUniqueId());
         }
+        turned(player.getUniqueId(), on);
         refresh(player);
         this.changed.run();
         return on;
+    }
+
+    private void turned(UUID player, boolean on) {
+        Instant now = Instant.now();
+        this.turnedAt.put(player, now);
+        this.turn.turned(player, on, now);
     }
 
     /**
@@ -160,8 +181,9 @@ public class Vanish implements Listener {
      */
     public void switched(boolean on) {
         if (!on) {
-            this.vanished.clear();
-            this.vanishedAt.clear();
+            for (UUID player : this.vanished) {
+                if (this.vanished.remove(player)) turned(player, false);
+            }
         }
         for (Player player : Bukkit.getOnlinePlayers()) {
             this.scheduler.runOn(player, () -> restore(player), null);
@@ -172,7 +194,7 @@ public class Vanish implements Listener {
         this.silentContainers.close(player);
         boolean hidden = restoreState(player);
         // Everybody saw him while the feature was off
-        if (hidden) this.vanishedAt.put(player.getUniqueId(), Instant.now());
+        if (hidden) turned(player.getUniqueId(), true);
         refresh(player);
         this.changed.run();
         if (hidden) this.messages.send(player, "vanish.reminder");
@@ -242,7 +264,7 @@ public class Vanish implements Listener {
     @EventHandler(priority = EventPriority.HIGH)
     public void onQuit(PlayerQuitEvent quitEvent) {
         UUID player = quitEvent.getPlayer().getUniqueId();
-        this.vanishedAt.remove(player);
+        this.turnedAt.remove(player);
         if (this.vanished.remove(player)) quitEvent.quitMessage(null);
     }
     // endregion

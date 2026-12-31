@@ -25,23 +25,36 @@ package de.datenente.cyberente.special;
 
 import de.datenente.cyberente.hibernate.Databases;
 import de.datenente.cyberente.scheduler.TaskScheduler;
+import de.datenente.cyberente.staff.Vanish;
+import de.datenente.cyberente.stats.VanishTables;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import java.util.stream.Collectors;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
+/**
+ * Counts the playtime of everybody online. Minutes while vanished go into a table of their own, so that nobody sees the
+ * known playtime grow while its player looks offline.
+ */
 public class PlayTime {
 
     final Logger logger;
     final TaskScheduler scheduler;
     final Databases databases;
+    private final Vanish vanish;
+    private final VanishTables vanishTables;
 
-    public PlayTime(Logger logger, TaskScheduler scheduler, Databases databases) {
+    public PlayTime(
+            Logger logger, TaskScheduler scheduler, Databases databases, Vanish vanish, VanishTables vanishTables) {
         this.logger = logger;
         this.scheduler = scheduler;
         this.databases = databases;
+        this.vanish = vanish;
+        this.vanishTables = vanishTables;
     }
 
     static final long MINUTE_TICKS = 20L * 60L;
@@ -52,16 +65,22 @@ public class PlayTime {
         this.scheduler.runGlobalTimer(
                 handle -> {
                     try {
-                        List<UUID> uuids = Bukkit.getOnlinePlayers().stream()
+                        count(Bukkit.getOnlinePlayers().stream()
                                 .map(Player::getUniqueId)
-                                .toList();
-                        // One atomic UPDATE for all online players
-                        this.databases.getPlayerDatabase().addPlaytime(uuids, 1);
+                                .toList());
                     } catch (RuntimeException ex) {
                         this.logger.log(Level.WARNING, "Error in PlayTime task: " + ex.getMessage(), ex);
                     }
                 },
                 1L,
                 MINUTE_TICKS);
+    }
+
+    /** One more minute for all of them. */
+    public void count(List<UUID> players) {
+        Map<Boolean, List<UUID>> byVanish =
+                players.stream().collect(Collectors.partitioningBy(this.vanish::isVanished));
+        this.databases.getPlayerDatabase().addPlaytime(byVanish.get(false), 1);
+        this.vanishTables.addPlaytime(byVanish.get(true), 1);
     }
 }
