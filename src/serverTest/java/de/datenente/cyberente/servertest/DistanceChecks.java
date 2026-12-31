@@ -28,16 +28,21 @@ import static de.datenente.cyberente.servertest.ServerTestPlugin.isTrue;
 
 import de.datenente.cyberente.CyberEnteServices;
 import de.datenente.cyberente.features.Feature;
+import java.util.concurrent.TimeUnit;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.World;
+import org.bukkit.block.Block;
+import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Player;
 
 /** Commands between two players who are far away from each other: on Folia each of them has his own thread. */
 final class DistanceChecks {
 
     private static final double NEAR = 5;
+    private static final long SETTLE_MILLIS = 500;
 
     private final CyberEnteServerTest test;
     private final CyberEnteServices services;
@@ -67,6 +72,7 @@ final class DistanceChecks {
         check("far away: /tp, /tphere and /tpa meet him", this::meets);
         check("far away: /home, /spawn and /back find their places", this::travels);
         check("far away: /back finds the place of a death", this::returnsAfterADeath);
+        check("far away: /home works from a seat on a stair", this::travelsFromASeat);
     }
 
     private void check(String name, Scene scene) {
@@ -164,6 +170,34 @@ final class DistanceChecks {
         stage.guest.respawn();
         runs(stage.guest, "back");
         arrives(stage.guest, stage.there, "/back");
+    }
+
+    private void travelsFromASeat(Stage stage) throws Exception {
+        TestPlayer guest = stage.guest;
+        runs(guest, "home set seat");
+        eventually(() -> guest.act(() -> guest.chat().contains("seat")), "no answer of /home set");
+        guest.teleport(stage.here);
+        Block stair = stage.here.getBlock();
+        try {
+            guest.act(() -> {
+                stair.setType(Material.OAK_STAIRS);
+                stair.getRelative(BlockFace.EAST).setType(Material.OAK_SIGN);
+                guest.rightClick(stair);
+                isTrue(guest.player().isInsideVehicle(), "he does not sit");
+                return true;
+            });
+            runs(guest, "home seat");
+            arrives(guest, stage.there, "/home");
+            // Getting up moves him as well, one tick later
+            TimeUnit.MILLISECONDS.sleep(SETTLE_MILLIS);
+            arrives(guest, stage.there, "getting up");
+        } finally {
+            this.test.onRegion(stage.here, () -> {
+                stair.getRelative(BlockFace.EAST).setType(Material.AIR);
+                stair.setType(Material.AIR);
+                return true;
+            });
+        }
     }
     // endregion
 

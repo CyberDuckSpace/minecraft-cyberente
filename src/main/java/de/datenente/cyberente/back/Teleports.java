@@ -64,6 +64,8 @@ public final class Teleports implements Listener {
 
     private CompletableFuture<Boolean> teleport(Player player, Location target, TeleportCause cause) {
         SavedPlace origin = SavedPlace.of(player.getLocation());
+        // Folia refuses whoever rides something; Paper would make him get off itself
+        if (player.isInsideVehicle()) player.leaveVehicle();
         return player.teleportAsync(target, cause).thenApply(moved -> {
             if (moved) this.places.remember(player.getUniqueId(), BackKind.TELEPORT, origin);
             return moved;
