@@ -1,6 +1,6 @@
 # Weitermachen – Stand und nächste Schritte
 
-Stand: 2026-12-30. Diese Datei ist die Übergabe: Mit Verweis auf sie kann die Arbeit direkt
+Stand: 2026-12-31. Diese Datei ist die Übergabe: Mit Verweis auf sie kann die Arbeit direkt
 fortgesetzt werden. Pfade relativ zu `src/main/java/de/datenente/cyberente/`.
 
 ## Nächste Punkte
@@ -9,8 +9,8 @@ Auf die Frage „Was sind die nächsten Punkte?“ gilt diese Liste, in dieser R
 Punkte entfernen und den Stand anpassen.
 
 1. **Daten je Server** (User, 2026-12-30, [ADR-074](decisions.md#adr-074-eigene-daten-je-server-in-der-gemeinsamen-datenbank)): Beide Live-Server teilen
-   sich `s6_cyberente` und überschreiben sich Inventare, Homes und Flaggen. Gebaut und getestet (Servertests Core 121, CyberEnte 102, Space 560), PRs offen: Core #34 (6.0.0), CyberEnte #112
-   (5.3.0), Space #46 (2.6.0); Reihenfolge Core → CyberEnte → Space. Auf beiden Servern ist `autoUpdate` für die drei
+   sich `s6_cyberente` und überschreiben sich Inventare, Homes und Flaggen. Gebaut und getestet (Servertests Core 121, CyberEnte 102, Space 560), veröffentlicht: Core 6.0.0, CyberEnte
+   5.3.0, Space 2.6.0 (2026-12-31), noch nicht installiert. Auf beiden Servern ist `autoUpdate` für die drei
    Plugins aus (2026-12-30, `/update autoupdate <plugin> off`), weil beide Server zugleich umstellen müssen: Der erste benennt die gemeinsamen
    Tabellen in `old_*` um. Nach dem Merge: Backup im Panel (ältestes löschen, Limit 5), beide Server stoppen, alle drei Jars ablegen,
    in `updater.json` die Pack-Adresse auf `CyberDuckSpace/…` setzen, starten, Bank prüfen, `autoUpdate` wieder an. [Plan](concepts/server-data.md).
@@ -30,7 +30,7 @@ Punkte entfernen und den Stand anpassen.
 
 ## Stand
 
-Veröffentlicht: CyberEnte **5.2.0**, Core **5.4.0**, Space **2.5.0** (alle drei auf beiden Servern installiert), Resource Pack **5.1.0** (3D-Modelle), Java-Addon **2.3.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
+Veröffentlicht: CyberEnte **5.3.0**, Core **6.0.0**, Space **2.6.0** (installiert sind 5.2.0, 5.4.0 und 2.5.0), Resource Pack **5.1.0** (3D-Modelle), Java-Addon **2.3.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
 Offene Prüfungen zu Fahrzeugen, Mond, UFO, Missionen, Hühnern und Zufallsrezepten:
 `docs/next-steps.md` in CyberEnte-Space. Was das Plugin kann, steht in [features.md](features.md), die Entscheidungen in
 [decisions.md](decisions.md).
