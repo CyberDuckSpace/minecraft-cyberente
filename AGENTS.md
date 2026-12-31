@@ -1,26 +1,23 @@
 # CyberEnte – Hinweise für KI-Agenten
 
-Gilt für alle KI-Agenten. Lesen:
+Gilt für dieses Repo und alle Submodule (`other/*`). Antworten an den User auf Deutsch; Code, Kommentare und Logs auf Englisch.
 
-- [docs/agents/rules.md](docs/agents/rules.md) – harte Regeln (Freigaben, Secrets, Git): **immer**
-- [docs/agents/conventions.md](docs/agents/conventions.md) – Patterns statt Anti-Patterns, Aufräumen, Configs, Doku:
-  vor Änderungen an Code, Configs oder Doku
-- [docs/next-steps.md](docs/next-steps.md) – Stolperfallen vor Codeänderungen; Stand und Pläne bei Fragen
-  zu nächsten Punkten oder beim Weiterarbeiten
+| Wann | Lesen |
+|---|---|
+| **immer** | [rules.md](docs/agents/rules.md) – Fragen, Freigaben, Geheimnisse, Git, Versionen |
+| Code oder Configs ändern | [conventions.md](docs/agents/conventions.md), [pitfalls.md](docs/agents/pitfalls.md) |
+| Texte, Menüs, Befehle, Items | [players.md](docs/agents/players.md) |
+| Doku, READMEs, Aufräumen | [docs.md](docs/agents/docs.md) |
+| Live-Server, Backups, Updates | [servers.md](docs/agents/servers.md) |
+| „Was kommt als Nächstes?“ | [next-steps.md](docs/next-steps.md) |
 
-Bei Bedarf: [docs/folia.md](docs/folia.md), [docs/architecture.md](docs/architecture.md),
-[docs/decisions.md](docs/decisions.md). Das [Archiv](archive/README.md) nur bei Bedarf.
+Bei Bedarf: [Architektur](docs/architecture.md), [Folia](docs/folia.md), [Entscheidungen](docs/decisions.md), [Archiv](archive/README.md).
 
 ## Wie alles zusammenhängt
 
 - **CyberEnte** (dieses Repo): Basis-Befehle.
-- **Core** (`other/minecraft-cyberente-core`): alles Gemeinsame, Datenbank bis Updater. Nur Core installiert man selbst, es lädt die
-  anderen.
-- **Space** (`other/minecraft-cyberente-space`): Planeten, Autos, Boote, Missionen, `/worlds`. Nutzt Core und CyberEnte.
-- **Resource-Pack, Java-Addon, Bedrock-Addon** (`other/…`): Die Mods sind optional, Java und Bedrock spielen über das
-  Plugin zusammen.
+- **Core** (`other/minecraft-cyberente-core`): alles Gemeinsame, Datenbank bis Updater. Nur Core installiert man selbst, es lädt die anderen.
+- **Space** (`other/minecraft-cyberente-space`): Planeten, Fahrzeuge, Missionen, `/worlds`. Nutzt Core und CyberEnte.
+- **Resource-Pack, Java-Addon, Bedrock-Addon** (`other/…`): Die Mods sind optional, Java und Bedrock spielen über das Plugin zusammen.
 
-Bild und Einzelheiten: [docs/architecture.md](docs/architecture.md). Jedes Submodul hat eine kurze `AGENTS.md`, die hierher
-verweist und nur seine Besonderheiten nennt.
-
-Antworten an den User auf Deutsch; Code, Kommentare und Logs auf Englisch.
+Jedes Submodul hat eine kurze `AGENTS.md`, die nur seine Besonderheiten nennt.
