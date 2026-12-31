@@ -117,6 +117,12 @@ Verkaufsfenster fallen normal zu Boden oder kommen beim Tod in den Kopf. Mission
 
 ## Später auf dem Live-Server umstellen
 
+- **Space-Server komplett zurücksetzen** (User, 2026-12-31), einmalig zusammen mit Quakenburg (Space 2.7.0), wenn niemand online ist:
+  - Neu: alle Welten (auch `world`), alle Spielstände dieses Servers und alle Plugin-Einstellungen. Es bleiben Zugangsdaten, OPs, Whitelist und Bans.
+  - Bank: alle Konten auf null, **auch auf dem CyberEnte-Server** (gemeinsame Konten). Sonst bleibt der CyberEnte-Server unberührt.
+  - Vorher: Backup im Panel **und** die Datenbank getrennt sichern, denn das Panel-Backup enthält sie nicht. In der Datenbank nur Zeilen mit der Server-ID von
+    Space löschen, dazu die Konten.
+  - Danach: `duck_town` nur dort einschalten.
 - Space-Server: Welten neu erstellen, wenn sich an ihnen etwas geändert hat (User, 2026-12-28), zusammen mit dem Release, das die Änderung bringt. Gemeint sind
   Mond, Mars und Lobby, nie `world` (Annahme). Vorher Backup im Panel, danach ohne weitere Rückfrage (User, 2026-12-28) und dem User berichten: Bauten und Kisten darin gehen verloren.
 

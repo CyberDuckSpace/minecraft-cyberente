@@ -19,6 +19,7 @@ Status: **in Arbeit** (seit 2026-12-31). Gehört zu Space (Welt `earth`). Was un
 | Leit-Ente | mit eigenem Namen, führt durch die Stadt, für jeden Spieler abschaltbar |
 | Namen | Stadt **Quakenburg**, Erfinder **Professor Zahnrad**, Leit-Ente **Fridolin**, Bürgermeisterin **Mathilde** (2026-12-31); die übrigen benennt der Agent |
 | Aussehen | Entwurf der vier Enten bestätigt (2026-12-31): Bewohner in wechselnden Farben, Händlerin mit Strohhut, Fridolin mit Brille und Rucksack, Professor Zahnrad mit Schutzbrille |
+| Stadtbild | bestätigt (2026-12-31), dazu: schiefe Häuser, lustige Läden, verrückte Technik (Rohrpost, Seilbahn, Rauch), Stadtleben (Kiosk, Bühne, Wäscheleinen). Alles eigene Ideen |
 | Erfindungen | Federleicht-Schirm (langsam fallen), Teichtreter-Stiefel (schneller im Wasser), Aufzieh-Entchen (läuft hinterher), Quakophon (quakt für alle) |
 | Versionen | erste: Stadt, Bewohner, Fridolin, Markt, Missionen, Werkstatt als Kulisse; zweite: Erfindungen, Bank-Ente, Werkstatt-Dienste, Bestzeiten; dritte: 3D-Enten auf Bedrock, Küken |
 
