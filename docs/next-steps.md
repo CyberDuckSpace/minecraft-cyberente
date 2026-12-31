@@ -8,11 +8,7 @@ fortgesetzt werden. Pfade relativ zu `src/main/java/de/datenente/cyberente/`.
 Auf die Frage „Was sind die nächsten Punkte?“ gilt diese Liste, Gruppe für Gruppe (User, 2026-12-31). Was in einer Gruppe
 steht, geht parallel (höchstens 4 Agenten). Erledigte Punkte entfernen und den Stand anpassen.
 
-**A – schnelle, unabhängige Punkte**
-- `/player` offline: Bricht die Verbindung zwischen Speichern und Antwort ab, kann ein Item fehlen (Core).
-- **Absturz** (User, 2026-12-29): Fällt ein harter Absturz genau auf eine Missionsabgabe, kann die Belohnung fehlen. Ein eben hingestelltes Schiff kann
-  weg sein, seine Boxen holt man nach 24 Stunden zurück (Space).
-- Flaggen-Shop: Iris bekommt einen eigenen Skin, der zum NPC passt (User, 2026-12-31; trägt bisher den von Gaia).
+**A – schnelle, unabhängige Punkte** (2026-12-31 erledigt: `/vanish`, `/player` offline, Absturz, Iris; offen nur beim User)
 - Beim User: **3D-Modelle** im Spiel ansehen (Laser Gun, Lasergewehr, Gravitationslaser, Bohrer, Mining-Laser, fliegende Bolzen; Pack 5.1.0,
   Space 2.5.0, installiert) und die **Abnutzung** entscheiden: was repariert und was geladen wird, wo und womit.
 
@@ -38,7 +34,7 @@ steht, geht parallel (höchstens 4 Agenten). Erledigte Punkte entfernen und den 
 
 ## Stand
 
-Veröffentlicht: CyberEnte **5.3.0**, Core **6.0.2**, Space **2.6.0** (alle drei auf beiden Servern installiert), Resource Pack **5.1.0** (3D-Modelle), Java-Addon **2.3.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
+Veröffentlicht: CyberEnte **5.3.1**, Core **6.0.3**, Space **2.6.2** (alle drei auf beiden Servern installiert), Resource Pack **6.0.0** (Iris; die Server bieten noch 5.1.0 an, Fehler im Updater, siehe Übergabe), Java-Addon **2.3.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
 Offene Prüfungen zu Fahrzeugen, Mond, UFO, Missionen, Hühnern und Zufallsrezepten:
 `docs/next-steps.md` in CyberEnte-Space. Was das Plugin kann, steht in [features.md](features.md), die Entscheidungen in
 [decisions.md](decisions.md).
@@ -50,6 +46,12 @@ Daten je Server ([ADR-074](decisions.md#adr-074-eigene-daten-je-server-in-der-ge
 CyberEnte-Server, dann der Space-Server gestartet, `autoUpdate` wieder an. Die alten Tabellen heißen `old_*`, die Bankkonten sind übernommen (`/coins top` auf
 dem Space-Server), die Server-IDs stammen aus `storage-server.txt`. Die Server waren dabei rund 8,5 Stunden aus, weil die Jars nach dem Pull einen
 UUID-Namen hatten (siehe Stolperfallen).
+
+Gruppe A (2026-12-31, mit Agenten): Core 6.0.3 (`/player` offline wartet auf die Datenbank), CyberEnte 5.3.1 (`/vanish` in `/seen` und `/info`),
+Space 2.6.1 und 2.6.2 (Iris mit eigenem Skin; Belohnungen und eben hingestellte Fahrzeuge überstehen einen Absturz) auf beiden Servern installiert.
+Offen dazu: In Space kann ein Absturz beim Abgeben von Items die Items zurückgeben, obwohl der Fortschritt zählt (zugunsten des Spielers);
+`vehicles/Fleet` hat jetzt 613 Zeilen. Pack 6.0.0 bieten die Server noch nicht an: Core vergleicht die Hauptversion des Packs mit seiner eigenen
+(6), und auch 6.0.0 meldet der Updater als aktuell – Fehler in Core, in Arbeit.
 
 Aufgefallen beim Start:
 
