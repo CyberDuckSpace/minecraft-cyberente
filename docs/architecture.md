@@ -64,7 +64,7 @@ Erkennt Folia einmalig über `io.papermc.paper.threadedregions.RegionizedServer`
 ## Dependency Injection
 
 - **Anschlüsse für andere Plugins** (CyberEnte-Space) liegen als Getter an `CyberEnteCore` und `CyberEnteServices`.
-- `CyberEnteCore` und `CyberEnteServices` sind die einzigen Stellen, die Objekte erzeugen, und reichen sie per Konstruktor weiter. `CyberEnte.getInstance()` und die Lazy-Singletons (`Task`, `AFKDetector`, `DayNight`, `Databases`, `MySQLConfig`, `WorldsConfig`) gibt es nicht mehr.
+- `CyberEnteCore` und `CyberEnteServices` (mit `ListenerSetup` und `CommandSetup`) sind die einzigen Stellen, die Objekte erzeugen, und reichen sie per Konstruktor weiter. `CyberEnte.getInstance()` und die Lazy-Singletons (`Task`, `AFKDetector`, `DayNight`, `Databases`, `MySQLConfig`, `WorldsConfig`) gibt es nicht mehr.
 - `Base64Inventory` ist entfernt; Inventare laufen über `utils/serialization/NbtInventory`.
 - Statische Helfer, die das Plugin brauchen, bekommen es als Parameter (`FileConfig.getDeathSkull(plugin, …)`, `BreadRecipe.register(plugin)` …). Sitz-Schweine werden über ihre UUID in einem `ConcurrentHashMap`-Set erkannt (keine `FixedMetadataValue`s mehr).
 
@@ -95,10 +95,11 @@ SignCommand(SignColorListener)
 - **Hauptbefehle** baut `RootCommand` aus Core. Party, Geld, NPCs und `/give` haben ihren Code in Core, weil Space ihn mitbenutzt; CyberEnte meldet sie an
   (`getCyberEnteCommands`, ADR-071).
 - **Befehle** stecken in `SwitchedCommand`: Sie bleiben registriert, sind ausgeschaltet aber für niemanden da.
-- **Listener ohne Zustand** werden an- und abgemeldet (`CyberEnteServices#listenWhile`), Aufgaben gestartet und beendet
-  (`runWhile`). Alle anderen fragen den Schalter selbst und räumen über `onChange` auf.
+- **Listener ohne Zustand** werden an- und abgemeldet (`ListenerSetup#listenWhile`), Aufgaben gestartet und beendet
+  (`CyberEnteServices#runWhile`). Alle anderen fragen den Schalter selbst und räumen über `onChange` auf.
 - **Rezepte** bleiben registriert, nur das Ergebnis fehlt (`SwitchedRecipe`, ADR-052).
-- `CommandSetup` erzeugt die Befehle mit Menü und Hilfe, `CyberEnteServices` den Rest.
+- `CyberEnteServices` erzeugt die Dienste und legt die Reihenfolge fest, `ListenerSetup` die Listener, `CommandSetup` die Befehle mit
+  Menü und Hilfe. `CoreConnection` meldet Hilfe, AFK, `/vanish` und Markierungen bei Core an.
 
 ## Datenbank
 
