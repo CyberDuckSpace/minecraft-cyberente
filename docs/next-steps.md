@@ -34,7 +34,7 @@ steht, geht parallel (höchstens 4 Agenten). Erledigte Punkte entfernen und den 
 
 ## Stand
 
-Veröffentlicht: CyberEnte **5.3.1**, Core **6.0.3**, Space **2.6.2** (alle drei auf beiden Servern installiert), Resource Pack **6.0.0** (Iris; die Server bieten noch 5.1.0 an, Fehler im Updater, siehe Übergabe), Java-Addon **2.3.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
+Veröffentlicht: CyberEnte **5.3.1**, Core **6.0.3**, Space **2.6.2** (alle drei auf beiden Servern installiert), Resource Pack **6.0.0** (Iris), Java-Addon **2.3.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
 Offene Prüfungen zu Fahrzeugen, Mond, UFO, Missionen, Hühnern und Zufallsrezepten:
 `docs/next-steps.md` in CyberEnte-Space. Was das Plugin kann, steht in [features.md](features.md), die Entscheidungen in
 [decisions.md](decisions.md).
@@ -50,8 +50,7 @@ UUID-Namen hatten (siehe Stolperfallen).
 Gruppe A (2026-12-31, mit Agenten): Core 6.0.3 (`/player` offline wartet auf die Datenbank), CyberEnte 5.3.1 (`/vanish` in `/seen` und `/info`),
 Space 2.6.1 und 2.6.2 (Iris mit eigenem Skin; Belohnungen und eben hingestellte Fahrzeuge überstehen einen Absturz) auf beiden Servern installiert.
 Offen dazu: In Space kann ein Absturz beim Abgeben von Items die Items zurückgeben, obwohl der Fortschritt zählt (zugunsten des Spielers);
-`vehicles/Fleet` hat jetzt 613 Zeilen. Pack 6.0.0 bieten die Server noch nicht an: Core vergleicht die Hauptversion des Packs mit seiner eigenen
-(6), und auch 6.0.0 meldet der Updater als aktuell – Fehler in Core, in Arbeit.
+`vehicles/Fleet` hat jetzt 613 Zeilen. Pack 5.2.0 bot Core nie an (Hauptversion unter Core 6), daher Pack 6.0.0, ebenfalls installiert.
 
 Aufgefallen beim Start:
 
