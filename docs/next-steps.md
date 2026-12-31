@@ -124,7 +124,8 @@ Verkaufsfenster fallen normal zu Boden oder kommen beim Tod in den Kopf. Mission
     Space löschen, dazu die Konten.
   - Danach: `duck_town` nur dort einschalten.
 - Space-Server: Welten neu erstellen, wenn sich an ihnen etwas geändert hat (User, 2026-12-28), zusammen mit dem Release, das die Änderung bringt. Gemeint sind
-  Mond, Mars und Lobby, nie `world` (Annahme). Vorher Backup im Panel, danach ohne weitere Rückfrage (User, 2026-12-28) und dem User berichten: Bauten und Kisten darin gehen verloren.
+  **alle** Welten, auch `world` (User, 2026-12-31). Vorher Backup im Panel, danach ohne weitere Rückfrage und dem User berichten: Bauten und Kisten darin gehen
+  verloren. Eine fertige Stadt oder Station baut Space nicht um, eine Änderung am Bauplan braucht also die neue Welt.
 
 ## Zu prüfen: Flaggen in Space (ADR-069)
 
