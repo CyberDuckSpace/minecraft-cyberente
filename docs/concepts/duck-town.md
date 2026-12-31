@@ -21,6 +21,9 @@ Status: **Version 1 umgesetzt** (Space 2.7.0, 2026-12-31), Version 2 geplant. Ge
 | Aussehen | Entwurf der vier Enten bestätigt (2026-12-31): Bewohner in wechselnden Farben, Händlerin mit Strohhut, Fridolin mit Brille und Rucksack, Professor Zahnrad mit Schutzbrille |
 | Stadtbild | bestätigt (2026-12-31), dazu: schiefe Häuser, lustige Läden, verrückte Technik (Rohrpost, Seilbahn, Rauch), Stadtleben (Kiosk, Bühne, Wäscheleinen). Alles eigene Ideen |
 | Erfindungen | Federleicht-Schirm (langsam fallen), Teichtreter-Stiefel (schneller im Wasser), Aufzieh-Entchen (läuft hinterher), Quakophon (quakt für alle) |
+| Seilbahn | fährt auf Klick, kostenlos (2026-12-31) |
+| Werkstatt | Upgrade-Bank mit eigenem Aussehen, Geräte reparieren, Fahrzeuge umlackieren gegen Coins, Erfindungen bauen: Man bringt Zutaten und bekommt dafür eine (2026-12-31) |
+| Wo Erfindungen gehen | in allen Welten des Space-Servers, nur in Rennen nicht (2026-12-31) |
 | Versionen | erste: Stadt, Bewohner, Fridolin, Markt, Missionen, Werkstatt als Kulisse; zweite: Erfindungen, fahrende Seilbahn über den Teich (User, 2026-12-31), Bank-Ente, Werkstatt-Dienste, Bestzeiten; dritte: 3D-Enten auf Bedrock, Küken |
 
 ## Vorschlag

@@ -9,9 +9,11 @@ Löschen nur auf Ansage des Users. Die Submodule legen bei Bedarf ein eigenes `a
 |---|---|---|---|
 | [info-world.md](2026-12-29/notes/info-world.md) | Konzept für eine Hub-Welt mit Infotafeln | verworfen, die Bilder auf der Webseite und in der Doku reichen (User) | 2026-12-29 |
 | [missions-ships-party.md](2026-12-29/notes/missions-ships-party.md) | Plan für Missionen, Raumschiffe, Shop, Party und Einstellungen | umgesetzt und installiert | 2026-12-29 |
+| [cars.md](2026-12-31/notes/cars.md) | Konzept: Autos als Display-Entities, Mod und Bedrock | umgesetzt | 2026-12-31 |
 | [colored-signs.md](2026-12-31/notes/colored-signs.md) | Konzept: Farbig auf Schildern schreiben, `/sign` | umgesetzt | 2026-12-31 |
 | [core.md](2026-12-31/notes/core.md) | Konzept: Aufteilung in Core, CyberEnte und Space | umgesetzt | 2026-12-31 |
 | [death-messages.md](2026-12-31/notes/death-messages.md) | Konzept: Zufällige Todesnachrichten | umgesetzt | 2026-12-31 |
+| [flags.md](2026-12-31/notes/flags.md) | Konzept: Flaggen am Mast, Wind und Entwürfe | umgesetzt | 2026-12-31 |
 | [gear-upgrades.md](2026-12-31/notes/gear-upgrades.md) | Konzept: Geräte mit Stufen, Anzugstufen, Antworten des Users dazu | umgesetzt | 2026-12-31 |
 | [player-commands.md](2026-12-31/notes/player-commands.md) | Konzept: `/seen`, `/playtime`, `/death`, `/info`, `/player` | umgesetzt | 2026-12-31 |
 | [quick-menu.md](2026-12-31/notes/quick-menu.md) | Konzept: Schnellmenü `/menu` und Quick Actions | umgesetzt | 2026-12-31 |

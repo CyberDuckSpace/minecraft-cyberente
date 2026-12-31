@@ -22,7 +22,7 @@ passt. Erledigtes entfernen. Alles zu Welten, Fahrzeugen und Missionen steht in 
 
 ## Bedrock
 
-- Verbindung, seit der Updater Geyser 2.13.0 installiert hat.
+- Aussehen und Bedienung unserer Menüs. Die Verbindung klappt mit Geyser 2.13.0 (NetherNet).
 - Stehen Autos, Boote und Schiffe seit Pack 4.1.1 wieder richtig? Vorher steckten sie im Boden.
 - Dunkle Formulare (`bedrockForms`) und Kampfauto mit eigenem Modell (`bedrock_cars`): auf keinem Gerät getestet.
 - Im Addon: Helligkeit der Lichtkegel, Bremslichter, Auspuff, Lenkrad.
