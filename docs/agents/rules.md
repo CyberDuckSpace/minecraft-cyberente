@@ -15,9 +15,9 @@ Gilt für dieses Repo und alle Submodule (`other/*`).
 - **Ehrlich berichten:** sagen, was gebaut, getestet und nur im Quellcode geändert ist; Tests nie überspringen.
 - **Geheimnisse:** keine Zugangsdaten (`mysql.json`, Tokens), Spielerdaten oder DB-Dumps committen oder ausgeben.
   Die Datenbank nur additiv erweitern.
-- **Git:** Arbeit auf einem Feature-Branch, PR nach `master`; nie auf `master` pushen, nie selbst mergen (Ausnahme:
-  das Resource Pack arbeitet direkt auf `master`). Ist ein PR offen, gehören weitere Änderungen in ihn. Kein
-  Force-Push. Vor Commits `git status` und `git log` prüfen. Submodule zuerst committen und pushen, dann die Referenz
+- **Git:** Arbeit auf einem Feature-Branch, PR nach `master`; nie auf `master` pushen (Ausnahme: das Resource Pack
+  arbeitet direkt auf `master`). Der Agent merged seine PRs selbst, sobald CI und lokale Tests grün sind
+  (User, 2026-12-31). Ist ein PR offen, gehören weitere Änderungen in ihn. Kein Force-Push. Vor Commits `git status` und `git log` prüfen. Submodule zuerst committen und pushen, dann die Referenz
   hier. Nach dem Merge den Branch lokal und auf GitHub löschen; am Ende einer Aufgabe ist alles in `master`, sauber und
   aktuell.
 - **Commits:** `<type>(<scope>): <subject>`, ein Thema pro Commit, **ohne** GPG-Signatur
