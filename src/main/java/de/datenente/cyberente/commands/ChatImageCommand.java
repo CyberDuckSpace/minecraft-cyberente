@@ -24,6 +24,7 @@
 package de.datenente.cyberente.commands;
 
 import de.datenente.cyberente.chat.ChatImage;
+import de.datenente.cyberente.chat.ImageRejectedException;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.scheduler.TaskScheduler;
 import java.awt.image.BufferedImage;
@@ -168,7 +169,7 @@ public class ChatImageCommand extends Command {
             BufferedImage image = ChatImage.imageFromURL(url);
             playerLines = lines(image, sizes.player());
             consoleLines = toConsole ? lines(image, sizes.console()) : List.of();
-        } catch (ChatImage.ImageRejectedException ex) {
+        } catch (ImageRejectedException ex) {
             this.reply(sender, () -> this.messages.send(sender, ex.key(), ex.replacements()));
             return;
         } catch (IOException | RuntimeException ex) {
