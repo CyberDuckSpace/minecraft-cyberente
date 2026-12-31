@@ -167,8 +167,8 @@ tasks.register("serverTest", xyz.jpenilla.runpaper.task.RunServer) {
         def result = new File(folder, "server-test.txt")
         if (!result.exists()) throw new GradleException("The server stopped before the checks were done")
         def lines = result.readLines()
-        // The server catches these itself, so no check fails: a wrong thread (Folia), a task or a listener that throws
-        def caught = ~/^\[[^]]*] (.*(Thread failed main thread check|generated an exception|Could not pass event).*)/
+        // The server catches these itself, so no check fails: a wrong thread (Folia), a task, a listener or a step of the stop that throws
+        def caught = ~/^\[[^]]*] (.*(Thread failed main thread check|generated an exception|Could not pass event|Error during .* on disable).*)/
         new File(folder, "logs/latest.log").readLines().collect {
             (it =~ caught).with { found ->
                 found.find() ? found.group(1).take(200) : null
