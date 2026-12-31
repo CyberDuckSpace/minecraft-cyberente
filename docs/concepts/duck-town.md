@@ -1,6 +1,6 @@
 # Konzept: Entenstadt auf der Erde
 
-Status: **Idee, nicht begonnen** (2026-12-30, Entscheidungen ergänzt 2026-12-31). Gehört zu Space (Welt `earth`). Was unter „Entschieden“ steht, kommt vom User, der Rest ist Vorschlag.
+Status: **in Arbeit** (seit 2026-12-31). Gehört zu Space (Welt `earth`). Was unter „Entschieden“ steht, kommt vom User, der Rest ist Vorschlag.
 
 ## Entschieden (User, 2026-12-30 und 2026-12-31)
 
@@ -17,6 +17,10 @@ Status: **Idee, nicht begonnen** (2026-12-30, Entscheidungen ergänzt 2026-12-31
 | Missionen | Liefern, Suchen, Rennen auf dem Teich, Reparieren |
 | Erfinder | eigener Erfinder mit Werkstatt (Zahnräder, Apparate als 3D-Modelle): Erfindungen bauen oder Zutaten dafür bringen |
 | Leit-Ente | mit eigenem Namen, führt durch die Stadt, für jeden Spieler abschaltbar |
+| Namen | Stadt **Quakenburg**, Erfinder **Professor Zahnrad**, Leit-Ente **Fridolin**, Bürgermeisterin **Mathilde** (2026-12-31); die übrigen benennt der Agent |
+| Aussehen | Entwurf der vier Enten bestätigt (2026-12-31): Bewohner in wechselnden Farben, Händlerin mit Strohhut, Fridolin mit Brille und Rucksack, Professor Zahnrad mit Schutzbrille |
+| Erfindungen | Federleicht-Schirm (langsam fallen), Teichtreter-Stiefel (schneller im Wasser), Aufzieh-Entchen (läuft hinterher), Quakophon (quakt für alle) |
+| Versionen | erste: Stadt, Bewohner, Fridolin, Markt, Missionen, Werkstatt als Kulisse; zweite: Erfindungen, Bank-Ente, Werkstatt-Dienste, Bestzeiten; dritte: 3D-Enten auf Bedrock, Küken |
 
 ## Vorschlag
 
@@ -36,4 +40,4 @@ Status: **Idee, nicht begonnen** (2026-12-30, Entscheidungen ergänzt 2026-12-31
 
 ## Offen
 
-1. Namen von Stadt, Erfinder und Leit-Ente (Vorschlag des Agenten, Entscheidung beim User).
+- nichts. Vertrag zwischen Pack und Space: `docs/features/duck-town.md` in Space.

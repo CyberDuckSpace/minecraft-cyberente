@@ -8,19 +8,18 @@ fortgesetzt werden. Pfade relativ zu `src/main/java/de/datenente/cyberente/`.
 Auf die Frage „Was sind die nächsten Punkte?“ gilt diese Liste, Gruppe für Gruppe (User, 2026-12-31). Was in einer Gruppe
 steht, geht parallel (höchstens 4 Agenten). Erledigte Punkte entfernen und den Stand anpassen.
 
-**A – schnelle, unabhängige Punkte** (2026-12-31 erledigt: `/vanish`, `/player` offline, Absturz, Iris; offen nur beim User)
-- Beim User: **3D-Modelle** im Spiel ansehen (Laser Gun, Lasergewehr, Gravitationslaser, Bohrer, Mining-Laser, fliegende Bolzen; Pack 5.1.0,
-  Space 2.5.0, installiert) und die **Abnutzung** entscheiden: was repariert und was geladen wird, wo und womit.
+**A – beim User**
+- **3D-Modelle** im Spiel ansehen (Laser Gun, Lasergewehr, Gravitationslaser, Bohrer, Mining-Laser, fliegende Bolzen; installiert).
 
 **B – Grundlagen**
-- Große Klassen schneiden (`CyberEnte`, `utils/ChatImage`, Core `updater/PluginEntry`).
-- Folia in der CI.
-- Mit simulierten Spielern: Inventare je Weltgruppe, `/player`-Fenster, Truhen im Vanish, Kopf nach dem Tod.
+- In Arbeit: Spielzeit bei `/vanish` verbergen, `/player` offline über einen Serverstopp retten, Absturz genau beim Abgeben für eine Mission (User, 2026-12-31).
+- Folia in der CI auch für CyberEnte und Space (Core läuft seit 2026-12-31, blockiert noch keinen Merge). Dafür `TestPlayer` auf Folia lauffähig machen.
 - Danach **Updater-Signatur** (User, 2026-12-29): Jar und Pack in der Release-CI signieren und vor dem Ablegen prüfen, siehe [TODO](../TODO.md).
 
 **C – große Funktionen auf Java**
-- **Abnutzung** (User, 2026-12-29): Lasergun, Lasergewehr, Bohrer, Mining-Laser und ähnliche Geräte nutzen sich ab und lassen sich reparieren,
-  aufladen oder beides. Auch das Jetpack nutzt die Rüstung ab. Braucht die Entscheidungen aus A.
+- **Entenstadt Quakenburg** (in Arbeit), [Konzept](concepts/duck-town.md). Zuerst nur auf dem Space-Server einschalten (User, 2026-12-31). Danach die zweite
+  Version mit den Erfindungen.
+- **Akku und Abnutzung** mit Ladepads, alles entschieden: [Konzept](concepts/battery-and-wear.md) (User, 2026-12-31).
 - Zufallsrezepte Phase 2 (Shift-Klick, in Space).
 - 3D-Modelle auf Java nachbessern, je nachdem, was der User in A findet.
 
@@ -29,12 +28,11 @@ steht, geht parallel (höchstens 4 Agenten). Erledigte Punkte entfernen und den 
 - Dann parallel: Panzerwagen (der Turm dreht sich im Modell nicht mit, nur der Schuss folgt) und 3D-Modelle mit Bolzen auf Bedrock.
 
 **E – zum Schluss**
-- Entenstadt auf `earth` mit echten Enten als Bewohnern, [Konzept](concepts/duck-town.md) (User, 2026-12-31: vor den Planeten).
 - Weitere Planeten nach Verdania (New Dimensions): [concepts/space.md](concepts/space.md).
 
 ## Stand
 
-Veröffentlicht: CyberEnte **5.3.1**, Core **6.0.3**, Space **2.6.2** (alle drei auf beiden Servern installiert), Resource Pack **6.0.0** (Iris), Java-Addon **2.3.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
+Veröffentlicht: CyberEnte **5.3.2**, Core **6.0.4**, Space **2.6.2**, Resource Pack **6.1.0** (Enten von Quakenburg), Java-Addon **2.3.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
 Offene Prüfungen zu Fahrzeugen, Mond, UFO, Missionen, Hühnern und Zufallsrezepten:
 `docs/next-steps.md` in CyberEnte-Space. Was das Plugin kann, steht in [features.md](features.md), die Entscheidungen in
 [decisions.md](decisions.md).
@@ -114,9 +112,8 @@ Verkaufsfenster fallen normal zu Boden oder kommen beim Tod in den Kopf. Mission
 
 ### Testlücken
 
-1. Folia läuft in keiner CI.
+1. Folia läuft nur für Core in der CI, dort ohne echte Spieler (`TestPlayer` geht nur auf Paper).
 2. Bedrock-Zweige in Space und CyberEnte sind gar nicht geprüft.
-3. Inventare je Weltgruppe, `/player`-Fenster, Truhen im Vanish und Kopf nach dem Tod laufen nicht mit simulierten Spielern.
 
 ## Später auf dem Live-Server umstellen
 
