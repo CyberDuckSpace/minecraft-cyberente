@@ -99,6 +99,10 @@ Im Plugin abstrahiert durch `scheduler/TaskScheduler` (siehe [architecture.md](a
 
 ## Auf Folia testen
 
+`./gradlew serverTest -PtestFolia -PtestServer=26.3 -PtestDatabase=<host:port>` prüft Core und CyberEnte auf Folia, auch in der CI (Job `folia`). Simulierte
+Spieler (`TestPlayer`) laufen dort in ihrer Region: Zugriffe auf sie über `act()`, auf Blöcke ohne Spieler über `onRegion()`. Jede Region hat einen eigenen
+Thread, falsche Zugriffe lassen den Test scheitern. Was Folia nicht kann, steht als `SKIP` mit Grund im Ergebnis.
+
 `build.gradle` nutzt `xyz.jpenilla.run-paper`: `./gradlew runServer` startet Paper (Ordner `run/`),
 `./gradlew runFolia` Folia (Ordner `run-folia/`), beide mit Minecraft 26.2 und
 CyberEnte-Core (GitHub-Release `coreVersion`); die EULA wird per

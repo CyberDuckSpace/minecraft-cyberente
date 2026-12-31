@@ -29,5 +29,5 @@ passt. Erledigtes entfernen. Alles zu Welten, Fahrzeugen und Missionen steht in 
 
 ## Testlücken
 
-- Folia läuft nur für Core in der CI, dort ohne echte Spieler (`TestPlayer` geht nur auf Paper).
+- Folia läuft in der CI für Core und CyberEnte, für Space noch nicht. Ein roter Folia-Job blockiert noch keinen Merge.
 - Die Bedrock-Zweige in Space und CyberEnte sind gar nicht geprüft.
