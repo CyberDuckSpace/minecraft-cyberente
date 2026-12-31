@@ -60,7 +60,7 @@ Datenbank-Verbindung:
 
 `party`, `names`, `npc`, `coins` und `bedrockForms` sind einfache Schalter (`true`/`false`), `whitelist` und `money` Abschnitte mit `enabled`.
 In `network.server` steht alles zu diesem Server (Name, ID, Adressen, `features`, `sync`), siehe [Server verbinden](https://github.com/CyberDuckSpace/minecraft-cyberente-core/blob/master/docs/network.md#einstellungen).
-Den Aufbau bis `configVersion` 1 stellt Core beim Start selbst um, die Werte bleiben ([ADR-074](decisions.md#adr-074-eigene-daten-je-server-in-der-gemeinsamen-datenbank)).
+Den Aufbau bis `configVersion` 1 stellt Core beim Start selbst um, die Werte bleiben ([ADR-074](decisions/database.md#adr-074-eigene-daten-je-server-in-der-gemeinsamen-datenbank)).
 
 ## `config.json`
 
