@@ -16,14 +16,14 @@ Status: **geplant**, Umsetzung läuft in den Schritten unten.
 - **Geld:** eine Währung, die **Space Coins**, mit `/money` und `/pay`, über Vault auch für andere Plugins. Die
   Sternpunkte gehen darin auf. Verdienen: Missionen, Startgeld, Spielzeit (ohne AFK) und tägliche Belohnung, einzeln
   einstellbar. Auf Wunsch hat jeder Server eigenes Geld, die Bank verbindet sie
-  ([ADR-061](../decisions.md)).
+  ([ADR-061](../../../docs/decisions.md)).
 - **Veröffentlichung:** alle Schritte zusammen am Ende, vorher kein Merge mit neuer Version.
 - **Server verbinden:** nur über die Datenbank, ohne Proxy. Gemeinsam sind Geld, Chat, Spielerliste und Serverwechsel
   (`/server <name>`, Menü, NPC; die Server stehen in der Datenbank).
 - **Autos:** als Item holen, hinstellen, wieder abbauen. Ein hingestelltes Auto ist markiert und bleibt stehen, auch nach
   einem Neustart. Alle sehen dasselbe Auto, je nach Ausstattung: ohne Pack aus Blöcken, mit Pack das Modell der Addons
   (das Pack darf dafür größer werden), mit Mod oder Addon noch schöner.
-- **Repos:** Beschreibung und Tag einheitlich ([Konventionen](../agents/conventions.md#repos)), überall Doku und Bild,
+- **Repos:** Beschreibung und Tag einheitlich ([Konventionen](../../../docs/agents/docs.md#repos)), überall Doku und Bild,
   Releases gleich aufgebaut.
 
 ## Technik (Vorschlag)
@@ -44,10 +44,10 @@ Status: **geplant**, Umsetzung läuft in den Schritten unten.
 ## Schritte
 
 1. Core: Extended umbenennen, Grundlagen umziehen, CyberEnte und Space darauf umstellen, Core und Space nachladen, umgesetzt.
-2. Alle Funktionen von CyberEnte schaltbar, `/worlds` nach Space ([ADR-057](../decisions.md)), umgesetzt.
-3. NBTAPI ersetzen ([ADR-056](../decisions.md)), umgesetzt.
-4. Geld und Vault, Sternpunkte umrechnen ([ADR-058](../decisions.md)), umgesetzt.
-5. Netzwerk: Serverliste, Chat, Spielerliste, `/server`, Menü, NPC ([ADR-059](../decisions.md)), umgesetzt.
+2. Alle Funktionen von CyberEnte schaltbar, `/worlds` nach Space ([ADR-057](../../../docs/decisions.md)), umgesetzt.
+3. NBTAPI ersetzen ([ADR-056](../../../docs/decisions.md)), umgesetzt.
+4. Geld und Vault, Sternpunkte umrechnen ([ADR-058](../../../docs/decisions.md)), umgesetzt.
+5. Netzwerk: Serverliste, Chat, Spielerliste, `/server`, Menü, NPC ([ADR-059](../../../docs/decisions.md)), umgesetzt.
 6. Autos als Item und neue Modelle im Pack, umgesetzt. Mit der Java-Mod drehen und lenken die Räder.
 7. Testserver und automatische Tests in allen Repos, umgesetzt. Bedrock testet die Spiellogik in einer Simulation, das Pack prüft seine Dateien.
 8. Kurze READMEs und Architektur mit Bild, umgesetzt. Alles ist veröffentlicht (2026-12-27).

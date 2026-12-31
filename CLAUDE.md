@@ -1,9 +1,6 @@
 # CyberEnte – Hinweise für Claude
 
-Es gelten die Regeln für alle Agenten:
-
 @AGENTS.md
 @docs/agents/rules.md
 
-Neue Vorgaben des Users sofort in
-`docs/agents/` eintragen, kurz und ohne Doppelungen.
+Neue Vorgaben des Users sofort in die passende Datei unter `docs/agents/` eintragen, kurz und ohne Doppelungen.

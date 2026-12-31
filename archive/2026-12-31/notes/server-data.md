@@ -1,6 +1,6 @@
 # Konzept: Daten je Server
 
-Status: **installiert** (2026-12-31) mit Core 6.0.0, CyberEnte 5.3.0 und Space 2.6.0 auf beiden Servern. Entscheidungen in [ADR-074](../decisions.md#adr-074-eigene-daten-je-server-in-der-gemeinsamen-datenbank).
+Status: **installiert** (2026-12-31) mit Core 6.0.0, CyberEnte 5.3.0 und Space 2.6.0 auf beiden Servern. Entscheidungen in [ADR-074](../../../docs/decisions/database.md#adr-074-eigene-daten-je-server-in-der-gemeinsamen-datenbank).
 Alles unter „Vorschlag“ und „Offen“ muss der User noch bestätigen.
 
 ## Ziel
