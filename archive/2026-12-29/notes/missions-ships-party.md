@@ -648,7 +648,7 @@ den Reiter „CyberEnte-Server“ im Kreativinventar. Offen: mit einem echten Cl
 
 - Aussehen, Animationen und Töne kommen aus dem Addon ins Bedrock-Pack, das Verhalten bleibt beim Plugin, dazwischen eine kleine Geyser-Erweiterung.
 - Zuerst ein Versuch mit einem Auto auf dem Space-Server, das jetzige Modell bleibt als Rückfall. Danach Autos, Boote und Schiffe.
-- Was dafür nötig ist, steht in [cars.md von Space](https://github.com/keksgauner/minecraft-cyberente-space/blob/master/docs/concepts/cars.md#bedrock).
+- Was dafür nötig ist, steht in [vehicles.md von Space](https://github.com/CyberDuckSpace/minecraft-cyberente-space/blob/master/docs/vehicles.md#bedrock).
 - Rückfall (User, 2026-12-28): Geht die eigene Entity nicht, kommt das Modell aus dem Resource Pack, ohne Pack das einfachste, das darf dann schlicht aussehen.
 - Offen: Sitz, Lenkung und Räder auf einem echten Bedrock-Gerät.
 

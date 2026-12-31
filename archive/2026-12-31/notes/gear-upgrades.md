@@ -51,7 +51,7 @@ Heute hat ein Gerät eine Stufe für alles (`LevelUpgrade`, `LeveledItem`), höc
 | Transport | Gravity Gun | Reichweite 12 → 32 · Tempo 100 → 200 % · Kraft (Breite der Monster, zählt bei Fracht) |
 | Transport | Traktorstrahl | Reichweite 32 → 80 · Tempo 5 → 14 Blöcke/s · Anzahl. Plätze im Schiff bleiben |
 
-- **Schaden hat 10 Stufen** (User, 2026-12-30): Laser Gun bis 9,5 Herzen, Lasergewehr bis 15, Energieklinge 3,5 bis 8,5. Tabellen in Space, `docs/features/combat.md`.
+- **Schaden hat 10 Stufen** (User, 2026-12-30): Laser Gun bis 9,5 Herzen, Lasergewehr bis 15, Energieklinge 3,5 bis 8,5. Tabellen in Space, `docs/features/tools.md`.
 - **Weniger als 7 Stufen,** wo mehr nichts bringt: Pause der Laser Gun 5 (unter 10 Ticks nimmt ein Ziel keinen Schaden), Fläche 2, Glück 3, Durchschuss 2.
 - **Preis je Wert:** 60, 150, 350, 600, 900, 1300, 1800 Coins, zusammen 5160, ab Stufe 3 auch Mondkristall und Marserz, ab 6 Leuchtharz. Die ersten drei Stufen von drei Werten
   kosten 1680, heute sind es 1550.

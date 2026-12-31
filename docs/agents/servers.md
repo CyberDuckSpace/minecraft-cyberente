@@ -25,8 +25,7 @@ Quakenburg und Akku aus, bis der User sie freigibt.
   braucht also eine neue Welt.
 - **Lobby, Mond und Mars** legt Space nicht selbst an: nach dem Löschen aller Welten in der Konsole `worlds generate lobby NORMAL LOBBY`, ebenso `moon NORMAL MOON`
   und `mars NORMAL MARS`. Die übrigen Welten kommen von allein.
-- **Einstellungen gelöscht?** Ohne `flag-settings.json` übernimmt Space den Flaggen-Schalter aus dem Ordner von CyberEnte und schaltet ihn aus. Danach
-  `space features enable flags`.
+- **Einstellungen von Space gelöscht?** Danach `space features enable flags`, sonst bleiben die [Flaggen aus](https://github.com/CyberDuckSpace/minecraft-cyberente-space/blob/master/docs/configuration/flags.md#flag-settingsjson).
 - **Nach einem Neustart** Log und Bedrock-Verbindung prüfen, der Updater aktualisiert auch Geyser.
 
 ## Zugang

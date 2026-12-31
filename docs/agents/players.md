@@ -7,7 +7,7 @@
 - **Wörter:** Die Lobby-Welt heißt „Hauptstation“, Autos, Boote und alles Weitere „Fahrzeug“, die Bank in den Stationen „Upgrade-Bank“.
 - **Im Code:** `storage/messages.json` (MiniMessage), `this.messages.send(spieler, "bereich.name", werte…)`. Spielereingaben nur als Platzhalter `{0}`.
 - **Text inhaltlich ändern = neuer Schlüssel,** den alten löschen: Auf dem Server überschreibt die vorhandene `messages.json` die mitgelieferten Texte.
-- **Hilfe:** neue Themen in `storage/help.json` **und** `docs/help.md`, neue Befehle dort einer Gruppe zuordnen (`group`, `commands`).
+- **Hilfe:** neue Themen in `storage/help.json` **und** `docs/help.md` (bei Space dort nur eine Zeile), neue Befehle dort einer Gruppe zuordnen (`group`, `commands`).
 
 ## Menüs und Items
 
