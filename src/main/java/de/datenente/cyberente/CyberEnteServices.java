@@ -291,8 +291,10 @@ public final class CyberEnteServices {
         if (this.afkDetector != null) safely("AFK cleanup", this.afkDetector::removeAll);
         if (this.dayNight != null) safely("DayNight cleanup", this.dayNight::removeAll);
 
-        // 3. Recipes
-        safely("recipe reset", this.plugin.getServer()::resetRecipes);
+        // 3. Recipes, for a reload of the plugin; Folia can neither do that nor reload its data
+        if (!this.core.getPlatform().isFolia()) {
+            safely("recipe reset", this.plugin.getServer()::resetRecipes);
+        }
     }
 
     /**

@@ -23,10 +23,13 @@
  */
 package de.datenente.cyberente.servertest;
 
+import static de.datenente.cyberente.servertest.ServerTestPlugin.eventually;
 import static de.datenente.cyberente.servertest.ServerTestPlugin.isTrue;
 
 import de.datenente.cyberente.CyberEnte;
+import de.datenente.cyberente.CyberEnteServices;
 import de.datenente.cyberente.configuration.FileConfig;
+import de.datenente.cyberente.features.Feature;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
@@ -34,6 +37,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.GameRules;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.block.Skull;
 import org.bukkit.entity.Entity;
@@ -52,11 +56,15 @@ final class DeathSkullChecks {
     private static final ItemStack SHIELD = ItemStack.of(Material.SHIELD);
     private static final List<ItemStack> ITEMS = List.of(DIAMONDS, HELMET, SHIELD);
     private static final int LEVEL = 10;
+    /** Another region on Folia. */
+    private static final int FAR = 3000;
 
     private final CyberEnteServerTest test;
+    private final CyberEnteServices services;
 
-    DeathSkullChecks(CyberEnteServerTest test) {
+    DeathSkullChecks(CyberEnteServerTest test, CyberEnteServices services) {
         this.test = test;
+        this.services = services;
     }
 
     /** @param block where he dies, on the ground and free */
@@ -71,6 +79,7 @@ final class DeathSkullChecks {
         check("death: the head of the player holds all items and the XP", this::keepsEverything);
         check("death: the head cannot be broken or blown up", this::isProtected);
         check("death: whoever opens the head gets items and XP once", this::givesOnce);
+        check("death: whoever travels away with the head open leaves the rest there", this::keepsTheRestInPlace);
         check("death: the head goes to the next free block", this::findsAFreeBlock);
         check("death: no head if the items are kept", this::leavesKeptItems);
         check("death: without the feature the items drop", this::dropsWithoutTheFeature);
@@ -78,16 +87,18 @@ final class DeathSkullChecks {
 
     private void check(String name, Scene scene) {
         this.test.check(name, () -> {
-            this.test.answer("cyberente features enable death_skull");
+            this.test.switches(this.services, Feature.DEATH_SKULL, true);
             try (TestPlayer owner = TestPlayer.joined(this.test, "SkullOwner");
                     TestPlayer finder = TestPlayer.joined(this.test, "SkullFinder")) {
-                Block block = this.test.onServer(() ->
-                        Bukkit.getWorlds().getFirst().getHighestBlockAt(-20, 20).getRelative(0, 1, 0));
+                World world = Bukkit.getWorlds().getFirst();
+                Block block = this.test.onRegion(
+                        new Location(world, -20, 0, 20),
+                        () -> world.getHighestBlockAt(-20, 20).getRelative(0, 1, 0));
                 Location place = block.getLocation().add(0.5, 0, 0.5);
                 owner.teleport(place);
                 finder.teleport(place.clone().add(2, 0, 0));
                 try {
-                    this.test.onServer(() -> {
+                    owner.act(() -> {
                         Player player = owner.player();
                         player.getInventory().setItem(3, DIAMONDS.clone());
                         player.getInventory().setHelmet(HELMET.clone());
@@ -98,8 +109,11 @@ final class DeathSkullChecks {
                     scene.play(new Stage(owner, finder, block));
                 } finally {
                     // What is left in an open head falls to the ground
-                    this.test.onServer(() -> {
+                    owner.act(() -> {
                         owner.player().closeInventory();
+                        return true;
+                    });
+                    finder.act(() -> {
                         finder.player().closeInventory();
                         return true;
                     });
@@ -110,7 +124,7 @@ final class DeathSkullChecks {
     }
 
     private void cleanUp(Block block) throws Exception {
-        this.test.onServer(() -> {
+        this.test.onRegion(block.getLocation(), () -> {
             for (int up = 0; up <= 2; up++) {
                 Block one = block.getRelative(0, up, 0);
                 FileConfig.deleteDeathSkull(plugin(), one.getLocation());
@@ -125,7 +139,7 @@ final class DeathSkullChecks {
     // region Checks
     private void keepsEverything(Stage stage) throws Exception {
         stage.owner.die();
-        this.test.onServer(() -> {
+        stage.finder.act(() -> {
             isTrue(stage.block.getState() instanceof Skull, "no head, but " + stage.block.getType());
             var profile = ((Skull) stage.block.getState()).getProfile();
             isTrue(
@@ -136,14 +150,14 @@ final class DeathSkullChecks {
             return true;
         });
         stage.owner.respawn();
-        this.test.onServer(() -> {
+        stage.owner.act(() -> {
             isTrue(stage.owner.player().getInventory().isEmpty(), "he still has items");
             isTrue(stage.owner.player().getLevel() == 0, "he still has XP");
             return true;
         });
         // He gets back what he had
         stage.owner.teleport(stage.block.getLocation().add(1.5, 0, 0.5));
-        this.test.onServer(() -> {
+        stage.finder.act(() -> {
             stage.owner.rightClick(stage.block);
             holdsAll(stage.owner.window());
             isTrue(
@@ -155,7 +169,7 @@ final class DeathSkullChecks {
 
     private void isProtected(Stage stage) throws Exception {
         stage.owner.die();
-        this.test.onServer(() -> {
+        stage.finder.act(() -> {
             isTrue(!stage.finder.player().breakBlock(stage.block), "broken");
             Location beside = stage.block.getLocation().add(-0.5, 0.5, 0.5);
             Block victim = stage.block.getRelative(-1, 0, 0);
@@ -175,7 +189,7 @@ final class DeathSkullChecks {
         stage.owner.die();
         stage.owner.respawn();
         stage.owner.teleport(stage.block.getLocation().add(1.5, 0, 0.5));
-        this.test.onServer(() -> {
+        stage.finder.act(() -> {
             stage.finder.rightClick(stage.block);
             Inventory opened = stage.finder.window();
             holdsAll(opened);
@@ -194,17 +208,38 @@ final class DeathSkullChecks {
             return true;
         });
         // What he left is on the ground, and only that
-        List<ItemStack> ground = this.test.onServer(() -> onGround(stage.block));
+        List<ItemStack> ground = stage.finder.act(() -> onGround(stage.block));
         isTrue(ground.size() == 2 && ground.containsAll(List.of(HELMET, SHIELD)), "on the ground: " + ground);
     }
 
+    private void keepsTheRestInPlace(Stage stage) throws Exception {
+        stage.owner.die();
+        stage.finder.act(() -> {
+            stage.finder.rightClick(stage.block);
+            stage.finder.shiftClick(stage.finder.window().first(Material.DIAMOND));
+            return true;
+        });
+        Location place = stage.block.getLocation();
+        stage.finder.teleport(place.clone().add(FAR, 0, FAR));
+        int taken = stage.finder.act(() -> {
+            // Folia did that already
+            stage.finder.player().closeInventory();
+            return stage.finder.count(DIAMONDS);
+        });
+        isTrue(taken == DIAMONDS.getAmount(), "he lost the diamonds");
+        eventually(() -> this.test.onRegion(place, () -> stage.block.getType().isAir()), "the head is still there");
+        List<ItemStack> ground = this.test.onRegion(place, () -> onGround(stage.block));
+        isTrue(ground.size() == 2 && ground.containsAll(List.of(HELMET, SHIELD)), "on the ground: " + ground);
+        isTrue(!FileConfig.hasDeathSkull(plugin(), place), "its file is still there");
+    }
+
     private void findsAFreeBlock(Stage stage) throws Exception {
-        this.test.onServer(() -> {
+        stage.finder.act(() -> {
             stage.block.setType(Material.COBWEB);
             return true;
         });
         stage.owner.die();
-        this.test.onServer(() -> {
+        stage.finder.act(() -> {
             isTrue(stage.block.getType() == Material.COBWEB, "replaced a block");
             Block above = stage.block.getRelative(0, 1, 0);
             isTrue(above.getType() == Material.PLAYER_HEAD, "no head above");
@@ -222,7 +257,7 @@ final class DeathSkullChecks {
         } finally {
             this.test.onServer(() -> stage.block.getWorld().setGameRule(GameRules.KEEP_INVENTORY, false));
         }
-        this.test.onServer(() -> {
+        stage.finder.act(() -> {
             isTrue(stage.block.getType().isAir(), "a head without items");
             holdsAll(stage.owner.player().getInventory());
             isTrue(stage.owner.player().getLevel() == LEVEL, "lost the XP");
@@ -231,13 +266,13 @@ final class DeathSkullChecks {
     }
 
     private void dropsWithoutTheFeature(Stage stage) throws Exception {
-        this.test.answer("cyberente features disable death_skull");
+        this.test.switches(this.services, Feature.DEATH_SKULL, false);
         try {
             stage.owner.die();
         } finally {
-            this.test.answer("cyberente features enable death_skull");
+            this.test.switches(this.services, Feature.DEATH_SKULL, true);
         }
-        this.test.onServer(() -> {
+        stage.finder.act(() -> {
             isTrue(stage.block.getType().isAir(), "a head without the feature");
             List<ItemStack> ground = onGround(stage.block);
             isTrue(ground.size() == ITEMS.size() && ground.containsAll(ITEMS), "on the ground: " + ground);

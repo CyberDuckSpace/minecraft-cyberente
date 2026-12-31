@@ -11,7 +11,7 @@ Veröffentlicht: CyberEnte **5.3.3**, Core **6.0.7**, Space **2.7.0**, Resource 
 - **Quakenburg** im Spiel ansehen (`/warp quakenburg`).
 
 **B – Grundlagen**
-- Folia in der CI auch für CyberEnte und Space (Core läuft seit 2026-12-31, blockiert noch keinen Merge). Dafür `TestPlayer` auf Folia lauffähig machen.
+- Folia in der CI auch für Space: `TestPlayer` und den Job `folia` aus CyberEnte übernehmen, die Tests auf `act()` und `onRegion()` umstellen.
 - Danach **Updater-Signatur:** Jar und Pack in der Release-CI signieren und vor dem Ablegen prüfen; heute liegt die Prüfsumme im selben Release
   ([ADR-025](decisions/updater.md#adr-025-updater-über-github-releases)).
 
