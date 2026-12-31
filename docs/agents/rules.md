@@ -6,7 +6,7 @@ Gilt für dieses Repo und alle Submodule (`other/*`).
   Text verstecken (User, 2026-12-29).
   Eigene Vorschläge erst nach Bestätigung als Regel oder ADR eintragen.
 - **Nichts Produktives ohne Freigabe:** keine Installation, kein Neustart, keine Änderung an Live-Configs, Welten
-  oder Datenbank.
+  oder Datenbank. Ausnahme: Auf dem Space-Server darf der Agent alle Welten jederzeit ersetzen, auch `world`, mit Backup davor (User, 2026-12-31).
 - **Version** (`gradle.properties`, in Pack und Bedrock-Addon `package.json`): Der Agent hebt sie selbst an, passend zur Änderung Patch, Minor oder
   Major (User, 2026-12-28). Ein Merge mit neuer Version erstellt automatisch Tag und Release, also erst nach bestandenen Tests.
   Das Resource Pack braucht mindestens die Hauptversion von Core, sonst bietet Core es nicht an.
