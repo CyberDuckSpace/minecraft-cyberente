@@ -8,6 +8,8 @@ Der Updater hält CyberEnte, Core, Space, weitere Plugins und das Resource Pack 
 - **Aktiv** werden Plugins und Bedrock-Pack nach dem nächsten Neustart, das Java-Pack beim nächsten Join. Von selbst startet der Server nur mit
   [`autoRestart`](#automatischer-neustart) neu; bis dahin erinnert ein Hinweis die OPs beim Join.
 - **Grenze der Prüfsumme:** Sie liegt meist neben der Datei. Sie schützt vor kaputten Downloads, nicht vor einer gekaperten Quelle.
+- **Firewall:** Gefragt werden `api.github.com`, `api.modrinth.com`, `download.geysermc.org` und für `/update server` `fill.papermc.io`. Downloads können von anderen
+  Hosts kommen.
 
 ## `updater.json`
 
