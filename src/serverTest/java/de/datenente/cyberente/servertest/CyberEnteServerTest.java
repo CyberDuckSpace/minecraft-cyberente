@@ -23,7 +23,9 @@
  */
 package de.datenente.cyberente.servertest;
 
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.suggestion.Suggestion;
@@ -304,9 +306,25 @@ public final class CyberEnteServerTest extends ServerTestPlugin {
     }
 
     /** Whether the switch has this value in the file. */
-    private static boolean saved(Feature feature, boolean on) throws IOException {
-        JsonObject root = JsonParser.parseString(config()).getAsJsonObject();
-        return FeatureKeys.read(root, feature).equals(Optional.of(on));
+    private static boolean saved(Feature feature, boolean on) throws Exception {
+        return FeatureKeys.read(configTree(), feature).equals(Optional.of(on));
+    }
+
+    /** The file as JSON; waits while the plugin is still writing it (a Core before 6.0.1 empties it first). */
+    private static JsonObject configTree() throws Exception {
+        JsonObject[] root = new JsonObject[1];
+        eventually(
+                () -> {
+                    try {
+                        JsonElement read = JsonParser.parseString(config());
+                        root[0] = read.isJsonObject() ? read.getAsJsonObject() : null;
+                    } catch (JsonParseException ex) {
+                        root[0] = null;
+                    }
+                    return root[0] != null;
+                },
+                "config.json is not readable");
+        return root[0];
     }
 
     private static String config() throws IOException {
