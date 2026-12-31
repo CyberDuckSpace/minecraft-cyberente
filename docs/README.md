@@ -6,7 +6,7 @@
 |---|---|
 | [features.md](features.md) | alle Funktionen |
 | [commands.md](commands.md) | Befehle und Berechtigungen |
-| [configuration.md](configuration.md) | Konfigurationsdateien und eigene Welten |
+| [configuration.md](configuration.md) | alle Konfigurationsdateien, Einzelheiten je Thema in [configuration/](configuration) |
 | [recipes.md](recipes.md) | Rezepte mit Bild |
 | [help.md](help.md) | Hilfe für Spieler (wie `/cyberente help`) |
 | [friends.md](friends.md), [travel.md](travel.md) | Freunde, kurz blind beim Reisen |
