@@ -173,7 +173,10 @@ public final class CyberEnteServerTest extends ServerTestPlugin {
             isTrue(!clientSuggestions("tpa off").contains("Offline_Olga"), "/tpa knows only who is online");
         });
         new PresenceChecks(this, services).run();
-        if (canJoin) new PlayerWindowChecks(this).run();
+        if (canJoin) {
+            new VanishTimeChecks(this, services).run();
+            new PlayerWindowChecks(this).run();
+        }
         new FriendChecks(this, services).run();
     }
 

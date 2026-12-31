@@ -56,6 +56,8 @@ import de.datenente.cyberente.special.WorldLoader;
 import de.datenente.cyberente.staff.GodMode;
 import de.datenente.cyberente.staff.SilentContainers;
 import de.datenente.cyberente.staff.Vanish;
+import de.datenente.cyberente.stats.VanishLog;
+import de.datenente.cyberente.stats.VanishTables;
 import de.datenente.cyberente.tablist.TabList;
 import de.datenente.cyberente.travel.TravelFade;
 import de.datenente.cyberente.warps.Warps;
@@ -135,6 +137,7 @@ public final class CyberEnteServices {
     GodMode godMode;
     SilentContainers silentContainers;
     Vanish vanish;
+    private VanishTables vanishTables;
 
     CyberEnteServices(CyberEnte plugin, CyberEnteCore core) {
         this.plugin = plugin;
@@ -166,7 +169,6 @@ public final class CyberEnteServices {
                 this.pluginConfig.getAfkTimeoutSeconds(),
                 this.features.when(Feature.AFK));
         this.dayNight = new DayNight(this.taskScheduler, this.messages);
-        this.playTime = new PlayTime(logger, this.taskScheduler, this.core.getDatabases());
         this.worldLoader = new WorldLoader(
                 logger, this.core.getPlatform(), this.core.getWorldsConfig(), this.core.getWorldTypes());
 
@@ -185,6 +187,7 @@ public final class CyberEnteServices {
         this.deathMessages.load();
 
         startListeners();
+        startStats(logger);
         if (this.features.isOn(Feature.FRIENDS)) startFriends();
         CommandSetup.Result commands = new CommandSetup(this.plugin, this).register();
         this.rootCommand = commands.root();
@@ -228,6 +231,16 @@ public final class CyberEnteServices {
         this.vanish = staff.vanish();
     }
 
+    /** What a player did while vanished is kept apart, and only shown to those who see him. */
+    private void startStats(Logger logger) {
+        this.vanishTables = new VanishTables(
+                this.core.getDatabases().openFor(this.plugin, VanishTables.ENTITIES),
+                this.core.getCoreConfig().getDataScopes().key(DataKind.STATS));
+        listen(new VanishLog(this.vanish, this.vanishTables));
+        this.playTime =
+                new PlayTime(logger, this.taskScheduler, this.core.getDatabases(), this.vanish, this.vanishTables);
+    }
+
     private void startFriends() {
         this.friends = new Friends(
                 this.plugin,
@@ -263,6 +276,7 @@ public final class CyberEnteServices {
         // 2. Entity / player state cleanup
         if (this.travelFade != null) safely("departures", this.travelFade::stop);
         if (this.friends != null) safely("friends", this.friends::stop);
+        if (this.vanishTables != null) safely("vanish times", this.vanishTables::close);
         if (this.invseeListener != null && this.core.getPlatform().supportsWorldEntityIteration()) {
             safely("invsee", this.invseeListener::stop);
         }

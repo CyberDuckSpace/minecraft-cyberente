@@ -31,6 +31,8 @@ import de.datenente.cyberente.scheduler.TaskScheduler;
 import de.datenente.cyberente.special.AFKDetector;
 import de.datenente.cyberente.stats.LastSeen;
 import de.datenente.cyberente.stats.Presence;
+import de.datenente.cyberente.stats.VanishTables;
+import de.datenente.cyberente.stats.VanishTimes;
 import de.datenente.cyberente.utils.TimeFormat;
 import java.time.Duration;
 import java.time.Instant;
@@ -44,13 +46,13 @@ import org.bukkit.command.CommandSender;
 public class SeenCommand extends PlayerStatsCommand {
 
     final AFKDetector afkDetector;
-    final Presence presence;
 
     public SeenCommand(
             PlayerDatabase database,
+            VanishTables vanishTables,
+            Presence presence,
             TaskScheduler scheduler,
             AFKDetector afkDetector,
-            Presence presence,
             Messages messages) {
         super(
                 "seen",
@@ -59,28 +61,30 @@ public class SeenCommand extends PlayerStatsCommand {
                 List.of(),
                 "cyberente.seen",
                 database,
+                vanishTables,
+                presence,
                 scheduler,
                 messages,
                 0);
         this.afkDetector = afkDetector;
-        this.presence = presence;
     }
 
     @Override
-    void show(CommandSender sender, SQLPlayer player, PlayerStats stats) {
+    void show(CommandSender sender, SQLPlayer player, PlayerStats stats, VanishTimes times) {
         Instant now = Instant.now();
         UUID uuid = UUID.fromString(player.getUuid());
         Instant lastJoin = player.getLastJoin();
 
         if (this.presence.online(sender, uuid).isPresent()) {
-            String since = lastJoin == null ? "?" : TimeFormat.duration(Duration.between(lastJoin, now));
+            Instant join = this.presence.onlineSince(sender, uuid, lastJoin, times);
+            String since = join == null ? "?" : TimeFormat.duration(Duration.between(join, now));
             Component suffix = Component.empty();
             if (this.afkDetector.status(uuid)) suffix = suffix.append(this.messages.text("seen.afk-suffix"));
             if (this.presence.isVanished(uuid)) suffix = suffix.append(this.messages.text("seen.vanished-suffix"));
             this.messages.send(sender, "seen.online", player.getName(), since, suffix);
             return;
         }
-        Optional<LastSeen> last = this.presence.lastSeen(uuid, lastJoin, player.getLastLeave());
+        Optional<LastSeen> last = this.presence.lastSeen(sender, uuid, lastJoin, player.getLastLeave(), times);
         if (last.isEmpty()) {
             this.messages.send(sender, "seen.unknown", player.getName());
             return;

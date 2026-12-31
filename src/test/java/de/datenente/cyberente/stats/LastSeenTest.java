@@ -50,13 +50,36 @@ class LastSeenTest {
     }
 
     @Test
-    void vanishedIsTheMomentHeVanished() {
-        assertEquals(Optional.of(new LastSeen(VANISHED, false)), LastSeen.vanished(VANISHED, LEAVE));
+    void othersSawAVanishedPlayerWhenHeVanished() {
+        VanishState hidden = new VanishState(true, VANISHED);
+        Instant secretQuit = VANISHED.plusSeconds(3600);
+        assertEquals(Optional.of(new LastSeen(VANISHED, false)), LastSeen.forOthers(hidden, JOIN, secretQuit));
+        assertEquals(Optional.empty(), LastSeen.forOthers(new VanishState(true, null), JOIN, secretQuit));
+    }
+
+    /** The server stopped, so there is a join of its own time and no quit. */
+    @Test
+    void aStopTellsNobodyOfAVanishedJoin() {
+        Instant secretJoin = VANISHED.plusSeconds(3600);
+        assertEquals(
+                Optional.of(new LastSeen(VANISHED, false)),
+                LastSeen.forOthers(new VanishState(true, VANISHED), secretJoin, LEAVE));
     }
 
     @Test
-    void whoCameBackVanishedWasLastSeenAtTheQuitBefore() {
-        assertEquals(Optional.of(new LastSeen(LEAVE, false)), LastSeen.vanished(null, LEAVE));
-        assertEquals(Optional.empty(), LastSeen.vanished(null, null));
+    void whoBecameVisibleCameAtThatMoment() {
+        VanishState visible = new VanishState(false, VANISHED);
+        assertEquals(VANISHED, LastSeen.joinForOthers(visible, JOIN));
+        assertEquals(Optional.of(new LastSeen(VANISHED, true)), LastSeen.forOthers(visible, JOIN, LEAVE));
+        Instant quit = VANISHED.plusSeconds(60);
+        assertEquals(Optional.of(new LastSeen(quit, false)), LastSeen.forOthers(visible, JOIN, quit));
+        Instant nextJoin = quit.plusSeconds(60);
+        assertEquals(nextJoin, LastSeen.joinForOthers(visible, nextJoin));
+    }
+
+    @Test
+    void whoWasNeverVanishedHasNothingToHide() {
+        assertEquals(LastSeen.offline(JOIN, LEAVE), LastSeen.forOthers(null, JOIN, LEAVE));
+        assertEquals(JOIN, LastSeen.joinForOthers(null, JOIN));
     }
 }

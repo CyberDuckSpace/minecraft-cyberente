@@ -64,7 +64,7 @@ Im Plugin abstrahiert durch `scheduler/TaskScheduler` (siehe [architecture.md](a
 | DB-Arbeit (Join/Quit/Death/Home/PlayTime) | eigener DB-Executor (2 Threads) über `CompletableFuture`; Antwort per `runOn(player)` | `hibernate/Databases`, `commands/HomeCommand` |
 | Inventare der Welt-Gruppen | Wechsel im Thread des Spielers (Events und `runGlobalTimer(…, 20, 20)` → `runOn(player)`), dort auch Journal und Spielerdatei schreiben, weil sie vor dem nächsten Schritt sicher sein müssen; Laden und Schreiben der Datenbank auf dem DB-Executor, je Spieler nacheinander, Ergebnis per `runOn(player)`. Folia meldet keinen Weltwechsel, dort greift der Timer (bis zu 1 s später) | `inventories/` |
 | Wer hat das Resource Pack | `PlayerResourcePackStatusEvent`/`PlayerQuitEvent` in ein `ConcurrentHashMap`-Set | `platform/ResourcePackPlayers` |
-| PlayTime | `runGlobalTimer(1, 1200)` für den UUID-Snapshot, atomares `addPlaytime` auf dem DB-Executor | `special/PlayTime` |
+| PlayTime | `runGlobalTimer(1, 1200)` für den UUID-Snapshot, atomares `addPlaytime` auf dem DB-Executor, Unsichtbare in `vanish_playtime` | `special/PlayTime` |
 | Schalter (`/cyberente features`) | Schalten und Aufräumen per `runGlobal`; Spieler per `runOn(player)`. Der Zustand ist aus jedem Thread lesbar und wird bei jedem Ereignis gefragt | `features/Switches` (Core), `CyberEnteServices` |
 | AFK-Check | `runGlobalTimer(1, 20)`, pro Spieler `runOn(player, checkStatus)` | `special/AFKDetector` |
 | Tag/Nacht-BossBar | `runGlobalTimer(…, 20)`, Handle wird in `removeAll()` abgebrochen | `special/DayNight` |

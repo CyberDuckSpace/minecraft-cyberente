@@ -23,6 +23,7 @@
  */
 package de.datenente.cyberente.stats;
 
+import de.datenente.cyberente.hibernate.database.PlayerStats;
 import de.datenente.cyberente.staff.Vanish;
 import java.time.Instant;
 import java.util.Collection;
@@ -34,8 +35,8 @@ import org.bukkit.entity.Player;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Who is online as a viewer may know it: a vanished player looks offline to everybody who does not see him in the world
- * ({@link Vanish#hiddenFrom}). Thread-safe.
+ * Who is and was online as a viewer may know it: a vanished player looks offline to everybody who does not see him in the
+ * world ({@link Vanish#hiddenFrom}), and also later nobody else can tell that he was here. Thread-safe.
  */
 public final class Presence {
 
@@ -60,12 +61,45 @@ public final class Presence {
         return this.vanish.isVanished(subject);
     }
 
-    /** When a subject who is offline for the viewer was last seen; for a vanished one, when he vanished. */
-    public Optional<LastSeen> lastSeen(UUID subject, @Nullable Instant lastJoin, @Nullable Instant lastLeave) {
-        if (this.online.apply(subject) != null && this.vanish.isVanished(subject)) {
-            return LastSeen.vanished(this.vanish.vanishedAt(subject).orElse(null), lastLeave);
-        }
-        return LastSeen.offline(lastJoin, lastLeave);
+    /** Whether the viewer may know what others did while vanished: vanished players and the console, like in the world. */
+    public boolean knowsAll(CommandSender viewer) {
+        return this.vanish.seesVanished(viewer);
+    }
+
+    /** Like {@link #knowsAll(CommandSender)}, and everybody knows all about himself. */
+    public boolean knowsAll(CommandSender viewer, UUID subject) {
+        return knowsAll(viewer)
+                || viewer instanceof Player player && player.getUniqueId().equals(subject);
+    }
+
+    /** When a subject who is offline for the viewer was last seen. */
+    public Optional<LastSeen> lastSeen(
+            CommandSender viewer,
+            UUID subject,
+            @Nullable Instant lastJoin,
+            @Nullable Instant lastLeave,
+            VanishTimes times) {
+        if (knowsAll(viewer, subject)) return LastSeen.offline(lastJoin, lastLeave);
+        return LastSeen.forOthers(state(subject, times), lastJoin, lastLeave);
+    }
+
+    /** Since when a subject who is online for the viewer is here; null if unknown. */
+    public @Nullable Instant onlineSince(
+            CommandSender viewer, UUID subject, @Nullable Instant lastJoin, VanishTimes times) {
+        return knowsAll(viewer, subject) ? lastJoin : LastSeen.joinForOthers(state(subject, times), lastJoin);
+    }
+
+    /** What the viewer may know: only {@link #knowsAll} includes the playtime while vanished. */
+    public PlayerStats stats(CommandSender viewer, UUID subject, PlayerStats stats, VanishTimes times) {
+        return knowsAll(viewer, subject) ? times.addTo(stats) : stats;
+    }
+
+    /** Whoever turned while he is here is up to date, even if the database does not know it yet. */
+    private @Nullable VanishState state(UUID subject, VanishTimes times) {
+        return this.vanish
+                .turnedAt(subject)
+                .map(at -> new VanishState(this.vanish.isVanished(subject), at))
+                .orElse(times.state());
     }
 
     /** How many of the players the viewer may know as online. */

@@ -76,6 +76,7 @@ import de.datenente.cyberente.serverdata.DataKind;
 import de.datenente.cyberente.settings.PlayerSettings;
 import de.datenente.cyberente.settings.PluginConfig;
 import de.datenente.cyberente.stats.Presence;
+import de.datenente.cyberente.stats.VanishTables;
 import de.datenente.cyberente.summon.SummonCommand;
 import de.datenente.cyberente.warps.WarpCommand;
 import de.datenente.cyberente.warps.WarpCommands;
@@ -263,18 +264,23 @@ final class CommandSetup {
         PlayerDatabase playerDatabase = this.core.getDatabases().getPlayerDatabase();
         int topLimit = this.config.getStatsTopLimit();
         Presence presence = new Presence(this.services.getVanish(), Bukkit::getPlayer);
+        VanishTables vanishTables = this.services.getVanishTables();
         return Stream.of(
                         new SeenCommand(
                                 playerDatabase,
+                                vanishTables,
+                                presence,
                                 this.taskScheduler,
                                 this.services.getAfkDetector(),
-                                presence,
                                 this.messages),
-                        new PlaytimeCommand(playerDatabase, this.taskScheduler, this.messages, topLimit),
-                        new DeathCommand(playerDatabase, this.taskScheduler, this.messages, topLimit),
+                        new PlaytimeCommand(
+                                playerDatabase, vanishTables, presence, this.taskScheduler, this.messages, topLimit),
+                        new DeathCommand(
+                                playerDatabase, vanishTables, presence, this.taskScheduler, this.messages, topLimit),
                         new InfoCommand(
                                 this.plugin,
                                 this.core.getDatabases(),
+                                vanishTables,
                                 this.taskScheduler,
                                 this.core.getPlatform(),
                                 this.services.getAfkDetector(),

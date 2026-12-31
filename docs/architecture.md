@@ -73,7 +73,7 @@ Wichtige Konstruktoren:
 ```
 Databases(Logger, MySQLConfig, TaskScheduler)
 AFKDetector(TaskScheduler, ServerPlatform)      DayNight(TaskScheduler)
-PlayTime(Logger, TaskScheduler, Databases)       WorldLoader(Logger, ServerPlatform, WorldsConfig, WorldTypes)
+PlayTime(Logger, TaskScheduler, Databases, Vanish, VanishTables)       WorldLoader(Logger, ServerPlatform, WorldsConfig, WorldTypes)
 ChatListener(TaskScheduler)
 DeathListener(Databases)                         DeathSkullListener(Plugin)
 JoinLeaveListener(Logger, BedrockPlayers, Messages)
@@ -239,9 +239,9 @@ sicheren Platz.
 1. `ServerPlatform`, `PaperFoliaTaskScheduler`
 2. `MySQLConfig`, `WorldsConfig`, `Messages`
 3. `Databases` → `openDatabaseConnection()` → `startDatabaseConnectTask()`
-4. `AFKDetector`, `DayNight`, `PlayTime`, `WorldLoader`, `BedrockPlayers` erzeugen
+4. `AFKDetector`, `DayNight`, `WorldLoader`, `BedrockPlayers` erzeugen
 5. Todesnachrichten: `DeathMessages.load()`; `UpdaterModule` (`UpdaterConfig`, `UpdaterState`, `ResourcePackSender` mit Warnung bei `resource-pack` in `server.properties`, `Updater`), `ServerRestart`
-6. `registerListeners()`, `registerCommands()` (Befehle über Paper-Brigadier im Lifecycle-Event `COMMANDS`, siehe ADR-021)
+6. `registerListeners()`, danach `VanishTables` und `PlayTime` (brauchen `Vanish`), `registerCommands()` (Befehle über Paper-Brigadier im Lifecycle-Event `COMMANDS`, siehe ADR-021)
 7. Rezepte (`BreadRecipe`, `PotionRecipe`)
 8. Timer starten: PlayTime, AFK-Check, DayNight; `updaterModule.start()` (Prüfung beim Start/im Intervall, async)
 9. `runGlobalLater(worldLoader::load, WORLD_LOAD_DELAY_TICKS)` (auf Folia übersprungen)

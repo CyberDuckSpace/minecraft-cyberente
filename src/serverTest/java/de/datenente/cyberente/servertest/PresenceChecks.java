@@ -105,21 +105,8 @@ final class PresenceChecks {
                 staff.id(), staff.fake.player());
         Vanish vanish = this.services.getVanish();
         Presence presence = new Presence(vanish, online::get);
-        SeenCommand seen = new SeenCommand(
-                core.getDatabases().getPlayerDatabase(),
-                this.services.getTaskScheduler(),
-                this.services.getAfkDetector(),
-                presence,
-                this.services.getMessages());
-        InfoCommand info = new InfoCommand(
-                JavaPlugin.getPlugin(CyberEnte.class),
-                core.getDatabases(),
-                this.services.getTaskScheduler(),
-                core.getPlatform(),
-                this.services.getAfkDetector(),
-                core.getBedrockPlayers(),
-                presence,
-                this.services.getMessages());
+        SeenCommand seen = seen(this.services, presence);
+        InfoCommand info = info(this.services, presence);
 
         String visible = guest.asks(seen, 1);
         CyberEnteServerTest.isTrue(visible.contains("ist gerade online"), "not online before: " + visible);
@@ -144,6 +131,30 @@ final class PresenceChecks {
         } finally {
             toggle(vanish, hidden, staff);
         }
+    }
+
+    static SeenCommand seen(CyberEnteServices services, Presence presence) {
+        return new SeenCommand(
+                services.getCore().getDatabases().getPlayerDatabase(),
+                services.getVanishTables(),
+                presence,
+                services.getTaskScheduler(),
+                services.getAfkDetector(),
+                services.getMessages());
+    }
+
+    static InfoCommand info(CyberEnteServices services, Presence presence) {
+        CyberEnteCore core = services.getCore();
+        return new InfoCommand(
+                JavaPlugin.getPlugin(CyberEnte.class),
+                core.getDatabases(),
+                services.getVanishTables(),
+                services.getTaskScheduler(),
+                core.getPlatform(),
+                services.getAfkDetector(),
+                core.getBedrockPlayers(),
+                presence,
+                services.getMessages());
     }
 
     private void toggle(Vanish vanish, Online... players) throws Exception {

@@ -37,6 +37,8 @@ import de.datenente.cyberente.special.AFKDetector;
 import de.datenente.cyberente.special.DayNight;
 import de.datenente.cyberente.stats.Presence;
 import de.datenente.cyberente.stats.Totals;
+import de.datenente.cyberente.stats.VanishTables;
+import de.datenente.cyberente.stats.VanishTimes;
 import de.datenente.cyberente.utils.PlayerLookup;
 import de.datenente.cyberente.utils.TimeFormat;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
@@ -70,15 +72,17 @@ public class InfoCommand extends Command implements TreeCommand {
     record OnlineState(
             String world, int ping, @Nullable Location location, boolean bedrock, boolean afk, boolean vanished) {}
 
-    /** All values of one player, collected before the answer. */
+    /** All values of one player, collected before the answer; what the sender may know of them decides {@link Presence}. */
     record PlayerInfo(
             SQLPlayer player,
             PlayerStats stats,
+            VanishTimes times,
             int homes,
             @Nullable OnlineState online) {}
 
     final Plugin plugin;
     final Databases databases;
+    final VanishTables vanishTables;
     final TaskScheduler scheduler;
     final ServerPlatform platform;
     final AFKDetector afkDetector;
@@ -90,6 +94,7 @@ public class InfoCommand extends Command implements TreeCommand {
     public InfoCommand(
             Plugin plugin,
             Databases databases,
+            VanishTables vanishTables,
             TaskScheduler scheduler,
             ServerPlatform platform,
             AFKDetector afkDetector,
@@ -100,6 +105,7 @@ public class InfoCommand extends Command implements TreeCommand {
         this.setPermission("cyberente.info");
         this.plugin = plugin;
         this.databases = databases;
+        this.vanishTables = vanishTables;
         this.scheduler = scheduler;
         this.platform = platform;
         this.afkDetector = afkDetector;
@@ -165,16 +171,7 @@ public class InfoCommand extends Command implements TreeCommand {
         PlayerLookup.find(this.databases.getPlayerDatabase(), name)
                 .thenCompose(found -> {
                     if (found.isEmpty()) return CompletableFuture.completedFuture((PlayerInfo) null);
-                    SQLPlayer player = found.get();
-                    UUID uuid = UUID.fromString(player.getUuid());
-                    return this.databases
-                            .getPlayerDatabase()
-                            .getStats(uuid)
-                            .thenCompose(stats -> this.databases
-                                    .getHomeDatabase()
-                                    .getHomes(uuid)
-                                    .thenCompose(homes -> onlineState(sender, uuid)
-                                            .thenApply(online -> new PlayerInfo(player, stats, homes.size(), online))));
+                    return load(sender, found.get());
                 })
                 .whenComplete((info, error) -> reply(sender, () -> {
                     if (error != null) {
@@ -185,6 +182,17 @@ public class InfoCommand extends Command implements TreeCommand {
                         showPlayer(sender, info);
                     }
                 }));
+    }
+
+    private CompletableFuture<PlayerInfo> load(CommandSender sender, SQLPlayer player) {
+        UUID uuid = UUID.fromString(player.getUuid());
+        var stats = this.databases.getPlayerDatabase().getStats(uuid);
+        var times = this.vanishTables.of(uuid);
+        var homes = this.databases.getHomeDatabase().getHomes(uuid);
+        return CompletableFuture.allOf(stats, times, homes)
+                .thenCompose(loaded -> onlineState(sender, uuid))
+                .thenApply(online -> new PlayerInfo(
+                        player, stats.join(), times.join(), homes.join().size(), online));
     }
 
     /** Reads world, ping, location … of an online player on its own thread; null if offline for the sender. */
@@ -210,6 +218,7 @@ public class InfoCommand extends Command implements TreeCommand {
         SQLPlayer player = info.player();
         Instant now = Instant.now();
         OnlineState online = info.online();
+        UUID uuid = UUID.fromString(player.getUuid());
 
         this.messages.send(
                 sender,
@@ -218,17 +227,16 @@ public class InfoCommand extends Command implements TreeCommand {
                 online == null ? this.messages.text("info.offline") : this.messages.text("info.online"));
         this.messages.send(sender, "info.first-join", TimeFormat.date(player.getFirstJoin()));
         if (online != null) {
-            Instant join = player.getLastJoin();
+            Instant join = this.presence.onlineSince(sender, uuid, player.getLastJoin(), info.times());
             this.messages.send(
                     sender, "info.online-since", join == null ? "?" : TimeFormat.duration(Duration.between(join, now)));
         } else {
-            UUID uuid = UUID.fromString(player.getUuid());
             this.presence
-                    .lastSeen(uuid, player.getLastJoin(), player.getLastLeave())
+                    .lastSeen(sender, uuid, player.getLastJoin(), player.getLastLeave(), info.times())
                     .ifPresent(last ->
                             this.messages.send(sender, "info.last-online", TimeFormat.agoWithDate(last.time(), now)));
         }
-        PlayerStats stats = info.stats();
+        PlayerStats stats = this.presence.stats(sender, uuid, info.stats(), info.times());
         this.messages.send(sender, "info.stats", TimeFormat.minutes(stats.playtime()), stats.deaths(), info.homes());
         if (Totals.hasOthers(stats)) {
             this.messages.send(
