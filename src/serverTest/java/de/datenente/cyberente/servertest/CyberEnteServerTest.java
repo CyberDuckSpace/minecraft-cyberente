@@ -152,6 +152,12 @@ public final class CyberEnteServerTest extends ServerTestPlugin {
         check("the main spawn is in the home world and moves", () -> movesSpawn(services.getMainSpawn()));
         check("a fixed warp comes and goes and cannot be deleted", () -> fixedWarp(services.getWarps()));
         new InventoryChecks(this, services).run();
+        // Folia has no way to let somebody join without a client
+        boolean canJoin = !services.getCore().getPlatform().isFolia();
+        if (canJoin) {
+            new SilentChestChecks(this).run();
+            new DeathSkullChecks(this).run();
+        }
         if (!DATABASE) {
             check("friends without a database", () -> FriendChecks.failsWithoutDatabase(this, services));
             return;
@@ -167,6 +173,7 @@ public final class CyberEnteServerTest extends ServerTestPlugin {
             isTrue(!clientSuggestions("tpa off").contains("Offline_Olga"), "/tpa knows only who is online");
         });
         new PresenceChecks(this, services).run();
+        if (canJoin) new PlayerWindowChecks(this).run();
         new FriendChecks(this, services).run();
     }
 
