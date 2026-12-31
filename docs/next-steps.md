@@ -124,7 +124,8 @@ Verkaufsfenster fallen normal zu Boden oder kommen beim Tod in den Kopf. Mission
   - Tabellen: Fast alle haben `scope`. Einzeln behandeln: `space_auction`, `space_race_stakes` und `space_payouts` (liegen bei der Bank, gehören aber nur zu
     Space), `money_coins` und `space_station_chest_payments` (Spalte `server`). Gelten für beide
     Server, nicht anfassen: `players`, `vanish_state`, `network_*`, `whitelist_*`, `money_log`.
-  - Die Datenbank ist von der Dev-VM aus nicht erreichbar, der Zugang dafür ist noch zu klären.
+  - Zugang: Die Datenbank ist von der Dev-VM aus nicht erreichbar. Der Agent darf dafür **einmalig** den Admin-Zugang nutzen (User, 2026-12-31): nur
+    `s6_cyberente`, erst wenn Space 2.7.0 fertig ist, beide Server leer sind und die Sicherung geprüft ist. Danach gilt die Erlaubnis nicht mehr.
   - Danach: `duck_town` nur dort einschalten.
 - Space-Server: Welten neu erstellen, wenn sich an ihnen etwas geändert hat (User, 2026-12-28), zusammen mit dem Release, das die Änderung bringt. Gemeint sind
   **alle** Welten, auch `world` (User, 2026-12-31). Vorher Backup im Panel, danach ohne weitere Rückfrage und dem User berichten: Bauten und Kisten darin gehen
