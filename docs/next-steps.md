@@ -7,26 +7,26 @@ Veröffentlicht: CyberEnte **5.3.4**, Core **6.1.0**, Space **2.10.0**, Resource
 
 ## Reihenfolge
 
-Neu geordnet vom User am 2027-01-01: erst alles Kleine, soweit es geht gleichzeitig, am Ende das Tutorial.
+Vom User am 2027-01-01 in drei Gruppen geordnet. Eine Gruppe ist fertig, bevor die nächste beginnt.
 
-**A – jetzt, gleichzeitig**
+**Gruppe 1 – jetzt**
 - **Servertests schneller:** Gruppen auf mehrere Server verteilen, ohne einen Test zu streichen. Space zuerst (rund 14 Minuten), dann CyberEnte und Core.
 - **Tokens sparen:** große Doku nach Themen teilen, kurze Testausgaben, Skill `cyberente`.
-- **3D-Enten auf Bedrock** ([Konzept](concepts/duck-town.md)).
-- **Umzug nach Space:** [Lucky-Block-Inseln](concepts/lucky-islands.md) als neue Welt, Brot- und Cola-Rezepte ([Konzept](concepts/space.md#umzug-nach-space)).
-- **[Spielmodi](concepts/game-modes.md)** in Core: Inventar und Coins je Modus getrennt. Danach erscheint Lucky Block.
+- **3D-Enten auf Bedrock,** danach **Küken** in Quakenburg ([Konzept](concepts/duck-town.md)).
+- **[Spielmodi](concepts/game-modes.md)** in Core: Inventar, Coins und Bank je Modus getrennt, `/coins top` für alle Spieler.
+- **Umzug nach Space:** Brot- und Cola-Rezepte, dazu die [Lucky-Block-Inseln](concepts/lucky-islands.md) als neue Welt, sobald es die Spielmodi gibt. Der Welttyp `TEST` in Core wird gelöscht.
 - **Space Station:** Lobby umbenennen und zur Hauptwelt machen, danach alle Welten des Space-Servers neu erstellen ([Konzept](concepts/game-modes.md#space-station-statt-lobby)).
-- **Code prüfen:** CyberEnte, Core und Space auf falsch liegende Teile, Anti-Patterns und sinnvolle Entwurfsmuster. Klares gleich beheben, große Umbauten erst als Liste an
-  den User.
-
-**B – danach, auch klein**
-- **Küken** in Quakenburg, nach den 3D-Enten ([Konzept](concepts/duck-town.md)).
 - **Bedrock-Menüs** über das Pack weiter gestalten, sobald `bedrockForms` auf echten Geräten geprüft ist.
 
-**C – zum Schluss**
+**Gruppe 2 – Umbau** ([Funde](findings.md))
+- Die kleinen Funde der Code-Prüfung beheben.
+- Gemeinsamer Ablauf für das Bauen in Welten, Platz der Seitenleiste über Core, große Klassen teilen (zuerst `Car`, `Fleet`, `Ship`), Tauschgeschäfte zusammenlegen.
+- Passen Core, CyberEnte und Space nicht zusammen: deutliche Warnung im Log, das Plugin startet trotzdem. Die passende Version lädt der Agent hoch.
+
+**Gruppe 3 – danach**
 - **[Tutorial](concepts/tutorial.md)** auf dem Space-Server: Kamerafahrten und kleine Aufgaben.
 
-**Zurückgestellt** (User, 2027-01-01), wird gerade nicht geplant
+**Zurückgestellt,** wird gerade nicht geplant
 - Weitere Planeten: Saturn, Vulkanplanet, Aquaria ([Konzept](concepts/space.md)).
 - **Whitelist über eine Webseite** ([Konzept](concepts/space.md#weitere-offene-punkte)).
 - Die Skills für EnderNation und PrivateGSM kürzen, vor allem `privategsm-netzwerk` (rund 80 KB).
