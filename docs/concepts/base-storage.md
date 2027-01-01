@@ -32,10 +32,13 @@ Wunsch und Entscheidungen des Users vom 2027-01-01, noch nicht gebaut. Kommt nac
 
 Das Warten auf Platz gibt es schon (`space_storage_deliveries`, `Deliveries`), die Missionen nutzen es noch nicht.
 
+## Entschieden am 2027-01-01
+
+- **Eigene Basis:** Name, Menü, Schutzbereich und Lager immer, dazu Warp und Missionsleiter.
+- **Items im Admin-Modus:** Lagerkiste, Stationskiste, Werkzeug für die zwei Ecken des Schutzbereichs (Lage und Größe), Lade-Pad, Landeplatz, Missionsleiter, Händler.
+
 ## Vor dem Bauen klären
 
-- Welche Items im Admin-Modus liegen. Vorschlag: Lagerkiste, Stationskiste, Lade-Pad, Landeplatz, Missionsleiter, Händler und ein Werkzeug für die Ecken des Schutzbereichs.
-- Ob man beim Schutzbereich auch die Größe ändert.
-- Was eine selbst angelegte Basis außer Name, Ort, Menü, Schutz und Lager hat: Warp, Luft, Missionsleiter, Einführungstext.
+- Ob eine eigene Basis auf Mond und Mars Luft zum Atmen hat.
 - Was ohne Lager gilt: Schalter `storage` aus, Datenbank weg, oder Mission ohne Basis angenommen.
 - Geteilte Belohnungen einer Party.
