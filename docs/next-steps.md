@@ -7,7 +7,7 @@ Veröffentlicht: CyberEnte **6.0.0**, Core **7.0.0**, Space **3.0.0**, Resource 
 
 ## Beim Spielen aufgefallen
 
-Der User spielt und sagt, was nicht passt; hier steht es gesammelt. Solange das läuft, wird nur Angefangenes fertig gemacht und nichts Neues begonnen (User, 2027-01-01).
+Der User spielt und sagt, was nicht passt; hier steht es gesammelt für die spätere Planung. Neue Wünsche unterbrechen die laufende Arbeit nicht (User, 2027-01-01).
 
 | Wo | Was | Stand |
 |---|---|---|
