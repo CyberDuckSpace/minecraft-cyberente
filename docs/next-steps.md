@@ -73,6 +73,14 @@ in die Quere kommen, höchstens 4 Agenten. Was fertig ist, kommt gesammelt ins n
    - Eigenes Menü: wegschicken, zu sich rufen, zwischen mehreren Haustieren wechseln, aufwerten.
    - Ein Haustier lässt sich mit allem, was es kann, in ein Ei legen und anderen geben.
 
+### H. Server entdecken
+
+1. **Entdecker-Fortschritt** (Idee, User, 2027-01-01, **ganz am Ende der Liste**), braucht vorher ein Konzept:
+   - Eine Prozentzahl zeigt, wie viel man vom Server schon kennt, dazu eine Übersicht. Manches bleibt darin versteckt, bis man es findet.
+   - Punkte gibt es für Neues: Orte besuchen, lange durch unbekanntes Gebiet laufen, Advancements, zum ersten Mal etwas kaufen. Bekanntes zählt nicht noch einmal.
+   - Spieler sehen, ob etwas für sie neu ist.
+   - Erfolge und Easter Eggs passen dazu, sind aber noch nicht geplant.
+
 **Zurückgestellt,** wird gerade nicht geplant: weitere Planeten (Saturn, Vulkanplanet, Aquaria, [Konzept](concepts/space.md)).
 
 **Beim User**
