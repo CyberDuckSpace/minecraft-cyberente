@@ -1,7 +1,8 @@
 # Konzept: Spielmodi auf einem Server
 
-Status: **in Arbeit**. Die Trennung gehört in Core, die Modi bringt Space mit. Vorbild ist die Trennung je Server
-([ADR-074](../decisions/database.md#adr-074-eigene-daten-je-server-in-der-gemeinsamen-datenbank)).
+Status: **in Arbeit**. Die Trennung in Core und `/player` ist gebaut, aber noch nicht veröffentlicht
+([ADR-075](../decisions/database.md#adr-075-spielmodi-mit-eigenen-inventaren-und-eigenem-geld-auf-einem-server), [Aufbau und Config](https://github.com/CyberDuckSpace/minecraft-cyberente-core/blob/master/docs/modes.md)).
+Lucky Block folgt in Space, die Space Station ist noch offen.
 
 ## Entschieden (User, 2027-01-01)
 

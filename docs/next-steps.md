@@ -13,8 +13,8 @@ Vom User am 2027-01-01 in drei Gruppen geordnet. Eine Gruppe ist fertig, bevor d
 - **Servertests schneller:** Gruppen auf mehrere Server verteilen, ohne einen Test zu streichen. Space zuerst (rund 14 Minuten), dann CyberEnte und Core.
 - **Tokens sparen:** große Doku nach Themen teilen, kurze Testausgaben, Skill `cyberente`.
 - **3D-Enten auf Bedrock,** danach **Küken** in Quakenburg ([Konzept](concepts/duck-town.md)).
-- **[Spielmodi](concepts/game-modes.md)** in Core: Inventar, Coins und Bank je Modus getrennt, `/coins top` für alle Spieler.
-- **Umzug nach Space:** die [Lucky-Block-Inseln](concepts/lucky-islands.md) als neue Welt, sobald es die Spielmodi gibt. Der Welttyp `TEST` in Core wird gelöscht.
+- **[Spielmodi](concepts/game-modes.md)** sind in Core und CyberEnte gebaut: noch veröffentlichen, zusammen mit dem Umzug nach Space.
+- **Umzug nach Space:** die [Lucky-Block-Inseln](concepts/lucky-islands.md) als neue Welt. Brote und Cola sind aus CyberEnte entfernt und kommen dann von Space.
 - **Space Station:** Lobby umbenennen und zur Hauptwelt machen, danach alle Welten des Space-Servers neu erstellen ([Konzept](concepts/game-modes.md#space-station-statt-lobby)).
 - **Bedrock-Menüs** über das Pack weiter gestalten, sobald `bedrockForms` auf echten Geräten geprüft ist.
 

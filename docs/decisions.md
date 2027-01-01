@@ -34,6 +34,7 @@ Nach Themen geordnet. Neue bekommen die nächste freie Nummer und kommen in die 
 | [059](decisions/database.md#adr-059-server-nur-über-die-datenbank-verbinden) | Server nur über die Datenbank verbinden | umgesetzt |
 | [068](decisions/database.md#adr-068-ein-verbindungspool-im-core) | Ein Verbindungspool im Core | umgesetzt |
 | [074](decisions/database.md#adr-074-eigene-daten-je-server-in-der-gemeinsamen-datenbank) | Eigene Daten je Server in der gemeinsamen Datenbank | entschieden |
+| [075](decisions/database.md#adr-075-spielmodi-mit-eigenen-inventaren-und-eigenem-geld-auf-einem-server) | Spielmodi mit eigenen Inventaren und eigenem Geld auf einem Server | umgesetzt |
 
 ## [Space Coins und Bank](decisions/money.md)
 

@@ -8,7 +8,7 @@ Pfade ab `src/main/java/de/datenente/cyberente/`. CE = CyberEnte.
 leere `catch`-Blöcke. Die Funde sind vor allem doppelter Code, Reste alter Versionen und einige zu große Klassen.
 
 - **Klar: 11** (klein, eindeutig; wo Tests fehlen, steht es dabei)
-- **Groß: 13** (Umbau, Umzug oder neue öffentliche API: entscheidet der User)
+- **Groß: 12** (Umbau, Umzug oder neue öffentliche API: entscheidet der User)
 
 ## Klar
 
@@ -136,12 +136,6 @@ leere `catch`-Blöcke. Die Funde sind vor allem doppelter Code, Reste alter Vers
 - **Folge:** Eine Änderung an Homes braucht zwei Releases. Im Betrieb stört es nicht.
 - **Aufwand:** mittel. **Risiko:** hoch im Verhältnis zum Nutzen: Tabelle, `DataKind.HOMES` und Übernahme alter Zeilen müssen exakt bleiben.
 - **Empfehlung:** lassen, bis an Homes ohnehin gebaut wird.
-
-### G7. Welttyp `TEST` in Core
-- **Ort:** Core `utils/worlds/generators/MultiNoiseGenerator.java` (225), `biome/TemperatureProvider.java` (62), angemeldet in `WorldTypes.java:55`.
-- **Problem:** Welten sind Sache von Space. Zieht der Lucky-Block-Generator um, bleibt dieser allein zurück. `generateBedrock` ist wortgleich in `space/mars/MarsGenerator.java:92`.
-- **Entscheidung:** mit nach Space umziehen oder löschen. Vorher nachsehen, ob eine Welt `TEST` nutzt.
-- **Aufwand:** klein. **Risiko:** Ohne den Generator lädt CyberEnte so eine Welt nicht mehr. Die Kennung `CyberEnte:TEST` in `bukkit.yml` muss weiter gefunden werden.
 
 ### G8. Große Klassen und Methoden
 Gemessen über ganze Dateien mit Lizenzkopf. Über 400 Zeilen sind 23 Klassen, `docs/findings.md` nennt drei.

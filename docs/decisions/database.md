@@ -125,3 +125,30 @@ Format: Kontext → Entscheidung → Konsequenzen. Übersicht aller: [decisions.
   - Umstieg: Nur Inventare zählen (beim ersten Join speichern, siehe oben). Alles andere startet neu, die alten Tabellen bleiben als Sicherung.
     Die Bank bleibt erhalten.
 - **Status:** entschieden, nicht begonnen
+
+## ADR-075: Spielmodi mit eigenen Inventaren und eigenem Geld auf einem Server
+
+- **Kontext:** Auf dem Space-Server laufen mehrere Spielmodi: Space (Space Station, Mond, Mars …) und das Minigame Lucky Block. Nach
+  [ADR-074](#adr-074-eigene-daten-je-server-in-der-gemeinsamen-datenbank) hat ein Server je Datenart genau einen Schlüssel, Geld gilt also überall.
+- **Entscheidung (User, 2027-01-01):** Inventare, Endertruhe und Coins sind je Modus getrennt, auch die Bank. Alles andere bleibt gemeinsam. Aufbau und Config wie bei
+  den Servern, Schlüssel ist eine feste ID je Modus. `/coins top` zählt Server und Modus, auf dem man ist, dazu dessen Bank, aber nicht das Geld auf anderen
+  Servern, und steht allen offen.
+- **Umsetzung:**
+  - Ein Modus ist eine Menge von Welt-Gruppen (`modes` in `worlds.json`, aufgebaut wie `sync`). So können Inventar und Modus sich nicht widersprechen. Die
+    Inventare brauchen keinen neuen Schlüssel. Welten ohne Gruppe gehören immer zum Hauptspiel.
+  - Schlüssel für Geld und Bank: der von Server oder Gruppe plus `/<modus>`, im Hauptspiel ohne Zusatz. Alte Zeilen bleiben, wo sie sind, nichts wird kopiert.
+    `money_log` und `money_coins` bekommen nur eine Spalte `playMode`, leer heißt Hauptspiel.
+  - Der Modus eines Spielers ist der der Items, die er trägt. Er wechselt zusammen mit ihnen, auch auf Folia.
+  - `core.getMoney()` bleibt das Hauptspiel, damit ältere Plugins weiter richtig buchen. Einen anderen Modus nennt man ausdrücklich (`in`, `of`).
+  - Wer eine Buchung beginnt, beendet sie im selben Modus. Münz-Items gelten nur in ihrem Modus und behalten sonst ihren Wert.
+  - Jeder Modus hat seine Endertruhe, alle seine Gruppen teilen sie. Die von vor den Modi bleibt die des Hauptspiels. Sie wird wie das Inventar einer Gruppe
+    gespeichert (Zeile `?ender_chest/<modus>` in `group_inventories`, keine neue Tabelle) und in einem Schritt mit ihm getauscht: erst beide lesen, beide ins
+    Journal, beide ersetzen, dann Marken und Items in einer Spielerdatei speichern. Scheitert etwas, bleibt beides.
+  - `/player` in CyberEnte zeigt und ändert die Endertruhe jedes Modus, auch offline und auf anderen Servern. Der Knopf erscheint erst ab zwei Modi.
+  - Befehle zum Reisen (`/tpa`, `/home`, `/back`, `/spawn`, `/warp`) führen auch in einen anderen Modus. Die Items wechseln dann wie bei jedem Weltwechsel.
+  - Die Generatoren `LUCKY_BLOCK` und `TEST` in Core sind gelöscht, Lucky Block bekommt in Space einen neuen.
+- **Verworfen:** UUID der Welt als Schlüssel (ändert sich beim Neuerstellen, ein Modus hat mehrere Welten); eigene Liste von Welten je Modus neben den
+  Welt-Gruppen (könnte ihnen widersprechen); Endertruhe außerhalb des Hauptspiels sperren; `core.getMoney()` liefert automatisch den Modus des Spielers (Auszahlungen an Abwesende wären unklar).
+- **Konsequenzen:** Alle Server mit derselben Datenbank brauchen diese Version von Core. Lager, Auktion, Shop und Portale von Space sind nicht getrennt, Space
+  muss sie im Minigame sperren oder den Modus nennen.
+- **Status:** umgesetzt

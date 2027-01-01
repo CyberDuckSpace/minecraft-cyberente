@@ -126,11 +126,14 @@ gespeichert.
 
 - **`GroupInventories`** (Bukkit-Seite) vergleicht Marke und Welt bei Join, Respawn, Weltwechsel und jede Sekunde, lädt
   beim Join und verschickt Nachrichten. `GroupInventoryListener` ruft es auf, `LockedItemsListener` sperrt Items,
-  solange ein Wechsel wartet. `PlayerCarrier` liest und setzt Items, Level und XP.
+  solange ein Wechsel wartet. `PlayerCarrier` liest und setzt Items, Level und XP, `EnderChestCarrier` die Endertruhe.
 - **`PlayerSession`** und **`PlayerSlots`**: Zustand eines Spielers im Speicher. Ein `Slot` ist `Stored`, `Empty`,
   `Unknown` (Datenbank schweigt) oder `Unreadable`; nur `Empty` heißt „leer starten“.
 - **`GroupSwitch`**: Ziel dekodieren → Journal schreiben → Items ersetzen → Marke setzen → Spielerdatei speichern; die
   Datenbank folgt im Hintergrund. Scheitert ein Schritt, behält der Spieler seine Items.
+- **`modes/PlayModes`** (ADR-075): welche Gruppen ein Spielmodus sind und in welchem ein Spieler ist. `GroupInventories` meldet jeden
+  Wechsel, danach kommt `PlayModeChangeEvent`. `GroupSwitch` tauscht beim Wechsel des Modus Inventar und Endertruhe zusammen,
+  `EnderChests` nennt deren Zeilen.
 - **`InventoryRepository`** (DB-Executor): Journal nachholen, Zeilen laden, alte Dateien importieren. `PlayerQueue`
   hält die Reihenfolge je Spieler ein, `WriteRule` entscheidet über die Version, ob geschrieben wird.
 - **Dateien** im Ordner `inventory/`: `InventoryJournal`, `LegacyInventories`, `DatabaseMarker`, siehe
@@ -146,7 +149,8 @@ gespeichert.
 - **`InventoryAccess`** liest und ändert die Items: online im Spiel (andere Gruppen über `GroupSwitch#store`), offline als
   offene Änderung in der Datenbank.
 - **`InvseeWindow`** zeigt nur Kopien. Ein Klick wird zu einem **`Trade`**: erst zahlt der Betrachter, dann wird der Slot
-  ersetzt, wenn er noch so aussieht wie im Fenster, dann bekommt er das Item. So lange steht es als `TradeReceipt` in `OwedItems` auf der Platte. `Layout` kennt die Plätze.
+  ersetzt, wenn er noch so aussieht wie im Fenster, dann bekommt er das Item. So lange steht es als `TradeReceipt` in `OwedItems` auf der Platte.
+  `Layout` kennt die Plätze, `WindowButtons` das Aussehen der Knöpfe, `Shown` die gewählte Weltgruppe oder die Endertruhe eines Modus.
 - **`SlotChange`** entscheidet beim Join: Passt der Slot nicht mehr, kommt ein neues Item auf einen freien Platz, und was
   weggenommen werden sollte, bleibt.
 - **Andere Server (ADR-074):** `InventoryServers` liest den Server aus `/player <spieler> [server] …`, `GroupInventories#access(scope)`
