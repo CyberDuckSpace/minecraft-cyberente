@@ -29,6 +29,13 @@ nach einem Update auf dem Space-Server einschalten, auf dem CyberEnte-Server aus
 - **Neu starten** mit `cyberente restart now` in der Konsole, nicht über den Knopf im Panel (User, 2027-01-01).
 - **Nach einem Neustart** Log und Bedrock-Verbindung prüfen, der Updater aktualisiert auch Geyser.
 
+## Karte, Statistik und Adressen
+
+- **Adressen** (User, 2027-01-01): `cookieplanet.de` führt zu CyberEnte (Port 27010), `space.cookieplanet.de` zu Space (Java 27015, Bedrock 27018 von Hand eingeben).
+  Die Einträge liegen bei Cloudflare, eine Kopie von vorher in `~/backups/dns/`.
+- **BlueMap und Plan** beider Server gehören zusammen (User, 2027-01-01): zwei Datenbanken beim Space-Server, eine Karte mit allen Welten, eine Statistik. Karten brauchen je
+  Server eigene Dateinamen, sie sind die Kennung. Die Statistik von CyberEnte zieht um, die von Space beginnt neu. Noch nicht eingerichtet.
+
 ## Zugang
 
 - **Panel:** Client-API von `panel.privategsm.de`, der Schlüssel liegt auf der Dev-VM. Hoch- und Herunterladen geht über den WireGuard-Tunnel der VM

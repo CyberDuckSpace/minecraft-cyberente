@@ -25,6 +25,7 @@ Vom User am 2027-01-01 in drei Gruppen geordnet. Eine Gruppe ist fertig, bevor d
 
 - **Runden mit Einsatz** in Lucky Block und Zufallsrezepten, direkt nach dem nächsten Release ([Konzept](concepts/game-modes.md)).
 - **[Lagerkisten, eigene Basen und Belohnungen ins Lager](concepts/base-storage.md)** (User, 2027-01-01): zugeordnete Kisten, `/bases admin`, Missionen zahlen ohne Rückweg aus. `/build` wird der Admin-Modus mit Items.
+- **Coin-Symbol** (User, 2027-01-01): hinter jedem Betrag steht die Münze des Items `space_coin` statt „Space Coins“, auf Java und Bedrock. Ohne Pack bleibt der Name.
 - **Größere Space Station** (User, 2027-01-01): nur die Station, überall geschützt ([Konzept](concepts/game-modes.md#space-station-statt-lobby)).
 
 **Gruppe 2 – Umbau** ([Funde](findings.md))
