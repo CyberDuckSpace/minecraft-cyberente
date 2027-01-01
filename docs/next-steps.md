@@ -22,6 +22,7 @@ Der User spielt und sagt, was nicht passt; hier steht es gesammelt für die spä
 | Traktorstrahl | Wer darin hängt, soll sich ein Stück hoch und runter schieben lassen, Tiere und Spieler. Für Spieler per Config abschaltbar | offen |
 | Aussteigen in der Luft | Kurz vor dem Boden fangen einen heute nur weiße Partikel ab. Dort soll sich kurz ein Fallschirm öffnen | offen |
 | Seilbahn, oben | Man kommt schwer in die Gondel und wieder heraus, die Ente des Users passt dort nicht hin. Wunsch: ein kleiner Vorsprung, damit oben mehr Platz ist. Enten und später Haustiere bekommen in der Gondel einen eigenen Platz | offen |
+| Hilfe | Die Bücher der Hilfe sollen viel besser gruppiert sein | offen |
 | Upgrade-Bank | „Du hast nichts dabei, was sich hier ausbauen lässt. Hilfe: `/cyberente help suit`“: Der Befehl steht nur da, man kann ihn nicht anklicken. Gilt für alle Texte, in denen ein Befehl steht | offen |
 | Quakenburg | Rechtsklick auf ein Schild sagt „Hier ist alles geschützt. `/build` …“, obwohl man nur lesen will | im Quellcode behoben, kommt nach den Tests mit dem nächsten Update |
 
@@ -110,6 +111,10 @@ damit sich später leicht etwas ergänzen lässt (User, 2027-01-01). Was fertig 
 1. **Schönere Strecken für die Autorennen** (User, 2027-01-01, **ganz unten auf der Liste**), jede mit eigenem Thema. Grundideen, ähnliche können folgen:
    - **Sci-Fi-Stadt:** Man fährt zwischen Hochhäusern hindurch, rechts und links stehen Gebäude.
    - **Mars:** Die Strecke führt durch einen Tunnel.
+
+### J. AGB beim ersten Join
+
+1. **AGB bestätigen** (User, 2027-01-01, **ganz hinten**): Wer zum ersten Mal auf den Server kommt, bestätigt die AGB der Webseite. Braucht die Webseite (F2) und deren Text.
 
 **Zurückgestellt,** wird gerade nicht geplant: weitere Planeten (Saturn, Vulkanplanet, Aquaria, [Konzept](concepts/space.md)).
 
