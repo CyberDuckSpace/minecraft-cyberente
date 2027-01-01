@@ -23,6 +23,7 @@ Der User spielt und sagt, was nicht passt; hier steht es gesammelt für die spä
 | Aussteigen in der Luft | Kurz vor dem Boden fangen einen heute nur weiße Partikel ab. Dort soll sich kurz ein Fallschirm öffnen | offen |
 | Seilbahn, oben | Man kommt schwer in die Gondel und wieder heraus, die Ente des Users passt dort nicht hin. Wunsch: ein kleiner Vorsprung, damit oben mehr Platz ist. Enten und später Haustiere bekommen in der Gondel einen eigenen Platz | offen |
 | Wächter | Sie sollen mit Resource Pack ein eigenes 3D-Modell bekommen. Ohne Pack bleiben sie, wie sie sind | offen |
+| Nach dem Tod | Man soll aus einer Maschine fallen, die einem neues Leben gegeben hat: erst halb blind, mit Partikeln, dann fällt man heraus und ist wieder da | offen |
 | Hilfe | Die Bücher der Hilfe sollen viel besser gruppiert sein: mehrere Abschnitte je Buch, das Wichtigste zuerst und auf einen Blick, kein Fließtext | offen |
 | Upgrade-Bank | „Du hast nichts dabei, was sich hier ausbauen lässt. Hilfe: `/cyberente help suit`“: Der Befehl steht nur da, man kann ihn nicht anklicken. Gilt für alle Texte, in denen ein Befehl steht | offen |
 | Quakenburg | Rechtsklick auf ein Schild sagt „Hier ist alles geschützt. `/build` …“, obwohl man nur lesen will | im Quellcode behoben, kommt nach den Tests mit dem nächsten Update |
