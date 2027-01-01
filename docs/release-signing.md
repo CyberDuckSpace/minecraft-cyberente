@@ -11,8 +11,10 @@ Signatur tut, steht beim [Updater](configuration/updater.md#signatur).
 
 ## Schlüssel anlegen
 
-Macht der Inhaber selbst, am eigenen Rechner und nicht auf der Dev-VM. Der Schlüssel liegt nur mit Passwort verschlüsselt auf der Platte und erscheint nie auf dem
-Bildschirm. Nötig sind `openssl` ab Version 3 und `gh` mit Schreibrecht auf die Repos.
+Den ersten Schlüssel hat der Agent am 2027-01-01 auf Wunsch des Users auf der Dev-VM angelegt: `~/token/projects/cyberente/release-signing.pem`, das Passwort daneben in
+`release-signing.pass`. Das Secret ist in allen vier Repos hinterlegt. **Noch offen (User):** Datei und Passwort getrennt sichern, dann das Passwort auf der VM löschen.
+
+So entsteht ein weiterer. Der Schlüssel liegt nur mit Passwort verschlüsselt auf der Platte und erscheint nie auf dem Bildschirm. Nötig sind `openssl` ab Version 3 und `gh` mit Schreibrecht auf die Repos.
 
 ```bash
 # 1. Schlüssel erzeugen, fragt nach einem neuen Passwort
