@@ -13,6 +13,8 @@ Der User spielt und sagt, was nicht passt; hier steht es gesammelt. Solange das 
 |---|---|---|
 | Teichrennen | Das geliehene Boot sinkt auf den Grund, niemand kann einsteigen | im Quellcode behoben, Test läuft |
 | Teichrennen | Das Boot ist ein normales Eichenboot. Es soll ein eigenes 3D-Modell sein: ein Entenboot, das zur Stadt passt | offen |
+| Teichrennen | Das Boot liegt falsch ausgerichtet am Steg: Es schaut nach Süden zum Steg, das erste Tor liegt im Osten | offen |
+| Teichrennen | Man erkennt nicht, welches Tor als nächstes kommt. Bisher nur grüne Funken über den zwei Bojen und „Tor 2/4“ über der Hotbar | offen |
 | Teichrennen | Gegeneinander fahren, mit Startsequenz. Bisher fährt jeder allein gegen die Uhr | offen |
 | Quakenburg | Rechtsklick auf ein Schild sagt „Hier ist alles geschützt. `/build` …“, obwohl man nur lesen will | im Quellcode behoben, Test läuft |
 
