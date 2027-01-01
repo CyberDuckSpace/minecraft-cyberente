@@ -95,7 +95,7 @@ public final class HelpSubcommand implements RootPart {
         this.index.addRoot(plugin, root);
     }
 
-    /** Those of Space: its versions up to 0.2.8 know no other method. */
+    /** The same for those of Space; it uses this method. */
     public void addCommands(List<Command> added) {
         addCommands(HelpPlugin.SPACE, added);
     }
