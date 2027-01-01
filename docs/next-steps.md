@@ -17,6 +17,7 @@ Der User spielt und sagt, was nicht passt; hier steht es gesammelt. Solange das 
 | Teichrennen | Man erkennt nicht, welches Tor als nächstes kommt. Bisher nur grüne Funken über den zwei Bojen und „Tor 2/4“ über der Hotbar. Gewünscht: vor dem Spieler ein Text oder Symbol (zum Beispiel ein Pfeil), das in die Richtung zeigt | offen |
 | Teichrennen | Im Ziel groß auf dem Bildschirm: gewonnen und wie lange man gebraucht hat. Dazu „hin und wieder zurück“ (noch klären, ob Strecke oder Rückweg gemeint ist) | offen |
 | Teichrennen | Gegeneinander fahren, mit Startsequenz. Bisher fährt jeder allein gegen die Uhr | offen |
+| Seilbahn, oben | Man kommt schwer in die Gondel und wieder heraus, die Ente des Users passt dort nicht hin. Wunsch: ein kleiner Vorsprung, damit oben mehr Platz ist | offen |
 | Quakenburg | Rechtsklick auf ein Schild sagt „Hier ist alles geschützt. `/build` …“, obwohl man nur lesen will | im Quellcode behoben, Test läuft |
 
 ## Reihenfolge
