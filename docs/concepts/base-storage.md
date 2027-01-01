@@ -35,10 +35,10 @@ Das Warten auf Platz gibt es schon (`space_storage_deliveries`, `Deliveries`), d
 ## Entschieden am 2027-01-01
 
 - **Eigene Basis:** Name, Menü, Schutzbereich und Lager immer, dazu Warp und Missionsleiter.
-- **Items im Admin-Modus:** Lagerkiste, Stationskiste, Werkzeug für die zwei Ecken des Schutzbereichs (Lage und Größe), Lade-Pad, Landeplatz, Missionsleiter, Händler.
+- **Items im Admin-Modus:** Lagerkiste, Stationskiste, Werkzeug für die zwei Ecken des Schutzbereichs (Lage und Größe), Lade-Pad, Landeplatz, Lufterzeuger, Missionsleiter, Händler.
+- **Luft:** keine Sonderregel. Dichte Räume mit Lufterzeuger haben sie wie überall auf Mond und Mars.
 
 ## Vor dem Bauen klären
 
-- Ob eine eigene Basis auf Mond und Mars Luft zum Atmen hat.
 - Was ohne Lager gilt: Schalter `storage` aus, Datenbank weg, oder Mission ohne Basis angenommen.
 - Geteilte Belohnungen einer Party.
