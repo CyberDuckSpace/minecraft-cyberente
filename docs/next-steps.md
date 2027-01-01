@@ -39,6 +39,7 @@ Der User spielt und sagt, was nicht passt; hier steht es gesammelt für die spä
 | Waffen | Die Spielfigur hält sie wie eine geladene Armbrust: beide Arme nach vorne, die Waffe zeigt dorthin, wo man hinschaut. Heute hängt der Arm nach unten und die Waffe steckt wie ein Item in der Hand. Das Aussehen der Waffen bleibt, es gefällt | offen |
 | Waffen | Neue Waffe, die schnell schießt wie eine Maschinenpistole (SMG), im Stil der anderen Waffen | offen |
 | Stationen | Mülleimer mit eigenem Modell aufstellen, ein Rechtsklick öffnet `/trash` | offen |
+| Upgrade-Bank | Statt des Schilds schweben darüber ein Text und ein Symbol, wie bei NPCs und Kisten | offen |
 | Hilfe | Die Bücher der Hilfe sollen viel besser gruppiert sein: mehrere Abschnitte je Buch, das Wichtigste zuerst und auf einen Blick, kein Fließtext | offen |
 | Upgrade-Bank | „Du hast nichts dabei, was sich hier ausbauen lässt. Hilfe: `/cyberente help suit`“: Der Befehl steht nur da, man kann ihn nicht anklicken. Gilt für alle Texte, in denen ein Befehl steht | offen |
 | Quakenburg | Rechtsklick auf ein Schild sagt „Hier ist alles geschützt. `/build` …“, obwohl man nur lesen will | im Quellcode behoben, kommt nach den Tests mit dem nächsten Update |
