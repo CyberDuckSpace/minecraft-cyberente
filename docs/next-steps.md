@@ -7,7 +7,7 @@ Veröffentlicht: CyberEnte **6.0.0**, Core **7.0.0**, Space **3.0.0**, Resource 
 
 ## Beim Spielen aufgefallen
 
-Der User spielt und sagt, was nicht passt; hier steht es gesammelt für die spätere Planung. Neue Wünsche unterbrechen die laufende Arbeit nicht. **Was hier offen ist, kommt erst nach den Themen A bis F dran** (User, 2027-01-01).
+Der User spielt und sagt, was nicht passt; hier steht es gesammelt für die spätere Planung. Neue Wünsche unterbrechen die laufende Arbeit nicht. **Was hier offen ist, kommt erst nach den Themen A bis F dran**; nur echte Fehler dürfen dazwischen (User, 2027-01-01).
 
 | Wo | Was | Stand |
 |---|---|---|
@@ -25,7 +25,7 @@ Der User spielt und sagt, was nicht passt; hier steht es gesammelt für die spä
 | Wächter | Sie sollen mit Resource Pack ein eigenes 3D-Modell bekommen. Ohne Pack bleiben sie, wie sie sind | offen |
 | Nach dem Tod | Man soll aus einer Maschine fallen, die einem neues Leben gegeben hat: erst halb blind, mit Partikeln, dann fällt man heraus und ist wieder da | offen |
 | Kopf nach dem Tod | Wer ihn abbaut, bekommt sein Inventar genau so zurück, wie es war: jedes Item am alten Platz, Rüstung angezogen. Rechtsklick öffnet ihn weiter wie bisher. Heute lässt er sich nicht abbauen | offen |
-| Creative | Im Creative-Modus kostet nichts Coins oder Items. Zwei Schalter für den Server, einer für Coins, einer für Items: in der `config.json` und mit `/space features` | offen |
+| Creative | Im Creative-Modus kostet nichts Coins oder Items. Drei Schalter für den Server in der `config.json` und mit `/space features`: Coins, Items und Missionen. Braucht eine Mission Items, genügt damit im Creative-Modus der Rechtsklick | offen |
 | Shop | Die Symbole vor den Gruppen sind echte Waren, zum Beispiel der Helm des Raumanzugs. Das sieht aus, als würde man genau das kaufen. Jede Gruppe soll ein eigenes Symbol bekommen, das nur für ihre Art steht | offen |
 | Mars-Station | Der Mars ist gefährlicher, deshalb bekommt die Station einen Schutzwall und einen Abwehr-Laser. Auf dem Mond hält er Raketen ab, auf dem Mars Gegner. Er schießt etwas weiter als der Bereich, in dem die Wachen kommen | offen |
 | Abwehr-Laser | Man stellt ein, worauf er schießt. An den Stationen fest: nur Monster. Wer selbst einen aufstellt, entscheidet es für seinen | offen |
