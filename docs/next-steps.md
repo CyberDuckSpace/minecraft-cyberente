@@ -12,13 +12,12 @@ in die Quere kommen, höchstens 4 Agenten. Was fertig ist, kommt gesammelt ins n
 
 ### A. Server und Technik
 
-1. **Karte und Statistik verbinden:** BlueMap und Plan beider Server in die zwei neuen Datenbanken ([Stand](agents/servers.md#karte-statistik-und-adressen)). Nur Einstellungen.
-2. **Warnung bei unpassenden Versionen** von Core, CyberEnte und Space im Log, das Plugin startet trotzdem. Dazu die **kleinen [Funde](findings.md)** der Code-Prüfung. *In Arbeit.*
-3. **[Minecraft 26.4](minecraft-26.4.md) vorbereiten:** Plugins gegen die Beta testen, Java-Mod und Packs anpassen. Die Server wechseln erst, wenn der User Bescheid sagt.
-4. **Updater in der Java-Mod** (User, 2027-01-01): Fenster mit „Jetzt aktualisieren“ und „Immer automatisch“, nur mit gültiger Signatur. *In Arbeit.*
-5. **Umbau** ([Funde](findings.md)): gemeinsamer Ablauf für das Bauen in Welten, Platz der Seitenleiste über Core, große Klassen teilen (`Car`, `Fleet` und `Ship` erst nach Thema D1),
+1. **Warnung bei unpassenden Versionen** von Core, CyberEnte und Space im Log, das Plugin startet trotzdem. Dazu die **kleinen [Funde](findings.md)** der Code-Prüfung. *In Arbeit.*
+2. **[Minecraft 26.4](minecraft-26.4.md) vorbereiten:** Plugins gegen die Beta testen, Java-Mod und Packs anpassen. Die Server wechseln erst, wenn der User Bescheid sagt.
+3. **Updater in der Java-Mod** (User, 2027-01-01): Fenster mit „Jetzt aktualisieren“ und „Immer automatisch“, nur mit gültiger Signatur. *In Arbeit.*
+4. **Umbau** ([Funde](findings.md)): gemeinsamer Ablauf für das Bauen in Welten, Platz der Seitenleiste über Core, große Klassen teilen (`Car`, `Fleet` und `Ship` erst nach Thema D1),
    Tauschgeschäfte zusammenlegen.
-6. **Tokens sparen:** große Doku nach Themen teilen, kurze Testausgaben, Skill `cyberente`.
+5. **Tokens sparen:** große Doku nach Themen teilen, kurze Testausgaben, Skill `cyberente`.
 
 ### B. Space Station und Spiele
 
