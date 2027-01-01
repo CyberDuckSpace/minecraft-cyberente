@@ -11,7 +11,8 @@ Karte (BlueMap) und Statistik (Plan) auf einer eigenen Seite, aufgeräumter als 
 
 - **Ort:** Dokploy auf cs1 in Nürnberg. cs1 ist bisher in keinem VPN, braucht also zuerst eine eng begrenzte WireGuard-Verbindung zu Wings und Datenbank. Änderungen an Firewall und
   VPN nur nach Freigabe (Skill `privategsm-netzwerk`). Der Build einer Webseite hat cs1 schon einmal überlastet, vorher den freien Speicher prüfen.
-- **Öffentlich:** Status und Adressen, Karte, Bestenlisten, Spielerprofile.
+- **Öffentlich:** Status und Adressen, Karte mit den Spielern live, Bestenlisten, Spielerprofile.
+- **Code:** eigenes privates Repo `minecraft-cyberente-website`. Die übrigen Repos bleiben öffentlich.
 - **Adminbereich:** Anmeldung über authentik. Er kann mindestens die [Whitelist](https://github.com/CyberDuckSpace/minecraft-cyberente-core/blob/master/docs/whitelist.md) bearbeiten, Core ist dafür vorbereitet (`source` = `WEBSITE`).
 - **Einrichtung** über einen Assistenten beim ersten Start, der User richtet damit selbst ein.
 
@@ -24,4 +25,4 @@ Karte (BlueMap) und Statistik (Plan) auf einer eigenen Seite, aufgeräumter als 
 
 ## Vor dem Bauen klären
 
-- Ob die Karte öffentlich zeigt, wo Spieler gerade stehen, und ob Spieler ihr Profil verbergen können.
+- Ob Spieler ihr Profil selbst verbergen können. Bis dahin blenden Admins einzelne Spieler aus.
