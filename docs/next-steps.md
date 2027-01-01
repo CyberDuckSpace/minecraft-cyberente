@@ -24,6 +24,7 @@ Vom User am 2027-01-01 in drei Gruppen geordnet. Eine Gruppe ist fertig, bevor d
 - **Bedrock-Menüs** über das Pack weiter gestalten, sobald `bedrockForms` auf echten Geräten geprüft ist.
 
 - **Runden mit Einsatz** in Lucky Block und Zufallsrezepten, direkt nach dem nächsten Release ([Konzept](concepts/game-modes.md)).
+- **[Lagerkisten, eigene Basen und Belohnungen ins Lager](concepts/base-storage.md)** (User, 2027-01-01): zugeordnete Kisten, `/bases admin`, Missionen zahlen ohne Rückweg aus.
 
 **Gruppe 2 – Umbau** ([Funde](findings.md))
 - Die kleinen Funde der Code-Prüfung beheben.
