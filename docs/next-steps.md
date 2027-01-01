@@ -65,6 +65,7 @@ damit sich später leicht etwas ergänzen lässt (User, 2027-01-01). Was fertig 
 2. **Alle Fahrzeuge wie das Aufzieh-Entchen** (User, 2027-01-01): Autos, Flugzeuge und Raumschiffe.
    - Das Item bleibt im Inventar, ein Rechtsklick stellt das Fahrzeug hin oder packt es ein. Ohne Item im Inventar gibt es kein Fahrzeug, so hat jedes immer einen Besitzer.
    - Loggt sich der Besitzer aus, verschwindet es, beim Einloggen steht es wieder dort. Die Regel „nach 30 Minuten frei für alle“ entfällt.
+   - Nur der Besitzer fährt und fliegt, auch die Party nicht mehr. Besitzer ist, wer das Item hat: Zum Übergeben packt man das Fahrzeug ein und gibt oder wirft das Item weiter.
    - Admins stellen Fahrzeuge und andere Objekte ohne Besitzer auf und löschen sie wieder per Befehl.
    - Vorschläge, noch zu bestätigen: Mitfahrer werden beim Ausloggen sicher abgesetzt; Ladung bleibt gespeichert; ist der Platz beim Einloggen belegt, gilt der nächste freie; beim Tod bleibt
      das Item beim Besitzer.
