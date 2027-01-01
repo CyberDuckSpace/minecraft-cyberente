@@ -28,6 +28,8 @@ Der User spielt und sagt, was nicht passt; hier steht es gesammelt für die spä
 | Creative | Im Creative-Modus kostet nichts Coins oder Items. Zwei Schalter für den Server, einer für Coins, einer für Items: in der `config.json` und mit `/space features` | offen |
 | Shop | Die Symbole vor den Gruppen sind echte Waren, zum Beispiel der Helm des Raumanzugs. Das sieht aus, als würde man genau das kaufen. Jede Gruppe soll ein eigenes Symbol bekommen, das nur für ihre Art steht | offen |
 | Mars-Station | Der Mars ist gefährlicher, deshalb bekommt die Station einen Schutzwall und einen Abwehr-Laser. Auf dem Mond hält er Raketen ab, auf dem Mars Gegner. Er schießt etwas weiter als der Bereich, in dem die Wachen kommen | offen |
+| Abwehr-Laser | Man stellt ein, worauf er schießt. An den Stationen fest: nur Monster. Wer selbst einen aufstellt, entscheidet es für seinen | offen |
+| Schwebender Text | Neues Item: hinstellen, und dort schwebt ein Text. Der Besitzer kann ihn später ändern | offen |
 | Hilfe | Die Bücher der Hilfe sollen viel besser gruppiert sein: mehrere Abschnitte je Buch, das Wichtigste zuerst und auf einen Blick, kein Fließtext | offen |
 | Upgrade-Bank | „Du hast nichts dabei, was sich hier ausbauen lässt. Hilfe: `/cyberente help suit`“: Der Befehl steht nur da, man kann ihn nicht anklicken. Gilt für alle Texte, in denen ein Befehl steht | offen |
 | Quakenburg | Rechtsklick auf ein Schild sagt „Hier ist alles geschützt. `/build` …“, obwohl man nur lesen will | im Quellcode behoben, kommt nach den Tests mit dem nächsten Update |
