@@ -19,6 +19,9 @@ Pfade relativ zu `src/main/java/de/datenente/cyberente/`, wenn nicht anders ange
 - **Hibernate aus Core** findet Entities nur mit dem Classloader des Plugins (`HibernateConnection`, ADR-024). Das gilt für jede Bibliothek aus Core, die
   Klassen per Name lädt.
 - **Record-Komponenten** dürfen nicht `notify` oder `wait` heißen, das kollidiert mit `Object`.
+- **Servertests und Speicher:** Jeder Testserver braucht 3 bis 5 GB, die Dev-VM hat 32 GB. Laufen mehrere Agenten, startet jeder höchstens einen Server, und
+  `serverTestShards` läuft nur allein. Sonst beendet Linux wahllos Prozesse, auch die Sitzung (2027-01-01).
+- **Testdatenbanken** mit `docker rm -fv` entfernen. Ohne `v` bleibt je Lauf ein Volume mit rund 170 MB liegen, und die Platte der Dev-VM läuft voll.
 - **Kaputte JSON-Configs** sichert `JsonDocument` als `*.broken-<zeit>`, bevor es Standardwerte speichert.
 - **`MessagesTest`** hält Literale wie `"a.b"` für Nachrichtenschlüssel, außer Dateinamen auf `.json`, `.yml` u. ä. URLs mit `https://` beginnen, Config-Pfade
   zusammensetzen (`JAVA + "enabled"`).

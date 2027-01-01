@@ -25,7 +25,6 @@ package de.datenente.cyberente;
 
 import de.datenente.cyberente.core.CyberEnteCore;
 import de.datenente.cyberente.features.Feature;
-import de.datenente.cyberente.features.SwitchedRecipe;
 import de.datenente.cyberente.features.Switches;
 import de.datenente.cyberente.invsee.InvseeListener;
 import de.datenente.cyberente.listeners.*;
@@ -43,8 +42,6 @@ import de.datenente.cyberente.updater.JavaUpdateHttp;
 import de.datenente.cyberente.welcome.NewestMod;
 import de.datenente.cyberente.welcome.WelcomeListener;
 import java.util.Optional;
-import org.bukkit.Keyed;
-import org.bukkit.NamespacedKey;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
 
@@ -95,7 +92,6 @@ final class ListenerSetup {
         SignColorListener signColors =
                 new SignColorListener(this.plugin, this.taskScheduler, this.features.when(Feature.SIGNS));
         this.services.listen(signColors);
-        registerRecipeSwitch();
         TravelFade travelFade = travelFade();
         return new Result(deathSkulls, stairSitting, signColors, travelFade, staff());
     }
@@ -138,14 +134,6 @@ final class ListenerSetup {
             if (!on) stairSitting.standAllUp();
         });
         return stairSitting;
-    }
-
-    private void registerRecipeSwitch() {
-        String recipes = new NamespacedKey(this.plugin, "recipes").getNamespace();
-        this.services.listen(new SwitchedRecipe(
-                recipe -> recipe instanceof Keyed keyed
-                        && keyed.getKey().getNamespace().equals(recipes),
-                this.features.when(Feature.RECIPES)));
     }
 
     private TravelFade travelFade() {

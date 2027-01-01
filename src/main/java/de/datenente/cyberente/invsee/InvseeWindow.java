@@ -39,7 +39,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -78,9 +77,9 @@ final class InvseeWindow implements InventoryHolder {
     private final Messages messages;
     private final Inventory inventory;
 
-    private ItemContainer container;
-    /** Null for the group the player carries. */
-    private @Nullable String group;
+    private final WindowButtons buttons;
+
+    private Shown selected;
 
     private @Nullable ViewedItems shown;
     private @Nullable TaskHandle timer;
@@ -101,14 +100,16 @@ final class InvseeWindow implements InventoryHolder {
             ItemContainer container,
             boolean mayModify,
             InventoryAccess access,
+            WindowButtons buttons,
             TaskScheduler scheduler,
             Messages messages) {
         this.viewer = viewer;
         this.target = target;
         this.server = server;
-        this.container = container;
+        this.selected = Shown.carried(container);
         this.mayModify = mayModify;
         this.access = access;
+        this.buttons = buttons;
         this.scheduler = scheduler;
         this.messages = messages;
         this.inventory =
@@ -122,7 +123,7 @@ final class InvseeWindow implements InventoryHolder {
 
     /** Loads the items first, so nobody sees an empty window. */
     void open() {
-        this.access.read(this.viewer, this.target.uuid(), this.container, null).thenAccept(answer -> {
+        this.selected.read(this.access, this.viewer, this.target.uuid()).thenAccept(answer -> {
             if (!this.viewer.isConnected()) return;
             if (!this.show(answer)) return;
             // Null if another plugin or locked items forbid it
@@ -149,11 +150,9 @@ final class InvseeWindow implements InventoryHolder {
 
     private void refresh() {
         int number = ++this.request;
-        this.access
-                .read(this.viewer, this.target.uuid(), this.container, this.group)
-                .thenAccept(answer -> {
-                    if (number == this.request && this.viewer.isConnected()) this.show(answer);
-                });
+        this.selected.read(this.access, this.viewer, this.target.uuid()).thenAccept(answer -> {
+            if (number == this.request && this.viewer.isConnected()) this.show(answer);
+        });
     }
 
     /** @return false if there is nothing to show */
@@ -187,10 +186,10 @@ final class InvseeWindow implements InventoryHolder {
             if (slot != null) {
                 ItemStack real = items.contents()[slot];
                 item = real != null ? real.clone() : this.emptySlot(items.container(), slot);
-            } else if (button != null) {
-                item = this.button(button, items);
+            } else if (button != null && WindowButtons.isThere(button, items)) {
+                item = this.buttons.icon(button, items);
             } else {
-                item = icon(Material.GRAY_STAINED_GLASS_PANE, Component.empty(), List.of());
+                item = WindowButtons.icon(Material.GRAY_STAINED_GLASS_PANE, Component.empty(), List.of());
             }
             this.inventory.setItem(place, item);
         }
@@ -198,50 +197,8 @@ final class InvseeWindow implements InventoryHolder {
 
     private @Nullable ItemStack emptySlot(ItemContainer shownContainer, int slot) {
         String name = shownContainer == ItemContainer.INVENTORY ? Layout.NAMED_SLOTS.get(slot) : null;
-        return name == null ? null : icon(Material.LIGHT_BLUE_STAINED_GLASS_PANE, this.messages.text(name), List.of());
-    }
-
-    private ItemStack button(Button button, ViewedItems items) {
-        return switch (button) {
-            case INVENTORY -> icon(Material.CHEST, this.messages.text("invsee.button.inventory"), List.of());
-            case ENDER_CHEST -> icon(Material.ENDER_CHEST, this.messages.text("invsee.button.ender"), List.of());
-            case GROUP ->
-                icon(
-                        Material.COMPASS,
-                        this.messages.text("invsee.button.group", items.group()),
-                        this.messages.lines(
-                                "invsee.button.group-lore",
-                                items.groups().indexOf(items.group()) + 1,
-                                items.groups().size()));
-            case INFO ->
-                icon(
-                        Material.NAME_TAG,
-                        this.server.own()
-                                ? this.messages.text(
-                                        items.online() ? "invsee.info.online" : "invsee.info.offline",
-                                        this.target.name())
-                                : this.messages.text("invsee.info.elsewhere", this.target.name(), this.server.name()),
-                        this.info(items));
-            case LOG -> icon(Material.WRITABLE_BOOK, this.messages.text("invsee.button.log"), List.of());
-            case CLOSE -> icon(Material.BARRIER, this.messages.text("invsee.button.close"), List.of());
-        };
-    }
-
-    private List<Component> info(ViewedItems items) {
-        if (!this.mayModify) return this.messages.lines("invsee.info.view");
-        if (!this.server.own()) return this.messages.lines("invsee.info.modify-elsewhere");
-        return this.messages.lines(items.online() ? "invsee.info.modify" : "invsee.info.modify-offline");
-    }
-
-    private static ItemStack icon(Material material, Component name, List<Component> lore) {
-        ItemStack item = ItemStack.of(material);
-        item.editMeta(meta -> {
-            meta.displayName(name.decorationIfAbsent(TextDecoration.ITALIC, TextDecoration.State.FALSE));
-            meta.lore(lore.stream()
-                    .map(line -> line.decorationIfAbsent(TextDecoration.ITALIC, TextDecoration.State.FALSE))
-                    .toList());
-        });
-        return item;
+        if (name == null) return null;
+        return WindowButtons.icon(Material.LIGHT_BLUE_STAINED_GLASS_PANE, this.messages.text(name), List.of());
     }
     // endregion
 
@@ -262,7 +219,7 @@ final class InvseeWindow implements InventoryHolder {
             return;
         }
         Button button = Button.at(slot);
-        Integer target = Layout.of(this.container).slotAt(slot);
+        Integer target = Layout.of(this.selected.container()).slotAt(slot);
         ClickType type = event.getClick();
         if (button != null) {
             this.later(() -> this.press(button, type));
@@ -286,16 +243,14 @@ final class InvseeWindow implements InventoryHolder {
     }
 
     private void press(Button button, ClickType type) {
+        ViewedItems items = this.shown;
+        if (items == null || !WindowButtons.isThere(button, items)) return;
+        int step = type.isRightClick() ? -1 : 1;
         switch (button) {
-            case INVENTORY -> this.switchTo(ItemContainer.INVENTORY, null);
-            case ENDER_CHEST -> this.switchTo(ItemContainer.ENDER_CHEST, null);
-            case GROUP -> {
-                if (this.shown == null) return;
-                List<String> groups = this.shown.groups();
-                int step = type.isRightClick() ? -1 : 1;
-                int next = Math.floorMod(groups.indexOf(this.shown.group()) + step, groups.size());
-                this.switchTo(ItemContainer.INVENTORY, groups.get(next));
-            }
+            case INVENTORY -> this.switchTo(Shown.carried(ItemContainer.INVENTORY));
+            case ENDER_CHEST -> this.switchTo(Shown.carried(ItemContainer.ENDER_CHEST));
+            case MODE -> this.switchTo(Shown.nextEnderChest(items, step));
+            case GROUP -> this.switchTo(Shown.nextGroup(items, step));
             case INFO -> this.refresh();
             case LOG -> {
                 this.viewer.closeInventory();
@@ -306,22 +261,19 @@ final class InvseeWindow implements InventoryHolder {
         }
     }
 
-    private void switchTo(ItemContainer newContainer, @Nullable String newGroup) {
+    private void switchTo(Shown next) {
         this.busy = true;
         int number = ++this.request;
-        this.access
-                .read(this.viewer, this.target.uuid(), newContainer, newGroup)
-                .thenAccept(answer -> {
-                    this.busy = false;
-                    if (number != this.request || !this.viewer.isConnected()) return;
-                    if (answer instanceof Missing missing) {
-                        this.messages.send(this.viewer, problem(missing), this.target.name());
-                        return;
-                    }
-                    this.container = newContainer;
-                    this.group = newGroup;
-                    this.show(answer);
-                });
+        next.read(this.access, this.viewer, this.target.uuid()).thenAccept(answer -> {
+            this.busy = false;
+            if (number != this.request || !this.viewer.isConnected()) return;
+            if (answer instanceof Missing missing) {
+                this.messages.send(this.viewer, problem(missing), this.target.name());
+                return;
+            }
+            this.selected = next;
+            this.show(answer);
+        });
     }
 
     private void trade(int slot, ClickType type) {

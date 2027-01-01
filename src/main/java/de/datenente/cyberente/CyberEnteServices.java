@@ -40,8 +40,6 @@ import de.datenente.cyberente.places.MainSpawn;
 import de.datenente.cyberente.places.PlacesFile;
 import de.datenente.cyberente.quickmenu.QuickActionsDatapack;
 import de.datenente.cyberente.quickmenu.QuickMenu;
-import de.datenente.cyberente.recipes.BreadRecipe;
-import de.datenente.cyberente.recipes.PotionRecipe;
 import de.datenente.cyberente.root.RootCommand;
 import de.datenente.cyberente.scheduler.PaperFoliaTaskScheduler;
 import de.datenente.cyberente.scheduler.TaskScheduler;
@@ -64,13 +62,11 @@ import de.datenente.cyberente.warps.Warps;
 import java.nio.file.Path;
 import java.time.Instant;
 import java.util.Optional;
-import java.util.function.BiConsumer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import lombok.AccessLevel;
 import lombok.Getter;
 import org.bukkit.event.Listener;
-import org.bukkit.inventory.ItemStack;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -198,10 +194,6 @@ public final class CyberEnteServices {
         new CoreConnection(this, this.plugin.getLogger()).connect(commands);
 
         // Special Features
-        BiConsumer<String, ItemStack> items =
-                (id, item) -> this.core.getExtraItems().addPlain(id, this.features.when(Feature.RECIPES), () -> item);
-        BreadRecipe.register(this.plugin, this.messages, items);
-        PotionRecipe.register(this.plugin, this.messages, items);
         this.playTime.startPlayTimeTask();
         runWhile(Feature.AFK, this.afkDetector::startAFKCheckTask, this.afkDetector::removeAll);
         runWhile(Feature.DAY_NIGHT, this.dayNight::startDayNightCycleTask, this.dayNight::removeAll);
@@ -290,11 +282,6 @@ public final class CyberEnteServices {
         }
         if (this.afkDetector != null) safely("AFK cleanup", this.afkDetector::removeAll);
         if (this.dayNight != null) safely("DayNight cleanup", this.dayNight::removeAll);
-
-        // 3. Recipes, for a reload of the plugin; Folia can neither do that nor reload its data
-        if (!this.core.getPlatform().isFolia()) {
-            safely("recipe reset", this.plugin.getServer()::resetRecipes);
-        }
     }
 
     /**

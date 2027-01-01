@@ -64,7 +64,6 @@ public enum Feature implements Switch<Feature> {
     SIT("sit", "feature.sit", Group.WORLD),
     DROP_CHEST("dropChest", "feature.drop-chest", Group.WORLD),
     REPLANT("replant", "feature.replant", Group.WORLD),
-    RECIPES("recipes", "feature.recipes", Group.WORLD),
     DAY_NIGHT("dayNight", "feature.day-night", Group.WORLD),
     // Death
     /** New skulls; those in the world can always be opened. */

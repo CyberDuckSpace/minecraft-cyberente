@@ -10,7 +10,7 @@ Status: **umgesetzt** (Space 2.7.0, Pack 6.3.0, 2026-12-31). Gehört zu Space. W
 | Geräte | Laser Gun, Lasergewehr, Bohrer, Mining-Laser, Gravitationslaser, Energieklinge, Jetpack |
 | Jetpack | Fliegen kostet Akku und nutzt die Rüstung ab |
 | Ladepad | leuchtende Bodenplatte; wer darauf steht, dessen Geräte im Inventar laden nach und nach |
-| Orte der Pads | in jeder Station, in der Lobby, in jeder Nebenbasis (auch in schon gebauten) und in Quakenburg, kostenlos; Spieler stellen eigene her oder kaufen sie und setzen sie in ihre Basis |
+| Orte der Pads | in jeder Station, in der Space Station, in jeder Nebenbasis (auch in schon gebauten) und in Quakenburg, kostenlos; Spieler stellen eigene her oder kaufen sie und setzen sie in ihre Basis |
 | Unterwegs | Energiezelle zum Herstellen oder Kaufen |
 | Reparieren | in der Station an der Upgrade-Bank, für Coins oder Material |
 | Upgrade-Bank | auf jeder Hauptbasis (Mond, Mars, Erde, Nether, End, Verdania), die Textur passt zur jeweiligen Station |

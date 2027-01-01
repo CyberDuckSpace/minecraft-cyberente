@@ -58,7 +58,6 @@ public class PluginObject {
     boolean ping = true;
     // /player
     boolean player = true;
-    boolean recipes = true;
     boolean replant = true;
     boolean sit = true;
     // Off: [God] and [Vanish] at the names only where wanted

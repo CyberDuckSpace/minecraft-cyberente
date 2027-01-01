@@ -27,7 +27,7 @@ Pfade unten sind relativ zu `src/main/java/de/datenente/cyberente/` in CyberEnte
 | Plugin | Pakete |
 |---|---|
 | Core | `core` (Start), `platform`, `scheduler`, `hibernate`, `configuration`, `messages`, `menu`, `settings`, `features` (Schalter), `inventories`, `money`, `network`, `npc`, `updater`, `restart`, `root` (Hauptbefehle), `utils` |
-| CyberEnte | `settings`, `features`, `friends`, `invsee`, `summon`, `travel`, `quickmenu`, `chat`, `sitting`, `staff`, `special`, `recipes`, `deathmessages`, `install`, `commands`, `listeners` |
+| CyberEnte | `settings`, `features`, `friends`, `invsee`, `summon`, `travel`, `quickmenu`, `chat`, `sitting`, `staff`, `special`, `deathmessages`, `install`, `commands`, `listeners` |
 
 Start: `CyberEnteCore#onEnable` erzeugt die gemeinsamen Dienste. `CyberEnte` prüft, ob Core da ist, und startet dann
 `CyberEnteServices`. Beide erzeugen alles an einer Stelle und reichen es per Konstruktor weiter.
@@ -66,7 +66,7 @@ Erkennt Folia einmalig über `io.papermc.paper.threadedregions.RegionizedServer`
 - **Anschlüsse für andere Plugins** (CyberEnte-Space) liegen als Getter an `CyberEnteCore` und `CyberEnteServices`.
 - `CyberEnteCore` und `CyberEnteServices` (mit `ListenerSetup` und `CommandSetup`) sind die einzigen Stellen, die Objekte erzeugen, und reichen sie per Konstruktor weiter. `CyberEnte.getInstance()` und die Lazy-Singletons (`Task`, `AFKDetector`, `DayNight`, `Databases`, `MySQLConfig`, `WorldsConfig`) gibt es nicht mehr.
 - `Base64Inventory` ist entfernt; Inventare laufen über `utils/serialization/NbtInventory`.
-- Statische Helfer, die das Plugin brauchen, bekommen es als Parameter (`FileConfig.getDeathSkull(plugin, …)`, `BreadRecipe.register(plugin)` …). Sitz-Schweine werden über ihre UUID in einem `ConcurrentHashMap`-Set erkannt (keine `FixedMetadataValue`s mehr).
+- Statische Helfer, die das Plugin brauchen, bekommen es als Parameter (`FileConfig.getDeathSkull(plugin, …)` …). Sitz-Schweine werden über ihre UUID in einem `ConcurrentHashMap`-Set erkannt (keine `FixedMetadataValue`s mehr).
 
 Wichtige Konstruktoren:
 
@@ -126,11 +126,14 @@ gespeichert.
 
 - **`GroupInventories`** (Bukkit-Seite) vergleicht Marke und Welt bei Join, Respawn, Weltwechsel und jede Sekunde, lädt
   beim Join und verschickt Nachrichten. `GroupInventoryListener` ruft es auf, `LockedItemsListener` sperrt Items,
-  solange ein Wechsel wartet. `PlayerCarrier` liest und setzt Items, Level und XP.
+  solange ein Wechsel wartet. `PlayerCarrier` liest und setzt Items, Level und XP, `EnderChestCarrier` die Endertruhe.
 - **`PlayerSession`** und **`PlayerSlots`**: Zustand eines Spielers im Speicher. Ein `Slot` ist `Stored`, `Empty`,
   `Unknown` (Datenbank schweigt) oder `Unreadable`; nur `Empty` heißt „leer starten“.
 - **`GroupSwitch`**: Ziel dekodieren → Journal schreiben → Items ersetzen → Marke setzen → Spielerdatei speichern; die
   Datenbank folgt im Hintergrund. Scheitert ein Schritt, behält der Spieler seine Items.
+- **`modes/PlayModes`** (ADR-075): welche Gruppen ein Spielmodus sind und in welchem ein Spieler ist. `GroupInventories` meldet jeden
+  Wechsel, danach kommt `PlayModeChangeEvent`. `GroupSwitch` tauscht beim Wechsel des Modus Inventar und Endertruhe zusammen,
+  `EnderChests` nennt deren Zeilen.
 - **`InventoryRepository`** (DB-Executor): Journal nachholen, Zeilen laden, alte Dateien importieren. `PlayerQueue`
   hält die Reihenfolge je Spieler ein, `WriteRule` entscheidet über die Version, ob geschrieben wird.
 - **Dateien** im Ordner `inventory/`: `InventoryJournal`, `LegacyInventories`, `DatabaseMarker`, siehe
@@ -146,7 +149,8 @@ gespeichert.
 - **`InventoryAccess`** liest und ändert die Items: online im Spiel (andere Gruppen über `GroupSwitch#store`), offline als
   offene Änderung in der Datenbank.
 - **`InvseeWindow`** zeigt nur Kopien. Ein Klick wird zu einem **`Trade`**: erst zahlt der Betrachter, dann wird der Slot
-  ersetzt, wenn er noch so aussieht wie im Fenster, dann bekommt er das Item. So lange steht es als `TradeReceipt` in `OwedItems` auf der Platte. `Layout` kennt die Plätze.
+  ersetzt, wenn er noch so aussieht wie im Fenster, dann bekommt er das Item. So lange steht es als `TradeReceipt` in `OwedItems` auf der Platte.
+  `Layout` kennt die Plätze, `WindowButtons` das Aussehen der Knöpfe, `Shown` die gewählte Weltgruppe oder die Endertruhe eines Modus.
 - **`SlotChange`** entscheidet beim Join: Passt der Slot nicht mehr, kommt ein neues Item auf einen freien Platz, und was
   weggenommen werden sollte, bleibt.
 - **Andere Server (ADR-074):** `InventoryServers` liest den Server aus `/player <spieler> [server] …`, `GroupInventories#access(scope)`
@@ -158,7 +162,7 @@ gespeichert.
 
 `places.json` hält je Server den Hauptspawn und die Warps. Andere Plugins hängen sich über `CyberEnteServices` ein:
 
-- `getMainSpawn().homeIn(supplier)`: die Heimatwelt statt der Hauptwelt, gefragt im globalen Thread. Space nennt die Lobby.
+- `getMainSpawn().homeIn(supplier)`: die Heimatwelt statt der Hauptwelt, gefragt im globalen Thread. Space nennt die Space Station.
 - `getWarps().add(new FixedWarp(id, name, icon, supplier))`: ein fester Warp. Der Ort wird oft und aus jedem Thread gefragt, leer heißt
   „gerade nicht da“.
 
@@ -243,12 +247,10 @@ sicheren Platz.
 4. `AFKDetector`, `DayNight`, `WorldLoader`, `BedrockPlayers` erzeugen
 5. Todesnachrichten: `DeathMessages.load()`; `UpdaterModule` (`UpdaterConfig`, `UpdaterState`, `ResourcePackSender` mit Warnung bei `resource-pack` in `server.properties`, `Updater`), `ServerRestart`
 6. `registerListeners()`, danach `VanishTables` und `PlayTime` (brauchen `Vanish`), `registerCommands()` (Befehle über Paper-Brigadier im Lifecycle-Event `COMMANDS`, siehe ADR-021)
-7. Rezepte (`BreadRecipe`, `PotionRecipe`)
-8. Timer starten: PlayTime, AFK-Check, DayNight; `updaterModule.start()` (Prüfung beim Start/im Intervall, async)
-9. `runGlobalLater(worldLoader::load, WORLD_LOAD_DELAY_TICKS)` (auf Folia übersprungen)
+7. Timer starten: PlayTime, AFK-Check, DayNight; `updaterModule.start()` (Prüfung beim Start/im Intervall, async)
+8. `runGlobalLater(worldLoader::load, WORLD_LOAD_DELAY_TICKS)` (auf Folia übersprungen)
 
 **`onDisable`** – jeder Schritt einzeln in try/catch und null-geprüft (falls `onEnable` abbrach):
 1. `taskScheduler.shutdown()` – **zuerst** (bricht auch einen laufenden Neustart-Countdown ab), direkt danach `updaterModule.stop()` (bricht laufende Prüfungen und Downloads ab, danach wird nichts mehr verschoben)
 2. Death-Inventare sichern, Sitz-Cleanup (Folia: übersprungen), `afkDetector.removeAll()`, `dayNight.removeAll()`
 3. `databases.close()` – laufende DB-Arbeit wird noch abgeschlossen
-4. `resetRecipes()`

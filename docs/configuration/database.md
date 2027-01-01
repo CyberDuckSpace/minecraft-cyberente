@@ -2,7 +2,9 @@
 
 Dateien in `plugins/CyberEnte-Core/`.
 
-## `mysql.json`
+## `database.json`
+
+Hieß bis Core 6.1.0 `mysql.json`. Core benennt sie beim Start selbst um. Zurück auf ein älteres Core: vorher wieder `mysql.json` nennen.
 
 Zugang zur MariaDB. Die Datenbank muss es schon geben, die Tabellen legen die Plugins selbst an. Änderungen brauchen einen Neustart.
 
@@ -47,4 +49,6 @@ Für `/player` gibt es zwei weitere Tabellen: `inventory_copies` (Kopie der getr
 - **Beschädigte Daten** werden nie überschrieben: Datei oder Zeile reparieren, dann muss der Spieler neu beitreten.
 - **Gruppe `?unknown`:** Items eines Spielers, dessen letzte Welt fehlte (Warnung im Log). Solange er offline ist, kann man `groupName` auf die richtige
   Gruppe ändern, wenn es dort noch keine Zeile gibt.
+- **Zeilen `?ender_chest/<modus>`:** Endertruhe eines [Spielmodus](https://github.com/CyberDuckSpace/minecraft-cyberente-core/blob/master/docs/modes.md), die der
+  Spieler gerade nicht hat.
 - **Backup:** Datenbank, Spielerdateien der Hauptwelt und `inventory/` immer zusammen sichern und zurückspielen.

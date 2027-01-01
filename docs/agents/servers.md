@@ -23,15 +23,25 @@ nach einem Update auf dem Space-Server einschalten, auf dem CyberEnte-Server aus
   selben Neustart aktualisieren.
 - **Welten neu erstellen,** wenn ein Release sie ändert, zusammen mit diesem Release. Eine fertige Stadt oder Station baut Space nicht um, ein neuer Bauplan
   braucht also eine neue Welt.
-- **Lobby, Mond und Mars** legt Space nicht selbst an: nach dem Löschen aller Welten in der Konsole `worlds generate lobby NORMAL LOBBY`, ebenso `moon NORMAL MOON`
-  und `mars NORMAL MARS`. Die übrigen Welten kommen von allein.
+- **Mond, Mars und Lucky Block** legt Space nicht selbst an: nach dem Löschen aller Welten in der Konsole `worlds generate moon NORMAL MOON`,
+  `worlds generate mars NORMAL MARS` und `worlds generate lucky NORMAL LUCKY_ISLANDS`. Die Space Station ist die Hauptwelt und kommt wie die übrigen Welten von allein.
 - **Einstellungen von Space gelöscht?** Danach `space features enable flags`, sonst bleiben die [Flaggen aus](https://github.com/CyberDuckSpace/minecraft-cyberente-space/blob/master/docs/configuration/flags.md#flag-settingsjson).
+- **Neu starten** mit `cyberente restart now` in der Konsole, nicht über den Knopf im Panel (User, 2027-01-01).
 - **Nach einem Neustart** Log und Bedrock-Verbindung prüfen, der Updater aktualisiert auch Geyser.
+
+## Karte, Statistik und Adressen
+
+- **Adressen** (User, 2027-01-01): `cookieplanet.de` führt zu CyberEnte (Port 27010), `space.cookieplanet.de` zu Space (Java 27015, Bedrock 27018 von Hand eingeben).
+  Die Einträge liegen bei Cloudflare, eine Kopie von vorher in `~/backups/dns/`.
+- **BlueMap und Plan** beider Server gehören zusammen (User, 2027-01-01): zwei Datenbanken beim Space-Server, eine Karte mit allen Welten, eine Statistik. Karten brauchen je
+  Server eigene Dateinamen, sie sind die Kennung. Die Statistik von CyberEnte zieht um, die von Space beginnt neu. Die Datenbanken `s36_bluemap` und `s36_plan` gibt es, eingerichtet ist noch nichts.
 
 ## Zugang
 
 - **Panel:** Client-API von `panel.privategsm.de`, der Schlüssel liegt auf der Dev-VM. Hoch- und Herunterladen geht über den WireGuard-Tunnel der VM
   (seit 2026-12-31); ist er weg, bleibt nur `files/pull`.
 - **Dateien holen** mit `files/pull` und immer mit `filename`: Sonst heißt die Datei von GitHub nach einer UUID, und Paper lädt sie nicht.
-- **Datenbank:** von der Dev-VM aus nicht erreichbar. Der Admin-Zugang für den Reset war einmalig und gilt nicht mehr.
+- **Datenbank:** Zugangsdaten in `plugins/CyberEnte-Core/database.json` (bis Core 6.1.0 `mysql.json`) auf beiden Servern, derselbe Nutzer. Von der Dev-VM aus über
+  WireGuard erreichbar (Freigabe User, 2027-01-01). Lesen und Sichern geht, **ändern und löschen nur mit Freigabe**. Dumps nach `~/backups/cyberente-db/`, nie ins Repo.
 - **Geyser-Erweiterung** (`CyberEnte-Space-Geyser.jar`, für `bedrock_cars`) von Hand nach `plugins/Geyser-Spigot/extensions/`, der Updater kennt sie nicht.
+  Auf dem Space-Server liegt die aus 2.10.0. Bei jedem Update von Space mit austauschen.

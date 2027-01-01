@@ -305,6 +305,7 @@ final class CommandSetup {
                         new PlayerCommand(
                                 this.core.getDatabases().getPlayerDatabase(),
                                 this.core.getGroupInventories(),
+                                this.core.getPlayModes(),
                                 inventoryServers(),
                                 this.taskScheduler,
                                 this.messages,
