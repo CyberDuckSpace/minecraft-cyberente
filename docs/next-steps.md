@@ -31,9 +31,10 @@ ein Menü je Basis, [Enten und Küken auf Bedrock](concepts/duck-town.md), Serve
 **Groß**
 
 11. **[Lagerkisten, eigene Basen und Belohnungen ins Lager](concepts/base-storage.md):** zugeordnete Kisten, `/bases admin`, Missionen zahlen ohne Rückweg aus. `/build` wird der Admin-Modus mit Items.
-12. **[Webseite cookieplanet.de](concepts/website.md)** (in Arbeit, User, 2027-01-01): Karte, Statistik, Profile, Adminbereich mit Whitelist.
-13. **[Tutorial](concepts/tutorial.md)** auf dem Space-Server: Kamerafahrten und kleine Aufgaben.
-14. **Umbau** ([Funde](findings.md)): gemeinsamer Ablauf für das Bauen in Welten, Platz der Seitenleiste über Core, große Klassen teilen (zuerst `Car`, `Fleet`, `Ship`), Tauschgeschäfte zusammenlegen.
+12. **[Tutorial](concepts/tutorial.md)** auf dem Space-Server: Kamerafahrten und kleine Aufgaben.
+13. **Umbau** ([Funde](findings.md)): gemeinsamer Ablauf für das Bauen in Welten, Platz der Seitenleiste über Core, große Klassen teilen (zuerst `Car`, `Fleet`, `Ship`), Tauschgeschäfte zusammenlegen.
+14. **[Webseite cookieplanet.de](concepts/website.md)** (User, 2027-01-01: ganz hinten): Karte, Statistik, Profile, Adminbereich mit Whitelist. Ein Anfang liegt im Ordner
+    `minecraft-cyberente-website`, pausiert.
 
 **Zurückgestellt,** wird gerade nicht geplant: weitere Planeten (Saturn, Vulkanplanet, Aquaria, [Konzept](concepts/space.md)).
 

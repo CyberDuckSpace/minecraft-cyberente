@@ -18,6 +18,7 @@ Karte (BlueMap) und Statistik (Plan) auf einer eigenen Seite, aufgeräumter als 
 
 ## Vorschläge, noch nicht bestätigt
 
+- **Technik:** Next.js mit TypeScript, `mysql2` ohne ORM, `openid-client` für authentik, `zod`, Live-Daten über Server-Sent Events. GitHub Actions baut das Docker-Image, nicht cs1.
 - Assistent mit Einmal-Code aus dem Log, danach gesperrt.
 - Eigener Datenbank-Nutzer: lesen, schreiben nur an der Whitelist.
 - Im Adminbereich auch Spielersuche, volle Plan-Ansicht und ein Protokoll der Änderungen, aber keine Serverkonsole.
