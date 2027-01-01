@@ -24,7 +24,8 @@ nach einem Update auf dem Space-Server einschalten, auf dem CyberEnte-Server aus
 - **Welten neu erstellen,** wenn ein Release sie ändert, zusammen mit diesem Release. Eine fertige Stadt oder Station baut Space nicht um, ein neuer Bauplan
   braucht also eine neue Welt.
 - **Mond, Mars und Lucky Block** legt Space nicht selbst an: nach dem Löschen aller Welten in der Konsole `worlds generate moon NORMAL MOON`,
-  `worlds generate mars NORMAL MARS` und `worlds generate lucky NORMAL LUCKY_ISLANDS`. Die Space Station ist die Hauptwelt und kommt wie die übrigen Welten von allein.
+  `worlds generate mars NORMAL MARS`, `worlds generate lucky NORMAL LUCKY_ISLANDS` und `worlds generate chaos NORMAL NONE`, danach `game recipes admin reshuffle chaos`. Die Space Station ist die Hauptwelt und kommt wie die übrigen Welten von allein.
+- **Während neue Welten entstehen,** `autoRestart.emptyServer` in `updater.json` auf `false` stellen und danach zurück: Sonst startet der Updater den leeren Server mittendrin neu.
 - **Einstellungen von Space gelöscht?** Danach `space features enable flags`, sonst bleiben die [Flaggen aus](https://github.com/CyberDuckSpace/minecraft-cyberente-space/blob/master/docs/configuration/flags.md#flag-settingsjson).
 - **Neu starten** mit `cyberente restart now` in der Konsole, nicht über den Knopf im Panel (User, 2027-01-01).
 - **Nach einem Neustart** Log und Bedrock-Verbindung prüfen, der Updater aktualisiert auch Geyser.
@@ -33,8 +34,10 @@ nach einem Update auf dem Space-Server einschalten, auf dem CyberEnte-Server aus
 
 - **Adressen** (User, 2027-01-01): `cookieplanet.de` führt zu CyberEnte (Port 27010), `space.cookieplanet.de` zu Space (Java 27015, Bedrock 27018 von Hand eingeben).
   Die Einträge liegen bei Cloudflare, eine Kopie von vorher in `~/backups/dns/`.
-- **BlueMap und Plan** beider Server gehören zusammen (User, 2027-01-01): zwei Datenbanken beim Space-Server, eine Karte mit allen Welten, eine Statistik. Karten brauchen je
-  Server eigene Dateinamen, sie sind die Kennung. Die Statistik von CyberEnte zieht um, die von Space beginnt neu. Die Datenbanken `s36_bluemap` und `s36_plan` gibt es, eingerichtet ist noch nichts.
+- **BlueMap und Plan** beider Server laufen zusammen (User, 2027-01-01): Datenbanken `s36_bluemap` und `s36_plan`, eine Karte (`map.cookieplanet.de`) und eine Statistik
+  (`plan.cookieplanet.de`). Zugangsdaten stehen im Panel beim Space-Server.
+- **Neue Welt auf der Karte:** Datei unter `plugins/BlueMap/maps/` auf **beiden** Servern mit demselben Namen (`space_…`, `cyberente_…`) und `storage: "sql"`. Nur der Server mit der Welt
+  bekommt `world` und `dimension`, beim anderen bleiben sie auskommentiert. Danach auf beiden `bluemap reload`. Alle Welten von Space liegen im Ordner `space_station`.
 
 ## Zugang
 
@@ -44,4 +47,4 @@ nach einem Update auf dem Space-Server einschalten, auf dem CyberEnte-Server aus
 - **Datenbank:** Zugangsdaten in `plugins/CyberEnte-Core/database.json` (bis Core 6.1.0 `mysql.json`) auf beiden Servern, derselbe Nutzer. Von der Dev-VM aus über
   WireGuard erreichbar (Freigabe User, 2027-01-01). Lesen und Sichern geht, **ändern und löschen nur mit Freigabe**. Dumps nach `~/backups/cyberente-db/`, nie ins Repo.
 - **Geyser-Erweiterung** (`CyberEnte-Space-Geyser.jar`, für `bedrock_cars`) von Hand nach `plugins/Geyser-Spigot/extensions/`, der Updater kennt sie nicht.
-  Auf dem Space-Server liegt die aus 2.10.0. Bei jedem Update von Space mit austauschen.
+  Auf dem Space-Server liegt die aus 3.0.0. Bei jedem Update von Space mit austauschen.
