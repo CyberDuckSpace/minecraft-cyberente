@@ -51,5 +51,7 @@ Daten einer einzelnen Funktion bleiben bei ihr und nutzen die Verbindung von Cor
 
 - `./gradlew build` führt `spotlessApply` und die JUnit-Tests aus, danach den Diff prüfen. Reine Logik bekommt Tests. Läuft Gradle lokal nicht, ist die CI der Maßstab.
 - `./gradlew serverTest -PtestDatabase=<host:port>` prüft auf einem echten Server, auch in der CI. Jedes Repo hat so einen Befehl.
+- **Erst lokal, dann GitHub** (User, 2027-01-01): beim Arbeiten nur die betroffenen Gruppen (`-PtestOnly=…`), vor einem Release alles auf der Dev-VM, Paper und Folia.
+  Erst wenn das grün ist, pushen und mergen. GitHub testet auch alles, soll aber keinen Fehler mehr finden.
 - Mehrere fertige Änderungen zusammenführen und gemeinsam prüfen, nicht jede kleine einzeln.
 - `./gradlew runServer` (Paper) und `runFolia` nur auf Wunsch starten.
