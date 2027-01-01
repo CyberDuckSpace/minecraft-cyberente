@@ -85,7 +85,9 @@ in die Quere kommen, höchstens 4 Agenten. Was fertig ist, kommt gesammelt ins n
 
 ### I. Rennstrecken
 
-1. **Schönere Strecken für die Autorennen** (User, 2027-01-01, **ganz unten auf der Liste**).
+1. **Schönere Strecken für die Autorennen** (User, 2027-01-01, **ganz unten auf der Liste**), jede mit eigenem Thema. Grundideen, ähnliche können folgen:
+   - **Sci-Fi-Stadt:** Man fährt zwischen Hochhäusern hindurch, rechts und links stehen Gebäude.
+   - **Mars:** Die Strecke führt durch einen Tunnel.
 
 **Zurückgestellt,** wird gerade nicht geplant: weitere Planeten (Saturn, Vulkanplanet, Aquaria, [Konzept](concepts/space.md)).
 
