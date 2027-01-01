@@ -169,6 +169,9 @@ final class ModeChecks {
         shows(staff, ENDER_PLACE, ItemStack.empty());
         close(staff);
         owns(staff, 0, GOLD.getAmount());
+        staff.act(() -> staff.player().performCommand("player ModeTOff log"));
+        eventually(
+                () -> staff.act(staff::chat).contains("[Endertruhe " + NAME + "]"), "the log does not name the mode");
 
         target.join();
         go(target, this.home);

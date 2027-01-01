@@ -38,6 +38,7 @@ import de.datenente.cyberente.invsee.InventoryServers.Chosen;
 import de.datenente.cyberente.invsee.InvseeWindow.Target;
 import de.datenente.cyberente.messages.ChatList;
 import de.datenente.cyberente.messages.Messages;
+import de.datenente.cyberente.modes.PlayMode;
 import de.datenente.cyberente.modes.PlayModes;
 import de.datenente.cyberente.scheduler.TaskScheduler;
 import de.datenente.cyberente.utils.PlayerLookup;
@@ -282,9 +283,11 @@ public final class PlayerCommand extends Command implements TreeCommand {
     }
 
     private void showEntry(Player viewer, LogEntry entry) {
-        Component place = entry.container() == ItemContainer.ENDER_CHEST
-                ? this.messages.text("invsee.log.ender")
-                : Component.text(entry.group());
+        PlayMode mode = entry.mode();
+        Component place;
+        if (mode == null) place = Component.text(entry.group());
+        else if (mode.isMain()) place = this.messages.text("invsee.log.ender");
+        else place = this.messages.text("invsee.log.ender-mode", this.modes.name(mode));
         this.messages.send(
                 viewer,
                 switch (entry.state()) {
