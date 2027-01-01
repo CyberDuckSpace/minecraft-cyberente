@@ -12,7 +12,8 @@ Der User spielt und sagt, was nicht passt; hier steht es gesammelt. Solange das 
 | Wo | Was | Stand |
 |---|---|---|
 | Teichrennen | Das geliehene Boot sinkt auf den Grund, niemand kann einsteigen | im Quellcode behoben, Test läuft |
-| Teichrennen | Das Boot ist ein normales Eichenboot. Es soll ein eigenes 3D-Modell sein | offen |
+| Teichrennen | Das Boot ist ein normales Eichenboot. Es soll ein eigenes 3D-Modell sein: ein Entenboot, das zur Stadt passt | offen |
+| Teichrennen | Gegeneinander fahren, mit Startsequenz. Bisher fährt jeder allein gegen die Uhr | offen |
 | Quakenburg | Rechtsklick auf ein Schild sagt „Hier ist alles geschützt. `/build` …“, obwohl man nur lesen will | im Quellcode behoben, Test läuft |
 
 ## Reihenfolge
