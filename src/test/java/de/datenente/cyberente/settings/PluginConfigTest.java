@@ -38,6 +38,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.logging.Logger;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -115,6 +116,21 @@ class PluginConfigTest {
         assertEquals(ConfigLayouts.parse(file), written(folder));
         assertEquals(7, config.getMaxHomes());
         assertEquals(2, config.getSignRange());
+    }
+
+    /** The recipes are in CyberEnte-Space now. */
+    @Test
+    void theSwitchOfTheRecipesIsGone(@TempDir Path folder) throws IOException {
+        String file = ConfigLayouts.LIVE_V2.replace("\"player\": false,", "\"player\": false, \"recipes\": false,");
+        write(folder, PluginConfig.FILE_NAME, file);
+
+        PluginConfig config = new PluginConfig(LOGGER, folder);
+
+        assertEquals(ConfigLayouts.parse(ConfigLayouts.LIVE_V2), written(folder), "only this key is gone");
+        assertFalse(config.isOn(Feature.PLAYER));
+        try (Stream<Path> files = Files.list(folder)) {
+            assertEquals(1, files.count(), "no copy of a broken file");
+        }
     }
 
     @Test

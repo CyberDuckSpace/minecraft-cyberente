@@ -15,7 +15,7 @@
 - Welches Menü kommt, entscheidet nur die Einstellung des Spielers, nie der Spielmodus.
 - Immer über `Menus` von Core ([Vertrag](https://github.com/CyberDuckSpace/minecraft-cyberente-core/blob/master/docs/menus.md)), auch wenn man sie im Chat liest.
 - **Listen im Chat** über `messages/ChatList` von Core: Überschrift zwischen Linien, `›` vor Anklickbarem, ◀ ▶ zum Blättern, Aktionen als `[Knopf]` mit Hover.
-- **Rezepte immer mit Bild** in `docs/recipes.md`, nicht in der README: `python3 scripts/recipe_images.py`.
+- **Rezepte immer mit Bild** in `docs/recipes.md` von Space, nicht in der README: `python3 scripts/recipe_images.py`.
 
 ## Befehle
 

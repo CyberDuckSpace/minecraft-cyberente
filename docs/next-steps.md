@@ -14,7 +14,7 @@ Vom User am 2027-01-01 in drei Gruppen geordnet. Eine Gruppe ist fertig, bevor d
 - **Tokens sparen:** große Doku nach Themen teilen, kurze Testausgaben, Skill `cyberente`.
 - **3D-Enten auf Bedrock,** danach **Küken** in Quakenburg ([Konzept](concepts/duck-town.md)).
 - **[Spielmodi](concepts/game-modes.md)** in Core: Inventar, Coins und Bank je Modus getrennt, `/coins top` für alle Spieler.
-- **Umzug nach Space:** Brot- und Cola-Rezepte, dazu die [Lucky-Block-Inseln](concepts/lucky-islands.md) als neue Welt, sobald es die Spielmodi gibt. Der Welttyp `TEST` in Core wird gelöscht.
+- **Umzug nach Space:** die [Lucky-Block-Inseln](concepts/lucky-islands.md) als neue Welt, sobald es die Spielmodi gibt. Der Welttyp `TEST` in Core wird gelöscht.
 - **Space Station:** Lobby umbenennen und zur Hauptwelt machen, danach alle Welten des Space-Servers neu erstellen ([Konzept](concepts/game-modes.md#space-station-statt-lobby)).
 - **Bedrock-Menüs** über das Pack weiter gestalten, sobald `bedrockForms` auf echten Geräten geprüft ist.
 

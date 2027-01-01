@@ -49,7 +49,7 @@ final class ConfigLayouts {
     static final String LIVE_V2 = """
             {"configVersion": 2, "blindness": true, "chat": true, "cheatBlock": false, "clearChat": false,
             "dayNight": true, "friends": false, "gameMode": true, "god": true, "heal": false, "joinLeave": true,
-            "menu": true, "ping": true, "player": false, "recipes": false, "replant": true, "sit": true,
+            "menu": true, "ping": true, "player": false, "replant": true, "sit": true,
             "staffMarks": true, "tabList": true, "teleport": true, "trash": false, "warps": false, "welcome": true,
             "homes": {"enabled": true, "max": 3}, "afk": {"enabled": true, "timeoutSeconds": 300},
             "chatImage": {"enabled": false, "cooldownSeconds": 30, "maxWidth": 60, "maxHeight": 40},

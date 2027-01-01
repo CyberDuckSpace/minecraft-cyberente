@@ -26,7 +26,7 @@ NAMES = {
     "GLASS": "Glas", "IRON_BLOCK": "Eisenblock", "ENDER_PEARL": "Enderperle", "DIAMOND": "Diamant",
     "REDSTONE_BLOCK": "Redstoneblock", "AMETHYST_SHARD": "Amethystscherbe", "IRON_INGOT": "Eisenbarren",
     "LEATHER": "Leder", "SUGAR": "Zucker", "POTION": "Wasserflasche", "BREAD": "Brot", "APPLE": "Apfel",
-    "halfBread": "half bread", "quarterBread": "quarter bread", 
+    "halfBread": "half bread", "quarterBread": "quarter bread",
     "GOLD_INGOT": "Goldbarren", "COPPER_INGOT": "Kupferbarren", "QUARTZ": "Quarz", "CHEST": "Truhe",
     "IRON_SWORD": "Eisenschwert", "BARREL": "Fass", "OAK_BOAT": "Eichenboot",
     "WHITE_WOOL": "Weiße Wolle", "crystal": "Mondkristall", "SLIME_BALL": "Schleimball", "NETHERITE_HELMET": "Netherithelm",
@@ -278,10 +278,10 @@ PICTURES = [
     (SPACE, f"{JAVA}/space/mining/MiningRecipes.java", {"mining_drill": "Bohrer", "mining_laser": "Mining-Laser"}),
     (SPACE, f"{JAVA}/space/battery/charging/EnergyCell.java", {
         "energy_cell": "Energiezelle (2 Stück)", "charging_pad": "Ladepad"}),
-    (ROOT, f"{JAVA}/recipes/BreadRecipe.java", {
+    (SPACE, f"{JAVA}/space/snacks/SnackRecipes.java", {
         "half_bread": "half bread", "quarter_bread": "quarter bread", "rett_bread": "rett bread",
-        "drill_bread": "drill", "bire_bread": "bire bread"}),
-    (ROOT, f"{JAVA}/recipes/PotionRecipe.java", {"cola_potion": "cola potion"}),
+        "drill_bread": "drill", "bire_bread": "bire bread",
+        "cola_potion": "cola potion"}),
 ]
 
 for project, source, titles in PICTURES:

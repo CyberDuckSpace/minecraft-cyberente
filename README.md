@@ -20,7 +20,7 @@ Java- und Bedrock-Spieler spielen zusammen auf einem Server. Die Mods sind optio
 
 ## 📚 Mehr
 
-[Rezepte](docs/recipes.md) · [Funktionen](docs/features.md) · [Befehle](docs/commands.md) · [Konfiguration](docs/configuration.md) ·
+[Funktionen](docs/features.md) · [Befehle](docs/commands.md) · [Konfiguration](docs/configuration.md) ·
 [Hilfe für Spieler](docs/help.md) · [Architektur](docs/architecture.md) · [Alle Dokumente](docs/README.md)
 
 ## 🧪 Selbst bauen

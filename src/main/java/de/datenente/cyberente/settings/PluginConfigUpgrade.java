@@ -115,7 +115,6 @@ final class PluginConfigUpgrade {
                 "joinLeave",
                 "menu",
                 "ping",
-                "recipes",
                 "replant",
                 "sit",
                 "staffMarks",

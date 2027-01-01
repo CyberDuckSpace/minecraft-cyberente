@@ -39,7 +39,6 @@
 | `sit` | Sitzende stehen auf, Treppen sind nur Treppen |
 | `dropChest` (`dropChest.enabled`) | Auf Kisten geworfene Items fallen auf den Boden |
 | `replant` | Rechtsklick auf reife Pflanzen tut nichts |
-| `recipes` | Eigene Brote und Cola lassen sich nicht herstellen, vorhandene bleiben |
 | `dayNight` | Die Leiste mit der Tageszeit fehlt |
 | **Tod** | |
 | `deathSkull` (`death.skull`) | Items und XP fallen wie in Minecraft. Vorhandene Köpfe lassen sich weiter öffnen |
