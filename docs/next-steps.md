@@ -19,6 +19,7 @@ Der User spielt und sagt, was nicht passt; hier steht es gesammelt für die spä
 | Teichrennen | Gegeneinander fahren, mit Startsequenz. Bisher fährt jeder allein gegen die Uhr | offen |
 | UFO | Der Strahl ist zu dick, er soll schmaler werden (`UfoBeam`, unten 3,5 Blöcke Radius) | offen |
 | UFO | Sind die Plätze für Tiere voll, hält der Strahl heute mehrere Mobs unter dem UFO fest. Dann soll es nur noch einer sein | offen |
+| Traktorstrahl | Wer darin hängt, soll sich ein Stück hoch und runter schieben lassen, Tiere und Spieler. Für Spieler per Config abschaltbar | offen |
 | Aussteigen in der Luft | Kurz vor dem Boden fangen einen heute nur weiße Partikel ab. Dort soll sich kurz ein Fallschirm öffnen | offen |
 | Seilbahn, oben | Man kommt schwer in die Gondel und wieder heraus, die Ente des Users passt dort nicht hin. Wunsch: ein kleiner Vorsprung, damit oben mehr Platz ist. Enten und später Haustiere bekommen in der Gondel einen eigenen Platz | offen |
 | Quakenburg | Rechtsklick auf ein Schild sagt „Hier ist alles geschützt. `/build` …“, obwohl man nur lesen will | im Quellcode behoben, kommt nach den Tests mit dem nächsten Update |
