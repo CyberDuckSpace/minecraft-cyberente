@@ -12,6 +12,8 @@ Wunsch und Entscheidungen des Users vom 2027-01-01, noch nicht gebaut. Kommt nac
 ## Basen anlegen
 
 - Admins legen mit `/bases admin …` (auch `/base admin …`) eigene Basen an. Sie stehen dann in `/bases`, mit Menü und Lager.
+- Der **Schutzbereich** einer Basis lässt sich dort verschieben.
+- `/bases admin` öffnet ein **Inventar mit den Items** für die Basis, zum Herausnehmen und Aufstellen, zum Beispiel die Lagerkiste mit ihrer Zuordnung.
 
 ## Belohnung ohne Rückweg
 
@@ -24,6 +26,8 @@ Das Warten auf Platz gibt es schon (`space_storage_deliveries`, `Deliveries`), d
 
 ## Vor dem Bauen klären
 
-- Was eine selbst angelegte Basis außer Name, Ort, Menü und Lager hat: Schutz und Größe, Warp, Luft, Missionsleiter, Einführungstext.
+- Welche Items im Inventar liegen. Vorschlag: Lagerkiste, Stationskiste, Lade-Pad, Landeplatz, Missionsleiter, Händler und ein Werkzeug für die Ecken des Schutzbereichs.
+- Ob sich der Schutz auch bei gebauten Stationen und Nebenbasen verschieben lässt oder nur bei selbst angelegten, und ob man auch die Größe ändert.
+- Was eine selbst angelegte Basis außer Name, Ort, Menü, Schutz und Lager hat: Warp, Luft, Missionsleiter, Einführungstext.
 - Was ohne Lager gilt: Schalter `storage` aus, Datenbank weg, oder Mission ohne Basis angenommen.
 - Geteilte Belohnungen einer Party.
