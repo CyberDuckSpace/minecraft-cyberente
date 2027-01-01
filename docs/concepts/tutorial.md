@@ -10,7 +10,8 @@ Status: **geplant**, kommt nach allen kleinen Punkten. Gehört zu Space.
 | Geschichte | Man kommt als neuer Rekrut in der Space Station an, die Leiter der Stationen zeigen Mond, Mars und die anderen Welten |
 | Ablauf | Mischung: kurze Kamerafahrten, dazwischen kleine Aufgaben zum Selbermachen (Anzug anziehen, Menü öffnen, in ein Fahrzeug steigen), zusammen etwa fünf Minuten |
 | Start | beim ersten Beitritt von selbst; wer schon gespielt hat, bekommt nur einen Hinweis auf den Befehl |
-| Überspringen | jederzeit, mit dem Befehl noch einmal |
+| Überspringen | Rechtsklick auf die Figur, die einen führt, überspringt den Halt, ein Schlag bricht ganz ab. Vor beidem kommt eine Nachfrage (User, 2027-01-01) |
+| Weitermachen | Jeder Halt ist ein Checkpoint: Man macht dort weiter, wo man aufgehört hat, oder wählt selbst einen Halt (User, 2027-01-01). Fridolins Führung in Quakenburg macht es schon so |
 | Ende | einmalig ein kleines Startpaket und die erste Mission |
 
 ## Vor dem Bau klären

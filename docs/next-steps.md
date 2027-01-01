@@ -12,7 +12,8 @@ in die Quere kommen, höchstens 4 Agenten. Was fertig ist, kommt gesammelt ins n
 
 ### A. Server und Technik
 
-1. **Warnung bei unpassenden Versionen** von Core, CyberEnte und Space im Log, das Plugin startet trotzdem. Dazu die **kleinen [Funde](findings.md)** der Code-Prüfung. *In Arbeit.*
+1. **Warnung bei unpassenden Versionen** und die kleinen Funde der Code-Prüfung: gebaut, kommen mit dem nächsten Update. Dazu lassen sich Lasergewehr, Bohrer und Bergbaulaser wieder an der
+   Werkbank herstellen, und das Med-Kit heilt auf Bedrock auch beim Tippen in die Luft.
 2. **[Minecraft 26.4](minecraft-26.4.md) vorbereiten:** Plugins gegen die Beta testen, Java-Mod und Packs anpassen. Die Server wechseln erst, wenn der User Bescheid sagt.
 3. **Updater in der Java-Mod** (User, 2027-01-01): Fenster mit „Jetzt aktualisieren“ und „Immer automatisch“, nur mit gültiger Signatur. *In Arbeit.*
 4. **Umbau** ([Funde](findings.md)): gemeinsamer Ablauf für das Bauen in Welten, Platz der Seitenleiste über Core, große Klassen teilen (`Car`, `Fleet` und `Ship` erst nach Thema D1),
@@ -23,8 +24,10 @@ in die Quere kommen, höchstens 4 Agenten. Was fertig ist, kommt gesammelt ins n
 
 1. **Zeichen über jedem NPC** und **Münze hinter jedem Betrag:** gebaut, werden zusammengeführt (Core 7.1.0, Space 3.1.0, Pack 7.1.0). *In Arbeit.* Dazu Zeichen für Bank (Münze) und Auktionator (Hammer) (User, 2027-01-01).
 2. **[Größere Space Station](concepts/space-station.md):** zweiter Ring, Hallen für Handel, Basen und Ausbildung, Terrasse für Runden. Wird angebaut. *In Arbeit.*
-3. **[Runden mit Einsatz](concepts/game-modes.md)** in Lucky Block und Zufallsrezepten.
-4. **[Tutorial](concepts/tutorial.md):** Kamerafahrten und kleine Aufgaben, braucht die neue Station.
+3. **Fridolins Führung** (User, 2027-01-01): Rechtsklick überspringt einen Halt, Schlagen bricht ab, beides nach einer Nachfrage. Beim nächsten Mal geht es beim letzten Halt weiter
+   oder bei einem, den man wählt. *Im Test.*
+4. **[Runden mit Einsatz](concepts/game-modes.md)** in Lucky Block und Zufallsrezepten.
+5. **[Tutorial](concepts/tutorial.md):** Kamerafahrten und kleine Aufgaben, braucht die neue Station.
 
 ### C. Basen
 
@@ -34,7 +37,8 @@ in die Quere kommen, höchstens 4 Agenten. Was fertig ist, kommt gesammelt ins n
 
 ### D. Fahrzeuge und Verkehr
 
-1. **Automatische Parkhilfe für Raumschiffe** (User, 2027-01-01). Die Reise zwischen Welten landet schon von selbst, wer von Hand fliegt, parkt noch selbst.
+1. **Parkhilfe für Raumschiffe** (User, 2027-01-01): In der Nähe eines freien Landeplatzes kommt ein Hinweis, ein Tastendruck, und das Schiff landet allein. Gibt es keinen Platz, nimmt es
+   ebenen Boden darunter. *In Arbeit.*
 2. **Öffentliche Verkehrsmittel** (Idee, User, 2027-01-01, **ganz hinten**): zum Beispiel Bus, Zug, eventuell Flugzeug. Einige Strecken entstehen von selbst, weitere legen Admins in einem
    eigenen Menü an. Braucht vorher ein Konzept.
 
