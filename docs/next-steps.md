@@ -49,6 +49,7 @@ damit sich später leicht etwas ergänzen lässt (User, 2027-01-01). Was fertig 
    - Wer ohne Raumanzug nach draußen geht, erstickt in der Schutzzone noch nicht, sieht aber groß auf dem Bildschirm eine Warnung.
    - Verlässt er die Schutzzone, geht die Luft nach und nach aus wie unter Wasser, danach nimmt er Schaden, bis er stirbt.
    - Mit Raumanzug passiert nichts. Räume mit Luft bleiben sicher.
+8. **Zweiter Ring um die Schutzzonen** (User, 2027-01-01): Auch dort kann niemand bauen, Schaden bekommt man aber schon. Passt zu Punkt 7.
 
 ### C. Basen
 
@@ -60,9 +61,11 @@ damit sich später leicht etwas ergänzen lässt (User, 2027-01-01). Was fertig 
 
 ### D. Fahrzeuge und Verkehr
 
-1. **Parkhilfe für Raumschiffe** (User, 2027-01-01): In der Nähe eines freien Landeplatzes kommt ein Hinweis, ein Tastendruck, und das Schiff landet allein. Gibt es keinen Platz, nimmt es
-   ebenen Boden darunter. *In Arbeit.*
-2. **Öffentliche Verkehrsmittel** (Idee, User, 2027-01-01, **ganz hinten**): zum Beispiel Bus, Zug, eventuell Flugzeug. Einige Strecken entstehen von selbst, weitere legen Admins in einem
+1. **Parkhilfe für Raumschiffe** (User, 2027-01-01): gebaut, kommt mit dem nächsten Update. Nicht für Flugzeuge.
+2. **Raumschiffe wie das Aufzieh-Entchen** (User, 2027-01-01): Das Item bleibt im Inventar, ein Rechtsklick stellt das Schiff hin oder packt es ein. Das Schiff gibt es nur, solange das Item im
+   Inventar ist. Loggt sich der Besitzer aus, verschwindet es, beim Einloggen steht es wieder dort. So bleibt nichts herumstehen, und die Regel „nach 30 Minuten frei für alle“ entfällt für Schiffe.
+   Vorher klären: Mitfahrer und Ladung beim Ausloggen, belegter Platz beim Einloggen, Übergeben an andere.
+3. **Öffentliche Verkehrsmittel** (Idee, User, 2027-01-01, **ganz hinten**): zum Beispiel Bus, Zug, eventuell Flugzeug. Einige Strecken entstehen von selbst, weitere legen Admins in einem
    eigenen Menü an. Braucht vorher ein Konzept.
 
 ### E. Bedrock
