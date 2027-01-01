@@ -35,6 +35,7 @@ Der User spielt und sagt, was nicht passt; hier steht es gesammelt für die spä
 | Töne | In `/settings` ein eigenes Menü „Töne“, in dem jeder die Töne einzeln an- und ausschaltet, auch fremdes Quaken | offen |
 | Kisten | Über besonderen Kisten schwebt ein Symbol, das zeigt, was sie sind, wie die Zeichen über den NPCs. Beim Öffnen steht dasselbe Symbol mit seiner Bedeutung im Fenster | offen |
 | Stationskiste | **Fehler:** Beim Hineinlegen ruckelt es. Laut Code verschwindet das Item sofort aus dem Inventar, liegt aber erst nach der Antwort der Datenbank in der Kiste, und Klicks dazwischen gehen verloren (`ChestDesk.click`). Besser: sofort anzeigen und Klicks der Reihe nach abarbeiten, die Sicherung gegen Verlust und Verdoppeln bleibt. Dauer auf dem Server noch messen | offen |
+| Stationskiste | Den Verlauf (wer hat was hineingelegt oder genommen) sieht nur noch, wer OP ist oder das Recht dafür hat. Heute sehen ihn alle | offen |
 | Hilfe | Die Bücher der Hilfe sollen viel besser gruppiert sein: mehrere Abschnitte je Buch, das Wichtigste zuerst und auf einen Blick, kein Fließtext | offen |
 | Upgrade-Bank | „Du hast nichts dabei, was sich hier ausbauen lässt. Hilfe: `/cyberente help suit`“: Der Befehl steht nur da, man kann ihn nicht anklicken. Gilt für alle Texte, in denen ein Befehl steht | offen |
 | Quakenburg | Rechtsklick auf ein Schild sagt „Hier ist alles geschützt. `/build` …“, obwohl man nur lesen will | im Quellcode behoben, kommt nach den Tests mit dem nächsten Update |
