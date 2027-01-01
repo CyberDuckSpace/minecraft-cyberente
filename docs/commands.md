@@ -77,7 +77,7 @@ Auf dem Server gibt es **kein Permission-Plugin** – `default: op` bedeutet dah
 | `/gm <modus> [spieler]` | – | Spielmodus ändern: `survival`, `creative`, `adventure`, `spectator` (auch `0`–`3`, `s`, `c`, `a`, `sp`); ohne Spieler der eigene, auch Auswahlen wie `@a` oder `@p` | `cyberente.gamemode` | OP |
 | `/chatimage <url> [breite höhe]` | `/ci` | Zeigt ein Bild aus dem Internet im Chat (nur http(s)). Größe und Wartezeit: [`chatImage`](configuration/cyberente.md#werte) | `cyberente.chatimage` | OP |
 | `/clearchat` | `/cc` | Leert den Chat für alle Spieler | `cyberente.clearchat` | OP |
-| `/coins`, `/pay`, `/bank` | `/money` | Geld und Bank, aus Core: [Geld](https://github.com/CyberDuckSpace/minecraft-cyberente-core/blob/master/docs/money.md#befehle) | `cyberente.money`, `cyberente.pay`, `cyberente.money.top` (`/coins top`) | alle |
+| `/coins`, `/pay`, `/bank` | – | Geld und Bank, aus Core: [Geld](https://github.com/CyberDuckSpace/minecraft-cyberente-core/blob/master/docs/money.md#befehle) | `cyberente.money`, `cyberente.pay`, `cyberente.money.top` (`/coins top`) | alle |
 | `/server [name\|list]` | – | Server ansehen und wechseln, aus Core, nur mit verbundenen Servern: [Server verbinden](https://github.com/CyberDuckSpace/minecraft-cyberente-core/blob/master/docs/network.md#befehle) | `cyberente.server` | OP |
 | `/party`, `/pc` | `/p` | Zusammen spielen, auch über mehrere Server, aus Core: [Party](https://github.com/CyberDuckSpace/minecraft-cyberente-core/blob/master/docs/party.md) | `cyberente.party` | alle |
 | `/friend` | `/friends` | Freunde dieses Servers oder seiner Gruppe: Anfragen, Liste, Nachspringen auf den Server: [Freunde](friends.md) | `cyberente.friends` | alle |

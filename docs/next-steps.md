@@ -15,7 +15,8 @@ Vom User am 2027-01-01 in drei Gruppen geordnet. Eine Gruppe ist fertig, bevor d
 - **3D-Enten auf Bedrock,** danach **Küken** in Quakenburg ([Konzept](concepts/duck-town.md)).
 - **[Spielmodi](concepts/game-modes.md)** sind in Core und CyberEnte gebaut: noch veröffentlichen, zusammen mit dem Umzug nach Space.
 - **[Zufallsrezepte](concepts/game-modes.md#zufallsrezepte)** als eigener Modus mit NPC Tilda, erscheint zusammen mit den Spielmodi.
-- **Befehle zusammenlegen** (User, 2027-01-01): `/town` wird `/bases town`, der alte Befehl geht weiter. Spielmodi unter `/game`.
+- **Befehle zusammenlegen** (User, 2027-01-01): Spielmodi unter `/game` (`lucky`, `recipes`, `race`, `leave`), Verwaltung unter `/game recipes admin`.
+  `/town` wird `/bases town`, `/miss` wird `/mis`, statt `/money` heißt es überall `/coins`. Die alten Befehle gehen weiter, werden aber nicht mehr genannt.
 - **Umzug nach Space:** die [Lucky-Block-Inseln](concepts/lucky-islands.md) als neue Welt. Brote und Cola sind aus CyberEnte entfernt und kommen dann von Space.
 - **Space Station:** Lobby umbenennen und zur Hauptwelt machen, danach alle Welten des Space-Servers neu erstellen ([Konzept](concepts/game-modes.md#space-station-statt-lobby)).
 - **Bedrock-Menüs** über das Pack weiter gestalten, sobald `bedrockForms` auf echten Geräten geprüft ist.
