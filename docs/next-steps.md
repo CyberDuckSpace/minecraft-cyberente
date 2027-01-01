@@ -55,6 +55,7 @@ in die Quere kommen, höchstens 4 Agenten. Was fertig ist, kommt gesammelt ins n
 2. **`/build` als Admin-Modus** mit Items: Kisten, Schutzbereich, Landeplätze, Figuren.
 3. **[Eigene Basen](concepts/base-storage.md)** mit `/bases admin`, Warp und Missionsleiter, baut auf 1 und 2 auf.
 4. **Obergruppen bei `/warp`** (User, 2027-01-01): zum Beispiel „Mond“, darunter wählt man im Menü die Bases auf dem Mond aus.
+5. **`/bases` nach Welten** (User, 2027-01-01): Zuerst stehen nur die Bases der Welt da, in der man gerade ist. Ein Knopf „Andere Welten“ führt zu den übrigen.
 
 ### D. Fahrzeuge und Verkehr
 
