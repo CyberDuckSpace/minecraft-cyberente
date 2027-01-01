@@ -154,9 +154,9 @@ Erst nach A bis F, zusammen mit dem, was [beim Spielen aufgefallen](#beim-spiele
    - Admins haben unter `/station` einen eigenen Teil mit Admin-Modus und können damit in fremden Basen bauen.
    - Abgrenzen zu Thema C: Dort geht es um Basen, die Admins anlegen.
 
-### L. Sci-Fi-Entenstadt
+### L. CyberEnten-Stadt
 
-1. **Zweite Entenstadt im Sci-Fi-Stil** (User, 2027-01-01), braucht vorher ein Konzept:
+1. **CyberEnten-Stadt:** zweite Entenstadt im Sci-Fi-Stil (User, 2027-01-01), braucht vorher ein Konzept:
    - Gebaut nach dem [Logo](../images/logo.svg) von CyberEnte: Ente mit leuchtendem Visier, Sechseck, Leiterbahnen, Dunkelblau mit Cyan und Gelb.
    - Mit hohen Wolkenkratzern.
    - Sie steht auf **Verdania**.
