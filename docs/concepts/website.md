@@ -9,7 +9,8 @@ Karte (BlueMap) und Statistik (Plan) auf einer eigenen Seite, aufgeräumter als 
 
 ## Entschieden
 
-- **Ort:** Dokploy auf cs1 in Nürnberg. cs1 ist bisher in keinem VPN, braucht also zuerst eine eng begrenzte WireGuard-Verbindung zu Wings und Datenbank. Änderungen an Firewall und
+- **Ort:** war Dokploy auf cs1 in Nürnberg. Seit 2027-01-01 ist ein interner Deploy-Server mit Dokploy im PrivateGSM-Netz geplant, dort braucht es keine VPN-Verbindung. Vor dem Ausrollen klären.
+  Zu cs1: cs1 ist bisher in keinem VPN, braucht also zuerst eine eng begrenzte WireGuard-Verbindung zu Wings und Datenbank. Änderungen an Firewall und
   VPN nur nach Freigabe (Skill `privategsm-netzwerk`). Der Build einer Webseite hat cs1 schon einmal überlastet, vorher den freien Speicher prüfen.
 - **Öffentlich:** Status und Adressen, Karte mit den Spielern live, Bestenlisten, Spielerprofile.
 - **Code:** eigenes privates Repo `minecraft-cyberente-website`. Die übrigen Repos bleiben öffentlich.
