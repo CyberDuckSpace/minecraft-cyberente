@@ -17,7 +17,7 @@ Reihenfolge (Vorschlag): Saturn, Vulkanplanet, Aquaria.
 
 ## Umzug nach Space
 
-Noch offen: Lucky-Block-Generator (heute in Core), Brot- und Cola-Rezepte. Am alten Ort erst entfernen, wenn Space es kann.
+Noch offen: Lucky-Block-Generator (heute in Core, wird zu den [Lucky-Block-Inseln](lucky-islands.md)), Brot- und Cola-Rezepte. Am alten Ort erst entfernen, wenn Space es kann.
 
 ## Weitere offene Punkte
 

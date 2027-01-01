@@ -24,6 +24,7 @@ Status: **Version 1 und 2 umgesetzt** (Space 2.7.0 und 2.8.0, 2026-12-31 und 202
 | Seilbahn | fährt auf Klick, kostenlos (2026-12-31) |
 | Werkstatt | Upgrade-Bank mit eigenem Aussehen, Geräte reparieren, Fahrzeuge umlackieren gegen Coins, Erfindungen bauen: Man bringt Zutaten und bekommt dafür eine (2026-12-31) |
 | Wo Erfindungen gehen | in allen Welten des Space-Servers, nur in Rennen nicht (2026-12-31) |
+| Küken | Familien im Gänsemarsch: zwei bis drei Mütter mit je drei bis vier Küken in einer Reihe durch die Stadt und über den Teich, nachts sitzen sie bei ihr, ein Klick lässt sie piepsen (2027-01-01) |
 | Versionen | erste: Stadt, Bewohner, Fridolin, Markt, Missionen, Werkstatt als Kulisse; zweite: Erfindungen, fahrende Seilbahn über den Teich (User, 2026-12-31), Bank-Ente, Werkstatt-Dienste, Bestzeiten; dritte: 3D-Enten auf Bedrock, Küken |
 
 ## Vorschlag
@@ -38,7 +39,7 @@ Status: **Version 1 und 2 umgesetzt** (Space 2.7.0 und 2.8.0, 2026-12-31 und 202
   - Werkstatt: Upgrade-Bank und Fahrzeug-Reparatur.
   - Bank-Ente: öffnet die Bank (NPC-Art `bank` aus Core).
   - Die übrigen leben einfach in der Stadt: Tagesablauf (tagsüber Markt und Teich, nachts in den Häusern), ein kurzer Satz beim Anklicken.
-- **Küken:** wachsen nicht und vermehren sich nicht, nur Schmuck am Teich.
+- **Küken:** wachsen nicht und vermehren sich nicht.
 - **Bedrock:** zuerst einfacher (Vanilla-Huhn mit Namen), das Modell folgt wie bei den Fahrzeugen.
 - **Schalter:** `duck_town` in der `config.json` von Space, Standard aus, braucht `earth`.
 

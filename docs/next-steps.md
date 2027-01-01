@@ -13,16 +13,16 @@ Neu geordnet vom User am 2027-01-01: erst alles Kleine, soweit es geht gleichzei
 - **Servertests schneller:** Gruppen auf mehrere Server verteilen, ohne einen Test zu streichen. Space zuerst (rund 14 Minuten), dann CyberEnte und Core.
 - **Tokens sparen:** große Doku nach Themen teilen, kurze Testausgaben, Skill `cyberente`.
 - **3D-Enten auf Bedrock** ([Konzept](concepts/duck-town.md)).
-- **Umzug nach Space:** Lucky-Block-Generator, Brot- und Cola-Rezepte ([Konzept](concepts/space.md#umzug-nach-space)).
+- **Umzug nach Space:** [Lucky-Block-Inseln](concepts/lucky-islands.md) als neue Welt, Brot- und Cola-Rezepte ([Konzept](concepts/space.md#umzug-nach-space)).
+- **Code prüfen:** CyberEnte, Core und Space auf falsch liegende Teile, Anti-Patterns und sinnvolle Entwurfsmuster. Klares gleich beheben, große Umbauten erst als Liste an
+  den User.
 
 **B – danach, auch klein**
 - **Küken** in Quakenburg, nach den 3D-Enten ([Konzept](concepts/duck-town.md)).
 - **Bedrock-Menüs** über das Pack weiter gestalten, sobald `bedrockForms` auf echten Geräten geprüft ist.
 
 **C – zum Schluss**
-- **Tutorial für den ganzen Server** (User, 2026-12-31): mit Kamerafahrten und der Geschichte. Man kommt als neuer Rekrut in der Hauptstation an, die Leiter der
-  Stationen zeigen Mond, Mars und die anderen Welten, am Ende gibt es die erste Mission. Startet beim ersten Beitritt, jederzeit überspringbar, mit einem Befehl noch
-  einmal. Den genauen Ablauf vor dem Bau mit dem User klären.
+- **[Tutorial](concepts/tutorial.md)** auf dem Space-Server: Kamerafahrten und kleine Aufgaben.
 
 **Zurückgestellt** (User, 2027-01-01), wird gerade nicht geplant
 - Weitere Planeten: Saturn, Vulkanplanet, Aquaria ([Konzept](concepts/space.md)).
