@@ -83,6 +83,10 @@ in die Quere kommen, höchstens 4 Agenten. Was fertig ist, kommt gesammelt ins n
    - Spieler sehen, ob etwas für sie neu ist.
    - Erfolge und Easter Eggs passen dazu, sind aber noch nicht geplant.
 
+### I. Rennstrecken
+
+1. **Schönere Strecken für die Autorennen** (User, 2027-01-01, **ganz unten auf der Liste**).
+
 **Zurückgestellt,** wird gerade nicht geplant: weitere Planeten (Saturn, Vulkanplanet, Aquaria, [Konzept](concepts/space.md)).
 
 **Beim User**
