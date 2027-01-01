@@ -171,6 +171,7 @@ public final class CyberEnteServerTest extends ServerTestPlugin {
         new PresenceChecks(this, services).run();
         new VanishTimeChecks(this, services).run();
         new PlayerWindowChecks(this).run();
+        new ModeChecks(this, services).run();
         new DistanceChecks(this, services).run();
         new FriendChecks(this, services).run();
         new BedrockChecks(this, services).run();

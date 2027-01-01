@@ -407,15 +407,16 @@
   "welcome.main-server": "Hauptserver",
   "welcome.mod-update": "<yellow>Unsere Mod hat eine Aktualisierung: {0}.</yellow> <click:open_url:'https://github.com/CyberDuckSpace/minecraft-cyberente-java-addon/releases/latest'><hover:show_text:'<gray>Öffnet den Download im Browser</gray>'><aqua>[Mod herunterladen]</aqua></hover></click>",
   "welcome.mod-missing": "<yellow>Installiere unsere Mod für ein besseres Spielerlebnis.</yellow> <click:open_url:'https://github.com/CyberDuckSpace/minecraft-cyberente-java-addon/releases/latest'><hover:show_text:'<gray>Öffnet den Download im Browser</gray>'><aqua>[Mod herunterladen]</aqua></hover></click>",
-  "invsee.button.close": "<red>Schließen</red>",
-  "invsee.button.ender": "<light_purple>Endertruhe</light_purple>",
-  "invsee.button.group": "<aqua>Weltgruppe:</aqua> <white>{0}</white>",
-  "invsee.button.group-lore": [
+  "invsee.button.choice-lore": [
     "<gray>{0} von {1}</gray>",
     "<gray>Klick: nächste, Rechtsklick: vorherige</gray>"
   ],
+  "invsee.button.close": "<red>Schließen</red>",
+  "invsee.button.ender": "<light_purple>Endertruhe</light_purple>",
+  "invsee.button.group": "<aqua>Weltgruppe:</aqua> <white>{0}</white>",
   "invsee.button.inventory": "<gold>Inventar</gold>",
   "invsee.button.log": "<yellow>Protokoll</yellow>",
+  "invsee.button.mode": "<light_purple>Endertruhe im Modus:</light_purple> <white>{0}</white>",
   "invsee.changed-meanwhile": "<yellow>Bei {0} hat sich gerade etwas geändert, das Fenster ist jetzt aktuell. Bitte nochmal versuchen.</yellow>",
   "invsee.clear.ask-all": "<red>Das leert Inventar, Endertruhe und XP <bold>aller</bold> Spieler in allen Weltgruppen, auch deine. Es lässt sich nicht rückgängig machen.</red> <gray>Wirklich? Dann</gray> <yellow>{1}</yellow>",
   "invsee.clear.ask-player": "<red>Das leert Inventar, Endertruhe und XP von <white>{0}</white> in allen Weltgruppen. Es lässt sich nicht rückgängig machen.</red> <gray>Wirklich? Dann</gray> <yellow>{1}</yellow>",

@@ -38,6 +38,7 @@ import de.datenente.cyberente.invsee.InventoryServers.Chosen;
 import de.datenente.cyberente.invsee.InvseeWindow.Target;
 import de.datenente.cyberente.messages.ChatList;
 import de.datenente.cyberente.messages.Messages;
+import de.datenente.cyberente.modes.PlayModes;
 import de.datenente.cyberente.scheduler.TaskScheduler;
 import de.datenente.cyberente.utils.PlayerLookup;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
@@ -90,6 +91,7 @@ public final class PlayerCommand extends Command implements TreeCommand {
 
     private final PlayerDatabase players;
     private final GroupInventories inventories;
+    private final PlayModes modes;
     private final InventoryServers servers;
     private final TaskScheduler scheduler;
     private final Messages messages;
@@ -98,6 +100,7 @@ public final class PlayerCommand extends Command implements TreeCommand {
     public PlayerCommand(
             PlayerDatabase players,
             GroupInventories inventories,
+            PlayModes modes,
             InventoryServers servers,
             TaskScheduler scheduler,
             Messages messages,
@@ -106,6 +109,7 @@ public final class PlayerCommand extends Command implements TreeCommand {
         this.setPermission("cyberente.invsee");
         this.players = players;
         this.inventories = inventories;
+        this.modes = modes;
         this.servers = servers;
         this.scheduler = scheduler;
         this.messages = messages;
@@ -238,13 +242,15 @@ public final class PlayerCommand extends Command implements TreeCommand {
 
     private void openWindow(
             Player viewer, Target target, Choice server, InventoryAccess access, ItemContainer container) {
+        boolean mayModify = viewer.hasPermission(MODIFY_PERMISSION);
         new InvseeWindow(
                         viewer,
                         target,
                         server,
                         container,
-                        viewer.hasPermission(MODIFY_PERMISSION),
+                        mayModify,
                         access,
+                        new WindowButtons(target, server, mayModify, this.modes, this.messages),
                         this.scheduler,
                         this.messages)
                 .open();

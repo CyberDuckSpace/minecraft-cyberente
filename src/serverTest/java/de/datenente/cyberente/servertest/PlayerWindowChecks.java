@@ -34,8 +34,8 @@ import org.bukkit.permissions.PermissionAttachment;
 /** The window of {@code /player}: what one takes out or puts in, the other one loses or gets. Needs a database. */
 final class PlayerWindowChecks {
 
-    private static final ItemStack DIAMONDS = ItemStack.of(Material.DIAMOND, 5);
-    private static final ItemStack GOLD = ItemStack.of(Material.GOLD_INGOT, 7);
+    static final ItemStack DIAMONDS = ItemStack.of(Material.DIAMOND, 5);
+    static final ItemStack GOLD = ItemStack.of(Material.GOLD_INGOT, 7);
 
     /** Where the window shows the slots of the hotbar; the backpack has its own numbers. */
     private static final int HOTBAR_PLACE = 36;
@@ -209,7 +209,7 @@ final class PlayerWindowChecks {
     // endregion
 
     // region Players
-    private void open(TestPlayer staff, String arguments) throws Exception {
+    static void open(TestPlayer staff, String arguments) throws Exception {
         isTrue(staff.act(() -> staff.player().performCommand("player " + arguments)), "no /player");
         eventually(
                 () -> staff.act(() -> {
@@ -219,48 +219,48 @@ final class PlayerWindowChecks {
                 "no window");
     }
 
-    private void close(TestPlayer staff) throws Exception {
+    static void close(TestPlayer staff) throws Exception {
         staff.act(() -> {
             staff.player().closeInventory();
             return true;
         });
     }
 
-    private void click(TestPlayer player, int place) throws Exception {
+    static void click(TestPlayer player, int place) throws Exception {
         player.act(() -> {
             player.click(place);
             return true;
         });
     }
 
-    private int ownSlot(TestPlayer player, int slot) throws Exception {
+    static int ownSlot(TestPlayer player, int slot) throws Exception {
         return player.act(() -> player.ownSlot(slot));
     }
 
-    private void shows(TestPlayer staff, int place, ItemStack item) throws Exception {
+    static void shows(TestPlayer staff, int place, ItemStack item) throws Exception {
         eventually(
                 () -> staff.act(() -> orEmpty(staff.window().getItem(place)).equals(item)),
                 "the window does not show " + item + " at " + place);
     }
 
-    private ItemStack slot(TestPlayer player, int slot) throws Exception {
+    static ItemStack slot(TestPlayer player, int slot) throws Exception {
         return player.act(
                 () -> orEmpty(player.player().getInventory().getItem(slot)).clone());
     }
 
-    private ItemStack onCursor(TestPlayer player) throws Exception {
+    static ItemStack onCursor(TestPlayer player) throws Exception {
         return player.act(() -> player.player().getItemOnCursor().clone());
     }
 
-    private static ItemStack orEmpty(ItemStack item) {
+    static ItemStack orEmpty(ItemStack item) {
         return item == null ? ItemStack.empty() : item;
     }
 
-    private int count(TestPlayer player, ItemStack item) throws Exception {
+    static int count(TestPlayer player, ItemStack item) throws Exception {
         return player.act(() -> player.count(item));
     }
 
-    private void owns(TestPlayer player, int diamonds, int gold) throws Exception {
+    static void owns(TestPlayer player, int diamonds, int gold) throws Exception {
         String name = player.act(player::player).getName();
         int foundDiamonds = count(player, DIAMONDS);
         int foundGold = count(player, GOLD);

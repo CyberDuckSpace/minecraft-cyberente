@@ -49,6 +49,7 @@ final class Layout {
     enum Button {
         INVENTORY(45),
         ENDER_CHEST(46),
+        MODE(47),
         GROUP(48),
         INFO(49),
         LOG(51),
