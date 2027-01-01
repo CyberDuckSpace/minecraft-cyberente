@@ -51,6 +51,8 @@ final class VanishTimeChecks {
     private static final int TOP_LIMIT = 50;
     private static final long SETTLE_MILLIS = 500L;
 
+    private static final int SETTLE_ATTEMPTS = 10;
+
     private final CyberEnteServerTest test;
     private final CyberEnteServices services;
     private final PlayerDatabase players;
@@ -182,13 +184,24 @@ final class VanishTimeChecks {
             tells(this.guest, "ist gerade online (seit 0 Min)");
             tells(this.console, "ist gerade online (seit 2 Std)");
             // He could be seen for a moment, and a minute of that counts for everybody
-            TimeUnit.MILLISECONDS.sleep(SETTLE_MILLIS);
-            String seen = this.guest.playtime();
+            String seen = settledPlaytime();
 
             quits(player);
             tells(this.guest, "war zuletzt gerade eben");
             isSame(seen, this.guest.playtime());
         }
+    }
+
+    /** What the guest sees once a minute that was just counted is stored. */
+    private String settledPlaytime() throws Exception {
+        String seen = this.guest.playtime();
+        for (int attempt = 0; attempt < SETTLE_ATTEMPTS; attempt++) {
+            TimeUnit.MILLISECONDS.sleep(2 * SETTLE_MILLIS);
+            String now = this.guest.playtime();
+            if (now.equals(seen)) return now;
+            seen = now;
+        }
+        return seen;
     }
 
     private void vanishes(TestPlayer player) throws Exception {
