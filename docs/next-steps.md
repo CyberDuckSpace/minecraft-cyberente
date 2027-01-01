@@ -3,7 +3,22 @@
 Stand: 2027-01-01. Nur Plan und Stand; was im Spiel noch zu prüfen ist, steht in [open-checks.md](open-checks.md).
 Auf „Was sind die nächsten Punkte?“ gilt diese Liste, je Thema von oben nach unten. Erledigtes entfernen.
 
-Veröffentlicht: CyberEnte **6.0.0**, Core **7.0.0**, Space **3.0.0**, Resource Pack **7.0.0**, Java-Addon **2.4.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
+Veröffentlicht: CyberEnte **6.0.0**, Core **7.0.0**, Space **3.0.0**, Resource Pack **7.0.0**, Java-Addon **2.5.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
+
+## Beim Spielen aufgefallen
+
+Der User spielt und sagt, was nicht passt; hier steht es gesammelt. Solange das läuft, wird nur Angefangenes fertig gemacht und nichts Neues begonnen (User, 2027-01-01).
+
+| Wo | Was | Stand |
+|---|---|---|
+| Teichrennen | Das geliehene Boot sinkt auf den Grund, niemand kann einsteigen | im Quellcode behoben, kommt nach den Tests mit dem nächsten Update |
+| Teichrennen | Das Boot ist ein normales Eichenboot. Es soll ein eigenes 3D-Modell sein: ein Entenboot, das zur Stadt passt | offen |
+| Teichrennen | Das Boot liegt falsch ausgerichtet am Steg: Es schaut nach Süden zum Steg, das erste Tor liegt im Osten | offen |
+| Teichrennen | Man erkennt nicht, welches Tor als nächstes kommt. Bisher nur grüne Funken über den zwei Bojen und „Tor 2/4“ über der Hotbar. Gewünscht: vor dem Spieler ein Text oder Symbol (zum Beispiel ein Pfeil), das in die Richtung zeigt | offen |
+| Teichrennen | Im Ziel groß auf dem Bildschirm: gewonnen und wie lange man gebraucht hat. Dazu „hin und wieder zurück“ (noch klären, ob Strecke oder Rückweg gemeint ist) | offen |
+| Teichrennen | Gegeneinander fahren, mit Startsequenz. Bisher fährt jeder allein gegen die Uhr | offen |
+| Seilbahn, oben | Man kommt schwer in die Gondel und wieder heraus, die Ente des Users passt dort nicht hin. Wunsch: ein kleiner Vorsprung, damit oben mehr Platz ist. Enten und später Haustiere bekommen in der Gondel einen eigenen Platz | offen |
+| Quakenburg | Rechtsklick auf ein Schild sagt „Hier ist alles geschützt. `/build` …“, obwohl man nur lesen will | im Quellcode behoben, kommt nach den Tests mit dem nächsten Update |
 
 ## Reihenfolge
 
@@ -12,19 +27,23 @@ in die Quere kommen, höchstens 4 Agenten. Was fertig ist, kommt gesammelt ins n
 
 ### A. Server und Technik
 
-1. **Warnung bei unpassenden Versionen** von Core, CyberEnte und Space im Log, das Plugin startet trotzdem. Dazu die **kleinen [Funde](findings.md)** der Code-Prüfung. *In Arbeit.*
+1. **Warnung bei unpassenden Versionen** und die kleinen Funde der Code-Prüfung: gebaut, kommen mit dem nächsten Update. Dazu lassen sich Lasergewehr, Bohrer und Bergbaulaser wieder an der
+   Werkbank herstellen, und das Med-Kit heilt auf Bedrock auch beim Tippen in die Luft.
 2. **[Minecraft 26.4](minecraft-26.4.md) vorbereiten:** Plugins gegen die Beta testen, Java-Mod und Packs anpassen. Die Server wechseln erst, wenn der User Bescheid sagt.
-3. **Updater in der Java-Mod** (User, 2027-01-01): Fenster mit „Jetzt aktualisieren“ und „Immer automatisch“, nur mit gültiger Signatur. *In Arbeit.*
-4. **Umbau** ([Funde](findings.md)): gemeinsamer Ablauf für das Bauen in Welten, Platz der Seitenleiste über Core, große Klassen teilen (`Car`, `Fleet` und `Ship` erst nach Thema D1),
+3. **Umbau** ([Funde](findings.md)): gemeinsamer Ablauf für das Bauen in Welten, Platz der Seitenleiste über Core, große Klassen teilen (`Car`, `Fleet` und `Ship` erst nach Thema D1),
    Tauschgeschäfte zusammenlegen.
-5. **Tokens sparen:** große Doku nach Themen teilen, kurze Testausgaben, Skill `cyberente`.
+4. **Tokens sparen:** große Doku nach Themen teilen, kurze Testausgaben, Skill `cyberente`.
 
 ### B. Space Station und Spiele
 
 1. **Zeichen über jedem NPC** und **Münze hinter jedem Betrag:** gebaut, werden zusammengeführt (Core 7.1.0, Space 3.1.0, Pack 7.1.0). *In Arbeit.* Dazu Zeichen für Bank (Münze) und Auktionator (Hammer) (User, 2027-01-01).
 2. **[Größere Space Station](concepts/space-station.md):** zweiter Ring, Hallen für Handel, Basen und Ausbildung, Terrasse für Runden. Wird angebaut. *In Arbeit.*
-3. **[Runden mit Einsatz](concepts/game-modes.md)** in Lucky Block und Zufallsrezepten.
-4. **[Tutorial](concepts/tutorial.md):** Kamerafahrten und kleine Aufgaben, braucht die neue Station.
+3. **Fridolins Führung** (User, 2027-01-01): Rechtsklick überspringt einen Halt, Schlagen bricht ab, beides nach einer Nachfrage. Beim nächsten Mal geht es beim letzten Halt weiter
+   oder bei einem, den man wählt. *Im Test.*
+4. **Eine Tasche für alle Coins auf dem Space-Server** (User, 2027-01-01): Lobby, Planeten und alle Spielmodi teilen sich die Coins, auch die Autorennen. Die Bank gleicht nur noch zwischen
+   den Servern aus. Ein eigener Server für Rennen entfällt, er bräuchte eine eigene Lobby. Vor dem Umbau klären, was mit den Coins passiert, die heute in den Modi liegen.
+5. **[Runden mit Einsatz](concepts/game-modes.md)** in Lucky Block und Zufallsrezepten.
+6. **[Tutorial](concepts/tutorial.md):** Kamerafahrten und kleine Aufgaben, braucht die neue Station.
 
 ### C. Basen
 
@@ -34,7 +53,8 @@ in die Quere kommen, höchstens 4 Agenten. Was fertig ist, kommt gesammelt ins n
 
 ### D. Fahrzeuge und Verkehr
 
-1. **Automatische Parkhilfe für Raumschiffe** (User, 2027-01-01). Die Reise zwischen Welten landet schon von selbst, wer von Hand fliegt, parkt noch selbst.
+1. **Parkhilfe für Raumschiffe** (User, 2027-01-01): In der Nähe eines freien Landeplatzes kommt ein Hinweis, ein Tastendruck, und das Schiff landet allein. Gibt es keinen Platz, nimmt es
+   ebenen Boden darunter. *In Arbeit.*
 2. **Öffentliche Verkehrsmittel** (Idee, User, 2027-01-01, **ganz hinten**): zum Beispiel Bus, Zug, eventuell Flugzeug. Einige Strecken entstehen von selbst, weitere legen Admins in einem
    eigenen Menü an. Braucht vorher ein Konzept.
 
@@ -46,6 +66,30 @@ in die Quere kommen, höchstens 4 Agenten. Was fertig ist, kommt gesammelt ins n
 
 1. **Interner Deploy-Server** im PrivateGSM-Netz mit **Dokploy** (User, 2027-01-01). Plan für Ort, Netz und Zugang zuerst dem User zeigen (Skill `privategsm-netzwerk`).
 2. **[Webseite cookieplanet.de](concepts/website.md)** (User, 2027-01-01, **ganz hinten**): pausiert, ein Anfang liegt im Ordner `minecraft-cyberente-website`.
+
+### G. Haustiere
+
+1. **Haustiere** (Idee, User, 2027-01-01, **am Ende der Liste**), braucht vorher ein Konzept:
+   - Man zähmt zum Beispiel einen Hasen, der einen dann begleitet. Je nachdem, wie man ihn ausbildet oder aufwertet, kämpft er selbst (schießt zum Beispiel Pfeile) oder
+     transportiert Sachen.
+   - Eigenes Menü: wegschicken, zu sich rufen, zwischen mehreren Haustieren wechseln, aufwerten.
+   - Eine eigene Base nur für Tiere: dort zähmt, rüstet und verbessert man sie.
+   - In der Gondel der Seilbahn haben Haustiere und Enten einen Platz.
+   - Ein Haustier lässt sich mit allem, was es kann, in ein Ei legen und anderen geben.
+
+### H. Server entdecken
+
+1. **Entdecker-Fortschritt** (Idee, User, 2027-01-01, **ganz am Ende der Liste**), braucht vorher ein Konzept:
+   - Eine Prozentzahl zeigt, wie viel man vom Server schon kennt, dazu eine Übersicht. Manches bleibt darin versteckt, bis man es findet.
+   - Punkte gibt es für Neues: Orte besuchen, lange durch unbekanntes Gebiet laufen, Advancements, zum ersten Mal etwas kaufen. Bekanntes zählt nicht noch einmal.
+   - Spieler sehen, ob etwas für sie neu ist.
+   - Erfolge und Easter Eggs passen dazu, sind aber noch nicht geplant.
+
+### I. Rennstrecken
+
+1. **Schönere Strecken für die Autorennen** (User, 2027-01-01, **ganz unten auf der Liste**), jede mit eigenem Thema. Grundideen, ähnliche können folgen:
+   - **Sci-Fi-Stadt:** Man fährt zwischen Hochhäusern hindurch, rechts und links stehen Gebäude.
+   - **Mars:** Die Strecke führt durch einen Tunnel.
 
 **Zurückgestellt,** wird gerade nicht geplant: weitere Planeten (Saturn, Vulkanplanet, Aquaria, [Konzept](concepts/space.md)).
 
