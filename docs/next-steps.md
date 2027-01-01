@@ -14,6 +14,8 @@ Neu geordnet vom User am 2027-01-01: erst alles Kleine, soweit es geht gleichzei
 - **Tokens sparen:** große Doku nach Themen teilen, kurze Testausgaben, Skill `cyberente`.
 - **3D-Enten auf Bedrock** ([Konzept](concepts/duck-town.md)).
 - **Umzug nach Space:** [Lucky-Block-Inseln](concepts/lucky-islands.md) als neue Welt, Brot- und Cola-Rezepte ([Konzept](concepts/space.md#umzug-nach-space)).
+- **[Spielmodi](concepts/game-modes.md)** in Core: Inventar und Coins je Modus getrennt. Danach erscheint Lucky Block.
+- **Space Station:** Lobby umbenennen und zur Hauptwelt machen, danach alle Welten des Space-Servers neu erstellen ([Konzept](concepts/game-modes.md#space-station-statt-lobby)).
 - **Code prüfen:** CyberEnte, Core und Space auf falsch liegende Teile, Anti-Patterns und sinnvolle Entwurfsmuster. Klares gleich beheben, große Umbauten erst als Liste an
   den User.
 
