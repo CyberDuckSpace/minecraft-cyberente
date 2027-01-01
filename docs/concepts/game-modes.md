@@ -46,3 +46,5 @@ Obergrenze, auch null.
 - Dafür werden **alle Welten nur auf dem Space-Server** neu erstellt, mit Backup davor und erst mit dem passenden Release. Der ganze Spielstand des
   Space-Servers beginnt dabei neu, dazu die gemeinsame Bank, also auch das Guthaben auf dem CyberEnte-Server (User, 2027-01-01). Es bleiben Freunde, Einstellungen, Whitelist und alle
   übrigen Daten des CyberEnte-Servers. Davor ein neuer Dump, beide Server müssen dabei aus sein.
+- **Größere Space Station** (User, 2027-01-01): im Update nach dem Release, nur die Station selbst, nicht die Planeten. Sie bleibt überall geschützt. Dafür wird später nur ihre
+  Welt noch einmal neu erstellt. Vor dem Bauen klären: wie groß, und was in den neuen Platz kommt.
