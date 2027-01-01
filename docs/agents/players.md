@@ -19,7 +19,7 @@
 
 ## Befehle
 
-- Nur englisch, auch Kurzformen. Wichtiges bekommt einen eigenen Befehl, der Rest steht unter `/cyberente`. Missionen nur `/mission` und `/miss`,
+- Nur englisch, auch Kurzformen. Wichtiges bekommt einen eigenen Befehl, der Rest steht unter `/cyberente`. Missionen nur `/mission` und `/mis`, Spielmodi nur `/game …` (Verwaltung: `/game <modus> admin`), Geld nur `/coins`,
   Fahrzeuge `/vehicle`.
 - Befehle von Minecraft ergänzen (`BrigadierCommands.extend`), nicht überschreiben; Ausnahmen `/tp`, `/help`, `/whitelist`.
 - Über Paper-Brigadier in `registerCommands()`, bei festen Werten `TreeCommand`. `args[x]` zuerst einer benannten Variable zuweisen.
