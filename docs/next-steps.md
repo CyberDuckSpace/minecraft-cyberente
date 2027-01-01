@@ -7,18 +7,18 @@ Veröffentlicht: CyberEnte **6.0.0**, Core **7.0.0**, Space **3.0.0**, Resource 
 
 ## Beim Spielen aufgefallen
 
-Der User spielt und sagt, was nicht passt; hier steht es gesammelt. Solange das läuft, wird nur Angefangenes fertig gemacht und nichts Neues begonnen (User, 2027-01-01).
+Der User spielt und sagt, was nicht passt; hier steht es gesammelt für die spätere Planung. Neue Wünsche unterbrechen die laufende Arbeit nicht (User, 2027-01-01).
 
 | Wo | Was | Stand |
 |---|---|---|
-| Teichrennen | Das geliehene Boot sinkt auf den Grund, niemand kann einsteigen | im Quellcode behoben, Test läuft |
+| Teichrennen | Das geliehene Boot sinkt auf den Grund, niemand kann einsteigen | im Quellcode behoben, kommt nach den Tests mit dem nächsten Update |
 | Teichrennen | Das Boot ist ein normales Eichenboot. Es soll ein eigenes 3D-Modell sein: ein Entenboot, das zur Stadt passt | offen |
 | Teichrennen | Das Boot liegt falsch ausgerichtet am Steg: Es schaut nach Süden zum Steg, das erste Tor liegt im Osten | offen |
 | Teichrennen | Man erkennt nicht, welches Tor als nächstes kommt. Bisher nur grüne Funken über den zwei Bojen und „Tor 2/4“ über der Hotbar. Gewünscht: vor dem Spieler ein Text oder Symbol (zum Beispiel ein Pfeil), das in die Richtung zeigt | offen |
 | Teichrennen | Im Ziel groß auf dem Bildschirm: gewonnen und wie lange man gebraucht hat. Dazu „hin und wieder zurück“ (noch klären, ob Strecke oder Rückweg gemeint ist) | offen |
 | Teichrennen | Gegeneinander fahren, mit Startsequenz. Bisher fährt jeder allein gegen die Uhr | offen |
 | Seilbahn, oben | Man kommt schwer in die Gondel und wieder heraus, die Ente des Users passt dort nicht hin. Wunsch: ein kleiner Vorsprung, damit oben mehr Platz ist. Enten und später Haustiere bekommen in der Gondel einen eigenen Platz | offen |
-| Quakenburg | Rechtsklick auf ein Schild sagt „Hier ist alles geschützt. `/build` …“, obwohl man nur lesen will | im Quellcode behoben, Test läuft |
+| Quakenburg | Rechtsklick auf ein Schild sagt „Hier ist alles geschützt. `/build` …“, obwohl man nur lesen will | im Quellcode behoben, kommt nach den Tests mit dem nächsten Update |
 
 ## Reihenfolge
 
@@ -40,8 +40,14 @@ in die Quere kommen, höchstens 4 Agenten. Was fertig ist, kommt gesammelt ins n
 2. **[Größere Space Station](concepts/space-station.md):** zweiter Ring, Hallen für Handel, Basen und Ausbildung, Terrasse für Runden. Wird angebaut. *In Arbeit.*
 3. **Fridolins Führung** (User, 2027-01-01): Rechtsklick überspringt einen Halt, Schlagen bricht ab, beides nach einer Nachfrage. Beim nächsten Mal geht es beim letzten Halt weiter
    oder bei einem, den man wählt. *Im Test.*
-4. **[Runden mit Einsatz](concepts/game-modes.md)** in Lucky Block und Zufallsrezepten.
-5. **[Tutorial](concepts/tutorial.md):** Kamerafahrten und kleine Aufgaben, braucht die neue Station.
+4. **Eine Tasche für alle Coins auf dem Space-Server** (User, 2027-01-01): Lobby, Planeten und alle Spielmodi teilen sich die Coins, auch die Autorennen. Die Bank gleicht nur noch zwischen
+   den Servern aus. Ein eigener Server für Rennen entfällt, er bräuchte eine eigene Lobby. Vor dem Umbau klären, was mit den Coins passiert, die heute in den Modi liegen.
+5. **[Runden mit Einsatz](concepts/game-modes.md)** in Lucky Block und Zufallsrezepten.
+6. **[Tutorial](concepts/tutorial.md):** Kamerafahrten und kleine Aufgaben, braucht die neue Station.
+7. **Keine Luft auf Mond und Mars** (User, 2027-01-01): Bisher ändert fehlende Luft nur die Schwerkraft. Künftig:
+   - Wer ohne Raumanzug nach draußen geht, erstickt in der Schutzzone noch nicht, sieht aber groß auf dem Bildschirm eine Warnung.
+   - Verlässt er die Schutzzone, geht die Luft nach und nach aus wie unter Wasser, danach nimmt er Schaden, bis er stirbt.
+   - Mit Raumanzug passiert nichts. Räume mit Luft bleiben sicher.
 
 ### C. Basen
 

@@ -11,6 +11,7 @@ Lucky Block folgt in Space, die Space Station ist noch offen.
 | Modi | **Space** (Space Station, Mond, Mars, Verdania, Erde …) und die Minigames **Lucky Block** und **Zufallsrezepte**, weitere später möglich |
 | Getrennt | Inventare, Endertruhen und die Coins in der Tasche |
 | Bank | für alle Modi dieselbe. Wer Coins in einem anderen Modus braucht, zahlt sie ein und hebt sie dort ab (ersetzt die eigene Bank je Modus). Startgeld und Belohnungen gibt es deshalb nur einmal, nicht je Modus |
+| Coins | geplant (User, 2027-01-01): eine Tasche für den ganzen Space-Server statt einer je Modus. Die Bank verbindet dann nur noch die Server. Inventar und Endertruhe bleiben je Modus getrennt |
 | Befehl | `/game …` für alle Spielmodi, keine eigenen Befehle je Modus |
 | Spielecke | eigener Bereich in der Space Station mit einem NPC je Modus: Felix (Lucky Block), Tilda (Zufallsrezepte) und einer für die Autorennen |
 | Einsatz | nächstes Update: gemeinsame [Runden](#runden-mit-einsatz) auch in Lucky Block und Zufallsrezepten. Freies Spielen ohne Einsatz bleibt |
