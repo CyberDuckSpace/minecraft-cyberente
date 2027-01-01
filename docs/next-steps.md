@@ -62,9 +62,12 @@ damit sich später leicht etwas ergänzen lässt (User, 2027-01-01). Was fertig 
 ### D. Fahrzeuge und Verkehr
 
 1. **Parkhilfe für Raumschiffe** (User, 2027-01-01): gebaut, kommt mit dem nächsten Update. Nicht für Flugzeuge.
-2. **Raumschiffe wie das Aufzieh-Entchen** (User, 2027-01-01): Das Item bleibt im Inventar, ein Rechtsklick stellt das Schiff hin oder packt es ein. Das Schiff gibt es nur, solange das Item im
-   Inventar ist. Loggt sich der Besitzer aus, verschwindet es, beim Einloggen steht es wieder dort. So bleibt nichts herumstehen, und die Regel „nach 30 Minuten frei für alle“ entfällt für Schiffe.
-   Vorher klären: Mitfahrer und Ladung beim Ausloggen, belegter Platz beim Einloggen, Übergeben an andere.
+2. **Alle Fahrzeuge wie das Aufzieh-Entchen** (User, 2027-01-01): Autos, Flugzeuge und Raumschiffe.
+   - Das Item bleibt im Inventar, ein Rechtsklick stellt das Fahrzeug hin oder packt es ein. Ohne Item im Inventar gibt es kein Fahrzeug, so hat jedes immer einen Besitzer.
+   - Loggt sich der Besitzer aus, verschwindet es, beim Einloggen steht es wieder dort. Die Regel „nach 30 Minuten frei für alle“ entfällt.
+   - Admins stellen Fahrzeuge und andere Objekte ohne Besitzer auf und löschen sie wieder per Befehl.
+   - Vorschläge, noch zu bestätigen: Mitfahrer werden beim Ausloggen sicher abgesetzt; Ladung bleibt gespeichert; ist der Platz beim Einloggen belegt, gilt der nächste freie; beim Tod bleibt
+     das Item beim Besitzer.
 3. **Öffentliche Verkehrsmittel** (Idee, User, 2027-01-01, **ganz hinten**): zum Beispiel Bus, Zug, eventuell Flugzeug. Einige Strecken entstehen von selbst, weitere legen Admins in einem
    eigenen Menü an. Braucht vorher ein Konzept.
 
