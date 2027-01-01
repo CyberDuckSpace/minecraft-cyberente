@@ -1,6 +1,6 @@
 # Webseite cookieplanet.de
 
-Idee und Entscheidungen des Users vom 2027-01-01. Beginn nach dem nächsten Update (Coin-Symbol, NPC-Zeichen, eigene Basen, Lagerkisten).
+Idee und Entscheidungen des Users vom 2027-01-01. Wann sie drankommt, steht in den [nächsten Schritten](../next-steps.md).
 
 ## Ziel
 
