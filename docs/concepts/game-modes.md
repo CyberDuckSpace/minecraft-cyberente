@@ -43,4 +43,6 @@ Obergrenze, auch null.
 
 - Die Lobby heißt überall **Space Station**, auch die Welt selbst: Ordner `space_station`, ohne Leerzeichen. Alte Befehle gehen weiter.
 - Sie wird auf dem Space-Server die Hauptwelt. Normale Welt, normaler Nether und normales End gibt es dort dann nicht mehr.
-- Dafür werden **alle Welten nur auf dem Space-Server** neu erstellt, mit Backup davor und erst mit dem passenden Release. Inventar und Endertruhe beginnen dort für alle leer; Coins, Lager, Missionen und Bestzeiten bleiben.
+- Dafür werden **alle Welten nur auf dem Space-Server** neu erstellt, mit Backup davor und erst mit dem passenden Release. Der ganze Spielstand des
+  Space-Servers beginnt dabei neu, dazu die gemeinsame Bank, also auch das Guthaben auf dem CyberEnte-Server (User, 2027-01-01). Es bleiben Freunde, Einstellungen, Whitelist und alle
+  übrigen Daten des CyberEnte-Servers. Nötig sind ein Dump und einmaliger Zugang zur Datenbank.
