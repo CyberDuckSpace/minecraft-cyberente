@@ -41,7 +41,7 @@ verloren, reicht dann ein neues Secret.
 2. Öffentlichen Schlüssel in `ReleaseKeys` eintragen, Core veröffentlichen. Ältere Cores installieren ihn wie bisher.
 3. Von jedem Repo muss ein signiertes Release da sein. Im Log des Workflows steht `Signed v… with key …`, im Server-Log
    darf beim Installieren dieser Versionen keine Warnung zur Signatur stehen.
-4. Auf dem Server in `updater.json` an CyberEnte, Core, Space und `resourcePack` `"requireSignature": true` setzen, neu starten.
+4. Nur wer unsignierte Updates ablehnen will (auf unseren Servern bleibt das aus, User, 2027-01-01): auf dem Server in `updater.json` an CyberEnte, Core, Space und `resourcePack` `"requireSignature": true` setzen, neu starten.
 
 ## Schlüssel wechseln
 

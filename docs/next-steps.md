@@ -42,4 +42,4 @@ Vom User am 2027-01-01 in drei Gruppen geordnet. Eine Gruppe ist fertig, bevor d
 - Im Spiel ansehen: Quakenburg, zweite Version (`/warp quakenburg`), die Bewegung der 3D-Waffen auf Java und Bedrock, `/space features` und der NPC der Space Station auf Bedrock.
 - Auf Bedrock ansehen: Turm des Panzerwagens, lange Hinweise in Menüs (Knopf „Erklärungen“).
 - **Schlüssel für Updates sichern:** `release-signing.pem` und das Passwort getrennt aufbewahren, Passwort danach auf der VM löschen ([Anleitung](release-signing.md)).
-  Signiert wird ab dem nächsten Release. Haben alle vier Repos eins, `requireSignature` auf den Servern einschalten (Freigabe nötig).
+  Signiert wird ab dem nächsten Release. `requireSignature` bleibt auf den Servern aus (User, 2027-01-01).
