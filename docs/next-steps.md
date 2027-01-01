@@ -56,35 +56,19 @@ damit sich später leicht etwas ergänzen lässt (User, 2027-01-01). Was fertig 
 2. **[Größere Space Station](concepts/space-station.md):** gebaut, wird beim nächsten Update angebaut. Offen: Tafel mit neuen Angeboten in der Handelshalle.
 3. **Fridolins Führung** (User, 2027-01-01): Rechtsklick überspringt einen Halt, Schlagen bricht ab, beides nach einer Nachfrage. Beim nächsten Mal geht es beim letzten Halt weiter
    oder bei einem, den man wählt. Gebaut, kommt mit dem nächsten Update.
-4. **Eine Tasche für alle Coins auf dem Space-Server** (User, 2027-01-01): Lobby, Planeten und alle Spielmodi teilen sich die Coins, auch die Autorennen. Die Bank gleicht nur noch zwischen
-   den Servern aus. Ein eigener Server für Rennen entfällt, er bräuchte eine eigene Lobby. Vor dem Umbau klären, was mit den Coins passiert, die heute in den Modi liegen.
-5. **[Runden mit Einsatz](concepts/game-modes.md)** in Lucky Block und Zufallsrezepten.
-6. **[Tutorial](concepts/tutorial.md):** Kamerafahrten und kleine Aufgaben, braucht die neue Station.
-7. **Keine Luft auf Mond und Mars** (User, 2027-01-01): Bisher ändert fehlende Luft nur die Schwerkraft. Künftig:
-   - Wer ohne Raumanzug nach draußen geht, erstickt in der Schutzzone noch nicht, sieht aber groß auf dem Bildschirm eine Warnung.
-   - Verlässt er die Schutzzone, geht die Luft nach und nach aus wie unter Wasser, danach nimmt er Schaden, bis er stirbt.
-   - Mit Raumanzug passiert nichts. Räume mit Luft bleiben sicher.
-8. **Zweiter Ring um die Schutzzonen** (User, 2027-01-01): Auch dort kann niemand bauen, Schaden bekommt man aber schon. Passt zu Punkt 7.
+4. **[Runden mit Einsatz](concepts/game-modes.md)** in Lucky Block und Zufallsrezepten.
+5. **[Tutorial](concepts/tutorial.md):** Kamerafahrten und kleine Aufgaben, braucht die neue Station.
 
 ### C. Basen
 
 1. **[Lagerkisten und Belohnungen ins Lager](concepts/base-storage.md):** zugeordnete Kisten, Missionen zahlen ohne Rückweg aus.
 2. **`/build` als Admin-Modus** mit Items: Kisten, Schutzbereich, Landeplätze, Figuren.
 3. **[Eigene Basen](concepts/base-storage.md)** mit `/bases admin`, Warp und Missionsleiter, baut auf 1 und 2 auf.
-4. **Obergruppen bei `/warp`** (User, 2027-01-01): zum Beispiel „Mond“, darunter wählt man im Menü die Bases auf dem Mond aus.
-5. **`/bases` nach Welten** (User, 2027-01-01): Zuerst stehen nur die Bases der Welt da, in der man gerade ist. Ein Knopf „Andere Welten“ führt zu den übrigen.
 
 ### D. Fahrzeuge und Verkehr
 
 1. **Parkhilfe für Raumschiffe** (User, 2027-01-01): gebaut, kommt mit dem nächsten Update. Nicht für Flugzeuge.
-2. **Alle Fahrzeuge wie das Aufzieh-Entchen** (User, 2027-01-01): Autos, Flugzeuge und Raumschiffe.
-   - Das Item bleibt im Inventar, ein Rechtsklick stellt das Fahrzeug hin oder packt es ein. Ohne Item im Inventar gibt es kein Fahrzeug, so hat jedes immer einen Besitzer.
-   - Loggt sich der Besitzer aus, verschwindet es, beim Einloggen steht es wieder dort. Die Regel „nach 30 Minuten frei für alle“ entfällt.
-   - Nur der Besitzer fährt und fliegt, auch die Party nicht mehr. Besitzer ist, wer das Item hat: Zum Übergeben packt man das Fahrzeug ein und gibt oder wirft das Item weiter.
-   - Admins stellen Fahrzeuge und andere Objekte ohne Besitzer auf und löschen sie wieder per Befehl.
-   - Vorschläge, noch zu bestätigen: Mitfahrer werden beim Ausloggen sicher abgesetzt; Ladung bleibt gespeichert; ist der Platz beim Einloggen belegt, gilt der nächste freie; beim Tod bleibt
-     das Item beim Besitzer.
-3. **Öffentliche Verkehrsmittel** (Idee, User, 2027-01-01, **ganz hinten**): zum Beispiel Bus, Zug, eventuell Flugzeug. Einige Strecken entstehen von selbst, weitere legen Admins in einem
+2. **Öffentliche Verkehrsmittel** (Idee, User, 2027-01-01, **ganz hinten**): zum Beispiel Bus, Zug, eventuell Flugzeug. Einige Strecken entstehen von selbst, weitere legen Admins in einem
    eigenen Menü an. Braucht vorher ein Konzept.
 
 ### E. Bedrock
@@ -95,6 +79,27 @@ damit sich später leicht etwas ergänzen lässt (User, 2027-01-01). Was fertig 
 
 1. **Interner Deploy-Server** im PrivateGSM-Netz mit **Dokploy** (User, 2027-01-01). Plan für Ort, Netz und Zugang zuerst dem User zeigen (Skill `privategsm-netzwerk`).
 2. **[Webseite cookieplanet.de](concepts/website.md)** (User, 2027-01-01, **ganz hinten**): pausiert, ein Anfang liegt im Ordner `minecraft-cyberente-website`.
+
+### Später: größere Wünsche vom 1. Januar 2027
+
+Erst nach A bis F, zusammen mit dem, was [beim Spielen aufgefallen](#beim-spielen-aufgefallen) ist.
+
+1. **Eine Tasche für alle Coins auf dem Space-Server** (User, 2027-01-01): Lobby, Planeten und alle Spielmodi teilen sich die Coins, auch die Autorennen. Die Bank gleicht nur noch zwischen
+   den Servern aus. Ein eigener Server für Rennen entfällt, er bräuchte eine eigene Lobby. Vor dem Umbau klären, was mit den Coins passiert, die heute in den Modi liegen.
+2. **Keine Luft auf Mond und Mars** (User, 2027-01-01): Bisher ändert fehlende Luft nur die Schwerkraft. Künftig:
+   - Wer ohne Raumanzug nach draußen geht, erstickt in der Schutzzone noch nicht, sieht aber groß auf dem Bildschirm eine Warnung.
+   - Verlässt er die Schutzzone, geht die Luft nach und nach aus wie unter Wasser, danach nimmt er Schaden, bis er stirbt.
+   - Mit Raumanzug passiert nichts. Räume mit Luft bleiben sicher.
+3. **Zweiter Ring um die Schutzzonen** (User, 2027-01-01): Auch dort kann niemand bauen, Schaden bekommt man aber schon. Passt zu Punkt 2.
+4. **Alle Fahrzeuge wie das Aufzieh-Entchen** (User, 2027-01-01): Autos, Flugzeuge und Raumschiffe.
+   - Das Item bleibt im Inventar, ein Rechtsklick stellt das Fahrzeug hin oder packt es ein. Ohne Item im Inventar gibt es kein Fahrzeug, so hat jedes immer einen Besitzer.
+   - Loggt sich der Besitzer aus, verschwindet es, beim Einloggen steht es wieder dort. Die Regel „nach 30 Minuten frei für alle“ entfällt.
+   - Nur der Besitzer fährt und fliegt, auch die Party nicht mehr. Besitzer ist, wer das Item hat: Zum Übergeben packt man das Fahrzeug ein und gibt oder wirft das Item weiter.
+   - Admins stellen Fahrzeuge und andere Objekte ohne Besitzer auf und löschen sie wieder per Befehl.
+   - Vorschläge, noch zu bestätigen: Mitfahrer werden beim Ausloggen sicher abgesetzt; Ladung bleibt gespeichert; ist der Platz beim Einloggen belegt, gilt der nächste freie; beim Tod bleibt
+     das Item beim Besitzer.
+5. **Obergruppen bei `/warp`** (User, 2027-01-01): zum Beispiel „Mond“, darunter wählt man im Menü die Bases auf dem Mond aus.
+6. **`/bases` nach Welten** (User, 2027-01-01): Zuerst stehen nur die Bases der Welt da, in der man gerade ist. Ein Knopf „Andere Welten“ führt zu den übrigen.
 
 ### G. Haustiere
 
