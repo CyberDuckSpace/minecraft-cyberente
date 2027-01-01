@@ -176,3 +176,16 @@ Format: Kontext → Entscheidung → Konsequenzen. Übersicht aller: [decisions.
 - **Nachtrag (User, 2026-12-29):** `/cyberente give` entfällt, `/give` kann dasselbe. `/cyberente whitelist` ist jetzt `/whitelist` und ersetzt den
   Befehl von Minecraft: Die Datenbank füllt die Whitelist des Servers beim Start und im Betrieb. Ohne Datenbank kommen nur OPs hinein.
 - **Status:** umgesetzt, noch nicht installiert
+
+## ADR-076: Warnung, wenn Core, CyberEnte und Space nicht zusammenpassen
+
+- **Kontext:** Die drei werden zusammen aktualisiert (ADR-062, ADR-071). Schlug ein Download fehl, endete ein Gemisch in einem `NoSuchMethodError` statt in
+  einem klaren Satz.
+- **Entscheidung (User, 2027-01-01):** Das Log nennt das zu alte Plugin und die nötige Version. Gestartet wird immer, auch wenn etwas nicht passt.
+- **Umsetzung:**
+  - `cyberente-versions.properties` in jeder Jar, beim Bauen aus `build.gradle` gefüllt. CyberEnte und Space verlangen die Versionen, gegen die sie gebaut sind.
+  - Umgekehrt nennt Core die älteste Version von CyberEnte und Space (`oldestPlugins`), CyberEnte die von Space (`oldestSpace`). Diese Zahlen von Hand anheben, wenn
+    dort etwas wegfällt, das die anderen nutzen.
+  - Core vergleicht als Erstes beim Start alle Dateien (`core/VersionCheck`), auch gegen Plugins ohne eine.
+  - Core bis 7.0.0 kennt die Datei nicht. Dann warnen CyberEnte und Space selbst (`OldCoreWarning`). Die Klasse kann weg, wenn kein Server mehr so ein Core hat.
+- **Status:** umgesetzt, noch nicht veröffentlicht
