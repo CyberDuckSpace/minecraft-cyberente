@@ -10,10 +10,10 @@ Zwei Server, eine Datenbank (`s6_cyberente`), Daten je Server getrennt, nur Bank
 | **Space** | aktualisieren und neu starten, auch wenn Spieler online sind; alle Welten ersetzen, auch `world`, mit Backup davor und Bericht danach |
 | **CyberEnte** | aktualisieren und neu starten, nur wenn niemand online ist |
 
-Alles andere braucht eine Freigabe. Neue Funktionen schaltet der User selbst ein (`/space features`).
+Alles andere braucht eine Freigabe.
 
-**Stand:** Der Space-Server wurde am 2026-12-31 mit Space 2.7.0 komplett zurückgesetzt, dort ist jede Funktion von Space an. Auf dem CyberEnte-Server bleiben
-Quakenburg und Akku aus, bis die zweite Version von Quakenburg fertig ist (User, 2026-12-31).
+**Was von Space an ist** (User, 2027-01-01): auf dem **Space-Server alles**, auf dem **CyberEnte-Server nichts**. Das gilt auch für neue Funktionen:
+nach einem Update auf dem Space-Server einschalten, auf dem CyberEnte-Server aus lassen.
 
 ## Ablauf
 
