@@ -7,7 +7,8 @@ Der Updater hält CyberEnte, Core, Space, weitere Plugins und das Resource Pack 
 - **Installieren:** nach jeder Prüfung, auch nach `/update check`, alles mit `autoUpdate`, sonst per `/update install <ziel|all>`. Nur mit passender Prüfsumme (Ausnahme: `requireChecksum: false`).
 - **Aktiv** werden Plugins und Bedrock-Pack nach dem nächsten Neustart, das Java-Pack beim nächsten Join. Von selbst startet der Server nur mit
   [`autoRestart`](#automatischer-neustart) neu; bis dahin erinnert ein Hinweis die OPs beim Join.
-- **Grenze der Prüfsumme:** Sie liegt meist neben der Datei. Sie schützt vor kaputten Downloads, nicht vor einer gekaperten Quelle.
+- **Grenze der Prüfsumme:** Sie liegt meist neben der Datei. Sie schützt vor kaputten Downloads, nicht vor einer gekaperten Quelle. Für CyberEnte, Core, Space und das
+  Resource Pack gibt es deshalb die [Signatur](#signatur).
 - **Firewall:** Gefragt werden `api.github.com`, `api.modrinth.com`, `download.geysermc.org` und für `/update server` `fill.papermc.io`. Downloads können von anderen
   Hosts kommen.
 
@@ -43,6 +44,7 @@ installiert, ein fehlerhafter mit Warnung im Log übersprungen.
 | `preReleases` | `[]` | welche Vorabversionen zusätzlich zählen: `alpha`, `beta`, `rc`, `snapshot` oder `any` (jede). Eine unbekannte Art überspringt den Eintrag |
 | `majorUpdates` | `true` | auch neue Hauptversionen installieren. `false`: nur melden |
 | `requireChecksum` | `true` | nur mit veröffentlichter Prüfsumme installieren. `false`: fehlt sie, wird trotzdem installiert (SHA-256 im Log), dann schützt nur HTTPS. Nur in der Datei |
+| `requireSignature` | `false` | nur mit unserer [Signatur](#signatur) installieren. Nur bei `cyberente` und `resourcePack`, nur in der Datei |
 
 Mitgeliefert sind:
 
@@ -83,7 +85,7 @@ Link schreiben**, auch nicht hinter das `?`: Er kann im Log stehen, `user:pass@`
 
 ### Resource Pack
 
-Abschnitt `resourcePack`. `notify`, `preReleases` und `majorUpdates` wirken wie bei den Einträgen, für Java und Bedrock zusammen; `notify: false` schaltet auch das
+Abschnitt `resourcePack`. `notify`, `preReleases`, `majorUpdates` und `requireSignature` wirken wie bei den Einträgen, für Java und Bedrock zusammen; `notify: false` schaltet auch das
 Senden ab. Installiert wird nur ein Pack ab der Hauptversion von Core. Prüfsummen sind hier immer Pflicht, Anmeldungen gibt es nicht.
 
 | Schlüssel | Standard | Bedeutung |
@@ -101,6 +103,21 @@ Senden ab. Installiert wird nur ein Pack ab der Hauptversion von Core. Prüfsumm
 - **Bedrock:** Das Pack kommt nach `<geyserFolder>/packs/`, die Mappings nach `<geyserFolder>/custom_mappings/`, das Pack für Formulare nach
   `plugins/CyberEnte-Core/bedrock-packs/`. Fehlt eine Datei, wird sie nachgeholt.
 - **`resource-pack` in der `server.properties`** leeren oder `java.enabled` ausschalten, sonst bekommen Spieler zwei Packs (Warnung im Log).
+
+### Signatur
+
+Releases von CyberEnte, Core, Space und Resource Pack werden signiert, sobald der [Schlüssel](../release-signing.md) hinterlegt ist. Core prüft sie gegen seinen eingebauten öffentlichen Schlüssel. Die Signatur gilt nur für genau
+dieses Repo, diese Version und diese Dateien.
+
+| `requireSignature` | Signatur fehlt, ist falsch oder von einem fremden Schlüssel |
+|---|---|
+| `false` | wird installiert, mit Warnung im Log und in `/update` |
+| `true` | wird nicht installiert, auch nicht per Befehl. Die laufende Version bleibt, Log und OPs bekommen den Grund |
+
+- **Umstellen auf `true`** erst, wenn alle vier signierte Releases haben, siehe [Releases signieren](../release-signing.md#einschalten).
+- **Andere Plugins** (Geyser, Modrinth …) signieren wir nicht. Mit `true` würden sie nie aktualisiert, der Schalter gehört dort nicht hin.
+- **Ohne Schlüssel in Core** wird nichts geprüft, auch nicht mit `true` (Warnung im Log).
+- **Nicht geprüft** wird Core, wenn CyberEnte ihn bei einer neuen Installation selbst nachlädt: Dort zählt nur die Prüfsumme.
 
 ### Automatischer Neustart
 
