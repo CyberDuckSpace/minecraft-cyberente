@@ -7,7 +7,7 @@ Veröffentlicht: CyberEnte **6.0.0**, Core **7.0.0**, Space **3.0.0**, Resource 
 
 ## Beim Spielen aufgefallen
 
-Der User spielt und sagt, was nicht passt; hier steht es gesammelt für die spätere Planung. Neue Wünsche unterbrechen die laufende Arbeit nicht (User, 2027-01-01).
+Der User spielt und sagt, was nicht passt; hier steht es gesammelt für die spätere Planung. Neue Wünsche unterbrechen die laufende Arbeit nicht. **Was hier offen ist, kommt erst nach den Themen A bis F dran** (User, 2027-01-01).
 
 | Wo | Was | Stand |
 |---|---|---|
@@ -109,7 +109,9 @@ damit sich später leicht etwas ergänzen lässt (User, 2027-01-01). Was fertig 
    - Eine Prozentzahl zeigt, wie viel man vom Server schon kennt, dazu eine Übersicht. Manches bleibt darin versteckt, bis man es findet.
    - Punkte gibt es für Neues: Orte besuchen, lange durch unbekanntes Gebiet laufen, Advancements, zum ersten Mal etwas kaufen. Bekanntes zählt nicht noch einmal.
    - Spieler sehen, ob etwas für sie neu ist.
-   - Erfolge und Easter Eggs passen dazu, sind aber noch nicht geplant.
+   - **Eigene Erfolge auf dem Space-Server** (User, 2027-01-01): eine eigene Karte mit allen Erfolgen, wie die Fortschritte in Minecraft. Jeder Erfolg gibt Erfahrung. Getrennt von den
+     Fortschritten von Minecraft.
+   - Easter Eggs passen dazu, sind aber noch nicht geplant.
 
 ### I. Rennstrecken
 
