@@ -45,6 +45,8 @@ Der User spielt und sagt, was nicht passt; hier steht es gesammelt für die spä
 | Waffen in Schutzzonen | Raketen und Fahrzeug-Laser schießen dort heute nicht, es kommt ein rotes X. Man soll auch dort schießen können, ohne X: innen ohne Schaden, von innen nach außen mit Schaden. Noch klären: auch gegen Spieler draußen? Handwaffen treffen von drinnen heute nur Monster | offen |
 | Quakenburg | Teichkekse soll man essen können | offen |
 | Quakenburg | **Quak-Klicker** am Teich, ein sinnloses kleines Spiel wie Cookie Clicker: Man schlägt auf ein einziges Ding und bekommt mehr Teichkekse. Sie zählen nur als Zahl und kommen nicht ins Inventar | offen |
+| Städte | Mission **Briefe austragen**: In Quakenburg und später in der CyberEnten-Stadt wirft man Briefe in die Briefkästen | offen |
+| Quakenburg | **Fehler:** Die Briefkästen sind Bienenstöcke, deshalb zeigt InteractionVisualizer daran Honig und Bienen an. In der Stadt ausblenden oder einen anderen Block nehmen | offen |
 | Hilfe | Die Bücher der Hilfe sollen viel besser gruppiert sein: mehrere Abschnitte je Buch, das Wichtigste zuerst und auf einen Blick, kein Fließtext | offen |
 | Upgrade-Bank | „Du hast nichts dabei, was sich hier ausbauen lässt. Hilfe: `/cyberente help suit`“: Der Befehl steht nur da, man kann ihn nicht anklicken. Gilt für alle Texte, in denen ein Befehl steht | offen |
 | Quakenburg | Rechtsklick auf ein Schild sagt „Hier ist alles geschützt. `/build` …“, obwohl man nur lesen will | im Quellcode behoben, kommt nach den Tests mit dem nächsten Update |
