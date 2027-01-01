@@ -154,6 +154,13 @@ Erst nach A bis F, zusammen mit dem, was [beim Spielen aufgefallen](#beim-spiele
    - Admins haben unter `/station` einen eigenen Teil mit Admin-Modus und können damit in fremden Basen bauen.
    - Abgrenzen zu Thema C: Dort geht es um Basen, die Admins anlegen.
 
+### L. Sci-Fi-Entenstadt
+
+1. **Zweite Entenstadt im Sci-Fi-Stil** (User, 2027-01-01), braucht vorher ein Konzept:
+   - Gebaut nach dem [Logo](../images/logo.svg) von CyberEnte: Ente mit leuchtendem Visier, Sechseck, Leiterbahnen, Dunkelblau mit Cyan und Gelb.
+   - Mit hohen Wolkenkratzern.
+   - Passt zur Rennstrecke „Sci-Fi-Stadt“ aus Thema I.
+
 **Zurückgestellt,** wird gerade nicht geplant: weitere Planeten (Saturn, Vulkanplanet, Aquaria, [Konzept](concepts/space.md)).
 
 **Beim User**
