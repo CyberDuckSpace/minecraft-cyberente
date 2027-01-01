@@ -159,6 +159,7 @@ Erst nach A bis F, zusammen mit dem, was [beim Spielen aufgefallen](#beim-spiele
 1. **Zweite Entenstadt im Sci-Fi-Stil** (User, 2027-01-01), braucht vorher ein Konzept:
    - Gebaut nach dem [Logo](../images/logo.svg) von CyberEnte: Ente mit leuchtendem Visier, Sechseck, Leiterbahnen, Dunkelblau mit Cyan und Gelb.
    - Mit hohen Wolkenkratzern.
+   - Sie steht auf **Verdania**.
    - Passt zur Rennstrecke „Sci-Fi-Stadt“ aus Thema I.
 
 **Zurückgestellt,** wird gerade nicht geplant: weitere Planeten (Saturn, Vulkanplanet, Aquaria, [Konzept](concepts/space.md)).
