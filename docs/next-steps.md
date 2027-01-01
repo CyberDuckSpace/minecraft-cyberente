@@ -20,7 +20,7 @@ Vom User am 2027-01-01 in drei Gruppen geordnet. Eine Gruppe ist fertig, bevor d
 - **Menü je Basis** (User, 2027-01-01): `/bases <name>` öffnet für jede Basis eine kurze Einführung, Kompass und Koordinaten, Warp und was es dort gibt (Shop, Lager,
   Betten, Landeplätze, Missionen). Führungen gibt es dort nicht, die gehören ins [Tutorial](concepts/tutorial.md); Fridolins Rundgang bleibt.
 - **Umzug nach Space:** die [Lucky-Block-Inseln](concepts/lucky-islands.md) als neue Welt. Brote und Cola sind aus CyberEnte entfernt und kommen dann von Space.
-- **Space Station:** Lobby umbenennen und zur Hauptwelt machen, danach alle Welten des Space-Servers neu erstellen ([Konzept](concepts/game-modes.md#space-station-statt-lobby)).
+- **Space Station** als Hauptwelt ist gebaut: veröffentlichen, danach alle Welten des Space-Servers neu erstellen ([Konzept](concepts/game-modes.md#space-station-statt-lobby)).
 - **Bedrock-Menüs** über das Pack weiter gestalten, sobald `bedrockForms` auf echten Geräten geprüft ist.
 
 - **Runden mit Einsatz** in Lucky Block und Zufallsrezepten, direkt nach dem nächsten Release ([Konzept](concepts/game-modes.md)).
@@ -38,7 +38,7 @@ Vom User am 2027-01-01 in drei Gruppen geordnet. Eine Gruppe ist fertig, bevor d
 - **Whitelist über eine Webseite** ([Konzept](concepts/space.md#weitere-offene-punkte)).
 
 **Beim User**
-- Im Spiel ansehen: Quakenburg, zweite Version (`/warp quakenburg`), die Bewegung der 3D-Waffen auf Java und Bedrock, `/space features` und der Lobby-NPC auf Bedrock.
+- Im Spiel ansehen: Quakenburg, zweite Version (`/warp quakenburg`), die Bewegung der 3D-Waffen auf Java und Bedrock, `/space features` und der NPC der Space Station auf Bedrock.
 - Auf Bedrock ansehen: Turm des Panzerwagens, lange Hinweise in Menüs (Knopf „Erklärungen“).
 - **Schlüssel für Updates sichern:** `release-signing.pem` und das Passwort getrennt aufbewahren, Passwort danach auf der VM löschen ([Anleitung](release-signing.md)).
   Signiert wird ab dem nächsten Release. Haben alle vier Repos eins, `requireSignature` auf den Servern einschalten (Freigabe nötig).

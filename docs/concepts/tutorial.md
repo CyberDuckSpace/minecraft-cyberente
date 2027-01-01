@@ -7,7 +7,7 @@ Status: **geplant**, kommt nach allen kleinen Punkten. Gehört zu Space.
 | Thema | Entscheidung |
 |---|---|
 | Ort | nur auf dem Space-Server |
-| Geschichte | Man kommt als neuer Rekrut in der Hauptstation an, die Leiter der Stationen zeigen Mond, Mars und die anderen Welten |
+| Geschichte | Man kommt als neuer Rekrut in der Space Station an, die Leiter der Stationen zeigen Mond, Mars und die anderen Welten |
 | Ablauf | Mischung: kurze Kamerafahrten, dazwischen kleine Aufgaben zum Selbermachen (Anzug anziehen, Menü öffnen, in ein Fahrzeug steigen), zusammen etwa fünf Minuten |
 | Start | beim ersten Beitritt von selbst; wer schon gespielt hat, bekommt nur einen Hinweis auf den Befehl |
 | Überspringen | jederzeit, mit dem Befehl noch einmal |

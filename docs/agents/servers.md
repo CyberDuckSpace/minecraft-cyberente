@@ -23,8 +23,8 @@ nach einem Update auf dem Space-Server einschalten, auf dem CyberEnte-Server aus
   selben Neustart aktualisieren.
 - **Welten neu erstellen,** wenn ein Release sie ändert, zusammen mit diesem Release. Eine fertige Stadt oder Station baut Space nicht um, ein neuer Bauplan
   braucht also eine neue Welt.
-- **Lobby, Mond und Mars** legt Space nicht selbst an: nach dem Löschen aller Welten in der Konsole `worlds generate lobby NORMAL LOBBY`, ebenso `moon NORMAL MOON`
-  und `mars NORMAL MARS`. Die übrigen Welten kommen von allein.
+- **Mond, Mars und Lucky Block** legt Space nicht selbst an: nach dem Löschen aller Welten in der Konsole `worlds generate moon NORMAL MOON`,
+  `worlds generate mars NORMAL MARS` und `worlds generate lucky NORMAL LUCKY_ISLANDS`. Die Space Station ist die Hauptwelt und kommt wie die übrigen Welten von allein.
 - **Einstellungen von Space gelöscht?** Danach `space features enable flags`, sonst bleiben die [Flaggen aus](https://github.com/CyberDuckSpace/minecraft-cyberente-space/blob/master/docs/configuration/flags.md#flag-settingsjson).
 - **Neu starten** mit `cyberente restart now` in der Konsole, nicht über den Knopf im Panel (User, 2027-01-01).
 - **Nach einem Neustart** Log und Bedrock-Verbindung prüfen, der Updater aktualisiert auch Geyser.

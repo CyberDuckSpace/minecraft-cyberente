@@ -7,14 +7,14 @@ nach einem Neustart.
 
 ```json
 {
-  "spawn": { "world": "lobby", "x": 0.5, "y": 101.0, "z": 0.5, "yaw": 0.0, "pitch": 0.0 },
+  "spawn": { "world": "space_station", "x": 0.5, "y": 101.0, "z": 0.5, "yaw": 0.0, "pitch": 0.0 },
   "warps": {
     "farm": { "place": { "world": "world", "x": 12.5, "y": 70.0, "z": -3.5, "yaw": 90.0, "pitch": 0.0 }, "icon": "minecraft:wheat" }
   }
 }
 ```
 
-- Ohne `spawn`, oder wenn seine Welt nicht geladen ist, gilt der Spawn der Hauptwelt oder der Lobby von Space.
+- Ohne `spawn`, oder wenn seine Welt nicht geladen ist, gilt der Spawn der Hauptwelt oder der Space Station.
 - `icon` darf fehlen. Ein Warp ohne `place` wird übersprungen.
 
 ## `worlds.json`
