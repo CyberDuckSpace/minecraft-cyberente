@@ -19,3 +19,7 @@ Zweite Entenstadt auf **Verdania**, im Sci-Fi-Stil. Gesammelte Wünsche (User, 2
 - **Museum.**
 - **Öffentlicher Verkehr:** ein Zugsystem mitten in der Stadt. Gehört zu „Öffentliche Verkehrsmittel“ in Thema D der Liste.
 - **Rennstrecke** „Sci-Fi-Stadt“ aus Thema I zwischen den Hochhäusern.
+
+## Hinkommen
+
+- Sie liegt weit weg von der Station und anderen Orten. Eine Erkundungsmission führt hin, siehe „Neue Bases durch Missionen finden“ in der Liste.

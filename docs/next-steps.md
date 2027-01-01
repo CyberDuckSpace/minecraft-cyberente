@@ -114,6 +114,7 @@ Erst nach A bis F, zusammen mit dem, was [beim Spielen aufgefallen](#beim-spiele
 6. **`/bases` nach Welten** (User, 2027-01-01): Zuerst stehen nur die Bases der Welt da, in der man gerade ist. Ein Knopf „Andere Welten“ führt zu den übrigen.
 7. **Neue Bases durch Missionen finden** (User, 2027-01-01), hängt mit 5, 6 und Thema C zusammen:
    - Spieler finden sie nur durch Missionen: etwas dorthin bringen, dabei erfährt man den Ort, oder eine Geschichte, in der man etwas bekämpft und dabei die Base entdeckt.
+   - Städte wie Quakenburg und die CyberEnten-Stadt liegen weiter auseinander, damit es etwas zu erkunden gibt. Den Anfang machen Erkundungsmissionen: Sie führen zum Beispiel zur CyberEnten-Stadt.
    - Im Creative-Modus und für Admins zeigen `/warp` und `/bases` alle Bases, und man kommt überall hin.
    - Noch klären: ob eine gefundene Base danach auch im Survival bei `/warp` steht.
 8. **Mehr Erze auf Mond und Mars** (User, 2027-01-01): Unter der Erde sollen es wesentlich mehr sein.
