@@ -181,10 +181,13 @@ final class VanishTimeChecks {
             vanishes(player);
             tells(this.guest, "ist gerade online (seit 0 Min)");
             tells(this.console, "ist gerade online (seit 2 Std)");
-            isSame(before, this.guest.playtime());
+            // He could be seen for a moment, and a minute of that counts for everybody
+            TimeUnit.MILLISECONDS.sleep(SETTLE_MILLIS);
+            String seen = this.guest.playtime();
 
             quits(player);
             tells(this.guest, "war zuletzt gerade eben");
+            isSame(seen, this.guest.playtime());
         }
     }
 
