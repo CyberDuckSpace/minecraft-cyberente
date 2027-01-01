@@ -66,6 +66,7 @@ class MessagesTest {
                 && !literal.endsWith(".dat")
                 && !literal.endsWith(".mcmeta")
                 && !literal.endsWith(".yml")
+                && !literal.endsWith(".properties")
                 && !literal.endsWith(".secrets");
     }
 

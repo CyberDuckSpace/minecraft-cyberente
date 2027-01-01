@@ -24,6 +24,7 @@
 package de.datenente.cyberente;
 
 import de.datenente.cyberente.core.CyberEnteCore;
+import de.datenente.cyberente.install.OldCoreWarning;
 import de.datenente.cyberente.install.PluginInstaller;
 import de.datenente.cyberente.utils.worlds.WorldType;
 import org.bukkit.generator.ChunkGenerator;
@@ -49,7 +50,9 @@ public final class CyberEnte extends JavaPlugin {
             install(CORE, CORE_REPOSITORY);
             return;
         }
-        this.services = new CyberEnteServices(this, getPlugin(CyberEnteCore.class));
+        CyberEnteCore core = getPlugin(CyberEnteCore.class);
+        OldCoreWarning.warn(this, core);
+        this.services = new CyberEnteServices(this, core);
         this.services.start();
     }
 
