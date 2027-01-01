@@ -41,6 +41,7 @@ Der User spielt und sagt, was nicht passt; hier steht es gesammelt für die spä
 | Stationen | Mülleimer mit eigenem Modell aufstellen, ein Rechtsklick öffnet `/trash` | offen |
 | Upgrade-Bank | Statt des Schilds schweben darüber ein Text und ein Symbol, wie bei NPCs und Kisten | offen |
 | Nachtsicht | „auch beim Wärter“ versteht man nicht. Der Text soll sagen, dass Stufe 3 die Dunkelheit aufhebt, die der Wärter (Warden) in der Tiefe macht | offen |
+| Raumanzug | Neues Modul, mit dem man im Wasser schneller schwimmt, zum Beispiel für spätere Wasserwelten | offen |
 | Hilfe | Die Bücher der Hilfe sollen viel besser gruppiert sein: mehrere Abschnitte je Buch, das Wichtigste zuerst und auf einen Blick, kein Fließtext | offen |
 | Upgrade-Bank | „Du hast nichts dabei, was sich hier ausbauen lässt. Hilfe: `/cyberente help suit`“: Der Befehl steht nur da, man kann ihn nicht anklicken. Gilt für alle Texte, in denen ein Befehl steht | offen |
 | Quakenburg | Rechtsklick auf ein Schild sagt „Hier ist alles geschützt. `/build` …“, obwohl man nur lesen will | im Quellcode behoben, kommt nach den Tests mit dem nächsten Update |
