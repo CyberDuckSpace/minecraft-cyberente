@@ -110,6 +110,8 @@ Erst nach A bis F, zusammen mit dem, was [beim Spielen aufgefallen](#beim-spiele
    - Spieler finden sie nur durch Missionen: etwas dorthin bringen, dabei erfährt man den Ort, oder eine Geschichte, in der man etwas bekämpft und dabei die Base entdeckt.
    - Im Creative-Modus und für Admins zeigen `/warp` und `/bases` alle Bases, und man kommt überall hin.
    - Noch klären: ob eine gefundene Base danach auch im Survival bei `/warp` steht.
+8. **Mehr Erze auf Mond und Mars** (User, 2027-01-01): Unter der Erde sollen es wesentlich mehr sein.
+9. **Großer Bohrer als Fahrzeug** (User, 2027-01-01): Man stellt ihn hin, steigt ein und baut damit richtig ab, wie ein Schiff zum Graben. Er hat Laderaum und lässt sich aufrüsten. Folgt den Regeln aus Punkt 4.
 
 ### G. Haustiere
 
