@@ -30,6 +30,7 @@ Der User spielt und sagt, was nicht passt; hier steht es gesammelt für die spä
 | Mars-Station | Der Mars ist gefährlicher, deshalb bekommt die Station einen Schutzwall und einen Abwehr-Laser. Auf dem Mond hält er Raketen ab, auf dem Mars Gegner. Er schießt etwas weiter als der Bereich, in dem die Wachen kommen | offen |
 | Abwehr-Laser | Man stellt ein, worauf er schießt. An den Stationen fest: nur Monster. Wer selbst einen aufstellt, entscheidet es für seinen | offen |
 | Schwebender Text | Neues Item: hinstellen, und dort schwebt ein Text. Der Besitzer kann ihn später ändern | offen |
+| Modus anzeigen | Eine zusätzliche Leiste oben (Bossbar) zeigt, welcher Modus gerade an ist: `/vanish`, `/build`, später der Admin-Modus und ähnliche | offen |
 | Hilfe | Die Bücher der Hilfe sollen viel besser gruppiert sein: mehrere Abschnitte je Buch, das Wichtigste zuerst und auf einen Blick, kein Fließtext | offen |
 | Upgrade-Bank | „Du hast nichts dabei, was sich hier ausbauen lässt. Hilfe: `/cyberente help suit`“: Der Befehl steht nur da, man kann ihn nicht anklicken. Gilt für alle Texte, in denen ein Befehl steht | offen |
 | Quakenburg | Rechtsklick auf ein Schild sagt „Hier ist alles geschützt. `/build` …“, obwohl man nur lesen will | im Quellcode behoben, kommt nach den Tests mit dem nächsten Update |
