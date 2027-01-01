@@ -29,7 +29,6 @@ Vom User am 2027-01-01 in drei Gruppen geordnet. Eine Gruppe ist fertig, bevor d
 **Zurückgestellt,** wird gerade nicht geplant
 - Weitere Planeten: Saturn, Vulkanplanet, Aquaria ([Konzept](concepts/space.md)).
 - **Whitelist über eine Webseite** ([Konzept](concepts/space.md#weitere-offene-punkte)).
-- Die Skills für EnderNation und PrivateGSM kürzen, vor allem `privategsm-netzwerk` (rund 80 KB).
 
 **Beim User**
 - Im Spiel ansehen: Quakenburg, zweite Version (`/warp quakenburg`), die Bewegung der 3D-Waffen auf Java und Bedrock, `/space features` und der Lobby-NPC auf Bedrock.
