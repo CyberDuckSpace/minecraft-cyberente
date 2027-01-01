@@ -54,6 +54,7 @@ in die Quere kommen, höchstens 4 Agenten. Was fertig ist, kommt gesammelt ins n
 1. **[Lagerkisten und Belohnungen ins Lager](concepts/base-storage.md):** zugeordnete Kisten, Missionen zahlen ohne Rückweg aus.
 2. **`/build` als Admin-Modus** mit Items: Kisten, Schutzbereich, Landeplätze, Figuren.
 3. **[Eigene Basen](concepts/base-storage.md)** mit `/bases admin`, Warp und Missionsleiter, baut auf 1 und 2 auf.
+4. **Obergruppen bei `/warp`** (User, 2027-01-01): zum Beispiel „Mond“, darunter wählt man im Menü die Bases auf dem Mond aus.
 
 ### D. Fahrzeuge und Verkehr
 
