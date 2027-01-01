@@ -32,6 +32,7 @@ Der User spielt und sagt, was nicht passt; hier steht es gesammelt für die spä
 | Schwebender Text | Neues Item: hinstellen, und dort schwebt ein Text. Der Besitzer kann ihn später ändern | offen |
 | Modus anzeigen | Eine zusätzliche Leiste oben (Bossbar) zeigt, welcher Modus gerade an ist: `/vanish`, `/build`, später der Admin-Modus und ähnliche. In der Java-Mod dazu ein leuchtender Ring: gelb im Bau-Modus, rot im Admin-Modus | offen |
 | Quakophon | Aufrüsten bei Professor Zahnrad, damit man schneller quaken kann: Pause 8, 5, 3, 1 Sekunden, mit jeder Stufe tiefer und lauter. Fremdes Quaken kann jeder in seinen Einstellungen leiser oder ausstellen | offen |
+| Töne | In `/settings` ein eigenes Menü „Töne“, in dem jeder die Töne einzeln an- und ausschaltet, auch fremdes Quaken | offen |
 | Hilfe | Die Bücher der Hilfe sollen viel besser gruppiert sein: mehrere Abschnitte je Buch, das Wichtigste zuerst und auf einen Blick, kein Fließtext | offen |
 | Upgrade-Bank | „Du hast nichts dabei, was sich hier ausbauen lässt. Hilfe: `/cyberente help suit`“: Der Befehl steht nur da, man kann ihn nicht anklicken. Gilt für alle Texte, in denen ein Befehl steht | offen |
 | Quakenburg | Rechtsklick auf ein Schild sagt „Hier ist alles geschützt. `/build` …“, obwohl man nur lesen will | im Quellcode behoben, kommt nach den Tests mit dem nächsten Update |
