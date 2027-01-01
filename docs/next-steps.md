@@ -18,7 +18,7 @@ Vom User am 2027-01-01 in drei Gruppen geordnet. Eine Gruppe ist fertig, bevor d
 - **Befehle zusammenlegen** (User, 2027-01-01): Spielmodi unter `/game` (`lucky`, `recipes`, `race`, `leave`), Verwaltung unter `/game recipes admin`.
   `/town` wird `/bases quakenburg`, `/miss` wird `/mis`, statt `/money` heißt es überall `/coins`. Die alten Befehle gehen weiter, werden aber nicht mehr genannt.
 - **Menü je Basis** (User, 2027-01-01): `/bases <name>` öffnet für jede Basis eine kurze Einführung, Kompass und Koordinaten, Warp und was es dort gibt (Shop, Lager,
-  Betten, Landeplätze, Missionen). Führungen gibt es dort nicht, die gehören ins [Tutorial](concepts/tutorial.md); Fridolins Rundgang bleibt.
+  Betten, Landeplätze, Missionen). Führungen gibt es dort nicht, die gehören ins [Tutorial](concepts/tutorial.md); Fridolins Rundgang bleibt. Auch die Space Station zählt als eigene Basis. Die Einführungstexte hat der User gelesen.
 - **Umzug nach Space:** die [Lucky-Block-Inseln](concepts/lucky-islands.md) als neue Welt. Brote und Cola sind aus CyberEnte entfernt und kommen dann von Space.
 - **Space Station** als Hauptwelt ist gebaut: veröffentlichen, danach alle Welten des Space-Servers neu erstellen ([Konzept](concepts/game-modes.md#space-station-statt-lobby)).
 - **Bedrock-Menüs** über das Pack weiter gestalten, sobald `bedrockForms` auf echten Geräten geprüft ist.
