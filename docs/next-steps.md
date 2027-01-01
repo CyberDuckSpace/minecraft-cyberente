@@ -53,8 +53,11 @@ in die Quere kommen, höchstens 4 Agenten. Was fertig ist, kommt gesammelt ins n
 
 ### G. Haustiere
 
-1. **Haustiere** (Idee, User, 2027-01-01, **am Ende der Liste**): Man zähmt zum Beispiel einen Hasen, der einen dann begleitet. Je nachdem, wie man ihn ausbildet oder aufwertet, kämpft er selbst
-   (schießt zum Beispiel Pfeile) oder transportiert Sachen. Braucht vorher ein Konzept.
+1. **Haustiere** (Idee, User, 2027-01-01, **am Ende der Liste**), braucht vorher ein Konzept:
+   - Man zähmt zum Beispiel einen Hasen, der einen dann begleitet. Je nachdem, wie man ihn ausbildet oder aufwertet, kämpft er selbst (schießt zum Beispiel Pfeile) oder
+     transportiert Sachen.
+   - Eigenes Menü: wegschicken, zu sich rufen, zwischen mehreren Haustieren wechseln, aufwerten.
+   - Ein Haustier lässt sich mit allem, was es kann, in ein Ei legen und anderen geben.
 
 **Zurückgestellt,** wird gerade nicht geplant: weitere Planeten (Saturn, Vulkanplanet, Aquaria, [Konzept](concepts/space.md)).
 
