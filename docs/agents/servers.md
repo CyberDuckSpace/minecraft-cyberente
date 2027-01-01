@@ -34,7 +34,7 @@ nach einem Update auf dem Space-Server einschalten, auf dem CyberEnte-Server aus
 - **Adressen** (User, 2027-01-01): `cookieplanet.de` führt zu CyberEnte (Port 27010), `space.cookieplanet.de` zu Space (Java 27015, Bedrock 27018 von Hand eingeben).
   Die Einträge liegen bei Cloudflare, eine Kopie von vorher in `~/backups/dns/`.
 - **BlueMap und Plan** beider Server gehören zusammen (User, 2027-01-01): zwei Datenbanken beim Space-Server, eine Karte mit allen Welten, eine Statistik. Karten brauchen je
-  Server eigene Dateinamen, sie sind die Kennung. Die Statistik von CyberEnte zieht um, die von Space beginnt neu. Noch nicht eingerichtet.
+  Server eigene Dateinamen, sie sind die Kennung. Die Statistik von CyberEnte zieht um, die von Space beginnt neu. Die Datenbanken `s36_bluemap` und `s36_plan` gibt es, eingerichtet ist noch nichts.
 
 ## Zugang
 
