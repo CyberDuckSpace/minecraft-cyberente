@@ -5,6 +5,16 @@ Auf „Was sind die nächsten Punkte?“ gilt diese Liste, je Thema von oben nac
 
 Veröffentlicht: CyberEnte **6.0.0**, Core **7.0.0**, Space **3.0.0**, Resource Pack **7.0.0**, Java-Addon **2.4.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
 
+## Beim Spielen aufgefallen
+
+Der User spielt und sagt, was nicht passt; hier steht es gesammelt. Solange das läuft, wird nur Angefangenes fertig gemacht und nichts Neues begonnen (User, 2027-01-01).
+
+| Wo | Was | Stand |
+|---|---|---|
+| Teichrennen | Das geliehene Boot sinkt auf den Grund, niemand kann einsteigen | im Quellcode behoben, Test läuft |
+| Teichrennen | Das Boot ist ein normales Eichenboot. Es soll ein eigenes 3D-Modell sein | offen |
+| Quakenburg | Rechtsklick auf ein Schild sagt „Hier ist alles geschützt. `/build` …“, obwohl man nur lesen will | im Quellcode behoben, Test läuft |
+
 ## Reihenfolge
 
 Nach Themen sortiert (User, 2027-01-01). **Innerhalb eines Themas von oben nach unten,** eins nach dem anderen. **Die Themen laufen nebeneinander,** solange sie sich nicht
