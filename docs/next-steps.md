@@ -72,6 +72,7 @@ in die Quere kommen, höchstens 4 Agenten. Was fertig ist, kommt gesammelt ins n
    - Man zähmt zum Beispiel einen Hasen, der einen dann begleitet. Je nachdem, wie man ihn ausbildet oder aufwertet, kämpft er selbst (schießt zum Beispiel Pfeile) oder
      transportiert Sachen.
    - Eigenes Menü: wegschicken, zu sich rufen, zwischen mehreren Haustieren wechseln, aufwerten.
+   - Eine eigene Base nur für Tiere: dort zähmt, rüstet und verbessert man sie.
    - In der Gondel der Seilbahn haben Haustiere und Enten einen Platz.
    - Ein Haustier lässt sich mit allem, was es kann, in ein Ei legen und anderen geben.
 
