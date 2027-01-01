@@ -22,7 +22,7 @@ Der User spielt und sagt, was nicht passt; hier steht es gesammelt für die spä
 | Traktorstrahl | Wer darin hängt, soll sich ein Stück hoch und runter schieben lassen, Tiere und Spieler. Für Spieler per Config abschaltbar | offen |
 | Aussteigen in der Luft | Kurz vor dem Boden fangen einen heute nur weiße Partikel ab. Dort soll sich kurz ein Fallschirm öffnen | offen |
 | Seilbahn, oben | Man kommt schwer in die Gondel und wieder heraus, die Ente des Users passt dort nicht hin. Wunsch: ein kleiner Vorsprung, damit oben mehr Platz ist. Enten und später Haustiere bekommen in der Gondel einen eigenen Platz | offen |
-| Hilfe | Die Bücher der Hilfe sollen viel besser gruppiert sein | offen |
+| Hilfe | Die Bücher der Hilfe sollen viel besser gruppiert sein: mehrere Abschnitte je Buch, das Wichtigste zuerst und auf einen Blick, kein Fließtext | offen |
 | Upgrade-Bank | „Du hast nichts dabei, was sich hier ausbauen lässt. Hilfe: `/cyberente help suit`“: Der Befehl steht nur da, man kann ihn nicht anklicken. Gilt für alle Texte, in denen ein Befehl steht | offen |
 | Quakenburg | Rechtsklick auf ein Schild sagt „Hier ist alles geschützt. `/build` …“, obwohl man nur lesen will | im Quellcode behoben, kommt nach den Tests mit dem nächsten Update |
 
@@ -43,10 +43,10 @@ damit sich später leicht etwas ergänzen lässt (User, 2027-01-01). Was fertig 
 
 ### B. Space Station und Spiele
 
-1. **Zeichen über jedem NPC** und **Münze hinter jedem Betrag:** gebaut, werden zusammengeführt (Core 7.1.0, Space 3.1.0, Pack 7.1.0). *In Arbeit.* Dazu Zeichen für Bank (Münze) und Auktionator (Hammer) (User, 2027-01-01).
-2. **[Größere Space Station](concepts/space-station.md):** zweiter Ring, Hallen für Handel, Basen und Ausbildung, Terrasse für Runden. Wird angebaut. *In Arbeit.*
+1. **Zeichen über jedem NPC** und **Münze hinter jedem Betrag:** gebaut, kommen mit dem nächsten Update (Core 7.1.0, Space 3.1.0, Pack 7.1.0), auch für Bank und Auktionator.
+2. **[Größere Space Station](concepts/space-station.md):** gebaut, wird beim nächsten Update angebaut. Offen: Tafel mit neuen Angeboten in der Handelshalle.
 3. **Fridolins Führung** (User, 2027-01-01): Rechtsklick überspringt einen Halt, Schlagen bricht ab, beides nach einer Nachfrage. Beim nächsten Mal geht es beim letzten Halt weiter
-   oder bei einem, den man wählt. *Im Test.*
+   oder bei einem, den man wählt. Gebaut, kommt mit dem nächsten Update.
 4. **Eine Tasche für alle Coins auf dem Space-Server** (User, 2027-01-01): Lobby, Planeten und alle Spielmodi teilen sich die Coins, auch die Autorennen. Die Bank gleicht nur noch zwischen
    den Servern aus. Ein eigener Server für Rennen entfällt, er bräuchte eine eigene Lobby. Vor dem Umbau klären, was mit den Coins passiert, die heute in den Modi liegen.
 5. **[Runden mit Einsatz](concepts/game-modes.md)** in Lucky Block und Zufallsrezepten.
