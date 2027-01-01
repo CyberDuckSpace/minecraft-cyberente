@@ -24,6 +24,7 @@
 package de.datenente.cyberente.commands.stats;
 
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import de.datenente.cyberente.commands.Replies;
 import de.datenente.cyberente.commands.brigadier.Nodes;
 import de.datenente.cyberente.commands.brigadier.TreeCommand;
 import de.datenente.cyberente.hibernate.database.PlayerDatabase;
@@ -124,7 +125,7 @@ abstract class PlayerStatsCommand extends Command implements TreeCommand {
         if ("top".equalsIgnoreCase(playerName) && hasTop()) {
             if (denyOthers(sender, this.messages)) return true;
             loadTop(sender)
-                    .whenComplete((players, error) -> reply(sender, () -> {
+                    .whenComplete((players, error) -> Replies.run(this.scheduler, sender, () -> {
                         if (error != null) {
                             this.messages.send(sender, "common.database-unavailable");
                         } else if (players.isEmpty()) {
@@ -149,7 +150,7 @@ abstract class PlayerStatsCommand extends Command implements TreeCommand {
 
         PlayerLookup.find(this.database, name)
                 .thenCompose(this::withStats)
-                .whenComplete((found, error) -> reply(sender, () -> {
+                .whenComplete((found, error) -> Replies.run(this.scheduler, sender, () -> {
                     if (error != null) {
                         this.messages.send(sender, "common.database-unavailable");
                         return;
@@ -187,15 +188,6 @@ abstract class PlayerStatsCommand extends Command implements TreeCommand {
         if (sender.hasPermission(OTHERS_PERMISSION)) return false;
         messages.send(sender, "stats.own-only");
         return true;
-    }
-
-    /** Runs {@code task} on the sender's thread: the player's entity scheduler or the global region. */
-    void reply(CommandSender sender, Runnable task) {
-        if (sender instanceof Player player) {
-            this.scheduler.runOn(player, task, null);
-        } else {
-            this.scheduler.runGlobal(task);
-        }
     }
 
     @Override

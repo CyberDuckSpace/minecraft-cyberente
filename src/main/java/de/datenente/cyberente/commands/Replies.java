@@ -33,6 +33,16 @@ public final class Replies {
 
     private Replies() {}
 
+    /** Runs {@code task} where the receiver can be answered: the region of the player, else the global one. */
+    public static void run(TaskScheduler scheduler, CommandSender receiver, Runnable task) {
+        if (receiver instanceof Player player) {
+            scheduler.runOn(player, task, null);
+        } else {
+            scheduler.runGlobal(task);
+        }
+    }
+
+    /** One text. The console gets it at once: RCON reads only what comes while the command runs. */
     public static void send(
             TaskScheduler scheduler, Messages messages, CommandSender receiver, String key, Object... replacements) {
         if (receiver instanceof Player player) {
