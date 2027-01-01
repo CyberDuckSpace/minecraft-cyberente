@@ -23,7 +23,8 @@ Der User spielt und sagt, was nicht passt; hier steht es gesammelt für die spä
 ## Reihenfolge
 
 Nach Themen sortiert (User, 2027-01-01). **Innerhalb eines Themas von oben nach unten,** eins nach dem anderen. **Die Themen laufen nebeneinander,** solange sie sich nicht
-in die Quere kommen, höchstens 4 Agenten. Was fertig ist, kommt gesammelt ins nächste Update: erst alle Tests, dann Release, dann gleich auf die Server.
+in die Quere kommen, höchstens 4 Agenten. Neue Themen, wo es passt, als API oder mit Factory bauen,
+damit sich später leicht etwas ergänzen lässt (User, 2027-01-01). Was fertig ist, kommt gesammelt ins nächste Update: erst alle Tests, dann Release, dann gleich auf die Server.
 
 ### A. Server und Technik
 
@@ -79,6 +80,7 @@ in die Quere kommen, höchstens 4 Agenten. Was fertig ist, kommt gesammelt ins n
    - Man zähmt zum Beispiel einen Hasen, der einen dann begleitet. Je nachdem, wie man ihn ausbildet oder aufwertet, kämpft er selbst (schießt zum Beispiel Pfeile) oder
      transportiert Sachen.
    - Eigenes Menü: wegschicken, zu sich rufen, zwischen mehreren Haustieren wechseln, aufwerten.
+   - Eigene API: Arten, Fähigkeiten und Aufwertungen lassen sich einzeln ergänzen (Factory), auch von anderen Plugins.
    - Eine eigene Base nur für Tiere: dort zähmt, rüstet und verbessert man sie.
    - In der Gondel der Seilbahn haben Haustiere und Enten einen Platz.
    - Ein Haustier lässt sich mit allem, was es kann, in ein Ei legen und anderen geben.
