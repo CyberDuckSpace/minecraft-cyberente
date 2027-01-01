@@ -126,6 +126,15 @@ damit sich später leicht etwas ergänzen lässt (User, 2027-01-01). Was fertig 
 
 1. **AGB bestätigen** (User, 2027-01-01, **ganz hinten**): Wer zum ersten Mal auf den Server kommt, bestätigt die AGB der Webseite. Braucht die Webseite (F2) und deren Text.
 
+### K. Eigene Stationen für Spieler
+
+1. **Eigenes Schutz-System mit `/station`** (User, 2027-01-01, **ganz am Ende, nur gemerkt**), braucht vorher ein Konzept:
+   - Jeder Spieler kann sich selbst eine Base erstellen und dort viel selbst bauen. Bauen dürfen nur er und seine Freunde.
+   - Er stellt ein, ob andere darauf landen dürfen.
+   - Ein Menü als Inventar für alles, mit Freunden: hinzufügen und festlegen, wer mitbauen darf.
+   - Admins haben unter `/station` einen eigenen Teil mit Admin-Modus und können damit in fremden Basen bauen.
+   - Abgrenzen zu Thema C: Dort geht es um Basen, die Admins anlegen.
+
 **Zurückgestellt,** wird gerade nicht geplant: weitere Planeten (Saturn, Vulkanplanet, Aquaria, [Konzept](concepts/space.md)).
 
 **Beim User**
