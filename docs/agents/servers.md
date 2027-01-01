@@ -26,6 +26,7 @@ nach einem Update auf dem Space-Server einschalten, auf dem CyberEnte-Server aus
 - **Lobby, Mond und Mars** legt Space nicht selbst an: nach dem Löschen aller Welten in der Konsole `worlds generate lobby NORMAL LOBBY`, ebenso `moon NORMAL MOON`
   und `mars NORMAL MARS`. Die übrigen Welten kommen von allein.
 - **Einstellungen von Space gelöscht?** Danach `space features enable flags`, sonst bleiben die [Flaggen aus](https://github.com/CyberDuckSpace/minecraft-cyberente-space/blob/master/docs/configuration/flags.md#flag-settingsjson).
+- **Neu starten** mit `cyberente restart now` in der Konsole, nicht über den Knopf im Panel (User, 2027-01-01).
 - **Nach einem Neustart** Log und Bedrock-Verbindung prüfen, der Updater aktualisiert auch Geyser.
 
 ## Zugang
@@ -36,3 +37,4 @@ nach einem Update auf dem Space-Server einschalten, auf dem CyberEnte-Server aus
 - **Datenbank:** Zugangsdaten in `plugins/CyberEnte-Core/database.json` (bis Core 6.1.0 `mysql.json`) auf beiden Servern, derselbe Nutzer. Von der Dev-VM aus über
   WireGuard erreichbar (Freigabe User, 2027-01-01). Lesen und Sichern geht, **ändern und löschen nur mit Freigabe**. Dumps nach `~/backups/cyberente-db/`, nie ins Repo.
 - **Geyser-Erweiterung** (`CyberEnte-Space-Geyser.jar`, für `bedrock_cars`) von Hand nach `plugins/Geyser-Spigot/extensions/`, der Updater kennt sie nicht.
+  Auf dem Space-Server liegt die aus 2.10.0. Bei jedem Update von Space mit austauschen.
