@@ -160,6 +160,9 @@ Erst nach A bis F, zusammen mit dem, was [beim Spielen aufgefallen](#beim-spiele
    - Er stellt ein, ob andere darauf landen dürfen.
    - Ein Menü als Inventar für alles, mit Freunden: hinzufügen und festlegen, wer mitbauen darf.
    - Admins haben unter `/station` einen eigenen Teil mit Admin-Modus und können damit in fremden Basen bauen.
+   - Auch Bases von Spielern muss man erst entdecken: Man fliegt selbst hin, sie stehen nicht einfach bei `/warp`.
+   - Oder der Besitzer schaltet beim Auktionator **Werbung**: Dort findet man Shops anderer Spieler und teleportiert sich hin.
+   - Noch klären: Verwaltet man sie mit `/base` (zuletzt genannt) oder `/station`?
    - Abgrenzen zu Thema C: Dort geht es um Basen, die Admins anlegen.
 
 ### L. CyberEnten-Stadt
