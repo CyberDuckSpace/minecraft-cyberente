@@ -10,7 +10,7 @@
 
 - **Nichts Produktives ohne Freigabe:** keine Installation, kein Neustart, keine Änderung an Live-Configs, Welten oder Datenbank. Was schon freigegeben
   ist und wie es geht: [servers.md](servers.md).
-- **Geheimnisse:** keine Zugangsdaten (`mysql.json`, Tokens), Spielerdaten oder DB-Dumps committen oder ausgeben.
+- **Geheimnisse:** keine Zugangsdaten (`database.json`, früher `mysql.json`, Tokens), Spielerdaten oder DB-Dumps committen oder ausgeben.
 - **Datenbank** nur additiv erweitern.
 
 ## Git

@@ -2,7 +2,9 @@
 
 Dateien in `plugins/CyberEnte-Core/`.
 
-## `mysql.json`
+## `database.json`
+
+Hieß bis Core 6.1.0 `mysql.json`. Core benennt sie beim Start selbst um. Zurück auf ein älteres Core: vorher wieder `mysql.json` nennen.
 
 Zugang zur MariaDB. Die Datenbank muss es schon geben, die Tabellen legen die Plugins selbst an. Änderungen brauchen einen Neustart.
 

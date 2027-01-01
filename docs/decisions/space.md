@@ -253,7 +253,7 @@ Format: Kontext → Entscheidung → Konsequenzen. Übersicht aller: [decisions.
   - CyberEnte 3.10.9 enthält beides nicht mehr, Space 0.1.2 bringt es mit eigenen Schaltern (`chicken`, `chicken_reward`,
     `recipes`).
   - CyberEnte ist für Space die Brücke zu allem Internen. Fehlt ein Zugang, kommt er in CyberEnte dazu.
-  - `Databases#openFor` öffnet für ein Plugin die Datenbank aus `mysql.json` mit dessen eigenen Entities.
+  - `Databases#openFor` öffnet für ein Plugin die Datenbank aus `mysql.json` (heute `database.json`) mit dessen eigenen Entities.
 - **Umsetzung:**
   - `randomRecipes` und `recipeSeed` bleiben in der `worlds.json` von CyberEnte, die Entdeckungen am selben Schlüssel im
     Spieler. So bleibt jede Vertauschung gleich.

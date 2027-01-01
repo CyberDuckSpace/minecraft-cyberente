@@ -16,7 +16,7 @@ Java- und Bedrock-Spieler spielen zusammen auf einem Server. Die Mods sind optio
    `plugins`-Ordner deines Paper-Servers (Minecraft 26.2, Java 25).
 2. Starte den Server. Core lädt CyberEnte und [Space](https://github.com/CyberDuckSpace/minecraft-cyberente-space) herunter und hält
    alle aktuell.
-3. Trage deine MariaDB-Datenbank in `plugins/CyberEnte-Core/mysql.json` ein und starte neu.
+3. Trage deine MariaDB-Datenbank in `plugins/CyberEnte-Core/database.json` ein und starte neu.
 
 ## 📚 Mehr
 

@@ -6,7 +6,7 @@ Jedes Plugin hat seinen eigenen Ordner. Die Dateien entstehen beim ersten Start 
 
 | Datei | Zweck |
 |---|---|
-| [`mysql.json`](configuration/database.md#mysqljson) | Zugang zur Datenbank |
+| [`database.json`](configuration/database.md#databasejson) | Zugang zur Datenbank |
 | [`config.json`](configuration/core.md) | Neustart, Geld, Netzwerk, Whitelist und weitere Schalter |
 | [`worlds.json`](configuration/worlds.md#worldsjson) | eigene Welten und Welt-Gruppen |
 | [`updater.json`](configuration/updater.md#updaterjson) | Updates für Plugins und Resource Pack |
@@ -45,4 +45,4 @@ Jedes Plugin hat seinen eigenen Ordner. Die Dateien entstehen beim ersten Start 
 - **`configVersion`** nicht ändern. Ältere Dateien stellt das Plugin beim Start selbst um, gesetzte Werte bleiben.
 - **Kaputtes JSON:** Es gelten die Standardwerte. Eine Kopie liegt als `<datei>.broken-<zeit>` daneben, die Datei selbst kann überschrieben werden.
   Nur `messages.json` und `death-messages.json` bleiben unverändert liegen, bis man sie repariert.
-- **Geheim:** `mysql.json` und `updater.secrets` enthalten Zugangsdaten, ihre Kopien `.broken-…` auch. Nie weitergeben oder hochladen.
+- **Geheim:** `database.json` und `updater.secrets` enthalten Zugangsdaten, ihre Kopien `.broken-…` auch. Nie weitergeben oder hochladen.
