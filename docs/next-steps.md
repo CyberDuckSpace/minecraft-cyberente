@@ -105,8 +105,10 @@ Erst nach A bis F, zusammen mit dem, was [beim Spielen aufgefallen](#beim-spiele
      das Item beim Besitzer.
 5. **Obergruppen bei `/warp`** (User, 2027-01-01): zum Beispiel „Mond“, darunter wählt man im Menü die Bases auf dem Mond aus.
 6. **`/bases` nach Welten** (User, 2027-01-01): Zuerst stehen nur die Bases der Welt da, in der man gerade ist. Ein Knopf „Andere Welten“ führt zu den übrigen.
-7. **Neue Bases durch Missionen finden** (User, 2027-01-01): Man entdeckt sie durch Missionen, nicht über `/warp` und Befehle. Admins teleportieren sich mit `/bases admin` (geplant) überall hin. Hängt mit 5, 6 und
-   Thema C zusammen. Noch klären, ob eine gefundene Base danach bei `/warp` steht.
+7. **Neue Bases durch Missionen finden** (User, 2027-01-01), hängt mit 5, 6 und Thema C zusammen:
+   - Spieler finden sie nur durch Missionen: etwas dorthin bringen, dabei erfährt man den Ort, oder eine Geschichte, in der man etwas bekämpft und dabei die Base entdeckt.
+   - Im Creative-Modus und für Admins zeigen `/warp` und `/bases` alle Bases, und man kommt überall hin.
+   - Noch klären: ob eine gefundene Base danach auch im Survival bei `/warp` steht.
 
 ### G. Haustiere
 
