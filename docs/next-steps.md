@@ -44,6 +44,10 @@ in die Quere kommen, höchstens 4 Agenten. Was fertig ist, kommt gesammelt ins n
    den Servern aus. Ein eigener Server für Rennen entfällt, er bräuchte eine eigene Lobby. Vor dem Umbau klären, was mit den Coins passiert, die heute in den Modi liegen.
 5. **[Runden mit Einsatz](concepts/game-modes.md)** in Lucky Block und Zufallsrezepten.
 6. **[Tutorial](concepts/tutorial.md):** Kamerafahrten und kleine Aufgaben, braucht die neue Station.
+7. **Keine Luft auf Mond und Mars** (User, 2027-01-01): Bisher ändert fehlende Luft nur die Schwerkraft. Künftig:
+   - Wer ohne Raumanzug nach draußen geht, erstickt in der Schutzzone noch nicht, sieht aber groß auf dem Bildschirm eine Warnung.
+   - Verlässt er die Schutzzone, geht die Luft nach und nach aus wie unter Wasser, danach nimmt er Schaden, bis er stirbt.
+   - Mit Raumanzug passiert nichts. Räume mit Luft bleiben sicher.
 
 ### C. Basen
 
