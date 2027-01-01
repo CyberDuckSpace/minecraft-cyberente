@@ -3,7 +3,7 @@
 Stand: 2027-01-01. Nur Plan und Stand; was im Spiel noch zu prüfen ist, steht in [open-checks.md](open-checks.md).
 Auf „Was sind die nächsten Punkte?“ gilt diese Liste, je Thema von oben nach unten. Erledigtes entfernen.
 
-Veröffentlicht: CyberEnte **6.0.0**, Core **7.0.0**, Space **3.0.0**, Resource Pack **7.0.0**, Java-Addon **2.4.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
+Veröffentlicht: CyberEnte **6.0.0**, Core **7.0.0**, Space **3.0.0**, Resource Pack **7.0.0**, Java-Addon **2.5.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
 
 ## Beim Spielen aufgefallen
 
@@ -30,10 +30,9 @@ in die Quere kommen, höchstens 4 Agenten. Was fertig ist, kommt gesammelt ins n
 1. **Warnung bei unpassenden Versionen** und die kleinen Funde der Code-Prüfung: gebaut, kommen mit dem nächsten Update. Dazu lassen sich Lasergewehr, Bohrer und Bergbaulaser wieder an der
    Werkbank herstellen, und das Med-Kit heilt auf Bedrock auch beim Tippen in die Luft.
 2. **[Minecraft 26.4](minecraft-26.4.md) vorbereiten:** Plugins gegen die Beta testen, Java-Mod und Packs anpassen. Die Server wechseln erst, wenn der User Bescheid sagt.
-3. **Updater in der Java-Mod** (User, 2027-01-01): Fenster mit „Jetzt aktualisieren“ und „Immer automatisch“, nur mit gültiger Signatur. *In Arbeit.*
-4. **Umbau** ([Funde](findings.md)): gemeinsamer Ablauf für das Bauen in Welten, Platz der Seitenleiste über Core, große Klassen teilen (`Car`, `Fleet` und `Ship` erst nach Thema D1),
+3. **Umbau** ([Funde](findings.md)): gemeinsamer Ablauf für das Bauen in Welten, Platz der Seitenleiste über Core, große Klassen teilen (`Car`, `Fleet` und `Ship` erst nach Thema D1),
    Tauschgeschäfte zusammenlegen.
-5. **Tokens sparen:** große Doku nach Themen teilen, kurze Testausgaben, Skill `cyberente`.
+4. **Tokens sparen:** große Doku nach Themen teilen, kurze Testausgaben, Skill `cyberente`.
 
 ### B. Space Station und Spiele
 
