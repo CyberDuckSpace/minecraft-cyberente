@@ -17,7 +17,9 @@ Wunsch und Entscheidungen des Users vom 2027-01-01, noch nicht gebaut. Kommt nac
 
 ## Admin-Modus
 
-- Für Verwaltung gibt es einen eigenen Modus: Man schaltet ihn ein und hat statt der eigenen Sachen ein Inventar mit Admin-Items. Beim Ausschalten ist alles Eigene wieder da.
+- **`/build` wird der Admin-Modus** (kein eigener Befehl): Wer ihn einschaltet, darf wie bisher in geschützten Bereichen bauen und hat statt der eigenen Sachen ein Inventar mit
+  Admin-Items. Beim Ausschalten ist alles Eigene wieder da.
+- Darin fügt man Dinge hinzu oder ändert vorhandene, auch bei fertigen Stationen.
 - Je nachdem, was besser passt, geht etwas als **Item** (aufstellen, Bereiche anklicken) oder als **Befehl** (Namen, Zahlen, Listen).
 - Er gilt nicht nur für Basen: Andere Verwaltung kann später dazukommen. Den Anfang machen Basen mit Lagerkiste und Schutzbereich.
 
@@ -32,9 +34,8 @@ Das Warten auf Platz gibt es schon (`space_storage_deliveries`, `Deliveries`), d
 
 ## Vor dem Bauen klären
 
-- Wie der Admin-Modus eingeschaltet wird und wie er zu `/build` steht.
 - Welche Items im Admin-Modus liegen. Vorschlag: Lagerkiste, Stationskiste, Lade-Pad, Landeplatz, Missionsleiter, Händler und ein Werkzeug für die Ecken des Schutzbereichs.
-- Ob sich der Schutz auch bei gebauten Stationen und Nebenbasen verschieben lässt oder nur bei selbst angelegten, und ob man auch die Größe ändert.
+- Ob man beim Schutzbereich auch die Größe ändert.
 - Was eine selbst angelegte Basis außer Name, Ort, Menü, Schutz und Lager hat: Warp, Luft, Missionsleiter, Einführungstext.
 - Was ohne Lager gilt: Schalter `storage` aus, Datenbank weg, oder Mission ohne Basis angenommen.
 - Geteilte Belohnungen einer Party.
