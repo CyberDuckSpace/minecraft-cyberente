@@ -19,6 +19,8 @@ Vom User am 2027-01-01 in drei Gruppen geordnet. Eine Gruppe ist fertig, bevor d
 - **Space Station:** Lobby umbenennen und zur Hauptwelt machen, danach alle Welten des Space-Servers neu erstellen ([Konzept](concepts/game-modes.md#space-station-statt-lobby)).
 - **Bedrock-Menüs** über das Pack weiter gestalten, sobald `bedrockForms` auf echten Geräten geprüft ist.
 
+- **Runden mit Einsatz** in Lucky Block und Zufallsrezepten, direkt nach dem nächsten Release ([Konzept](concepts/game-modes.md)).
+
 **Gruppe 2 – Umbau** ([Funde](findings.md))
 - Die kleinen Funde der Code-Prüfung beheben.
 - Gemeinsamer Ablauf für das Bauen in Welten, Platz der Seitenleiste über Core, große Klassen teilen (zuerst `Car`, `Fleet`, `Ship`), Tauschgeschäfte zusammenlegen.

@@ -9,7 +9,11 @@ Lucky Block folgt in Space, die Space Station ist noch offen.
 | Thema | Entscheidung |
 |---|---|
 | Modi | **Space** (Space Station, Mond, Mars, Verdania, Erde …) und die Minigames **Lucky Block** und **Zufallsrezepte**, weitere später möglich |
-| Getrennt | Inventare, Endertruhen und Coins. Coins heißt Geld in der Tasche und Bank: Lucky Block hat eine eigene Bank und eigene Belohnungen |
+| Getrennt | Inventare, Endertruhen und die Coins in der Tasche |
+| Bank | für alle Modi dieselbe. Wer Coins in einem anderen Modus braucht, zahlt sie ein und hebt sie dort ab (ersetzt die eigene Bank je Modus). Startgeld und Belohnungen gibt es deshalb nur einmal, nicht je Modus |
+| Befehl | `/game …` für alle Spielmodi, keine eigenen Befehle je Modus |
+| Spielecke | eigener Bereich in der Space Station mit einem NPC je Modus: Felix (Lucky Block), Tilda (Zufallsrezepte) und einer für die Autorennen |
+| Einsatz | nächstes Update: gemeinsame Runden mit Ziel auch in Lucky Block und Zufallsrezepte. Jeder zahlt ein, wer das Ziel zuerst erreicht, bekommt den Topf. Freies Spielen ohne Einsatz bleibt |
 | Gemeinsam | alles andere, zum Beispiel Freunde, Party und Einstellungen |
 | `/coins top` | zählt nur den Server und den Modus, in dem man gerade ist; verbundene Welten wie Mond und Mars gelten zusammen. Alle Spieler dürfen die Liste sehen |
 | Reihenfolge | erst die Trennung in Core, dann erscheint Lucky Block |
@@ -23,7 +27,7 @@ Eigener Modus wie Lucky Block (User, 2027-01-01): eine normale Survival-Welt, in
 
 - **Hinein** führt ein NPC in der Space Station, wie bei den Autorennen: **Tilda**, eine zerstreute Erfinderin mit Werkzeuggürtel und Farbklecksen, mit eigenem Skin im Pack.
 - **Rezepte:** einmal pro Woche wird automatisch neu gemischt, alle entdecken von vorn. Inventar, Bauten und die Welt bleiben.
-- **Getrennt:** Inventar, Endertruhe, Coins und Bank. Shop, Auktionshaus und Lager von Space gehen dort nicht, sonst ließen sich billige Items in wertvolle verwandeln und mitnehmen.
+- **Getrennt:** Inventar, Endertruhe und Coins in der Tasche, die Bank ist gemeinsam. Shop, Auktionshaus und Lager von Space gehen dort nicht, sonst ließen sich billige Items in wertvolle verwandeln und mitnehmen.
 
 ## Space Station statt Lobby
 
