@@ -130,16 +130,21 @@ Format: Kontext → Entscheidung → Konsequenzen. Übersicht aller: [decisions.
 
 - **Kontext:** Auf dem Space-Server laufen mehrere Spielmodi: Space (Space Station, Mond, Mars …) und das Minigame Lucky Block. Nach
   [ADR-074](#adr-074-eigene-daten-je-server-in-der-gemeinsamen-datenbank) hat ein Server je Datenart genau einen Schlüssel, Geld gilt also überall.
-- **Entscheidung (User, 2027-01-01):** Inventare, Endertruhe und Coins sind je Modus getrennt, auch die Bank. Alles andere bleibt gemeinsam. Aufbau und Config wie bei
-  den Servern, Schlüssel ist eine feste ID je Modus. `/coins top` zählt Server und Modus, auf dem man ist, dazu dessen Bank, aber nicht das Geld auf anderen
+- **Entscheidung (User, 2027-01-01):** Inventare, Endertruhe und die Coins in der Tasche sind je Modus getrennt, alles andere bleibt gemeinsam. Die Bank ist für alle
+  Modi dieselbe: Wer Coins in einem anderen Modus braucht, zahlt sie ein und hebt sie dort ab. Startgeld, tägliche Belohnung und Spielzeit gibt es deshalb nur einmal für
+  alle Modi, in die Tasche des Modus, in dem man gerade ist. Aufbau und Config wie bei
+  den Servern, Schlüssel ist eine feste ID je Modus. `/coins top` zählt Server und Modus, auf dem man ist, dazu die gemeinsame Bank, aber nicht das Geld auf anderen
   Servern, und steht allen offen.
 - **Umsetzung:**
   - Ein Modus ist eine Menge von Welt-Gruppen (`modes` in `worlds.json`, aufgebaut wie `sync`). So können Inventar und Modus sich nicht widersprechen. Die
     Inventare brauchen keinen neuen Schlüssel. Welten ohne Gruppe gehören immer zum Hauptspiel.
-  - Schlüssel für Geld und Bank: der von Server oder Gruppe plus `/<modus>`, im Hauptspiel ohne Zusatz. Alte Zeilen bleiben, wo sie sind, nichts wird kopiert.
+  - Schlüssel der Tasche: der von `wallet` plus `/<modus>`, im Hauptspiel ohne Zusatz. Die Bank behält ihren Schlüssel von vor den Modi, mit einer Zeile je Spieler
+    für alle Modi. Ohne Bank liegt nur das Geld des Hauptspiels in `money_accounts`, die Taschen der anderen Modi gehören dem Server. Alte Zeilen bleiben, wo sie
+    sind, nichts wird kopiert.
     `money_log` und `money_coins` bekommen nur eine Spalte `playMode`, leer heißt Hauptspiel.
+  - Startgeld und Belohnungen behalten ihre Schlüssel von vor den Modi. Ein Buchungsschlüssel gilt für alle Modi, in einem anderen gibt er `ALREADY_BOOKED`.
   - Der Modus eines Spielers ist der der Items, die er trägt. Er wechselt zusammen mit ihnen, auch auf Folia.
-  - `core.getMoney()` bleibt das Hauptspiel, damit ältere Plugins weiter richtig buchen. Einen anderen Modus nennt man ausdrücklich (`in`, `of`).
+  - `core.getMoney()` bleibt die Tasche des Hauptspiels, damit ältere Plugins weiter richtig buchen. Einen anderen Modus nennt man ausdrücklich: `in` und `of` meinen dessen Tasche und die gemeinsame Bank.
   - Wer eine Buchung beginnt, beendet sie im selben Modus. Münz-Items gelten nur in ihrem Modus und behalten sonst ihren Wert.
   - Jeder Modus hat seine Endertruhe, alle seine Gruppen teilen sie. Die von vor den Modi bleibt die des Hauptspiels. Sie wird wie das Inventar einer Gruppe
     gespeichert (Zeile `?ender_chest/<modus>` in `group_inventories`, keine neue Tabelle) und in einem Schritt mit ihm getauscht: erst beide lesen, beide ins
@@ -148,7 +153,8 @@ Format: Kontext → Entscheidung → Konsequenzen. Übersicht aller: [decisions.
   - Befehle zum Reisen (`/tpa`, `/home`, `/back`, `/spawn`, `/warp`) führen auch in einen anderen Modus. Die Items wechseln dann wie bei jedem Weltwechsel.
   - Die Generatoren `LUCKY_BLOCK` und `TEST` in Core sind gelöscht, Lucky Block bekommt in Space einen neuen.
 - **Verworfen:** UUID der Welt als Schlüssel (ändert sich beim Neuerstellen, ein Modus hat mehrere Welten); eigene Liste von Welten je Modus neben den
-  Welt-Gruppen (könnte ihnen widersprechen); Endertruhe außerhalb des Hauptspiels sperren; `core.getMoney()` liefert automatisch den Modus des Spielers (Auszahlungen an Abwesende wären unklar).
+  Welt-Gruppen (könnte ihnen widersprechen); Endertruhe außerhalb des Hauptspiels sperren; `core.getMoney()` liefert automatisch den Modus des Spielers (Auszahlungen an Abwesende wären unklar);
+  eigene Bank je Modus (Coins kämen nie in einen anderen Modus); Belohnungen nur ins Hauptspiel (man sähe sie im Minigame nicht).
 - **Konsequenzen:** Alle Server mit derselben Datenbank brauchen diese Version von Core. Lager, Auktion, Shop und Portale von Space sind nicht getrennt, Space
   muss sie im Minigame sperren oder den Modus nennen.
 - **Status:** umgesetzt
