@@ -45,4 +45,4 @@ Obergrenze, auch null.
 - Sie wird auf dem Space-Server die Hauptwelt. Normale Welt, normaler Nether und normales End gibt es dort dann nicht mehr.
 - Dafür werden **alle Welten nur auf dem Space-Server** neu erstellt, mit Backup davor und erst mit dem passenden Release. Der ganze Spielstand des
   Space-Servers beginnt dabei neu, dazu die gemeinsame Bank, also auch das Guthaben auf dem CyberEnte-Server (User, 2027-01-01). Es bleiben Freunde, Einstellungen, Whitelist und alle
-  übrigen Daten des CyberEnte-Servers. Nötig sind ein Dump und einmaliger Zugang zur Datenbank.
+  übrigen Daten des CyberEnte-Servers. Davor ein neuer Dump, beide Server müssen dabei aus sein.

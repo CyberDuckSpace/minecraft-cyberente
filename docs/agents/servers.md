@@ -33,5 +33,6 @@ nach einem Update auf dem Space-Server einschalten, auf dem CyberEnte-Server aus
 - **Panel:** Client-API von `panel.privategsm.de`, der Schlüssel liegt auf der Dev-VM. Hoch- und Herunterladen geht über den WireGuard-Tunnel der VM
   (seit 2026-12-31); ist er weg, bleibt nur `files/pull`.
 - **Dateien holen** mit `files/pull` und immer mit `filename`: Sonst heißt die Datei von GitHub nach einer UUID, und Paper lädt sie nicht.
-- **Datenbank:** Zugangsdaten in `plugins/CyberEnte-Core/database.json` (bis Core 6.1.0 `mysql.json`) auf beiden Servern, derselbe Nutzer. Von der Dev-VM aus sperrt die Firewall den Port (geprüft 2027-01-01). Der Admin-Zugang für den Reset war einmalig und gilt nicht mehr.
+- **Datenbank:** Zugangsdaten in `plugins/CyberEnte-Core/database.json` (bis Core 6.1.0 `mysql.json`) auf beiden Servern, derselbe Nutzer. Von der Dev-VM aus über
+  WireGuard erreichbar (Freigabe User, 2027-01-01). Lesen und Sichern geht, **ändern und löschen nur mit Freigabe**. Dumps nach `~/backups/cyberente-db/`, nie ins Repo.
 - **Geyser-Erweiterung** (`CyberEnte-Space-Geyser.jar`, für `bedrock_cars`) von Hand nach `plugins/Geyser-Spigot/extensions/`, der Updater kennt sie nicht.
