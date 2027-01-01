@@ -39,7 +39,7 @@ Vom User am 2027-01-01 in drei Gruppen geordnet. Eine Gruppe ist fertig, bevor d
 
 **Zurückgestellt,** wird gerade nicht geplant
 - Weitere Planeten: Saturn, Vulkanplanet, Aquaria ([Konzept](concepts/space.md)).
-- **Whitelist über eine Webseite** ([Konzept](concepts/space.md#weitere-offene-punkte)).
+- **[Webseite cookieplanet.de](concepts/website.md)** (User, 2027-01-01), direkt nach dem nächsten Update: Karte, Statistik, Profile, Adminbereich mit Whitelist.
 
 **Beim User**
 - Im Spiel ansehen: Quakenburg, zweite Version (`/warp quakenburg`), die Bewegung der 3D-Waffen auf Java und Bedrock, `/space features` und der NPC der Space Station auf Bedrock.

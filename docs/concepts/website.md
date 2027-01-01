@@ -1,0 +1,27 @@
+# Webseite cookieplanet.de
+
+Idee und Entscheidungen des Users vom 2027-01-01. Beginn nach dem nächsten Update (Coin-Symbol, NPC-Zeichen, eigene Basen, Lagerkisten).
+
+## Ziel
+
+Karte (BlueMap) und Statistik (Plan) auf einer eigenen Seite, aufgeräumter als die Seiten der Plugins. Sie holt beides intern ab, danach schließen die Webports
+27011, 27012, 27016 und 27017 nach außen. Die Ports zum Spielen bleiben offen.
+
+## Entschieden
+
+- **Ort:** Dokploy auf cs1 in Nürnberg. cs1 ist bisher in keinem VPN, braucht also zuerst eine eng begrenzte WireGuard-Verbindung zu Wings und Datenbank. Änderungen an Firewall und
+  VPN nur nach Freigabe (Skill `privategsm-netzwerk`). Der Build einer Webseite hat cs1 schon einmal überlastet, vorher den freien Speicher prüfen.
+- **Öffentlich:** Status und Adressen, Karte, Bestenlisten, Spielerprofile.
+- **Adminbereich:** Anmeldung über authentik. Er kann mindestens die [Whitelist](https://github.com/CyberDuckSpace/minecraft-cyberente-core/blob/master/docs/whitelist.md) bearbeiten, Core ist dafür vorbereitet (`source` = `WEBSITE`).
+- **Einrichtung** über einen Assistenten beim ersten Start, der User richtet damit selbst ein.
+
+## Vorschläge, noch nicht bestätigt
+
+- Assistent mit Einmal-Code aus dem Log, danach gesperrt.
+- Eigener Datenbank-Nutzer: lesen, schreiben nur an der Whitelist.
+- Im Adminbereich auch Spielersuche, volle Plan-Ansicht und ein Protokoll der Änderungen, aber keine Serverkonsole.
+- Nie öffentlich: IP-Adressen, Herkunft, Chat.
+
+## Vor dem Bauen klären
+
+- Ob die Karte öffentlich zeigt, wo Spieler gerade stehen, und ob Spieler ihr Profil verbergen können.
