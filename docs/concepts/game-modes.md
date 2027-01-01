@@ -8,9 +8,9 @@ Status: **in Arbeit**. Die Trennung gehört in Core, die Modi bringt Space mit. 
 | Thema | Entscheidung |
 |---|---|
 | Modi | **Space** (Space Station, Mond, Mars, Verdania, Erde …) und das Minigame **Lucky Block**, weitere später möglich |
-| Getrennt | nur Inventare und Coins. Coins heißt Geld in der Tasche und Bank: Lucky Block hat eine eigene Bank |
+| Getrennt | Inventare, Endertruhen und Coins. Coins heißt Geld in der Tasche und Bank: Lucky Block hat eine eigene Bank und eigene Belohnungen |
 | Gemeinsam | alles andere, zum Beispiel Freunde, Party und Einstellungen |
-| `/coins top` | zählt den Modus, in dem man gerade ist; verbundene Welten wie Mond und Mars gelten zusammen. Alle Spieler dürfen die Liste sehen |
+| `/coins top` | zählt nur den Server und den Modus, in dem man gerade ist; verbundene Welten wie Mond und Mars gelten zusammen. Alle Spieler dürfen die Liste sehen |
 | Reihenfolge | erst die Trennung in Core, dann erscheint Lucky Block |
 
 Schlüssel ist eine feste ID je Modus, nicht die UUID der Welt: Die ändert sich, wenn eine Welt neu erstellt wird, und ein Modus hat mehrere Welten.
