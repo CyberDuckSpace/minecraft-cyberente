@@ -26,7 +26,7 @@ passt. Erledigtes entfernen. Alles zu Welten, Fahrzeugen und Missionen steht in 
 - Stehen Autos, Boote und Schiffe seit Pack 4.1.1 wieder richtig? Vorher steckten sie im Boden.
 - Dunkle Formulare (`bedrockForms`) und Kampfauto mit eigenem Modell (`bedrock_cars`): auf keinem Gerät getestet.
 - Kommt die TPA-Frage auch, wenn gerade ein Inventar oder der Chat offen ist? Geyser könnte sie dann von selbst ablehnen.
-- **Waffen und Geräte in 3D** (nächstes Pack nach 6.4.0, Space danach). Die Haltung ist gerechnet, auf keinem Gerät gesehen:
+- **Waffen und Geräte in 3D** (ab Pack 6.5.0 und Space 2.9.0). Die Haltung ist gerechnet, auf keinem Gerät gesehen:
   - Liegen alle fünf rechts unten im Bild wie auf Java, auch in der linken Hand und von außen? Bleibt das Ziel frei?
   - Halten sie beim Tippen still, oder zittern sie?
   - Laser Gun und Lasergewehr: Rückstoß, Blitz, danach füllt sich der Streifen bis zum nächsten Schuss. Auch mit Stufen für schnelleres Schießen?
@@ -37,5 +37,5 @@ passt. Erledigtes entfernen. Alles zu Welten, Fahrzeugen und Missionen steht in 
 
 ## Testlücken
 
-- Folia läuft in der CI für Core und CyberEnte, für Space noch nicht. Ein roter Folia-Job blockiert noch keinen Merge.
+- Folia läuft in der CI für Core, CyberEnte und Space. Ein roter Folia-Job blockiert noch keinen Merge.
 - Bedrock: Der Servertest beantwortet Formulare und tippt wie Geyser (`BedrockPlayer`). Aussehen, Lenken der Fahrzeuge und 3D-Ersatz sieht nur ein echtes Gerät.

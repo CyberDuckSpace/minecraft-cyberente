@@ -172,8 +172,8 @@ Format: Kontext → Entscheidung → Konsequenzen. Übersicht aller: [decisions.
 - **Entscheidung:**
   - Die Ergebnisse aller Rezepte werden mit einem Seed gemischt und reihum abgebildet. So entsteht nichts, was vorher
     nicht herstellbar war, und die Zuordnung bleibt bis zum nächsten `/recipes reshuffle` gleich.
-  - Getauscht werden Werkbank, 2×2-Feld und Crafter. Shift-Klick wird abgelehnt, der Server würde sonst das normale
-    Ergebnis ausgeben.
+  - Getauscht werden Werkbank, 2×2-Feld und Crafter. Seit Space 2.9.0 auch mit
+    Shift-Klick, vorher war er gesperrt.
   - Sonderrezepte (`ComplexRecipe`) bleiben normal, damit Inhalt und Daten der Zutaten nicht verloren gehen (User,
     2026-12-24: Färben und Reparieren normal lassen).
   - Endertruhen und Portale sind in Zufallswelten gesperrt (User, 2026-12-24), sonst ließen sich Items trotz eigener
