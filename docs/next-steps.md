@@ -18,6 +18,7 @@ Der User spielt und sagt, was nicht passt; hier steht es gesammelt für die spä
 | Teichrennen | Im Ziel groß auf dem Bildschirm: gewonnen und wie lange man gebraucht hat. Dazu „hin und wieder zurück“ (noch klären, ob Strecke oder Rückweg gemeint ist) | offen |
 | Teichrennen | Gegeneinander fahren, mit Startsequenz. Bisher fährt jeder allein gegen die Uhr | offen |
 | UFO | Der Strahl ist zu dick, er soll schmaler werden (`UfoBeam`, unten 3,5 Blöcke Radius) | offen |
+| Aussteigen in der Luft | Kurz vor dem Boden fangen einen heute nur weiße Partikel ab. Dort soll sich kurz ein Fallschirm öffnen | offen |
 | Seilbahn, oben | Man kommt schwer in die Gondel und wieder heraus, die Ente des Users passt dort nicht hin. Wunsch: ein kleiner Vorsprung, damit oben mehr Platz ist. Enten und später Haustiere bekommen in der Gondel einen eigenen Platz | offen |
 | Quakenburg | Rechtsklick auf ein Schild sagt „Hier ist alles geschützt. `/build` …“, obwohl man nur lesen will | im Quellcode behoben, kommt nach den Tests mit dem nächsten Update |
 
