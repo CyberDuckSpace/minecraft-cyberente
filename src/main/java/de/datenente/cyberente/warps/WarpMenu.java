@@ -52,7 +52,7 @@ public final class WarpMenu {
 
     /** @param back opens the menu this one was opened from, null for none */
     public void open(Player player, @Nullable Consumer<Player> back) {
-        List<Warp> all = this.warps.all();
+        List<Warp> all = this.warps.allFor(player);
         if (all.isEmpty()) {
             this.messages.send(player, "warp.none");
             return;
@@ -81,7 +81,7 @@ public final class WarpMenu {
 
     /** Asks again: meanwhile there can be more or less of them. */
     private void openGroup(Player player, WarpGroup group, @Nullable Consumer<Player> back) {
-        List<Warp> warps = this.warps.all().stream()
+        List<Warp> warps = this.warps.allFor(player).stream()
                 .filter(warp -> warp.group() != null && warp.group().id().equals(group.id()))
                 .toList();
         Consumer<Player> toAll = clicker -> open(clicker, back);

@@ -23,24 +23,28 @@
  */
 package de.datenente.cyberente.warps;
 
+import java.util.function.Predicate;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.entity.Player;
 import org.jetbrains.annotations.Nullable;
 
 /**
  * A warp that can be used now: its world is loaded.
  *
  * @param group see {@link FixedWarp#group}
+ * @param audience see {@link FixedWarp#audience}
  */
 public record Warp(
         String id,
         Component name,
         Material icon,
         Location place,
-        @Nullable WarpGroup group) {
+        @Nullable WarpGroup group,
+        Predicate<Player> audience) {
 
     public Warp(String id, Component name, Material icon, Location place) {
-        this(id, name, icon, place, null);
+        this(id, name, icon, place, null, player -> true);
     }
 }

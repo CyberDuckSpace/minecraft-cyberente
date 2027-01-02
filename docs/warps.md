@@ -11,4 +11,5 @@ warps.add(new FixedWarp("moon_station", Component.text("Mondstation"), Material.
 
 - **Ort:** wird oft gefragt und muss sofort antworten. Leer heißt, den Warp gibt es gerade nicht.
 - **Gruppe:** ein Knopf im Menü, dahinter ihre Warps. Dieselbe `id` ist dieselbe Gruppe, auch aus verschiedenen Plugins. Mit nur einem Warp steht er direkt im Menü.
+- **Nur für manche:** `.onlyFor(player -> …)`. Für alle anderen gibt es den Warp nicht, weder im Menü noch mit Namen. Figuren aus `/npc create warp` führen trotzdem hin.
 - **Namen** wie bei `/setwarp`. `/warp <name>` und die Vorschläge kennen alle, egal in welcher Gruppe.

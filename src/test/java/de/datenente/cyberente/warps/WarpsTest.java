@@ -41,6 +41,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
+import org.bukkit.entity.Player;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -112,6 +113,18 @@ class WarpsTest {
         this.station = Optional.of(this.here.clone().add(0, 10, 0));
         assertEquals(List.of("station", "alt"), ids());
         assertEquals(74, this.warps.find("station").orElseThrow().place().getY());
+    }
+
+    @Test
+    void aWarpForSomeIsNoneForOthers() {
+        Player friend = mock(Player.class);
+        Player stranger = mock(Player.class);
+        this.warps.add(new FixedWarp("geheim", Component.text("Geheim"), Material.BEACON, () -> Optional.of(this.here))
+                .onlyFor(friend::equals));
+        assertTrue(this.warps.findFor(friend, "Geheim").isPresent());
+        assertTrue(this.warps.findFor(stranger, "geheim").isEmpty());
+        assertTrue(this.warps.allFor(stranger).isEmpty());
+        assertTrue(this.warps.find("geheim").isPresent(), "for NPCs");
     }
 
     @Test

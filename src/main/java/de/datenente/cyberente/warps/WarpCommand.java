@@ -60,16 +60,27 @@ public final class WarpCommand extends Command {
         }
         switch (args.length) {
             case 0 -> this.menu.open(player);
-            case 1 -> this.travel.start(player, args[0]);
+            case 1 -> start(player, args[0]);
             default -> this.messages.send(sender, "common.usage", this.getUsage());
         }
         return true;
+    }
+
+    /** Hidden ones sound like those that do not exist. */
+    private void start(Player player, String name) {
+        if (this.warps.find(name).isPresent()
+                && this.warps.findFor(player, name).isEmpty()) {
+            this.messages.send(player, "warp.unknown", name);
+        } else {
+            this.travel.start(player, name);
+        }
     }
 
     @Override
     public @NotNull List<String> tabComplete(
             @NotNull CommandSender sender, @NotNull String alias, @NotNull String @NotNull [] args) {
         if (args.length != 1) return List.of();
-        return Message.filter(this.warps.all().stream().map(Warp::id).toList(), args[0]);
+        List<Warp> warps = sender instanceof Player player ? this.warps.allFor(player) : this.warps.all();
+        return Message.filter(warps.stream().map(Warp::id).toList(), args[0]);
     }
 }

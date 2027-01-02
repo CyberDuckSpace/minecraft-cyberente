@@ -35,6 +35,7 @@ import java.util.regex.Pattern;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.entity.Player;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -89,9 +90,23 @@ public final class Warps {
         return all;
     }
 
+    /** Those of {@link #all} that this player can use. */
+    public List<Warp> allFor(Player player) {
+        return all().stream().filter(warp -> warp.audience().test(player)).toList();
+    }
+
     public Optional<Warp> find(String name) {
+        return named(all(), name);
+    }
+
+    /** Nothing if it is none for this player, as if it did not exist. */
+    public Optional<Warp> findFor(Player player, String name) {
+        return named(allFor(player), name);
+    }
+
+    private static Optional<Warp> named(List<Warp> warps, String name) {
         String id = normalize(name);
-        return all().stream().filter(warp -> warp.id().equals(id)).findFirst();
+        return warps.stream().filter(warp -> warp.id().equals(id)).findFirst();
     }
 
     /** What {@code /delwarp} can delete, also in worlds that are not loaded. */

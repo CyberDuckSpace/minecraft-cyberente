@@ -24,10 +24,12 @@
 package de.datenente.cyberente.warps;
 
 import java.util.Optional;
+import java.util.function.Predicate;
 import java.util.function.Supplier;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.entity.Player;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -39,13 +41,15 @@ import org.jetbrains.annotations.Nullable;
  * @param place asked often and from any thread, so it must answer at once; empty while it is not there. A blocked place is
  *     replaced by a free one beside it
  * @param group the button in the menu behind which it is, null for the menu itself
+ * @param audience who can use it, asked as often as the place
  */
 public record FixedWarp(
         String id,
         Component name,
         Material icon,
         Supplier<Optional<Location>> place,
-        @Nullable WarpGroup group) {
+        @Nullable WarpGroup group,
+        Predicate<Player> audience) {
 
     public FixedWarp {
         if (!Warps.isValidName(id) || !id.equals(Warps.normalize(id))) {
@@ -58,11 +62,22 @@ public record FixedWarp(
         this(id, name, icon, place, null);
     }
 
+    /** For everybody. */
+    public FixedWarp(
+            String id, Component name, Material icon, Supplier<Optional<Location>> place, @Nullable WarpGroup group) {
+        this(id, name, icon, place, group, player -> true);
+    }
+
     public FixedWarp in(WarpGroup group) {
-        return new FixedWarp(this.id, this.name, this.icon, this.place, group);
+        return new FixedWarp(this.id, this.name, this.icon, this.place, group, this.audience);
+    }
+
+    /** All others neither see it nor can they use its name. An NPC leads there nevertheless. */
+    public FixedWarp onlyFor(Predicate<Player> audience) {
+        return new FixedWarp(this.id, this.name, this.icon, this.place, this.group, audience);
     }
 
     Warp at(Location now) {
-        return new Warp(this.id, this.name, this.icon, now.clone(), this.group);
+        return new Warp(this.id, this.name, this.icon, now.clone(), this.group, this.audience);
     }
 }

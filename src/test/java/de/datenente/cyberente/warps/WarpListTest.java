@@ -39,7 +39,7 @@ class WarpListTest {
     private static final WarpGroup MOON = new WarpGroup("moon", Component.text("Mond"), Material.END_STONE);
 
     private static Warp warp(String id, @Nullable WarpGroup group) {
-        return new Warp(id, Component.text(id), Material.STONE, new Location(null, 0, 64, 0), group);
+        return new Warp(id, Component.text(id), Material.STONE, new Location(null, 0, 64, 0), group, player -> true);
     }
 
     private static List<List<String>> ids(List<WarpList.Entry> entries) {
