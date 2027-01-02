@@ -95,8 +95,8 @@ damit sich später leicht etwas ergänzen lässt (User, 2027-01-01). Was fertig 
 
 1. **Interner Deploy-Server** im PrivateGSM-Netz mit **Dokploy** (User, 2027-01-01). Plan für Ort, Netz und Zugang zuerst dem User zeigen (Skill `privategsm-netzwerk`).
    Wunsch zum Ort (User, 2027-01-02): dort, wo das Panel läuft. Vorschlag: derselbe Host `pve01`, aber eine eigene VM neben dem Panel.
-   **Umzug** (User, 2027-01-02): beide Discord-Bots und die Webseite discord.privategsm.de. Auf dem bisherigen Server (`cs1`) bleiben der frps-Tunnel und die Projekte „serviceio“ und „quick-deployments“.
-   Jeder Umzug braucht eine eigene Freigabe.
+   **Was dort laufen soll** (User, 2027-01-02): beide Discord-Bots, die Webseiten discord.privategsm.de und cookieplanet.de und das Panel. Auf dem bisherigen Server (`cs1`) bleiben der frps-Tunnel und die
+   Projekte „serviceio“ und „quick-deployments“. Jeder Umzug braucht eine eigene Freigabe, das Panel kommt als Letztes.
 2. **[Webseite cookieplanet.de](concepts/website.md)** (User, 2027-01-01, **ganz hinten**): pausiert, ein Anfang liegt im Ordner `minecraft-cyberente-website`.
 
 ### Später: größere Wünsche vom 1. Januar 2027
