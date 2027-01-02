@@ -52,4 +52,4 @@ im Panel. Einträge bleiben 90 Tage: Der Zeitplan „CoreProtect aufräumen“ i
 - **Datenbank:** Zugangsdaten in `plugins/CyberEnte-Core/database.json` (bis Core 6.1.0 `mysql.json`) auf beiden Servern, derselbe Nutzer. Von der Dev-VM aus über
   WireGuard erreichbar (Freigabe User, 2027-01-01). Lesen und Sichern geht, **ändern und löschen nur mit Freigabe**. Dumps nach `~/backups/cyberente-db/`, nie ins Repo.
 - **Geyser-Erweiterung** (`CyberEnte-Space-Geyser.jar`, für `bedrock_cars`) von Hand nach `plugins/Geyser-Spigot/extensions/`, der Updater kennt sie nicht.
-  Auf dem Space-Server liegt die aus 3.2.0. Bei jedem Update von Space mit austauschen.
+  Auf dem Space-Server liegt die aus 3.3.0. Bei jedem Update von Space mit austauschen.
