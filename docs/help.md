@@ -47,8 +47,10 @@ Weitere in der [Hilfe von Space](https://github.com/CyberDuckSpace/minecraft-cyb
 **Deine Sachen**
 
 - Wo du stirbst, steht ein Spielerkopf mit deinen Items und deiner XP.
-- Rechtsklick (Benutzen) öffnet ihn.
-- Abbauen und Explosionen schaden ihm nicht.
+- Abbauen gibt dir alles so zurück, wie du es hattest: jedes Item am alten Platz, Rüstung angezogen.
+- Was du schon wieder trägst, bleibt. Was dann keinen Platz hat, liegt neben dir.
+- Rechtsklick (Benutzen) öffnet ihn nur.
+- 30 Minuten lang darfst nur du ihn abbauen, danach jeder. Deine Party darf es auch, wenn du das in `/settings` einschaltest.
 
 **Befehle**
 

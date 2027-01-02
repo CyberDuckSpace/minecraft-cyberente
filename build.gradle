@@ -156,7 +156,7 @@ tasks.register("serverTest", xyz.jpenilla.runpaper.task.RunServer) {
             new File(folder, "config/paper-global.yml").text = "threaded-regions:\n  threads: 4\n"
         }
         // As the core left it when friends and the blindness were there
-        def settings = [configVersion: 1, friends: [enabled: true], blindness: [enabled: false]]
+        def settings = [configVersion: 1, friends: [enabled: true], blindness: [enabled: false], party: [enabled: true]]
         if (database != null) {
             def (host, port) = database.split(":")
             new File(data, "mysql.json").text = groovy.json.JsonOutput.toJson(

@@ -269,6 +269,27 @@ final class TestPlayer implements AutoCloseable {
                 hit);
     }
 
+    /** Starts to dig at the block; in the creative mode it is broken at once. On his thread. */
+    void hit(Block block) throws ReflectiveOperationException {
+        dig(block, "START_DESTROY_BLOCK");
+    }
+
+    /** Says that he is done with the block. If that is too early, the game goes on until it breaks. On his thread. */
+    void finish(Block block) throws ReflectiveOperationException {
+        dig(block, "STOP_DESTROY_BLOCK");
+    }
+
+    private void dig(Block block, String action) throws ReflectiveOperationException {
+        String packet = NETWORK + "protocol.game.ServerboundPlayerActionPacket";
+        Object dig = create(
+                packet,
+                constant(packet + "$Action", action),
+                create("net.minecraft.core.BlockPos", block.getX(), block.getY(), block.getZ()),
+                constant("net.minecraft.core.Direction", "UP"),
+                0);
+        call(listener(), "handlePlayerAction", dig);
+    }
+
     /** Left click on a slot of the open window. On his thread. */
     void click(int slot) throws ReflectiveOperationException {
         click(slot, "PICKUP");

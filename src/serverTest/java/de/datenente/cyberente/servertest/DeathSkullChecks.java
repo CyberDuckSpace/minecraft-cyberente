@@ -30,6 +30,7 @@ import de.datenente.cyberente.CyberEnte;
 import de.datenente.cyberente.CyberEnteServices;
 import de.datenente.cyberente.configuration.FileConfig;
 import de.datenente.cyberente.features.Feature;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
@@ -39,6 +40,7 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.block.Block;
+import org.bukkit.block.BlockState;
 import org.bukkit.block.Skull;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.ExperienceOrb;
@@ -51,13 +53,15 @@ import org.bukkit.plugin.java.JavaPlugin;
 /** The head after a death: whose it is, what is in it, who gets it, and when there is none. */
 final class DeathSkullChecks {
 
-    private static final ItemStack DIAMONDS = ItemStack.of(Material.DIAMOND, 5);
-    private static final ItemStack HELMET = ItemStack.of(Material.IRON_HELMET);
-    private static final ItemStack SHIELD = ItemStack.of(Material.SHIELD);
-    private static final List<ItemStack> ITEMS = List.of(DIAMONDS, HELMET, SHIELD);
-    private static final int LEVEL = 10;
+    static final ItemStack DIAMONDS = ItemStack.of(Material.DIAMOND, 5);
+    static final ItemStack HELMET = ItemStack.of(Material.IRON_HELMET);
+    static final ItemStack SHIELD = ItemStack.of(Material.SHIELD);
+    static final List<ItemStack> ITEMS = List.of(DIAMONDS, HELMET, SHIELD);
+    static final int LEVEL = 10;
     /** Another region on Folia. */
     private static final int FAR = 3000;
+
+    private static final int CRATER = 8;
 
     private final CyberEnteServerTest test;
     private final CyberEnteServices services;
@@ -68,24 +72,25 @@ final class DeathSkullChecks {
     }
 
     /** @param block where he dies, on the ground and free */
-    private record Stage(TestPlayer owner, TestPlayer finder, Block block) {}
+    record Stage(TestPlayer owner, TestPlayer finder, Block block) {}
 
     @FunctionalInterface
-    private interface Scene {
+    interface Scene {
         void play(Stage stage) throws Exception;
     }
 
     void run() {
         check("death: the head of the player holds all items and the XP", this::keepsEverything);
-        check("death: the head cannot be broken or blown up", this::isProtected);
+        check("death: nobody else can break the head, and nothing blows it up", this::isProtected);
         check("death: whoever opens the head gets items and XP once", this::givesOnce);
         check("death: whoever travels away with the head open leaves the rest there", this::keepsTheRestInPlace);
         check("death: the head goes to the next free block", this::findsAFreeBlock);
         check("death: no head if the items are kept", this::leavesKeptItems);
         check("death: without the feature the items drop", this::dropsWithoutTheFeature);
+        new SkullBreakChecks(this.test, this.services, this).run();
     }
 
-    private void check(String name, Scene scene) {
+    void check(String name, Scene scene) {
         this.test.check(name, () -> {
             this.test.switches(this.services, Feature.DEATH_SKULL, true);
             try (TestPlayer owner = TestPlayer.joined(this.test, "SkullOwner");
@@ -170,12 +175,16 @@ final class DeathSkullChecks {
     private void isProtected(Stage stage) throws Exception {
         stage.owner.die();
         stage.finder.act(() -> {
-            isTrue(!stage.finder.player().breakBlock(stage.block), "broken");
+            isTrue(!stage.finder.player().breakBlock(stage.block), "broken by somebody else");
             Location beside = stage.block.getLocation().add(-0.5, 0.5, 0.5);
             Block victim = stage.block.getRelative(-1, 0, 0);
             victim.setType(Material.DIRT);
+            List<BlockState> ground = ground(stage.block);
             stage.block.getWorld().createExplosion(beside.add(-1, 0, 0), 4, false, true);
             isTrue(victim.getType().isAir(), "the explosion does nothing");
+            // The next checks need something to stand on
+            ground.forEach(state -> state.update(true, false));
+            victim.setType(Material.AIR);
             isTrue(stage.block.getType() == Material.PLAYER_HEAD, "blown up");
             stage.finder.rightClick(stage.block);
             holdsAll(stage.finder.window());
@@ -183,6 +192,20 @@ final class DeathSkullChecks {
             isTrue(!stage.finder.player().breakBlock(stage.block), "broken while it is open");
             return true;
         });
+    }
+
+    /** What the explosion can reach below the head. */
+    private static List<BlockState> ground(Block block) {
+        List<BlockState> ground = new ArrayList<>();
+        for (int x = -CRATER; x <= CRATER; x++) {
+            for (int z = -CRATER; z <= CRATER; z++) {
+                for (int down = 1; down <= CRATER; down++) {
+                    if (block.getY() - down < block.getWorld().getMinHeight()) break;
+                    ground.add(block.getRelative(x, -down, z).getState());
+                }
+            }
+        }
+        return ground;
     }
 
     private void givesOnce(Stage stage) throws Exception {
@@ -281,16 +304,16 @@ final class DeathSkullChecks {
     }
     // endregion
 
-    private static JavaPlugin plugin() {
+    static JavaPlugin plugin() {
         return JavaPlugin.getPlugin(CyberEnte.class);
     }
 
-    private static <T extends Entity> Collection<T> near(Block block, Class<T> kind) {
+    static <T extends Entity> Collection<T> near(Block block, Class<T> kind) {
         return block.getWorld().getNearbyEntitiesByType(kind, block.getLocation(), 8);
     }
 
     /** Only what he had: the animals around drop things, too. */
-    private static List<ItemStack> onGround(Block block) {
+    static List<ItemStack> onGround(Block block) {
         return near(block, Item.class).stream()
                 .map(Item::getItemStack)
                 .filter(item -> ITEMS.stream().anyMatch(item::isSimilar))

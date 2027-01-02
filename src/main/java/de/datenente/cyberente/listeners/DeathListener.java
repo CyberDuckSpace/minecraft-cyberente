@@ -32,7 +32,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.PlayerDeathEvent;
 
-/** Tells the player where they died and counts the death. The skull: {@link DeathSkullListener}. */
+/** Tells the player where they died and counts the death. The skull: {@link de.datenente.cyberente.deathskull.DeathSkulls}. */
 public class DeathListener implements Listener {
 
     final Databases databases;

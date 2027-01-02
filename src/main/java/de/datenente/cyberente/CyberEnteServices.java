@@ -28,11 +28,11 @@ import de.datenente.cyberente.commands.help.HelpTopics;
 import de.datenente.cyberente.core.CoreConfig;
 import de.datenente.cyberente.core.CyberEnteCore;
 import de.datenente.cyberente.deathmessages.DeathMessages;
+import de.datenente.cyberente.deathskull.DeathSkulls;
 import de.datenente.cyberente.features.Feature;
 import de.datenente.cyberente.features.Switches;
 import de.datenente.cyberente.friends.Friends;
 import de.datenente.cyberente.invsee.InvseeListener;
-import de.datenente.cyberente.listeners.DeathSkullListener;
 import de.datenente.cyberente.listeners.SignColorListener;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.places.MainSpawn;
@@ -124,7 +124,7 @@ public final class CyberEnteServices {
     private @Nullable InvseeListener invseeListener;
 
     StairSittingListener stairSittingListener;
-    DeathSkullListener deathSkullListener;
+    private DeathSkulls deathSkulls;
     SignColorListener signColorListener;
     GodMode godMode;
     SilentContainers silentContainers;
@@ -208,7 +208,7 @@ public final class CyberEnteServices {
 
     private void startListeners() {
         ListenerSetup.Result listeners = new ListenerSetup(this.plugin, this).register();
-        this.deathSkullListener = listeners.deathSkulls();
+        this.deathSkulls = listeners.deathSkulls();
         this.stairSittingListener = listeners.stairSitting();
         this.signColorListener = listeners.signColors();
         this.travelFade = listeners.travelFade();
@@ -268,8 +268,8 @@ public final class CyberEnteServices {
         if (this.invseeListener != null && this.core.getPlatform().supportsWorldEntityIteration()) {
             safely("invsee", this.invseeListener::stop);
         }
-        if (this.deathSkullListener != null) {
-            safely("death inventory save", this.deathSkullListener::saveOpenInventories);
+        if (this.deathSkulls != null) {
+            safely("death inventory save", this.deathSkulls::saveOpen);
         }
         if (this.stairSittingListener != null) safely("seat cleanup", this.stairSittingListener::clean);
         if (this.silentContainers != null && this.core.getPlatform().supportsWorldEntityIteration()) {

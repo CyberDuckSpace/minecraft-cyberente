@@ -24,6 +24,10 @@
 package de.datenente.cyberente;
 
 import de.datenente.cyberente.core.CyberEnteCore;
+import de.datenente.cyberente.deathskull.DeathSkulls;
+import de.datenente.cyberente.deathskull.SkullGuard;
+import de.datenente.cyberente.deathskull.SkullListener;
+import de.datenente.cyberente.deathskull.SkullSharing;
 import de.datenente.cyberente.features.Feature;
 import de.datenente.cyberente.features.Switches;
 import de.datenente.cyberente.invsee.InvseeListener;
@@ -42,6 +46,7 @@ import de.datenente.cyberente.updater.JavaUpdateHttp;
 import de.datenente.cyberente.welcome.NewestMod;
 import de.datenente.cyberente.welcome.WelcomeListener;
 import java.util.Optional;
+import java.util.function.BooleanSupplier;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
 
@@ -50,7 +55,7 @@ final class ListenerSetup {
 
     /** What commands, other plugins and the shutdown need again. */
     record Result(
-            DeathSkullListener deathSkulls,
+            DeathSkulls deathSkulls,
             StairSittingListener stairSitting,
             SignColorListener signColors,
             TravelFade travelFade,
@@ -85,9 +90,7 @@ final class ListenerSetup {
         // Counts the deaths in any case
         this.services.listen(
                 new DeathListener(this.core.getDatabases(), this.messages, this.features.when(Feature.DEATH_LOCATION)));
-        DeathSkullListener deathSkulls =
-                new DeathSkullListener(this.plugin, this.messages, this.features.when(Feature.DEATH_SKULL));
-        this.services.listen(deathSkulls);
+        DeathSkulls deathSkulls = deathSkulls();
         StairSittingListener stairSitting = stairSitting();
         SignColorListener signColors =
                 new SignColorListener(this.plugin, this.taskScheduler, this.features.when(Feature.SIGNS));
@@ -124,6 +127,19 @@ final class ListenerSetup {
         listenWhile(Feature.AFK, new MoveListener(this.services.getAfkDetector()));
         // It cancels every change to another game mode than survival and all game rules
         listenWhile(Feature.CHEAT_BLOCK, new CheatBlockListener(this.messages));
+    }
+
+    private DeathSkulls deathSkulls() {
+        BooleanSupplier enabled = this.features.when(Feature.DEATH_SKULL);
+        SkullSharing sharing = new SkullSharing(this.core::getParties);
+        sharing.addTo(this.core.getSettingStore(), this.core.getPlayerSettings(), this.messages, enabled);
+        DeathSkulls skulls =
+                new DeathSkulls(this.plugin.getDataFolder().toPath(), this.plugin.getLogger(), this.messages, sharing);
+        skulls.recover();
+        this.services.listen(sharing);
+        this.services.listen(new SkullGuard(skulls));
+        this.services.listen(new SkullListener(skulls, enabled));
+        return skulls;
     }
 
     private StairSittingListener stairSitting() {
