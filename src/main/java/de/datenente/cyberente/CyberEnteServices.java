@@ -187,7 +187,7 @@ public final class CyberEnteServices {
         this.helpTopics = commands.helpTopics();
         this.help = commands.help();
 
-        new CoreConnection(this, this.plugin.getLogger()).connect(commands);
+        new CoreConnection(this, this.plugin).connect(commands);
 
         // Special Features
         this.playTime.startPlayTimeTask();

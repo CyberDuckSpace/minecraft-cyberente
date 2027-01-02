@@ -31,6 +31,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.BiConsumer;
 import java.util.function.BooleanSupplier;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
@@ -91,6 +92,7 @@ public class Vanish implements Listener {
     final NamespacedKey key;
 
     private volatile Runnable changed = () -> {};
+    private volatile BiConsumer<Player, Boolean> refreshed = (player, vanished) -> {};
     private volatile Turn turn = (player, vanished, at) -> {};
     final Set<UUID> vanished = ConcurrentHashMap.newKeySet();
     /** When an online player vanished or became visible again; not for those who are as they joined. */
@@ -117,6 +119,11 @@ public class Vanish implements Listener {
     /** @param listener called on the thread of a player after he was hidden or shown */
     public void onChange(Runnable listener) {
         this.changed = listener;
+    }
+
+    /** @param listener called on the thread of a player whether he is hidden now, also when he joins */
+    public void onRefresh(BiConsumer<Player, Boolean> listener) {
+        this.refreshed = listener;
     }
 
     public void onTurn(Turn listener) {
@@ -219,6 +226,7 @@ public class Vanish implements Listener {
         subject.setCollidable(!hidden);
         subject.setAffectsSpawning(!hidden);
         subject.setSleepingIgnored(hidden);
+        this.refreshed.accept(subject, hidden);
         for (Player viewer : Bukkit.getOnlinePlayers()) {
             if (viewer.equals(subject)) continue;
             show(viewer, subject);

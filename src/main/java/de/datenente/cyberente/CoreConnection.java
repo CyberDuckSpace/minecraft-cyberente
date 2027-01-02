@@ -23,6 +23,8 @@
  */
 package de.datenente.cyberente;
 
+import de.datenente.cyberente.adminmodes.AdminMode;
+import de.datenente.cyberente.adminmodes.ModeColor;
 import de.datenente.cyberente.commands.help.HelpPlugin;
 import de.datenente.cyberente.commands.help.HelpTopics;
 import de.datenente.cyberente.core.CoreConfig;
@@ -39,8 +41,8 @@ import de.datenente.cyberente.staff.marks.MarkLines;
 import de.datenente.cyberente.staff.marks.MarkView;
 import de.datenente.cyberente.staff.marks.StaffMarks;
 import java.util.function.BooleanSupplier;
-import java.util.logging.Logger;
 import org.bukkit.Bukkit;
+import org.bukkit.plugin.Plugin;
 
 /**
  * Tells the core what it shows and asks: its commands and topics in the help, the servers in the menu, AFK and vanish;
@@ -49,16 +51,16 @@ import org.bukkit.Bukkit;
 final class CoreConnection {
 
     private final CyberEnteServices services;
-    private final Logger logger;
+    private final Plugin plugin;
     private final CyberEnteCore core;
     private final Switches<Feature> features;
     private final GodMode godMode;
     private final Vanish vanish;
 
     /** @param services with the listeners already registered */
-    CoreConnection(CyberEnteServices services, Logger logger) {
+    CoreConnection(CyberEnteServices services, Plugin plugin) {
         this.services = services;
-        this.logger = logger;
+        this.plugin = plugin;
         this.core = services.getCore();
         this.features = services.getFeatures();
         this.godMode = services.getGodMode();
@@ -75,13 +77,15 @@ final class CoreConnection {
                 .use(player -> afk.getAsBoolean() ? afkDetector.status(player.getUniqueId()) : AfkState.isIdle(player));
         this.core.getNetwork().hidePlayers(this.vanish::isVanished);
         connectMarks();
+        AdminMode vanished = new AdminMode(this.services.getMessages().text("vanish.mode"), ModeColor.ADMIN);
+        this.vanish.onRefresh(this.core.getAdminModes().add(this.plugin, vanished)::show);
     }
 
     private void connectHelp(CommandSetup.Result commands) {
         commands.help().addCommands(HelpPlugin.CORE, this.core.getCommands());
         commands.help().addRoot(HelpPlugin.CORE, this.core.getRootCommand());
         HelpTopics topics = commands.helpTopics();
-        topics.add(CyberEnteCore.class, this.logger);
+        topics.add(CyberEnteCore.class, this.plugin.getLogger());
         topics.showWhile("money", () -> this.core.getMoney().isPresent());
         topics.feature(
                 "bank",
