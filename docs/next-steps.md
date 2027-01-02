@@ -28,7 +28,16 @@ Entschieden vom User am 2027-01-02. **Erst der alte Plan: 1 bis 5 zusammen bauen
 | **14. Bases von Spielern** | `/base` mit Freunden und Werbung (K) |
 | **15. Webseite** | cookieplanet.de mit Verwaltung und Chat (F2), AGB beim ersten Join (J) |
 
-**Nebenher, ohne feste Stufe:** Deploy-Server (F1, der Plan dafür kommt als Nächstes), Minecraft 26.4, Umbau und Doku (A), Menüs auf Bedrock (E).
+**Nebenher, ohne feste Stufe:** Deploy-Server (F1, der Plan liegt beim User zur Freigabe), Minecraft 26.4, Umbau und Doku (A), Menüs auf Bedrock (E).
+
+### Entscheiden nach dem Update
+
+Gebaut ist jeweils die erste Variante, bis der User anders entscheidet.
+
+- **Runden:** Jeder bringt seine Sachen aus dem Spielmodus mit, oder alle fangen mit leeren Händen an?
+- **„Letzter Überlebender“:** Wer wartet, bis die Zeit um ist, teilt den Topf, oder die Startinsel zerfällt nach und nach?
+- **Neue Runden:** nur auf der Tafel und im Menü, oder auch im Chat?
+- **Startpaket:** einmal für alle, die das Tutorial machen, auch für alte Spieler und wer alles überspringt, oder nur für neue? Mit Startgeld und täglichem Geld hat ein Neuer am ersten Tag rund 210 Coins.
 
 ## Beim Spielen aufgefallen
 
