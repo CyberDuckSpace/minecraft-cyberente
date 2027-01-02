@@ -15,6 +15,8 @@ Karte (BlueMap) und Statistik (Plan) auf einer eigenen Seite, aufgeräumter als 
 - **Öffentlich:** Status und Adressen, Karte mit den Spielern live, Bestenlisten, Spielerprofile.
 - **Code:** eigenes privates Repo `minecraft-cyberente-website`. Die übrigen Repos bleiben öffentlich.
 - **Adminbereich:** Anmeldung über authentik. Er kann mindestens die [Whitelist](https://github.com/CyberDuckSpace/minecraft-cyberente-core/blob/master/docs/whitelist.md) bearbeiten, Core ist dafür vorbereitet (`source` = `WEBSITE`).
+- **Server verwalten** (User, 2027-01-02): Beide Server lassen sich im Adminbereich verwalten.
+- **Chat** (User, 2027-01-02): Man liest den Chat der Server mit und schreibt selbst. Er sieht aus wie WhatsApp, mit Sprechblasen, die man anklicken kann.
 - **Einrichtung** über einen Assistenten beim ersten Start, der User richtet damit selbst ein.
 
 ## Vorschläge, noch nicht bestätigt
@@ -22,9 +24,11 @@ Karte (BlueMap) und Statistik (Plan) auf einer eigenen Seite, aufgeräumter als 
 - **Technik:** Next.js mit TypeScript, `mysql2` ohne ORM, `openid-client` für authentik, `zod`, Live-Daten über Server-Sent Events. GitHub Actions baut das Docker-Image, nicht cs1.
 - Assistent mit Einmal-Code aus dem Log, danach gesperrt.
 - Eigener Datenbank-Nutzer: lesen, schreiben nur an der Whitelist.
-- Im Adminbereich auch Spielersuche, volle Plan-Ansicht und ein Protokoll der Änderungen, aber keine Serverkonsole.
+- Im Adminbereich auch Spielersuche, volle Plan-Ansicht und ein Protokoll der Änderungen.
 - Nie öffentlich: IP-Adressen, Herkunft, Chat.
 
 ## Vor dem Bauen klären
 
+- Was „verwalten“ umfasst: starten, stoppen, Konsole, Spieler kicken und bannen? Alles nur für Admins, mit Protokoll.
+- Wer den Chat auf der Webseite lesen und dort schreiben darf: nur Admins oder auch angemeldete Spieler? Bisher vorgeschlagen: nie öffentlich.
 - Ob Spieler ihr Profil selbst verbergen können. Bis dahin blenden Admins einzelne Spieler aus.

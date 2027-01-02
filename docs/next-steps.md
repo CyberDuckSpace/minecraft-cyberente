@@ -90,7 +90,7 @@ damit sich später leicht etwas ergänzen lässt (User, 2027-01-01). Was fertig 
    **Was dort laufen soll** (User, 2027-01-02): beide Discord-Bots, die Webseiten discord.privategsm.de und cookieplanet.de und das Panel. Auf dem bisherigen Server (`cs1`) bleiben der frps-Tunnel und die
    Projekte „serviceio“ und „quick-deployments“. Jeder Umzug braucht eine eigene Freigabe, das Panel kommt als Letztes.
    Danach läuft der Verkehr zwischen Bots, Webseiten und Panel nur noch intern. Zugänge von `cs1` zum Panel, die dann niemand mehr braucht, schließen.
-2. **[Webseite cookieplanet.de](concepts/website.md)** (User, 2027-01-01, **ganz hinten**): pausiert, ein Anfang liegt im Ordner `minecraft-cyberente-website`.
+2. **[Webseite cookieplanet.de](concepts/website.md)** (User, 2027-01-01, **ganz hinten**): pausiert, ein Anfang liegt im Ordner `minecraft-cyberente-website`. Mit Verwaltung beider Server und Chat.
 
 ### Später: größere Wünsche vom 1. Januar 2027
 
