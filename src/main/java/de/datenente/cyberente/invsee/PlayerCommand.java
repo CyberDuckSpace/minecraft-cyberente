@@ -38,6 +38,7 @@ import de.datenente.cyberente.invsee.InventoryServers.Chosen;
 import de.datenente.cyberente.invsee.InvseeWindow.Target;
 import de.datenente.cyberente.messages.ChatList;
 import de.datenente.cyberente.messages.Messages;
+import de.datenente.cyberente.messages.TextClicks;
 import de.datenente.cyberente.modes.PlayMode;
 import de.datenente.cyberente.modes.PlayModes;
 import de.datenente.cyberente.scheduler.TaskScheduler;
@@ -224,7 +225,7 @@ public final class PlayerCommand extends Command implements TreeCommand {
 
     private void ask(CommandSender sender, String key, String who) {
         String command = "/" + this.getName() + " " + who + " " + CLEAR + " " + CONFIRM;
-        sender.sendMessage(this.messages.text(key, who, command).clickEvent(ClickEvent.suggestCommand(command)));
+        sender.sendMessage(TextClicks.whole(this.messages.text(key, who, command), ClickEvent.suggestCommand(command)));
     }
 
     /** @param target null for everybody */
