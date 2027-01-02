@@ -41,7 +41,7 @@ nach einem Update auf dem Space-Server einschalten, auf dem CyberEnte-Server aus
 
 ## CoreProtect
 
-Läuft seit 2027-01-02 auf dem CyberEnte-Server (User): zeichnet Blöcke und Kisten auf, `/co inspect` zeigt den Verlauf. Soll eine eigene Datenbank auf dem Datenbank-Server bekommen.
+Läuft seit 2027-01-02 auf dem CyberEnte-Server (User): zeichnet Blöcke und Kisten auf, `/co inspect` zeigt den Verlauf. Es speichert in der eigenen Datenbank `s6_coreprotect`, der Zugang steht im Panel.
 Auf dem Space-Server ist es nicht.
 
 ## Zugang
