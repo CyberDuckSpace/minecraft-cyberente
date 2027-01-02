@@ -95,6 +95,7 @@ damit sich später leicht etwas ergänzen lässt (User, 2027-01-01). Was fertig 
 
 1. **Interner Deploy-Server** im PrivateGSM-Netz mit **Dokploy** (User, 2027-01-01). Plan für Ort, Netz und Zugang zuerst dem User zeigen (Skill `privategsm-netzwerk`).
    Wunsch zum Ort (User, 2027-01-02): dort, wo das Panel läuft. Vorschlag: derselbe Host `pve01`, aber eine eigene VM neben dem Panel.
+   Danach die Programme vom bisherigen Dokploy-Server dorthin umziehen, außer denen aus dem Projekt „serviceio“ (User, 2027-01-02). Jeder Umzug braucht eine eigene Freigabe.
 2. **[Webseite cookieplanet.de](concepts/website.md)** (User, 2027-01-01, **ganz hinten**): pausiert, ein Anfang liegt im Ordner `minecraft-cyberente-website`.
 
 ### Später: größere Wünsche vom 1. Januar 2027
