@@ -85,11 +85,13 @@ final class CommandTextChecks {
 
     /** What is written like a command, but the server does not know it, or not all of it. */
     private static void broken(Component text, List<String> found) {
+        // Some have a click of their own around them
+        if (text.clickEvent() != null) return;
         String plain = PlainTextComponentSerializer.plainText().serialize(text);
         boolean isCommand = NamedTextColor.YELLOW.equals(text.color()) && plain.matches("/[a-z].*");
         if (!isCommand) {
             text.children().forEach(child -> broken(child, found));
-        } else if (text.clickEvent() == null && !isClickable(text.children(), plain)) {
+        } else if (!isClickable(text.children(), plain)) {
             found.add(plain);
         }
     }
