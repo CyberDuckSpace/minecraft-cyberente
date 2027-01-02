@@ -14,6 +14,14 @@ passt. Erledigtes entfernen. Alles zu Welten, Fahrzeugen und Missionen steht in 
 | Schalter (ADR-057) | Quick Actions nach dem Neustart, Schild-Farben beim Umschalten |
 | `/back` und Reisen | wie lange es dunkel sein soll ([travel.md](travel.md)) |
 
+## Space 3.1.0
+
+- **Größere Space Station:** zweiter Ring, Handelshalle, Halle der Basen, Trainingshalle, Terrasse für Runden und äußere Landeplätze. Findet man sich zurecht?
+- **Parkhilfe:** Kommt der Hinweis rechtzeitig, und landet das Schiff ruhig? Auch auf Bedrock.
+- **Zeichen über den NPCs** und **Münze** hinter Beträgen: gut zu lesen, Java und Bedrock?
+- **Fridolins Führung:** überspringen, abbrechen, am letzten Halt weitermachen.
+- **Teichrennen:** Das Boot schwimmt, man kann einsteigen und fahren.
+
 ## Fahrzeuge
 
 - Fliegt die Hupe mit, und klingen die Motorgeräusche angenehm?

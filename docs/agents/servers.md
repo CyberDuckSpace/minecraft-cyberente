@@ -39,6 +39,11 @@ nach einem Update auf dem Space-Server einschalten, auf dem CyberEnte-Server aus
 - **Neue Welt auf der Karte:** Datei unter `plugins/BlueMap/maps/` auf **beiden** Servern mit demselben Namen (`space_…`, `cyberente_…`) und `storage: "sql"`. Nur der Server mit der Welt
   bekommt `world` und `dimension`, beim anderen bleiben sie auskommentiert. Danach auf beiden `bluemap reload`. Alle Welten von Space liegen im Ordner `space_station`.
 
+## CoreProtect
+
+Läuft seit 2027-01-02 auf dem CyberEnte-Server (User): zeichnet Blöcke und Kisten auf, `/co inspect` zeigt den Verlauf. Es speichert in der eigenen Datenbank `s6_coreprotect`, der Zugang steht im Panel.
+Auf dem Space-Server ist es nicht.
+
 ## Zugang
 
 - **Panel:** Client-API von `panel.privategsm.de`, der Schlüssel liegt auf der Dev-VM. Hoch- und Herunterladen geht über den WireGuard-Tunnel der VM

@@ -1,9 +1,9 @@
 # Nächste Schritte
 
-Stand: 2027-01-01. Nur Plan und Stand; was im Spiel noch zu prüfen ist, steht in [open-checks.md](open-checks.md).
+Stand: 2027-01-02. Nur Plan und Stand; was im Spiel noch zu prüfen ist, steht in [open-checks.md](open-checks.md).
 Auf „Was sind die nächsten Punkte?“ gilt diese Liste, je Thema von oben nach unten. Erledigtes entfernen.
 
-Veröffentlicht: CyberEnte **6.0.0**, Core **7.0.0**, Space **3.0.0**, Resource Pack **7.0.0**, Java-Addon **2.5.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
+Veröffentlicht: CyberEnte **6.1.0**, Core **7.1.0**, Space **3.1.0**, Resource Pack **7.1.0**, Java-Addon **2.5.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
 
 ## Beim Spielen aufgefallen
 
@@ -11,7 +11,6 @@ Der User spielt und sagt, was nicht passt; hier steht es gesammelt für die spä
 
 | Wo | Was | Stand |
 |---|---|---|
-| Teichrennen | Das geliehene Boot sinkt auf den Grund, niemand kann einsteigen | im Quellcode behoben, kommt nach den Tests mit dem nächsten Update |
 | Teichrennen | Das Boot ist ein normales Eichenboot. Es soll ein eigenes 3D-Modell sein: ein Entenboot, das zur Stadt passt | offen |
 | Teichrennen | Das Boot liegt falsch ausgerichtet am Steg: Es schaut nach Süden zum Steg, das erste Tor liegt im Osten | offen |
 | Teichrennen | Man erkennt nicht, welches Tor als nächstes kommt. Bisher nur grüne Funken über den zwei Bojen und „Tor 2/4“ über der Hotbar. Gewünscht: vor dem Spieler ein Text oder Symbol (zum Beispiel ein Pfeil), das in die Richtung zeigt | offen |
@@ -49,7 +48,6 @@ Der User spielt und sagt, was nicht passt; hier steht es gesammelt für die spä
 | Quakenburg | **Fehler:** Die Briefkästen sind Bienenstöcke, deshalb zeigt InteractionVisualizer daran Honig und Bienen an. In der Stadt ausblenden oder einen anderen Block nehmen | offen |
 | Hilfe | Die Bücher der Hilfe sollen viel besser gruppiert sein: mehrere Abschnitte je Buch, das Wichtigste zuerst und auf einen Blick, kein Fließtext | offen |
 | Upgrade-Bank | „Du hast nichts dabei, was sich hier ausbauen lässt. Hilfe: `/cyberente help suit`“: Der Befehl steht nur da, man kann ihn nicht anklicken. Gilt für alle Texte, in denen ein Befehl steht | offen |
-| Quakenburg | Rechtsklick auf ein Schild sagt „Hier ist alles geschützt. `/build` …“, obwohl man nur lesen will | im Quellcode behoben, kommt nach den Tests mit dem nächsten Update |
 
 ## Reihenfolge
 
@@ -59,21 +57,16 @@ damit sich später leicht etwas ergänzen lässt (User, 2027-01-01). Was fertig 
 
 ### A. Server und Technik
 
-1. **Warnung bei unpassenden Versionen** und die kleinen Funde der Code-Prüfung: gebaut, kommen mit dem nächsten Update. Dazu lassen sich Lasergewehr, Bohrer und Bergbaulaser wieder an der
-   Werkbank herstellen, und das Med-Kit heilt auf Bedrock auch beim Tippen in die Luft.
-2. **[Minecraft 26.4](minecraft-26.4.md) vorbereiten:** Plugins gegen die Beta testen, Java-Mod und Packs anpassen. Die Server wechseln erst, wenn der User Bescheid sagt.
-3. **Umbau** ([Funde](findings.md)): gemeinsamer Ablauf für das Bauen in Welten, Platz der Seitenleiste über Core, große Klassen teilen (`Car`, `Fleet` und `Ship` erst nach Thema D1),
+1. **[Minecraft 26.4](minecraft-26.4.md) vorbereiten:** Plugins gegen die Beta testen, Java-Mod und Packs anpassen. Die Server wechseln erst, wenn der User Bescheid sagt.
+2. **Umbau** ([Funde](findings.md)): gemeinsamer Ablauf für das Bauen in Welten, Platz der Seitenleiste über Core, große Klassen teilen (`Car`, `Fleet` und `Ship` nach der Parkhilfe, jetzt möglich),
    Tauschgeschäfte zusammenlegen.
-4. **Tokens sparen:** große Doku nach Themen teilen, kurze Testausgaben, Skill `cyberente`.
+3. **Tokens sparen:** große Doku nach Themen teilen, kurze Testausgaben, Skill `cyberente`.
 
 ### B. Space Station und Spiele
 
-1. **Zeichen über jedem NPC** und **Münze hinter jedem Betrag:** gebaut, kommen mit dem nächsten Update (Core 7.1.0, Space 3.1.0, Pack 7.1.0), auch für Bank und Auktionator.
-2. **[Größere Space Station](concepts/space-station.md):** gebaut, wird beim nächsten Update angebaut. Offen: Tafel mit neuen Angeboten in der Handelshalle.
-3. **Fridolins Führung** (User, 2027-01-01): Rechtsklick überspringt einen Halt, Schlagen bricht ab, beides nach einer Nachfrage. Beim nächsten Mal geht es beim letzten Halt weiter
-   oder bei einem, den man wählt. Gebaut, kommt mit dem nächsten Update.
-4. **[Runden mit Einsatz](concepts/game-modes.md)** in Lucky Block und Zufallsrezepten.
-5. **[Tutorial](concepts/tutorial.md):** Kamerafahrten und kleine Aufgaben, braucht die neue Station.
+1. **Tafel mit neuen Angeboten** in der Handelshalle der [Space Station](concepts/space-station.md).
+2. **[Runden mit Einsatz](concepts/game-modes.md)** in Lucky Block und Zufallsrezepten.
+3. **[Tutorial](concepts/tutorial.md):** Kamerafahrten und kleine Aufgaben auf der neuen Station.
 
 ### C. Basen
 
@@ -83,8 +76,7 @@ damit sich später leicht etwas ergänzen lässt (User, 2027-01-01). Was fertig 
 
 ### D. Fahrzeuge und Verkehr
 
-1. **Parkhilfe für Raumschiffe** (User, 2027-01-01): gebaut, kommt mit dem nächsten Update. Nicht für Flugzeuge.
-2. **Öffentliche Verkehrsmittel** (Idee, User, 2027-01-01, **ganz hinten**): zum Beispiel Bus, Zug, eventuell Flugzeug. Einige Strecken entstehen von selbst, weitere legen Admins in einem
+1. **Öffentliche Verkehrsmittel** (Idee, User, 2027-01-01, **ganz hinten**): zum Beispiel Bus, Zug, eventuell Flugzeug. Einige Strecken entstehen von selbst, weitere legen Admins in einem
    eigenen Menü an. Braucht vorher ein Konzept.
 
 ### E. Bedrock
@@ -94,7 +86,11 @@ damit sich später leicht etwas ergänzen lässt (User, 2027-01-01). Was fertig 
 ### F. Deploy-Server und Webseite
 
 1. **Interner Deploy-Server** im PrivateGSM-Netz mit **Dokploy** (User, 2027-01-01). Plan für Ort, Netz und Zugang zuerst dem User zeigen (Skill `privategsm-netzwerk`).
-2. **[Webseite cookieplanet.de](concepts/website.md)** (User, 2027-01-01, **ganz hinten**): pausiert, ein Anfang liegt im Ordner `minecraft-cyberente-website`.
+   Wunsch zum Ort (User, 2027-01-02): dort, wo das Panel läuft. Vorschlag: derselbe Host `pve01`, aber eine eigene VM als zusätzlicher Server nur für Deploy.
+   **Was dort laufen soll** (User, 2027-01-02): beide Discord-Bots, die Webseiten discord.privategsm.de und cookieplanet.de und das Panel. Auf dem bisherigen Server (`cs1`) bleiben der frps-Tunnel und die
+   Projekte „serviceio“ und „quick-deployments“. Jeder Umzug braucht eine eigene Freigabe, das Panel kommt als Letztes.
+   Danach läuft der Verkehr zwischen Bots, Webseiten und Panel nur noch intern. Zugänge von `cs1` zum Panel, die dann niemand mehr braucht, schließen.
+2. **[Webseite cookieplanet.de](concepts/website.md)** (User, 2027-01-01, **ganz hinten**): pausiert, ein Anfang liegt im Ordner `minecraft-cyberente-website`. Mit Verwaltung beider Server und Chat.
 
 ### Später: größere Wünsche vom 1. Januar 2027
 
