@@ -27,7 +27,7 @@ Im Plugin abstrahiert durch `scheduler/TaskScheduler` (siehe [architecture.md](a
 4. **`teleportAsync` nie mit `.get()`** blockieren – auf Paper friert das den Main-Thread ein (Deadlock-Gefahr beim Chunk-Laden), auf Folia den Region-Thread. Stattdessen `.thenAccept(...)`. Arbeit im Callback, die die Welt anfasst, wieder über Region-/Entity-Scheduler einplanen.
    Wer in einem Fahrzeug sitzt, wird auf Folia nicht teleportiert (`false`): vorher `leaveVehicle()`, wie in `back/Teleports`.
 5. **Entity-Scheduler hat einen `retired`-Callback** – wird aufgerufen, wenn die Entity entfernt wurde. Ersetzt `isValid()`-Prüfungen aus fremden Threads.
-6. **Geteilter Zustand thread-sicher**: Maps, die aus Events geschrieben werden (`AFKDetector`, `DeathSkullListener`), als `ConcurrentHashMap`. Events kommen auf Folia aus verschiedenen Region-Threads.
+6. **Geteilter Zustand thread-sicher**: Maps, die aus Events geschrieben werden (`AFKDetector`, `DeathSkulls`), als `ConcurrentHashMap`. Events kommen auf Folia aus verschiedenen Region-Threads.
 7. **Welt-weite Entity-Iteration** (`world.getEntities()` + `remove()`) ist auf Folia nicht erlaubt – Entities selbst tracken und über ihren Scheduler entfernen.
 8. **Blockierendes IO nie im Main-/Region-Thread** (DB, `ImageIO.read(URL)`, Hibernate-Reconnect).
 

@@ -43,11 +43,10 @@ leere `catch`-Blöcke. Die Funde sind vor allem doppelter Code, Reste alter Vers
 - **Aufwand:** mittel. **Risiko:** neue API, alle drei Plugins im selben Neustart.
 
 ### G5. In Core liegt Code, den nur CyberEnte nutzt
-- **Ort:** Core `configuration/FileConfig.java` mit `mappings/PlayerInventoryObject.java` (nur Todes-Köpfe), `utils/PlayerLookup.java`, `PlayerFormatting.java`, `LegacyCodes.java`, `Experience.java`.
-- **Problem:** Todes-Köpfe sind eine Funktion von CyberEnte. Ihre Dateien liegen auch in dessen Ordner, der Code dafür aber als `static`-Methoden in Core.
-- **Dazu:** CE `listeners/DeathSkullListener.java` (265 Zeilen) enthält Regeln, Dateizugriff und Ausgabe der Items direkt im Listener.
-- **Änderung:** `DeathSkulls` als Service in CyberEnte mit Ordner im Konstruktor, der Listener ruft nur noch auf. Die vier Hilfsklassen mit ihren Tests umziehen.
-- **Aufwand:** mittel. **Risiko:** Dateien `deathskulls/*.json` und ihr Format unverändert lassen. In Core erst löschen, wenn CyberEnte ohne sie veröffentlicht ist.
+- **Ort:** Core `configuration/FileConfig.java` mit `mappings/PlayerInventoryObject.java` (früher für die Todes-Köpfe, CyberEnte nutzt sie nicht mehr), `utils/PlayerLookup.java`, `PlayerFormatting.java`, `LegacyCodes.java`, `Experience.java`.
+- **Erledigt:** Die Todes-Köpfe haben in CyberEnte ihr eigenes Paket `deathskull/`. Die alten Felder der Dateien `deathskulls/*.json` sind gleich geblieben.
+- **Änderung:** `FileConfig` und `PlayerInventoryObject` in Core löschen, sobald CyberEnte ohne sie veröffentlicht ist (die Servertests nehmen sie noch). Die vier Hilfsklassen mit ihren Tests umziehen.
+- **Aufwand:** klein.
 
 ### G6. Homes liegen in Core, genutzt nur von CyberEnte
 - **Ort:** Core `hibernate/database/HomeDatabase.java` (203), `mappings/SQLHome.java`, `Databases.java:87,113`. Nutzer: CE `HomeCommand`, `HomesMenu`, `InfoCommand`, `PlayerSessionListener`.

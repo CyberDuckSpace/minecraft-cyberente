@@ -41,7 +41,7 @@
 | `replant` | Rechtsklick auf reife Pflanzen tut nichts |
 | `dayNight` | Die Leiste mit der Tageszeit fehlt |
 | **Tod** | |
-| `deathSkull` (`death.skull`) | Items und XP fallen wie in Minecraft. Vorhandene Köpfe lassen sich weiter öffnen |
+| `deathSkull` (`death.skull`) | Items und XP fallen wie in Minecraft. Vorhandene Köpfe lassen sich weiter öffnen und abbauen |
 | `deathLocation` (`death.location`) | Der Ort des Todes wird nicht angezeigt |
 | `deathMessages` (`death.messages`) | Kein [Spruch](texts.md#death-messagesjson) unter der Todesmeldung, `/deathmessages` fehlt |
 | **Team** | |
@@ -53,6 +53,21 @@
 | `staffMarks` | Keine Zeichen am Namen. **An:** Wer `/god` oder `/vanish` benutzen darf, sieht `[God]` hinter Unverwundbaren; wer selbst unsichtbar ist, sieht `[Vanish]` hinter Unsichtbaren |
 | `player` | `/player` fehlt, offene Fenster bleiben bis zum Schließen |
 | `cheatBlock` | Nichts wird gesperrt. **An:** verhindert für alle, auch OPs, jeden Spielmodus außer Survival, Änderungen an Gamerules und Teleports per Befehl. Verträgt sich nicht mit Creative-Welten und `/gm` |
+
+## Kopf nach dem Tod
+
+| Frage | Regel |
+|---|---|
+| Wer darf ihn abbauen? | 30 Minuten nur der Besitzer, danach jeder. Seine Party nur, wenn er das in `/settings` einschaltet (Standard aus). Andere lesen, wie lange es noch dauert |
+| Was bekommt der Besitzer? | Jedes Item am alten Platz, Rüstung angezogen, dazu die XP |
+| Und alle anderen? | Dieselben Items auf freien Plätzen, nichts wird angezogen |
+| Der Platz ist schon belegt? | Was man gerade trägt, bleibt. Das alte Item kommt auf einen freien Platz, sonst auf den Boden daneben |
+| Was kommt nicht zurück? | Alles, was beim Tod nicht gefallen ist: Fluch des Verschwindens, Items, die ein Plugin behält |
+| Rechtsklick? | Öffnet ihn sofort für jeden. Solange jemand hineinsieht, kann ihn niemand abbauen |
+| Geschützte Gebiete? | Abbauen geht auch dort. Im Abenteuermodus und im `spawn-protection` reicht ein Schlag |
+| Alte Köpfe (ohne Besitzer in der Datei)? | Jeder darf sie abbauen, die Items kommen auf freie Plätze |
+
+Explosionen, Kolben, Wasser und Lava zerstören ihn nicht.
 
 ## Werte
 

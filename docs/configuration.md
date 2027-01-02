@@ -26,7 +26,7 @@ Jedes Plugin hat seinen eigenen Ordner. Die Dateien entstehen beim ersten Start 
 | [`places.json`](configuration/worlds.md#placesjson) | Hauptspawn und Warps |
 | [`messages.json`](configuration/texts.md#messagesjson) | Texte von CyberEnte |
 | [`death-messages.json`](configuration/texts.md#death-messagesjson) | eigene Todesnachrichten |
-| `deathskulls/` | Items und XP in den Köpfen von Gestorbenen, gehört ins Backup |
+| `deathskulls/` | Items und XP in den Köpfen von Gestorbenen, dazu Besitzer, Zeit und alte Plätze; gehört ins Backup |
 
 ## Woanders
 
