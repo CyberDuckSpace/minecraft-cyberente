@@ -19,13 +19,39 @@ Entschieden vom User am 2027-01-02. **Mehrere Stufen zusammen bauen, am Schluss 
 | **14. Bases von Spielern** | `/base` mit Freunden und Werbung (K) |
 | **15. Webseite** | cookieplanet.de mit Verwaltung und Chat (F2), AGB beim ersten Join (J) |
 
-**Nebenher, ohne feste Stufe:** Deploy-Server (F1, der Plan liegt beim User zur Freigabe), Minecraft 26.4, Umbau und Doku (A), Menüs auf Bedrock (E).
+**Nebenher, ohne feste Stufe:** Deploy-Server (F1, später als LXC, bis dahin nur planen), Minecraft 26.4, Umbau und Doku (A), Menüs auf Bedrock (E).
+
+### Nach der Pause zuerst
+
+Entschieden vom User am 2027-01-02:
+
+- **Kopf nach dem Tod:** Für den Rechtsklick gilt dieselbe Regel wie fürs Abbauen: 30 Minuten lang nur der Besitzer und, wenn er es erlaubt, seine Party.
+- **Runden mit Einsatz:** Alle fangen mit leeren Händen an, je nach Spielmodus.
+- **Startpaket:** einmal für jeden, der das Tutorial gemacht hat. Wer alles überspringt, bekommt keins.
+- **Deploy-Server:** später als LXC statt VM, bis dahin nur planen.
+
+Fertig gebaut, aber noch in keinem Release (Branches auf GitHub):
+
+- **Stufe 11** auf `feat/coins-and-discovery` in Core, CyberEnte und Space: eine Tasche für alle Coins, `/warp` und `/bases` nach Welten, Bases entdecken. Es fehlen der Entdecker-Fortschritt und die eigenen Erfolge.
+  **Achtung:** Danach gibt es kein Zurück auf Core 7.2, sonst verdoppeln sich die Coins. Vorher die Datenbank sichern und beide Server zusammen aktualisieren.
+- **Stufe 9** auf `feat/planets` in Space: mehr Erze, neue Stationen auf Mond und Mars, Abwehr-Laser, keine Luft, zweiter Ring. Nicht gelaufen: die Gruppe `town` auf Folia und alle Gruppen zusammen.
+  Mond und Mars entstehen mit dem Release neu (Backup davor).
+
+Beim Zusammenführen stoßen beide in `help.json`, `messages.json`, `shards.json` und `docs/features/stations.md` aneinander.
+
+Noch zu beheben: Auf Folia kommt im Servertest beim Tippen auf Fridolin während der Führung manchmal kein Menü (`BedrockTownChecks`, „Diesen Halt überspringen“), Ursache offen.
+
+**Fragen zu Stufe 9 und 11:**
+
+- Reicht draußen der Helm, oder muss es der ganze Raumanzug sein?
+- Sollen die Tore der Mars-Festung zu sein (Monster bleiben draußen) oder für Autos offen?
+- Keine Luft, zweiter Ring und Abwehr-Laser: mit dem Release gleich einschalten?
+- Bases entdecken: Wer schon auf dem Server war, kennt alle heutigen Bases, nur Neue müssen sie finden. Passt das?
 
 ### Entscheiden nach dem Update
 
 Gebaut ist jeweils die erste Variante, bis der User anders entscheidet.
 
-- **Runden:** Jeder bringt seine Sachen aus dem Spielmodus mit, oder alle fangen mit leeren Händen an?
 - **„Letzter Überlebender“:** Wer wartet, bis die Zeit um ist, teilt den Topf, oder die Startinsel zerfällt nach und nach?
 - **Neue Runden:** nur auf der Tafel und im Menü, oder auch im Chat?
 - **Eigene Basis löschen:** Heute bleiben Gebäude, Figuren, Landeplätze und die Zuordnung der Lagerkisten. Sollen außer den Gebäuden alle mit weg?
@@ -33,7 +59,6 @@ Gebaut ist jeweils die erste Variante, bis der User anders entscheidet.
 - **Briefkästen:** heute leere Bücherregale. Reicht das, oder bekommen sie ein eigenes Modell?
 - **Laser-SMG:** eigener Ton statt der Töne von Minecraft?
 - **`/god`:** auch oben in der Leiste anzeigen?
-- **Startpaket:** einmal für alle, die das Tutorial machen, auch für alte Spieler und wer alles überspringt, oder nur für neue? Mit Startgeld und täglichem Geld hat ein Neuer am ersten Tag rund 210 Coins.
 
 ## Beim Spielen aufgefallen
 
@@ -43,6 +68,8 @@ Der User spielt und sagt, was nicht passt; hier steht es gesammelt für die spä
 |---|---|---|
 | Mars-Station | Der Mars ist gefährlicher, deshalb bekommt die Station einen Zaun als Schutzwall und einen Abwehr-Laser. Auf dem Mond hält er Raketen ab, auf dem Mars Gegner. Er schießt etwas weiter als der Bereich, in dem die Wachen kommen | offen |
 | Abwehr-Laser | Man stellt ein, worauf er schießt. An den Stationen fest: nur Monster. Wer selbst einen aufstellt, entscheidet es für seinen | offen |
+| Raumschiffe | Läuft gerade etwas, zum Beispiel das Hochziehen, leuchtet sein Item in der Leiste, bis es vorbei ist (Stufe 10) | offen |
+| NPCs in den Basen | Jeder NPC bekommt einen eigenen Bereich, den man schon von Weitem am Aussehen erkennt, je nach seiner Gruppe (Stufe 9, vor dem Release der neuen Stationen) | offen |
 
 ## Themen
 
@@ -68,7 +95,7 @@ später leicht etwas ergänzen lässt (User, 2027-01-01).
 ### F. Deploy-Server und Webseite
 
 1. **Interner Deploy-Server** im PrivateGSM-Netz mit **Dokploy** (User, 2027-01-01). Plan für Ort, Netz und Zugang zuerst dem User zeigen (Skill `privategsm-netzwerk`).
-   Wunsch zum Ort (User, 2027-01-02): dort, wo das Panel läuft. Vorschlag: derselbe Host `pve01`, aber eine eigene VM als zusätzlicher Server nur für Deploy.
+   Wunsch zum Ort (User, 2027-01-02): dort, wo das Panel läuft. Derselbe Host `pve01`, als eigener LXC nur für Deploy (User, 2027-01-02).
    **Was dort laufen soll** (User, 2027-01-02): beide Discord-Bots, die Webseiten discord.privategsm.de und cookieplanet.de und das Panel. Auf dem bisherigen Server (`cs1`) bleiben der frps-Tunnel und die
    Projekte „serviceio“ und „quick-deployments“. Jeder Umzug braucht eine eigene Freigabe, das Panel kommt als Letztes.
    Danach läuft der Verkehr zwischen Bots, Webseiten und Panel nur noch intern. Zugänge von `cs1` zum Panel, die dann niemand mehr braucht, schließen.
