@@ -120,10 +120,11 @@ public final class HelpIndex {
         return new Line(entry.name(), entry.description(), entry.usage(), List.of());
     }
 
-    /** The topics of a group the sender may read. */
+    /** The topics of a group the sender may read, the most important one first. */
     public List<HelpTopics.Topic> guides(HelpGroup group, CommandSender sender) {
         return this.topics.visible(sender::hasPermission).stream()
                 .filter(topic -> topic.group() == group)
+                .sorted(Comparator.comparingInt(HelpTopics.Topic::order))
                 .toList();
     }
 

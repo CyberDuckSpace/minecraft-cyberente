@@ -49,16 +49,23 @@ public final class HelpTopics {
 
     static final String RESOURCE = "help.json";
 
+    private static final String SECTION = "section";
+
+    /** Topics without an order come after the others. */
+    private static final int LAST = 100;
+
     /**
      * One help topic: English lower-case name for the command, German aliases, the permission needed to see
      * it ({@code null} = everyone), the feature it belongs to ({@code null} = always there), title and the text lines.
      *
      * @param group where it is listed
+     * @param order the smallest one comes first in its group
      * @param commands names of the commands that are listed in the same group
      */
     public record Topic(
             String name,
             HelpGroup group,
+            int order,
             List<String> commands,
             List<String> aliases,
             @Nullable String permission,
@@ -77,8 +84,19 @@ public final class HelpTopics {
         }
     }
 
-    /** A line of a topic and the feature it is about, if the rest of the topic is there without it. */
-    public record Line(String text, @Nullable String feature) {}
+    /**
+     * A line of a topic and the feature it is about, if the rest of the topic is there without it.
+     *
+     * @param isHeading whether it starts a {@link Section}; its feature counts for all lines of it
+     */
+    public record Line(String text, @Nullable String feature, boolean isHeading) {}
+
+    /**
+     * Lines that belong together.
+     *
+     * @param title null for the lines before the first heading
+     */
+    public record Section(@Nullable String title, List<String> lines) {}
 
     private final List<Topic> topics;
 
@@ -136,12 +154,31 @@ public final class HelpTopics {
                 && !lines(topic).isEmpty();
     }
 
-    /** The lines of a topic without those of features that are off. */
+    /** The lines of a topic without its headings and those of features that are off. */
     public List<String> lines(Topic topic) {
-        return topic.lines().stream()
-                .filter(line -> isOn(line.feature()))
-                .map(Line::text)
+        return sections(topic).stream()
+                .flatMap(section -> section.lines().stream())
                 .toList();
+    }
+
+    /** The topic in parts, without what belongs to features that are off. The most important one comes first. */
+    public List<Section> sections(Topic topic) {
+        List<Section> sections = new ArrayList<>();
+        String title = null;
+        boolean isShown = true;
+        List<String> lines = new ArrayList<>();
+        for (Line line : topic.lines()) {
+            if (line.isHeading()) {
+                if (!lines.isEmpty()) sections.add(new Section(title, List.copyOf(lines)));
+                lines.clear();
+                title = line.text();
+                isShown = isOn(line.feature());
+            } else if (isShown && isOn(line.feature())) {
+                lines.add(line.text());
+            }
+        }
+        if (!lines.isEmpty()) sections.add(new Section(title, List.copyOf(lines)));
+        return List.copyOf(sections);
     }
 
     private boolean isOn(@Nullable String feature) {
@@ -158,6 +195,7 @@ public final class HelpTopics {
             topics.add(new Topic(
                     topic.get("name").getAsString(),
                     group(topic),
+                    topic.has("order") ? topic.get("order").getAsInt() : LAST,
                     topic.has("commands") ? strings(topic, "commands") : List.of(),
                     strings(topic, "aliases"),
                     optional(topic, "permission"),
@@ -180,14 +218,18 @@ public final class HelpTopics {
         return value == null || value.isJsonNull() ? null : value.getAsString();
     }
 
-    /** Each line is a text, or an object with {@code feature} and {@code text}. */
+    /**
+     * Each line is a text, or an object with {@code text} and {@code feature}. One with {@code "type": "section"} is the
+     * heading of the lines after it; older versions show it as a line.
+     */
     private static List<Line> lines(JsonObject topic) {
         List<Line> lines = new ArrayList<>();
         for (JsonElement line : topic.getAsJsonArray("lines")) {
             if (line instanceof JsonObject object) {
-                lines.add(new Line(object.get("text").getAsString(), optional(object, "feature")));
+                boolean isHeading = SECTION.equals(optional(object, "type"));
+                lines.add(new Line(object.get("text").getAsString(), optional(object, "feature"), isHeading));
             } else {
-                lines.add(new Line(line.getAsString(), null));
+                lines.add(new Line(line.getAsString(), null, false));
             }
         }
         return List.copyOf(lines);

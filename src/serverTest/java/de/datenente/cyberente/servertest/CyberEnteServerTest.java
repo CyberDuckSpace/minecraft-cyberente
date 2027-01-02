@@ -127,6 +127,8 @@ public final class CyberEnteServerTest extends ServerTestPlugin {
         check("the bar at the top knows no time in the Nether and the End", () -> showsPlaces(services));
         new MenuChecks(this, services).run();
         new MarkChecks(this, services).run();
+        new VanishBarChecks(this, services).run();
+        new CommandTextChecks(this, services.getMessages()).run();
         check("the list names every feature", () -> {
             String list = answer("cyberente features");
             isTrue(list.lines().count() > Feature.values().length, list);

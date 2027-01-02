@@ -3,17 +3,14 @@
 Stand: 2027-01-02. Nur Plan und Stand; was im Spiel noch zu prüfen ist, steht in [open-checks.md](open-checks.md).
 Auf „Was sind die nächsten Punkte?“ gilt diese Liste, je Thema von oben nach unten. Erledigtes entfernen.
 
-Veröffentlicht: CyberEnte **6.1.0**, Core **7.1.1**, Space **3.2.0**, Resource Pack **7.1.0**, Java-Addon **2.5.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
+Veröffentlicht: CyberEnte **6.2.0**, Core **7.2.0**, Space **3.3.0**, Resource Pack **7.2.0**, Java-Addon **2.6.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
 
 ## Stufen
 
-Entschieden vom User am 2027-01-02. **Mehrere Stufen zusammen bauen, am Schluss alles testen, dann ein Update** auf die Server und berichten. 1 bis 5 (der alte Plan) sind mit Space 3.2.0 fertig, 6 bis 15 sind die neuen Wünsche von klein nach groß. Echte Fehler dürfen dazwischen, neue Wünsche kommen in die passende spätere Stufe. Details stehen in der [Tabelle](#beim-spielen-aufgefallen) und bei den [Themen](#themen).
+Entschieden vom User am 2027-01-02. **Mehrere Stufen zusammen bauen, am Schluss alles testen, dann ein Update** auf die Server und berichten. 1 bis 8 sind mit Space 3.3.0 fertig, 9 bis 15 kommen noch, von klein nach groß. Echte Fehler dürfen dazwischen, neue Wünsche kommen in die passende spätere Stufe. Details stehen in der [Tabelle](#beim-spielen-aufgefallen) und bei den [Themen](#themen).
 
 | Stufe | Inhalt |
 |---|---|
-| **6. Kleine Sachen** | Symbole im Shop, über Kisten und Upgrade-Bank, Hilfe-Bücher, anklickbare Befehle, Töne, Anzeige der Modi mit Ring in der Mod, Verlauf der Stationskiste nur mit Recht, Mülleimer, schwebender Text, Creative kostenlos, Text der Nachtsicht, Teichkekse, Quak-Klicker, Quakophon |
-| **7. Teich und Himmel** | Teichrennen, Briefe austragen, Seilbahn, UFO-Strahl, Traktorstrahl, Fallschirm |
-| **8. Kampf** | Haltung der Waffen, SMG, Wächter in 3D, Schießen in Schutzzonen, Maschine nach dem Tod, Kopf abbauen, Modul zum Schwimmen, Hornschilde für die Upgrade-Bank |
 | **9. Mond und Mars neu** | beide Welten neu mit besseren Basen und mehr Erzen, Mars mit Zaun, Abwehr-Laser mit wählbaren Zielen, keine Luft, zweiter Ring um Schutzzonen |
 | **10. Fahrzeuge** | alle als Item mit festem Besitzer, großer Bohrer |
 | **11. Coins und Entdecken** | eine Tasche für alle Coins, `/warp` und `/bases` nach Welten, Bases durch Missionen finden, Entdecker-Fortschritt und eigene Erfolge (H) |
@@ -32,6 +29,10 @@ Gebaut ist jeweils die erste Variante, bis der User anders entscheidet.
 - **„Letzter Überlebender“:** Wer wartet, bis die Zeit um ist, teilt den Topf, oder die Startinsel zerfällt nach und nach?
 - **Neue Runden:** nur auf der Tafel und im Menü, oder auch im Chat?
 - **Eigene Basis löschen:** Heute bleiben Gebäude, Figuren, Landeplätze und die Zuordnung der Lagerkisten. Sollen außer den Gebäuden alle mit weg?
+- **Traktorstrahl:** Der Pilot schiebt den, der darin hängt, hoch und runter. Oder soll man sich selbst bewegen?
+- **Briefkästen:** heute leere Bücherregale. Reicht das, oder bekommen sie ein eigenes Modell?
+- **Laser-SMG:** eigener Ton statt der Töne von Minecraft?
+- **`/god`:** auch oben in der Leiste anzeigen?
 - **Startpaket:** einmal für alle, die das Tutorial machen, auch für alte Spieler und wer alles überspringt, oder nur für neue? Mit Startgeld und täglichem Geld hat ein Neuer am ersten Tag rund 210 Coins.
 
 ## Beim Spielen aufgefallen
@@ -40,42 +41,8 @@ Der User spielt und sagt, was nicht passt; hier steht es gesammelt für die spä
 
 | Wo | Was | Stand |
 |---|---|---|
-| Teichrennen | Das Boot ist ein normales Eichenboot. Es soll ein eigenes 3D-Modell sein: ein Entenboot, das zur Stadt passt | offen |
-| Teichrennen | Man erkennt nicht, welches Tor als nächstes kommt. Bisher nur grüne Funken über den zwei Bojen und „Tor 2/4“ über der Hotbar. Gewünscht: vor dem Spieler ein Text oder Symbol (zum Beispiel ein Pfeil), das in die Richtung zeigt | offen |
-| Teichrennen | Im Ziel groß auf dem Bildschirm: gewonnen und wie lange man gebraucht hat. Die Strecke führt hin und wieder zurück | offen |
-| Teichrennen | Gegeneinander fahren, mit Startsequenz. Bisher fährt jeder allein gegen die Uhr | offen |
-| UFO | Der Strahl ist zu dick, er soll schmaler werden (`UfoBeam`, unten 3,5 Blöcke Radius) | offen |
-| UFO | Sind die Plätze für Tiere voll, hält der Strahl heute mehrere Mobs unter dem UFO fest. Dann soll es nur noch einer sein | offen |
-| Traktorstrahl | Wer darin hängt, soll sich ein Stück hoch und runter schieben lassen, Tiere und Spieler. Für Spieler per Config abschaltbar | offen |
-| Aussteigen in der Luft | Kurz vor dem Boden fangen einen heute nur weiße Partikel ab. Dort soll sich kurz ein Fallschirm öffnen | offen |
-| Seilbahn, oben | Man kommt schwer in die Gondel und wieder heraus, die Ente des Users passt dort nicht hin. Wunsch: ein kleiner Vorsprung, damit oben mehr Platz ist. Enten und später Haustiere bekommen in der Gondel einen eigenen Platz | offen |
-| Wächter | Alle bekommen mit Resource Pack ein eigenes 3D-Modell, an den Stationen und in den Missionen. Ohne Pack bleiben sie, wie sie sind | offen |
-| Nach dem Tod | Man soll aus einer Maschine fallen, die einem neues Leben gegeben hat: erst halb blind, mit Partikeln, dann fällt man heraus und ist wieder da | offen |
-| Kopf nach dem Tod | Wer ihn abbaut, bekommt sein Inventar genau so zurück, wie es war: jedes Item am alten Platz, Rüstung angezogen. Rechtsklick öffnet ihn weiter wie bisher. Heute lässt er sich nicht abbauen. Abbauen darf ihn der Besitzer, seine Party nur, wenn er das einschaltet, nach 30 Minuten jeder | offen |
-| Creative | Im Creative-Modus kostet nichts Coins oder Items. Drei Schalter für den Server in der `config.json` und mit `/space features`: Coins, Items und Missionen. Braucht eine Mission Items, genügt damit im Creative-Modus der Rechtsklick | offen |
-| Shop | Die Symbole vor den Gruppen sind echte Waren, zum Beispiel der Helm des Raumanzugs. Das sieht aus, als würde man genau das kaufen. Jede Gruppe soll ein eigenes Symbol bekommen, das nur für ihre Art steht | offen |
 | Mars-Station | Der Mars ist gefährlicher, deshalb bekommt die Station einen Zaun als Schutzwall und einen Abwehr-Laser. Auf dem Mond hält er Raketen ab, auf dem Mars Gegner. Er schießt etwas weiter als der Bereich, in dem die Wachen kommen | offen |
 | Abwehr-Laser | Man stellt ein, worauf er schießt. An den Stationen fest: nur Monster. Wer selbst einen aufstellt, entscheidet es für seinen | offen |
-| Schwebender Text | Neues Item: hinstellen, und dort schwebt ein Text. Der Besitzer kann ihn später ändern | offen |
-| Modus anzeigen | Eine zusätzliche Leiste oben (Bossbar) zeigt, welcher Modus gerade an ist: `/vanish`, `/build`, später der Admin-Modus und ähnliche. In der Java-Mod dazu ein leuchtender Ring: gelb im Bau-Modus, rot im Admin-Modus, als Rand um den Bildschirm | offen |
-| Quakophon | Aufrüsten bei Professor Zahnrad, damit man schneller quaken kann: Pause 8, 5, 3, 1 Sekunden, mit jeder Stufe tiefer und lauter. Fremdes Quaken kann jeder in seinen Einstellungen leiser oder ausstellen | offen |
-| Töne | In `/settings` ein eigenes Menü „Töne“, in dem jeder die Töne einzeln an- und ausschaltet, auch fremdes Quaken | offen |
-| Kisten | Über besonderen Kisten schwebt ein Symbol, das zeigt, was sie sind, wie die Zeichen über den NPCs. Beim Öffnen steht dasselbe Symbol mit seiner Bedeutung im Fenster | offen |
-| Stationskiste | Den Verlauf (wer hat was hineingelegt oder genommen) sieht nur noch, wer OP ist oder das Recht dafür hat. Heute sehen ihn alle | offen |
-| Waffen | Die Spielfigur hält sie wie eine geladene Armbrust: beide Arme nach vorne, die Waffe zeigt dorthin, wo man hinschaut. Heute hängt der Arm nach unten und die Waffe steckt wie ein Item in der Hand. Das Aussehen der Waffen bleibt, es gefällt | offen |
-| Waffen | Neue Waffe, die schnell schießt wie eine Maschinenpistole (SMG), im Stil der anderen Waffen | offen |
-| Stationen | Mülleimer mit eigenem Modell aufstellen, ein Rechtsklick öffnet `/trash` | offen |
-| Upgrade-Bank | Statt des Schilds schweben darüber ein Text und ein Symbol, wie bei NPCs und Kisten | offen |
-| Nachtsicht | „auch beim Wärter“ versteht man nicht. Der Text soll sagen, dass Stufe 3 die Dunkelheit aufhebt, die der Wärter (Warden) in der Tiefe macht | offen |
-| Panzerlinge | Ihre Hornschilde braucht man zum Aufrüsten an der Upgrade-Bank, als Material wie Mondkristall | offen |
-| Raumanzug | Neues Modul, mit dem man im Wasser schneller schwimmt, zum Beispiel für spätere Wasserwelten | offen |
-| Waffen in Schutzzonen | Raketen und Fahrzeug-Laser schießen dort heute nicht, es kommt ein rotes X. Man soll auch dort schießen können, ohne X: innen ohne Schaden, von innen nach außen mit Schaden, aber nur gegen Monster, nicht gegen Spieler | offen |
-| Quakenburg | Teichkekse soll man essen können | offen |
-| Quakenburg | **Quak-Klicker** am Teich, ein sinnloses kleines Spiel wie Cookie Clicker: Man schlägt auf ein einziges Ding und bekommt mehr Teichkekse. Sie zählen nur als Zahl und kommen nicht ins Inventar | offen |
-| Städte | Mission **Briefe austragen**: In Quakenburg und später in der CyberEnten-Stadt wirft man Briefe in die Briefkästen | offen |
-| Quakenburg | **Fehler:** Die Briefkästen sind Bienenstöcke, deshalb zeigt InteractionVisualizer daran Honig und Bienen an. In der Stadt ausblenden oder einen anderen Block nehmen | offen |
-| Hilfe | Die Bücher der Hilfe sollen viel besser gruppiert sein: mehrere Abschnitte je Buch, das Wichtigste zuerst und auf einen Blick, kein Fließtext | offen |
-| Upgrade-Bank | „Du hast nichts dabei, was sich hier ausbauen lässt. Hilfe: `/cyberente help suit`“: Der Befehl steht nur da, man kann ihn nicht anklicken. Gilt für alle Texte, in denen ein Befehl steht | offen |
 
 ## Themen
 

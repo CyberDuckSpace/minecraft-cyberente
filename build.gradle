@@ -13,7 +13,7 @@ version = project.property("version")
 // Versions shared by compileOnly and the test server (runServer/runFolia)
 def serverVersion = "26.2"
 // Release of CyberEnte-Core: the library and the plugin the test server downloads, also the oldest one that works
-def coreVersion = "7.1.0"
+def coreVersion = "7.2.0"
 // The oldest release of CyberEnte-Space that still works with this version, the core warns about older ones at the start.
 // Raise it when something Space uses is removed here.
 def oldestSpace = "3.0.0"
@@ -156,7 +156,7 @@ tasks.register("serverTest", xyz.jpenilla.runpaper.task.RunServer) {
             new File(folder, "config/paper-global.yml").text = "threaded-regions:\n  threads: 4\n"
         }
         // As the core left it when friends and the blindness were there
-        def settings = [configVersion: 1, friends: [enabled: true], blindness: [enabled: false]]
+        def settings = [configVersion: 1, friends: [enabled: true], blindness: [enabled: false], party: [enabled: true]]
         if (database != null) {
             def (host, port) = database.split(":")
             new File(data, "mysql.json").text = groovy.json.JsonOutput.toJson(

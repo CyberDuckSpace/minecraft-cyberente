@@ -132,10 +132,47 @@ class HelpTopicsTest {
         HelpTopics.Topic death = this.topics.find("death").orElseThrow();
         assertFalse(this.topics.isShown(this.topics.find("signs").orElseThrow()));
         assertTrue(this.topics.isShown(death));
-        assertEquals(3, this.topics.lines(death).size());
+        assertEquals(2, this.topics.lines(death).size());
+        assertEquals(1, this.topics.sections(death).size(), "a heading goes with its feature");
 
         off.addAll(List.of("deathMessages", "stats"));
         assertFalse(this.topics.isShown(death), "no line is left");
+    }
+
+    /** At a glance: short points below headings, and the first section says how it starts. */
+    @Test
+    void topicsAreGrouped() {
+        for (HelpTopics.Topic topic : this.topics.all()) {
+            assertTrue(topic.lines().getFirst().isHeading(), topic.name());
+            for (HelpTopics.Section section : this.topics.sections(topic)) {
+                assertTrue(section.lines().size() <= 7, topic.name() + ": " + section.title());
+                for (String line : section.lines()) assertTrue(line.length() <= 230, line);
+            }
+        }
+    }
+
+    /** Files of older plugins have only lines. */
+    @Test
+    void linesWithoutAHeadingAreASection() {
+        HelpTopics.Topic old = new HelpTopics.Topic(
+                "old",
+                HelpGroup.GENERAL,
+                1,
+                List.of(),
+                List.of(),
+                null,
+                null,
+                "Alt",
+                List.of(
+                        new HelpTopics.Line("one", null, false),
+                        new HelpTopics.Line("Mehr", "more", true),
+                        new HelpTopics.Line("two", null, false)));
+        HelpTopics topics = new HelpTopics(List.of(old));
+        assertEquals(
+                List.of(new HelpTopics.Section(null, List.of("one")), new HelpTopics.Section("Mehr", List.of("two"))),
+                topics.sections(old));
+        topics.feature("more", () -> false);
+        assertEquals(List.of("one"), topics.lines(old));
     }
 
     @Test

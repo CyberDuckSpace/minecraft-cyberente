@@ -3,126 +3,175 @@
     {
       "name": "signs",
       "group": "building",
+      "order": 20,
       "commands": ["sign"],
       "aliases": ["schilder"],
       "permission": "cyberente.sign.color",
       "feature": "signs",
       "title": "Farbige Schilder",
       "lines": [
-        "Beim Beschriften gehen &-Codes (&c, &l, &#ff8800) und Style-Tags wie \\<red>.",
-        "<yellow>/sign \\<1-4> \\<text></yellow> setzt eine ganze Zeile, ohne Breitenlimit.",
-        "<yellow>/sign gradient \\<farbe1> \\<farbe2></yellow> legt einen Verlauf über alle Zeilen.",
-        "<yellow>/sign clear</yellow> entfernt die Formatierung, der Text bleibt.",
-        "<yellow>/sign copy</yellow> und <yellow>/sign paste</yellow> übertragen ein Schild.",
-        "Das Schild darf höchstens 5 Blöcke entfernt und nicht gewachst sein."
+        { "type": "section", "text": "Die wichtigsten Befehle" },
+        "Sieh das Schild dabei an, bis 5 Blöcke weit.",
+        "<yellow>/sign \\<1-4> \\<text></yellow>: eine Zeile schreiben, so lang du willst",
+        "<yellow>/sign gradient \\<farbe1> \\<farbe2></yellow>: Verlauf über alle Zeilen",
+        "<yellow>/sign copy</yellow> und <yellow>/sign paste</yellow>: Schild übertragen",
+        "<yellow>/sign clear</yellow>: Farben weg, der Text bleibt",
+        { "type": "section", "text": "Beim Beschriften" },
+        "Codes wie <white>&c</white>, <white>&l</white> und <white>&#ff8800</white> gehen direkt im Schild.",
+        "Tags wie <white>\\<red></white> auch.",
+        "Gewachste Schilder kannst du nicht ändern."
       ]
     },
     {
       "name": "sit",
       "group": "general",
+      "order": 40,
       "aliases": ["sitzen"],
       "permission": null,
       "feature": "sit",
       "title": "Auf Treppen sitzen",
       "lines": [
-        "Stell ein Schild direkt neben eine Treppe (an eine der vier Seiten). Umgedrehte Treppen gehen nicht.",
-        "Rechtsklick bzw. Benutzen auf die Treppe setzt dich hin, mit <white>Schleichen</white> stehst du auf."
+        { "type": "section", "text": "So geht es" },
+        "Stell ein Schild direkt neben eine Treppe.",
+        "Rechtsklick (Benutzen) auf die Treppe: hinsetzen",
+        "<white>Schleichen</white>: aufstehen",
+        "Umgedrehte Treppen gehen nicht."
       ]
     },
     {
       "name": "dropchest",
       "group": "general",
+      "order": 50,
       "aliases": [],
       "permission": null,
       "feature": "dropChest",
-      "title": "DropChest",
+      "title": "In Truhen werfen",
       "lines": [
-        "Schau eine Truhe an (bis 10 Blöcke entfernt) und wirf ein Item weg.",
-        "Es landet direkt in der Truhe, was nicht hineinpasst, fällt auf den Boden."
+        { "type": "section", "text": "So geht es" },
+        "Sieh eine Truhe an, bis 10 Blöcke weit, und wirf ein Item weg.",
+        "Es landet in der Truhe. Was nicht hineinpasst, fällt auf den Boden."
       ]
     },
     {
       "name": "death",
       "group": "general",
+      "order": 20,
       "commands": ["death", "deathmessages"],
       "aliases": ["tod"],
       "permission": null,
       "title": "Tod",
       "lines": [
-        { "feature": "deathSkull", "text": "Wenn du stirbst, erscheint ein Spielerkopf mit deinen Items und deiner XP." },
-        { "feature": "deathSkull", "text": "Rechtsklick bzw. Benutzen öffnet ihn, er ist vor Abbau und Explosionen geschützt." },
-        { "feature": "deathMessages", "text": "Unter der Todesmeldung steht ein frecher Spruch." },
-        { "feature": "deathMessages", "text": "<yellow>/deathmessages</yellow> schaltet ihn für deine Tode ab." },
-        { "feature": "stats", "text": "<yellow>/death</yellow> zeigt, wie oft du gestorben bist." }
+        { "type": "section", "text": "Deine Sachen", "feature": "deathSkull" },
+        "Wo du stirbst, steht ein Spielerkopf mit deinen Items und deiner XP.",
+        "Abbauen gibt dir alles so zurück, wie du es hattest: jedes Item am alten Platz, Rüstung angezogen.",
+        "Was du schon wieder trägst, bleibt. Was dann keinen Platz hat, liegt neben dir.",
+        "Rechtsklick (Benutzen) öffnet ihn nur.",
+        "30 Minuten lang darfst nur du ihn abbauen, danach jeder. Deine Party darf es auch, wenn du das in <yellow>/settings</yellow> einschaltest.",
+        { "type": "section", "text": "Befehle" },
+        { "feature": "stats", "text": "<yellow>/death</yellow>: wie oft du gestorben bist" },
+        { "feature": "deathMessages", "text": "<yellow>/deathmessages</yellow>: den frechen Spruch unter deiner Todesmeldung an- oder ausschalten" }
       ]
     },
     {
       "name": "chat",
       "group": "general",
+      "order": 30,
       "commands": ["chatimage"],
       "aliases": [],
       "permission": null,
       "feature": "chat",
       "title": "Chat",
       "lines": [
-        "Farben und Styles im Chat: \\<red>, \\<bold>, \\<gradient:red:blue>, \\<rainbow> \u2026",
-        "<white>@Name</white> pingt einen Spieler mit Sound. Auf Java sind Links anklickbar."
+        { "type": "section", "text": "Farben" },
+        "<white>\\<red></white>, <white>\\<bold></white>, <white>\\<gradient:red:blue></white> oder <white>\\<rainbow></white> vor den Text schreiben.",
+        { "type": "section", "text": "Jemanden rufen" },
+        "<white>@Name</white> gibt dem Spieler einen Ton.",
+        "Links kannst du auf Java anklicken."
       ]
     },
     {
       "name": "teleport",
       "group": "travel",
+      "order": 10,
       "commands": ["spawn", "warp", "back", "home", "tpa", "tpahere", "tpaccept", "tpdeny"],
       "aliases": ["teleportieren", "tpa"],
       "permission": "cyberente.tpa",
       "title": "Teleportieren",
       "lines": [
-        { "feature": "spawn", "text": "<yellow>/spawn</yellow> bringt dich aus jeder Welt nach kurzem Countdown zum Spawn des Servers (nicht bewegen)." },
-        { "feature": "warps", "text": "<yellow>/warp</yellow> zeigt alle Warps, <yellow>/warp \\<name></yellow> bringt dich direkt hin, auch mit Countdown." },
-        { "feature": "homes", "text": "<yellow>/home list</yellow> zeigt deine Homes: Ein Klick bringt dich hin, dort setzt und löschst du sie auch. <yellow>/home \\<name></yellow> geht direkt." },
-        { "feature": "backTeleport", "text": "<yellow>/back</yellow> bringt dich zurück an den Ort vor deinem letzten Teleport, auch mit Countdown." },
-        { "feature": "backDeath", "text": "Nach einem Tod bringt dich <yellow>/back</yellow> an den Ort, an dem du gestorben bist, auch mit Countdown." },
-        { "feature": "tpa", "text": "<yellow>/tpa \\<spieler></yellow> fragt, ob du dich zu ihm teleportieren darfst, <yellow>/tpahere \\<spieler></yellow>, ob er zu dir kommt. Ohne Namen wählst du den Spieler aus einer Liste." },
-        { "feature": "tpa", "text": "Wer gefragt wird, klickt <green>[Annehmen]</green> oder <red>[Ablehnen]</red> (Bedrock: Formular) bzw. schreibt <yellow>/tpaccept</yellow> oder <yellow>/tpdeny</yellow>. Die Anfrage gilt eine Minute." },
-        { "feature": "tpa", "text": "Nach dem Annehmen läuft ein kurzer Countdown: stehen bleiben \u2013 wer geht oder Schaden nimmt, bricht den Teleport ab. Man landet immer sicher neben dem anderen, fliegt er, auf dem Boden unter ihm." },
-        { "feature": "blindness", "text": "Beim Teleportieren und beim Reisen mit einem Raumschiff wird es kurz dunkel, bei Befehlen schon kurz vorher. Das schaltest du in <yellow>/settings</yellow> mit <white>Kurz blind beim Reisen</white> ab." }
+        { "type": "section", "text": "Die wichtigsten Befehle" },
+        { "feature": "spawn", "text": "<yellow>/spawn</yellow>: zum Spawn des Servers" },
+        { "feature": "homes", "text": "<yellow>/home list</yellow>: deine Homes, anlegen und löschen. Direkt hin: <yellow>/home \\<name></yellow>" },
+        { "feature": "warps", "text": "<yellow>/warp</yellow>: alle Warps. Direkt hin: <yellow>/warp \\<name></yellow>" },
+        { "feature": "backTeleport", "text": "<yellow>/back</yellow>: dahin, wo du vor dem letzten Teleport warst" },
+        { "feature": "backDeath", "text": "<yellow>/back</yellow> nach einem Tod: dahin, wo du gestorben bist" },
+        { "type": "section", "text": "Zu anderen Spielern", "feature": "tpa" },
+        "<yellow>/tpa \\<spieler></yellow>: fragt, ob du zu ihm darfst",
+        "<yellow>/tpahere \\<spieler></yellow>: fragt, ob er zu dir kommt",
+        "<yellow>/tpaccept</yellow> oder <yellow>/tpdeny</yellow>: antworten, eine Minute lang. Oder den Knopf anklicken.",
+        "Ohne Namen wählst du aus einer Liste.",
+        { "type": "section", "text": "Gut zu wissen" },
+        "Vor dem Teleport läuft ein kurzer Countdown: stehen bleiben und keinen Schaden nehmen.",
+        { "feature": "tpa", "text": "Du landest immer sicher auf dem Boden neben dem anderen." },
+        { "feature": "blindness", "text": "Dabei wird es kurz dunkel. Abschalten: <yellow>/settings</yellow>, <white>Kurz blind beim Reisen</white>" }
       ]
     },
     {
       "name": "friends",
       "group": "network",
+      "order": 10,
       "commands": ["friend"],
       "aliases": ["friend", "freunde"],
       "permission": "cyberente.friends",
       "feature": "friends",
       "title": "Freunde",
       "lines": [
-        "<yellow>/friend</yellow> öffnet das Menü: wer online ist und auf welchem Server, Anfragen und neue Freunde.",
-        "<yellow>/friend add \\<spieler></yellow> schickt eine Anfrage, auch wenn der Spieler offline oder auf einem anderen Server ist. Mit <yellow>/friend cancel</yellow> ziehst du sie zurück.",
-        "Beantworten: anklicken oder <yellow>/friend accept</yellow> und <yellow>/friend deny</yellow>. Offene Anfragen öffnet <yellow>/friend requests</yellow>.",
-        "<yellow>/friend jump \\<spieler></yellow> bringt dich auf den Server eines Freundes. Direkt zum Spieler geht es dann mit <yellow>/tpa</yellow>.",
-        "In <yellow>/settings</yellow> oder mit <yellow>/friend toggle</yellow> stellst du ein: Anfragen bekommen, nachspringen erlauben, Online-Status zeigen, Meldungen im Chat. Das gilt auf allen Servern.",
-        "<yellow>/friend remove \\<spieler></yellow> beendet eine Freundschaft."
+        { "type": "section", "text": "Die wichtigsten Befehle" },
+        "<yellow>/friend</yellow> öffnet das Menü: wer ist online und wo",
+        "<yellow>/friend add \\<spieler></yellow>: Anfrage schicken, auch wenn er offline ist",
+        "<yellow>/friend accept</yellow> oder <yellow>/friend deny</yellow>: antworten",
+        "<yellow>/friend jump \\<spieler></yellow>: auf seinen Server wechseln",
+        { "type": "section", "text": "Verwalten" },
+        "<yellow>/friend requests</yellow>: offene Anfragen",
+        "<yellow>/friend cancel</yellow>: deine Anfrage zurückziehen",
+        "<yellow>/friend remove \\<spieler></yellow>: Freundschaft beenden",
+        { "type": "section", "text": "Einstellen" },
+        "<yellow>/friend toggle</yellow> oder <yellow>/settings</yellow>",
+        "Anfragen, Nachspringen, Online-Status und Meldungen im Chat.",
+        "Gilt auf allen Servern."
       ]
     },
     {
       "name": "staff",
       "group": "team",
+      "order": 10,
       "commands": ["setspawn", "setwarp", "delwarp", "tp", "tpo", "tphere", "summon", "player"],
       "aliases": ["op"],
       "permission": "cyberente.vanish",
       "title": "OP-Werkzeuge",
       "lines": [
-        { "feature": "teleport", "text": "<yellow>/tp \\<spieler></yellow>, <yellow>/tp \\<spieler> \\<ziel></yellow>, <yellow>/tp [spieler] \\<x> \\<y> \\<z> [welt]</yellow> \u2013 auch in andere Welten; mit @p, ~ oder ^ gilt der Vanilla-Befehl." },
-        { "feature": "teleport", "text": "<yellow>/tpo \\<spieler></yellow> bringt dich sofort zu einem Spieler, <yellow>/tphere \\<spieler></yellow> holt ihn sofort zu dir, <yellow>/tphere all</yellow> alle. Mit Anfrage: <yellow>/tpahere all</yellow>." },
-        { "feature": "spawn", "text": "<yellow>/setspawn</yellow> verschiebt den Spawn des Servers an deine Position, auch in eine andere Welt." },
-        { "feature": "warps", "text": "<yellow>/setwarp \\<name> [item]</yellow> legt hier einen Warp an oder verschiebt ihn, das Item ist sein Symbol in Kisten-Menüs. <yellow>/delwarp \\<name></yellow> löscht ihn." },
-        { "feature": "warpNpc", "text": "<yellow>/npc create warp \\<name></yellow> stellt eine Figur auf, die beim Klick zu diesem Warp führt." },
-        { "feature": "heal", "text": "<yellow>/heal</yellow> und <yellow>/feed</yellow> gehen für dich oder einen Spieler." },
-        { "feature": "god", "text": "<yellow>/god</yellow> (kein Schaden, kein Hunger) geht für dich oder einen Spieler und bleibt nach Rejoin und Neustart an, bis du es ausschaltest." },
-        { "feature": "vanish", "text": "<yellow>/vanish</yellow> macht dich für alle unsichtbar, die nicht selbst unsichtbar sind, auch in der Tab-Liste und ohne Join-Meldung. Unsichtbare sehen sich leuchtend, Truhen öffnen leise, Druckplatten und Mobs reagieren nicht. Es bleibt nach Rejoin und Neustart an, bis du es ausschaltest." },
-        { "feature": "player", "text": "<yellow>/player \\<spieler></yellow> zeigt und ändert das Inventar eines Spielers, auch offline; <yellow>ender</yellow> dahinter die Endertruhe, <yellow>log</yellow> alle Änderungen. <yellow>/player \\<spieler> clear</yellow> leert Inventar, Endertruhe und XP in allen Weltgruppen, <yellow>/player all clear</yellow> die von allen. Erst nach <yellow>confirm</yellow>, dann endgültig." },
-        { "feature": "staffMarks", "text": "<gold>[God]</gold> hinter einem Namen heißt unverwundbar, <aqua>[Vanish]</aqua> unsichtbar. Das Erste sieht nur das Team, das Zweite nur, wer selbst unsichtbar ist." }
+        { "type": "section", "text": "Teleportieren" },
+        { "feature": "teleport", "text": "<yellow>/tp \\<spieler></yellow> oder <yellow>/tp \\<spieler> \\<ziel></yellow>" },
+        { "feature": "teleport", "text": "<yellow>/tp [spieler] \\<x> \\<y> \\<z> [welt]</yellow>: auch in andere Welten. Mit <white>@p</white>, <white>~</white> oder <white>^</white> gilt der Befehl von Minecraft." },
+        { "feature": "teleport", "text": "<yellow>/tpo \\<spieler></yellow>: sofort hin, ohne Anfrage" },
+        { "feature": "teleport", "text": "<yellow>/tphere \\<spieler|all></yellow>: sofort zu dir. Mit Anfrage: <yellow>/tpahere all</yellow>" },
+        { "type": "section", "text": "Modi" },
+        { "feature": "vanish", "text": "<yellow>/vanish</yellow>: unsichtbar, auch in der Spielerliste und beim Beitritt. Truhen öffnen leise, Mobs und Druckplatten merken nichts." },
+        { "feature": "vanish", "text": "Nur wer selbst unsichtbar ist, sieht dich (leuchtend)." },
+        { "feature": "god", "text": "<yellow>/god [spieler]</yellow>: kein Schaden, kein Hunger" },
+        "Was an ist, bleibt nach Neustart und Beitritt an.",
+        { "feature": "vanish", "text": "Solange du unsichtbar bist, steht oben eine rote Leiste." },
+        { "feature": "staffMarks", "text": "<white>[God]</white> hinter einem Namen sieht nur das Team, <white>[Vanish]</white> nur, wer selbst unsichtbar ist." },
+        { "type": "section", "text": "Spieler" },
+        { "feature": "heal", "text": "<yellow>/heal [spieler]</yellow> und <yellow>/feed [spieler]</yellow>" },
+        { "feature": "player", "text": "<yellow>/player \\<spieler></yellow>: Inventar ansehen und ändern, auch offline" },
+        { "feature": "player", "text": "<yellow>/player \\<spieler> ender</yellow>: Endertruhe" },
+        { "feature": "player", "text": "<yellow>/player \\<spieler> log</yellow>: alle Änderungen" },
+        { "feature": "player", "text": "<yellow>/player \\<spieler> clear</yellow>: Inventar, Endertruhe und XP leeren. Mit <yellow>/player all clear</yellow> bei allen. Erst nach <white>confirm</white>, dann für immer." },
+        { "type": "section", "text": "Spawn und Warps" },
+        { "feature": "spawn", "text": "<yellow>/setspawn</yellow>: Spawn des Servers hierher" },
+        { "feature": "warps", "text": "<yellow>/setwarp \\<name> [item]</yellow>: Warp anlegen oder verschieben. Das Item ist sein Bild im Menü." },
+        { "feature": "warps", "text": "<yellow>/delwarp \\<name></yellow>: löschen" },
+        { "feature": "warpNpc", "text": "<yellow>/npc create warp \\<name></yellow>: eine Figur, die dorthin führt" }
       ]
     }
   ]

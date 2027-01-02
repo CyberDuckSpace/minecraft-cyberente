@@ -26,6 +26,7 @@ package de.datenente.cyberente.quickmenu;
 import de.datenente.cyberente.commands.help.HelpGroup;
 import de.datenente.cyberente.commands.help.HelpIndex;
 import de.datenente.cyberente.commands.help.HelpPlugin;
+import de.datenente.cyberente.commands.help.HelpText;
 import de.datenente.cyberente.commands.help.HelpTopics;
 import de.datenente.cyberente.menu.Menu;
 import de.datenente.cyberente.menu.MenuEntry;
@@ -35,6 +36,7 @@ import de.datenente.cyberente.utils.Message;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 import java.util.function.Consumer;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.JoinConfiguration;
@@ -47,16 +49,21 @@ public final class HelpMenu {
     /** Token in messages.json for the name inside a click argument (placeholders do not work there). */
     private static final String COMMAND_TOKEN = "%command%";
 
+    /** So many fit on one page, and into a hint, at a glance. */
+    private static final int MAX_SECTIONS = 3;
+
     private final Menus menus;
     private final Messages messages;
     private final HelpTopics topics;
     private final HelpIndex index;
+    private final HelpText text;
 
     public HelpMenu(Menus menus, Messages messages, HelpTopics topics, HelpIndex index) {
         this.menus = menus;
         this.messages = messages;
         this.topics = topics;
         this.index = index;
+        this.text = new HelpText(messages);
     }
 
     // region Groups
@@ -73,33 +80,87 @@ public final class HelpMenu {
         this.menus.show(player, menu.searchable(everything).build());
     }
 
-    /** The guides of a group and its commands. */
+    /** The guides of a group, with a button for its commands. Without guides there are the commands at once. */
     public void group(Player player, HelpGroup group) {
-        list(player, this.messages.text(group.titleKey()), entries(player, group), this::open);
+        List<MenuEntry> guides = guides(player, group);
+        if (guides.isEmpty()) {
+            commands(player, group, this::open);
+            return;
+        }
+        Menu.Builder menu =
+                Menu.list(this.messages.text(group.titleKey())).buttons(guides).back(this::open);
+        int commands = this.index.lines(group, player).size();
+        if (commands > 0) {
+            menu.button(MenuEntry.of(
+                            this.messages.text("help.menu.all-commands"),
+                            Material.PAPER,
+                            clicker -> commands(clicker, group, back -> group(back, group)))
+                    .withHint(this.messages.text("help.menu.all-commands-hint", commands)));
+        }
+        this.menus.show(player, menu.searchable(entries(player, group)).build());
+    }
+
+    private void commands(Player player, HelpGroup group, Consumer<Player> back) {
+        list(player, this.messages.text(group.titleKey()), commands(this.index.lines(group, player)), back);
     }
 
     private List<MenuEntry> entries(Player player, HelpGroup group) {
-        List<MenuEntry> entries = new ArrayList<>();
-        for (HelpTopics.Topic topic : this.index.guides(group, player)) {
-            entries.add(
-                    MenuEntry.of(Component.text(topic.title()), Material.WRITTEN_BOOK, clicker -> topic(clicker, topic))
-                            .withHint(this.messages.text("help.menu.guide")));
-        }
+        List<MenuEntry> entries = new ArrayList<>(guides(player, group));
         entries.addAll(commands(this.index.lines(group, player)));
         return entries;
     }
 
-    /** One help topic. Its lines are fixed texts from help.json, no player input. */
-    public void topic(Player player, HelpTopics.Topic topic) {
-        List<Component> lines = this.topics.lines(topic).stream()
-                .map(line -> Message.text(line))
+    private List<MenuEntry> guides(Player player, HelpGroup group) {
+        return this.index.guides(group, player).stream()
+                .map(topic -> MenuEntry.of(
+                                Component.text(topic.title()), Material.WRITTEN_BOOK, clicker -> topic(clicker, topic))
+                        .withHint(contents(topic)))
                 .toList();
+    }
+
+    /** The first headings of a guide. */
+    private Component contents(HelpTopics.Topic topic) {
+        List<String> titles = this.topics.sections(topic).stream()
+                .map(HelpTopics.Section::title)
+                .filter(Objects::nonNull)
+                .limit(MAX_SECTIONS)
+                .toList();
+        return titles.isEmpty()
+                ? this.messages.text("help.menu.guide")
+                : this.messages.text("help.menu.contents", String.join(" \u00B7 ", titles));
+    }
+
+    /** One help topic: a short one at once, of a long one the first section and a button for each of the others. */
+    public void topic(Player player, HelpTopics.Topic topic) {
+        List<HelpTopics.Section> sections = this.topics.sections(topic);
+        Component title = this.messages.text("help.topic-title", topic.title());
+        Consumer<Player> back = clicker -> group(clicker, topic.group());
+        if (sections.size() <= MAX_SECTIONS) {
+            List<Component> parts = sections.stream()
+                    .map(section -> Component.join(JoinConfiguration.newlines(), this.text.lines(section)))
+                    .toList();
+            JoinConfiguration gap = JoinConfiguration.separator(Component.text("\n\n"));
+            this.menus.show(player, Menu.text(title, Component.join(gap, parts), this.menus.back(back)));
+            return;
+        }
+        Menu.Builder menu = Menu.list(title).back(back);
+        this.text.lines(sections.getFirst()).forEach(menu::text);
+        for (HelpTopics.Section section : sections.subList(1, sections.size())) {
+            menu.button(MenuEntry.of(
+                    Component.text(String.valueOf(section.title())),
+                    Material.PAPER,
+                    clicker -> section(clicker, topic, section)));
+        }
+        this.menus.show(player, menu.build());
+    }
+
+    private void section(Player player, HelpTopics.Topic topic, HelpTopics.Section section) {
         this.menus.show(
                 player,
                 Menu.text(
-                        this.messages.text("help.topic-title", topic.title()),
-                        Component.join(JoinConfiguration.newlines(), lines),
-                        this.menus.back(clicker -> group(clicker, topic.group()))));
+                        this.messages.text("help.topic-title", String.valueOf(section.title())),
+                        Component.join(JoinConfiguration.newlines(), this.text.content(section)),
+                        this.menus.back(clicker -> topic(clicker, topic))));
     }
     // endregion
 

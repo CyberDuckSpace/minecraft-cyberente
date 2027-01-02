@@ -66,7 +66,7 @@ Erkennt Folia einmalig über `io.papermc.paper.threadedregions.RegionizedServer`
 - **Anschlüsse für andere Plugins** (CyberEnte-Space) liegen als Getter an `CyberEnteCore` und `CyberEnteServices`.
 - `CyberEnteCore` und `CyberEnteServices` (mit `ListenerSetup` und `CommandSetup`) sind die einzigen Stellen, die Objekte erzeugen, und reichen sie per Konstruktor weiter. `CyberEnte.getInstance()` und die Lazy-Singletons (`Task`, `AFKDetector`, `DayNight`, `Databases`, `MySQLConfig`, `WorldsConfig`) gibt es nicht mehr.
 - `Base64Inventory` ist entfernt; Inventare laufen über `utils/serialization/NbtInventory`.
-- Statische Helfer, die das Plugin brauchen, bekommen es als Parameter (`FileConfig.getDeathSkull(plugin, …)` …). Sitz-Schweine werden über ihre UUID in einem `ConcurrentHashMap`-Set erkannt (keine `FixedMetadataValue`s mehr).
+- Statische Helfer, die das Plugin brauchen, bekommen es als Parameter. Sitz-Schweine werden über ihre UUID in einem `ConcurrentHashMap`-Set erkannt (keine `FixedMetadataValue`s mehr).
 
 Wichtige Konstruktoren:
 
@@ -75,7 +75,7 @@ Databases(Logger, MySQLConfig, TaskScheduler)
 AFKDetector(TaskScheduler, ServerPlatform)      DayNight(TaskScheduler)
 PlayTime(Logger, TaskScheduler, Databases, Vanish, VanishTables)       WorldLoader(Logger, ServerPlatform, WorldsConfig, WorldTypes)
 ChatListener(TaskScheduler)
-DeathListener(Databases)                         DeathSkullListener(Plugin)
+DeathListener(Databases)                         DeathSkulls(Path, Logger, Messages, SkullSharing)
 JoinLeaveListener(Logger, BedrockPlayers, Messages)
 TabList(TaskScheduler, BedrockPlayers, Network, Servername, Messages)
 PlayerSessionListener(Databases, AFKDetector, DayNight)

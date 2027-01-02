@@ -24,6 +24,7 @@
 package de.datenente.cyberente.friends;
 
 import de.datenente.cyberente.messages.Messages;
+import de.datenente.cyberente.messages.TextClicks;
 import de.datenente.cyberente.network.Person;
 import de.datenente.cyberente.platform.BedrockPlayers;
 import de.datenente.cyberente.scheduler.TaskScheduler;
@@ -142,7 +143,8 @@ final class FriendDisplay {
         Component joined = Component.join(JoinConfiguration.commas(true), names);
         int more = requests.size() - names.size();
         String key = more > 0 ? "friend.event.waiting-more" : "friend.event.waiting";
-        player.sendMessage(this.messages.text(key, joined, more).clickEvent(ClickEvent.runCommand("/friend requests")));
+        ClickEvent<?> open = ClickEvent.runCommand("/friend requests");
+        player.sendMessage(TextClicks.whole(this.messages.text(key, joined, more), open));
     }
 
     private Component name(UUID player) {

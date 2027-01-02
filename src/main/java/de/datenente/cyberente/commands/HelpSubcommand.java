@@ -29,13 +29,13 @@ import de.datenente.cyberente.commands.help.CommandList;
 import de.datenente.cyberente.commands.help.HelpGroup;
 import de.datenente.cyberente.commands.help.HelpIndex;
 import de.datenente.cyberente.commands.help.HelpPlugin;
+import de.datenente.cyberente.commands.help.HelpText;
 import de.datenente.cyberente.commands.help.HelpTopics;
 import de.datenente.cyberente.messages.ChatList;
 import de.datenente.cyberente.messages.Messages;
 import de.datenente.cyberente.quickmenu.HelpMenu;
 import de.datenente.cyberente.root.RootCommand;
 import de.datenente.cyberente.root.RootPart;
-import de.datenente.cyberente.utils.Message;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.util.ArrayList;
 import java.util.List;
@@ -54,9 +54,6 @@ public final class HelpSubcommand implements RootPart {
     public static final String PERMISSION = "cyberente.help";
 
     static final List<String> HELP = List.of("help");
-    /** Token in messages.json: a help line with its own tags. */
-    static final String LINE_TOKEN = "%line%";
-
     /** {@code help <group>}. */
     private static final int MAX_WORDS = 2;
 
@@ -65,6 +62,7 @@ public final class HelpSubcommand implements RootPart {
     private final HelpMenu helpMenu;
     private final Messages messages;
     private final CommandList list;
+    private final HelpText text;
 
     public HelpSubcommand(HelpTopics topics, HelpIndex index, HelpMenu helpMenu, Messages messages) {
         this.topics = topics;
@@ -72,6 +70,7 @@ public final class HelpSubcommand implements RootPart {
         this.helpMenu = helpMenu;
         this.messages = messages;
         this.list = new CommandList(messages);
+        this.text = new HelpText(messages);
     }
 
     @Override
@@ -143,10 +142,8 @@ public final class HelpSubcommand implements RootPart {
 
     private void sendTopic(CommandSender sender, HelpTopics.Topic topic) {
         sender.sendMessage(new ChatList(this.messages).title(this.messages.text("help.topic-title", topic.title())));
-        // Help lines are fixed texts from help.json, no player input
-        String template = this.messages.raw("help.topic-line");
-        for (String line : this.topics.lines(topic)) {
-            sender.sendMessage(Message.text(template.replace(LINE_TOKEN, line)));
+        for (HelpTopics.Section section : this.topics.sections(topic)) {
+            this.text.lines(section).forEach(sender::sendMessage);
         }
     }
     // endregion
