@@ -3,20 +3,14 @@
 Stand: 2027-01-02. Nur Plan und Stand; was im Spiel noch zu prüfen ist, steht in [open-checks.md](open-checks.md).
 Auf „Was sind die nächsten Punkte?“ gilt diese Liste, je Thema von oben nach unten. Erledigtes entfernen.
 
-Veröffentlicht: CyberEnte **6.1.0**, Core **7.1.0**, Space **3.1.0**, Resource Pack **7.1.0**, Java-Addon **2.5.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
+Veröffentlicht: CyberEnte **6.1.0**, Core **7.1.1**, Space **3.2.0**, Resource Pack **7.1.0**, Java-Addon **2.5.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
 
 ## Stufen
 
-Entschieden vom User am 2027-01-02. **Erst der alte Plan: 1 bis 5 zusammen bauen, am Schluss alles testen, dann ein Update** auf die Server und berichten (User, 2027-01-02). Danach genauso die neuen Wünsche von klein nach groß
-(6 bis 15). Echte Fehler dürfen dazwischen, neue Wünsche kommen in die passende spätere Stufe. Details stehen in der [Tabelle](#beim-spielen-aufgefallen) und bei den [Themen](#themen).
+Entschieden vom User am 2027-01-02. **Mehrere Stufen zusammen bauen, am Schluss alles testen, dann ein Update** auf die Server und berichten. 1 bis 5 (der alte Plan) sind mit Space 3.2.0 fertig, 6 bis 15 sind die neuen Wünsche von klein nach groß. Echte Fehler dürfen dazwischen, neue Wünsche kommen in die passende spätere Stufe. Details stehen in der [Tabelle](#beim-spielen-aufgefallen) und bei den [Themen](#themen).
 
 | Stufe | Inhalt |
 |---|---|
-| **1. Fehler** | Stationskiste ruckelt, Boot am Steg, Honig an den Briefkästen |
-| **2. Lager** | Lagerkisten, Belohnungen direkt ins Lager (C1), Tafel mit neuen Angeboten (B1) |
-| **3. Runden und Admin-Modus** | Runden mit Einsatz (B2), `/build` als Admin-Modus (C2) |
-| **4. Eigene Basen durch Admins** | `/bases admin` (C3) |
-| **5. Tutorial** | Kamerafahrten und Aufgaben auf der Space Station (B3) |
 | **6. Kleine Sachen** | Symbole im Shop, über Kisten und Upgrade-Bank, Hilfe-Bücher, anklickbare Befehle, Töne, Anzeige der Modi mit Ring in der Mod, Verlauf der Stationskiste nur mit Recht, Mülleimer, schwebender Text, Creative kostenlos, Text der Nachtsicht, Teichkekse, Quak-Klicker, Quakophon |
 | **7. Teich und Himmel** | Teichrennen, Briefe austragen, Seilbahn, UFO-Strahl, Traktorstrahl, Fallschirm |
 | **8. Kampf** | Haltung der Waffen, SMG, Wächter in 3D, Schießen in Schutzzonen, Maschine nach dem Tod, Kopf abbauen, Modul zum Schwimmen, Hornschilde für die Upgrade-Bank |
@@ -37,6 +31,7 @@ Gebaut ist jeweils die erste Variante, bis der User anders entscheidet.
 - **Runden:** Jeder bringt seine Sachen aus dem Spielmodus mit, oder alle fangen mit leeren Händen an?
 - **„Letzter Überlebender“:** Wer wartet, bis die Zeit um ist, teilt den Topf, oder die Startinsel zerfällt nach und nach?
 - **Neue Runden:** nur auf der Tafel und im Menü, oder auch im Chat?
+- **Eigene Basis löschen:** Heute bleiben Gebäude, Figuren, Landeplätze und die Zuordnung der Lagerkisten. Sollen außer den Gebäuden alle mit weg?
 - **Startpaket:** einmal für alle, die das Tutorial machen, auch für alte Spieler und wer alles überspringt, oder nur für neue? Mit Startgeld und täglichem Geld hat ein Neuer am ersten Tag rund 210 Coins.
 
 ## Beim Spielen aufgefallen
@@ -46,7 +41,6 @@ Der User spielt und sagt, was nicht passt; hier steht es gesammelt für die spä
 | Wo | Was | Stand |
 |---|---|---|
 | Teichrennen | Das Boot ist ein normales Eichenboot. Es soll ein eigenes 3D-Modell sein: ein Entenboot, das zur Stadt passt | offen |
-| Teichrennen | Das Boot liegt falsch ausgerichtet am Steg: Es schaut nach Süden zum Steg, das erste Tor liegt im Osten | offen |
 | Teichrennen | Man erkennt nicht, welches Tor als nächstes kommt. Bisher nur grüne Funken über den zwei Bojen und „Tor 2/4“ über der Hotbar. Gewünscht: vor dem Spieler ein Text oder Symbol (zum Beispiel ein Pfeil), das in die Richtung zeigt | offen |
 | Teichrennen | Im Ziel groß auf dem Bildschirm: gewonnen und wie lange man gebraucht hat. Die Strecke führt hin und wieder zurück | offen |
 | Teichrennen | Gegeneinander fahren, mit Startsequenz. Bisher fährt jeder allein gegen die Uhr | offen |
@@ -67,7 +61,6 @@ Der User spielt und sagt, was nicht passt; hier steht es gesammelt für die spä
 | Quakophon | Aufrüsten bei Professor Zahnrad, damit man schneller quaken kann: Pause 8, 5, 3, 1 Sekunden, mit jeder Stufe tiefer und lauter. Fremdes Quaken kann jeder in seinen Einstellungen leiser oder ausstellen | offen |
 | Töne | In `/settings` ein eigenes Menü „Töne“, in dem jeder die Töne einzeln an- und ausschaltet, auch fremdes Quaken | offen |
 | Kisten | Über besonderen Kisten schwebt ein Symbol, das zeigt, was sie sind, wie die Zeichen über den NPCs. Beim Öffnen steht dasselbe Symbol mit seiner Bedeutung im Fenster | offen |
-| Stationskiste | **Fehler:** Beim Hineinlegen ruckelt es. Laut Code verschwindet das Item sofort aus dem Inventar, liegt aber erst nach der Antwort der Datenbank in der Kiste, und Klicks dazwischen gehen verloren (`ChestDesk.click`). Besser: sofort anzeigen und Klicks der Reihe nach abarbeiten, die Sicherung gegen Verlust und Verdoppeln bleibt. Dauer auf dem Server noch messen | offen |
 | Stationskiste | Den Verlauf (wer hat was hineingelegt oder genommen) sieht nur noch, wer OP ist oder das Recht dafür hat. Heute sehen ihn alle | offen |
 | Waffen | Die Spielfigur hält sie wie eine geladene Armbrust: beide Arme nach vorne, die Waffe zeigt dorthin, wo man hinschaut. Heute hängt der Arm nach unten und die Waffe steckt wie ein Item in der Hand. Das Aussehen der Waffen bleibt, es gefällt | offen |
 | Waffen | Neue Waffe, die schnell schießt wie eine Maschinenpistole (SMG), im Stil der anderen Waffen | offen |
@@ -95,18 +88,6 @@ später leicht etwas ergänzen lässt (User, 2027-01-01).
 2. **Umbau** ([Funde](findings.md)): gemeinsamer Ablauf für das Bauen in Welten, Platz der Seitenleiste über Core, große Klassen teilen (`Car`, `Fleet` und `Ship` nach der Parkhilfe, jetzt möglich),
    Tauschgeschäfte zusammenlegen.
 3. **Tokens sparen:** große Doku nach Themen teilen, kurze Testausgaben, Skill `cyberente`.
-
-### B. Space Station und Spiele
-
-1. **Tafel mit neuen Angeboten** in der Handelshalle der [Space Station](concepts/space-station.md).
-2. **[Runden mit Einsatz](concepts/game-modes.md)** in Lucky Block und Zufallsrezepten.
-3. **[Tutorial](concepts/tutorial.md):** Kamerafahrten und kleine Aufgaben auf der neuen Station.
-
-### C. Basen
-
-1. **[Lagerkisten und Belohnungen ins Lager](concepts/base-storage.md):** zugeordnete Kisten, Missionen zahlen ohne Rückweg aus.
-2. **`/build` als Admin-Modus** mit Items: Kisten, Schutzbereich, Landeplätze, Figuren.
-3. **[Eigene Basen](concepts/base-storage.md)** mit `/bases admin`, Warp und Missionsleiter, baut auf 1 und 2 auf.
 
 ### D. Fahrzeuge und Verkehr
 

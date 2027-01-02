@@ -12,6 +12,6 @@ Status: **in Arbeit**. Gehört zu Space. Der alte Generator `LUCKY_BLOCK` ist au
 | Aussehen | eigener Lucky Block und eigene Haut für den NPC Felix im Pack, vor dem Release |
 | Inhalt | ausgeglichen und riskant: etwa je ein Drittel Gutes, Streiche und Gefährliches |
 | Beute | bleibt in der Lucky-Welt |
-| Modus | eigenes Minigame mit eigenem Inventar, eigenen Coins und eigener Bank ([Spielmodi](game-modes.md)). Erscheint erst, wenn Core mit den Spielmodi veröffentlicht ist |
+| Modus | eigenes Minigame mit eigenem Inventar, eigenen Coins und eigener Bank ([Spielmodi](../../archive/2027-01-02/notes/game-modes.md)). Erscheint erst, wenn Core mit den Spielmodi veröffentlicht ist |
 | Zugang | NPC in der Space Station und ein Befehl |
 | Server | nach dem Release auf dem Space-Server anlegen |

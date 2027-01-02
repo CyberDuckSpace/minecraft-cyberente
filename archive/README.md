@@ -19,3 +19,6 @@ Löschen nur auf Ansage des Users. Die Submodule legen bei Bedarf ein eigenes `a
 | [quick-menu.md](2026-12-31/notes/quick-menu.md) | Konzept: Schnellmenü `/menu` und Quick Actions | umgesetzt | 2026-12-31 |
 | [race-track.md](2026-12-31/notes/race-track.md) | Konzept: Rennstrecken | umgesetzt | 2026-12-31 |
 | [server-data.md](2026-12-31/notes/server-data.md) | Konzept: Daten je Server, Tabellen und Umstieg | umgesetzt | 2026-12-31 |
+| [base-storage.md](2027-01-02/notes/base-storage.md) | Konzept: Lagerkisten, `/build` als Admin-Modus, eigene Basen | umgesetzt in Space 3.2.0 | 2027-01-02 |
+| [tutorial.md](2027-01-02/notes/tutorial.md) | Konzept: Tutorial auf der Space Station | umgesetzt in Space 3.2.0 | 2027-01-02 |
+| [game-modes.md](2027-01-02/notes/game-modes.md) | Konzept: Spielmodi, Lucky Block und Zufallsrezepte mit Runden | umgesetzt in Core 7 und Space 3.2.0 | 2027-01-02 |
