@@ -9,14 +9,13 @@ Lucky Block folgt in Space, die Space Station ist noch offen.
 | Thema | Entscheidung |
 |---|---|
 | Modi | **Space** (Space Station, Mond, Mars, Verdania, Erde …) und die Minigames **Lucky Block** und **Zufallsrezepte**, weitere später möglich |
-| Getrennt | Inventare, Endertruhen und die Coins in der Tasche |
-| Bank | für alle Modi dieselbe. Wer Coins in einem anderen Modus braucht, zahlt sie ein und hebt sie dort ab (ersetzt die eigene Bank je Modus). Startgeld und Belohnungen gibt es deshalb nur einmal, nicht je Modus |
-| Coins | geplant (User, 2027-01-01): eine Tasche für den ganzen Space-Server statt einer je Modus. Die Bank verbindet dann nur noch die Server. Inventar und Endertruhe bleiben je Modus getrennt |
+| Getrennt | Inventare und Endertruhen |
+| Coins | eine Tasche für den ganzen Space-Server ([ADR-077](../decisions/money.md#adr-077-eine-tasche-für-alle-spielmodi)). Die Bank verbindet nur die Server. Startgeld und Belohnungen gibt es einmal |
 | Befehl | `/game …` für alle Spielmodi, keine eigenen Befehle je Modus |
 | Spielecke | eigener Bereich in der Space Station mit einem NPC je Modus: Felix (Lucky Block), Tilda (Zufallsrezepte) und einer für die Autorennen |
 | Einsatz | nächstes Update: gemeinsame [Runden](#runden-mit-einsatz) auch in Lucky Block und Zufallsrezepten. Freies Spielen ohne Einsatz bleibt |
 | Gemeinsam | alles andere, zum Beispiel Freunde, Party und Einstellungen |
-| `/coins top` | zählt nur den Server und den Modus, in dem man gerade ist; verbundene Welten wie Mond und Mars gelten zusammen. Alle Spieler dürfen die Liste sehen |
+| `/coins top` | zählt nur den Server, auf dem man gerade ist. Alle Spieler dürfen die Liste sehen |
 | Reihenfolge | erst die Trennung in Core, dann erscheint Lucky Block |
 
 Schlüssel ist eine feste ID je Modus, nicht die UUID der Welt: Die ändert sich, wenn eine Welt neu erstellt wird, und ein Modus hat mehrere Welten.
@@ -28,7 +27,7 @@ Eigener Modus wie Lucky Block (User, 2027-01-01): eine normale Survival-Welt, in
 
 - **Hinein** führt ein NPC in der Space Station, wie bei den Autorennen: **Tilda**, eine zerstreute Erfinderin mit Werkzeuggürtel und Farbklecksen, mit eigenem Skin im Pack.
 - **Rezepte:** einmal pro Woche wird automatisch neu gemischt, alle entdecken von vorn. Inventar, Bauten und die Welt bleiben.
-- **Getrennt:** Inventar, Endertruhe und Coins in der Tasche, die Bank ist gemeinsam. Shop, Auktionshaus und Lager von Space gehen dort nicht, sonst ließen sich billige Items in wertvolle verwandeln und mitnehmen.
+- **Getrennt:** Inventar und Endertruhe, die Coins sind dieselben. Shop, Auktionshaus und Lager von Space gehen dort nicht, sonst ließen sich billige Items in wertvolle verwandeln und mitnehmen.
 
 ## Runden mit Einsatz
 

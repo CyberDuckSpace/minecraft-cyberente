@@ -31,3 +31,14 @@ Format: Kontext → Entscheidung → Konsequenzen. Übersicht aller: [decisions.
   `/money give|take|set` entfällt. Preise und Buchungen stehen nur gekürzt da, wenn nichts wegfällt.
 - **Annahmen, nicht bestätigt:** höchstens 1.000.000 je Item; ein verlorenes Item ist verlorenes Geld; ohne Platz im Inventar bleibt das Geld auf dem Konto.
 - **Status:** umgesetzt, noch nicht installiert
+
+## ADR-077: Eine Tasche für alle Spielmodi
+
+- **Entscheidung (User, 2027-01-01):** Alle Spielmodi eines Servers teilen sich die Coins. Die Bank verbindet nur noch die Server. Was in den Modi liegt, wird
+  zusammengezählt. Ersetzt die Taschen je Modus aus [ADR-075](database.md#adr-075-spielmodi-mit-eigenen-inventaren-und-eigenem-geld-auf-einem-server).
+- **Umsetzung:** Alle Modi buchen auf den Schlüssel ohne Zusatz in `money_wallets`. Die alten Zeilen (`<schlüssel>/<modus>`) bleiben mit ihrem Betrag stehen und bekommen eine
+  Zeit in der neuen Spalte `counted`. Markierung, Buchung `pocket merge` und Geld sind eine Transaktion je Zeile, die Markierung entscheidet. Der Start zählt alle
+  Spieler, der Beitritt zuerst den eigenen. Der Modus einer Buchung steht weiter im Protokoll, für den Verlauf.
+- **Ohne Schalter:** Aus- und wieder einschalten hieße, dass dasselbe Geld zweimal da ist.
+- **Konsequenzen:** Nach dem ersten Start nicht auf eine ältere Version von Core zurück, ohne die Datenbank zurückzuspielen. Server mit gemeinsamem `wallet` zusammen aktualisieren.
+- **Status:** umgesetzt

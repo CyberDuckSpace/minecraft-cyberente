@@ -157,4 +157,4 @@ Format: Kontext → Entscheidung → Konsequenzen. Übersicht aller: [decisions.
   eigene Bank je Modus (Coins kämen nie in einen anderen Modus); Belohnungen nur ins Hauptspiel (man sähe sie im Minigame nicht).
 - **Konsequenzen:** Alle Server mit derselben Datenbank brauchen diese Version von Core. Lager, Auktion, Shop und Portale von Space sind nicht getrennt, Space
   muss sie im Minigame sperren oder den Modus nennen.
-- **Status:** umgesetzt
+- **Status:** umgesetzt. Die eigene Tasche je Modus ist ersetzt durch [ADR-077](money.md#adr-077-eine-tasche-für-alle-spielmodi)

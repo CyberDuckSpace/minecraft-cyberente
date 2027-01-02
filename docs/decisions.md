@@ -44,6 +44,7 @@ Nach Themen geordnet. Neue bekommen die nächste freie Nummer und kommen in die 
 | [058](decisions/money.md#adr-058-space-coins-in-core) | Space Coins in Core | umgesetzt |
 | [061](decisions/money.md#adr-061-eigenes-geld-je-server-gemeinsame-bank) | Eigenes Geld je Server, gemeinsame Bank | umgesetzt |
 | [070](decisions/money.md#adr-070-space-coins-als-item-und-coins) | Space Coins als Item und `/coins` | umgesetzt |
+| [077](decisions/money.md#adr-077-eine-tasche-für-alle-spielmodi) | Eine Tasche für alle Spielmodi | umgesetzt |
 
 ## [Chat, Texte, Menüs und Befehle](decisions/players.md)
 
