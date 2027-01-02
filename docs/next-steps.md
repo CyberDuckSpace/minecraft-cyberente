@@ -7,7 +7,7 @@ Veröffentlicht: CyberEnte **6.1.0**, Core **7.1.0**, Space **3.1.0**, Resource 
 
 ## Stufen
 
-Entschieden vom User am 2027-01-02. **Jede Stufe ist ein Update:** bauen, alle Tests, Release, gleich auf die Server, berichten. Erst der alte Plan (1 bis 5), dann die neuen Wünsche von klein nach groß
+Entschieden vom User am 2027-01-02. **Erst der alte Plan: 1 bis 5 zusammen bauen, am Schluss alles testen, dann ein Update** auf die Server und berichten (User, 2027-01-02). Danach genauso die neuen Wünsche von klein nach groß
 (6 bis 15). Echte Fehler dürfen dazwischen, neue Wünsche kommen in die passende spätere Stufe. Details stehen in der [Tabelle](#beim-spielen-aufgefallen) und bei den [Themen](#themen).
 
 | Stufe | Inhalt |
