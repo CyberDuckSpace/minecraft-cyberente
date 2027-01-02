@@ -26,7 +26,7 @@
 |---|---|
 | [next-steps.md](next-steps.md) | Plan und Stand |
 | [open-checks.md](open-checks.md) | was im Spiel noch zu prüfen ist |
-| [concepts/](concepts) | Konzepte in Arbeit: [Quakenburg](concepts/duck-town.md), [Akku](concepts/battery-and-wear.md), [Planeten](concepts/space.md), [Lucky-Block-Inseln](concepts/lucky-islands.md), [Spielmodi](concepts/game-modes.md), [Lagerkisten und Basen](concepts/base-storage.md), [Tutorial](concepts/tutorial.md) |
+| [concepts/](concepts) | Konzepte in Arbeit: [Quakenburg](concepts/duck-town.md), [Akku](concepts/battery-and-wear.md), [Planeten](concepts/space.md), [Lucky-Block-Inseln](concepts/lucky-islands.md) |
 | [agents/](agents) | Regeln für Agenten nach Themen, Einstieg: [AGENTS.md](../AGENTS.md) |
 
 Umgesetzte Konzepte liegen im [Archiv](../archive/README.md). Pfade sind, wenn nicht anders angegeben, relativ zu

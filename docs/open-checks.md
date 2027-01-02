@@ -14,6 +14,30 @@ passt. Erledigtes entfernen. Alles zu Welten, Fahrzeugen und Missionen steht in 
 | Schalter (ADR-057) | Quick Actions nach dem Neustart, Schild-Farben beim Umschalten |
 | `/back` und Reisen | wie lange es dunkel sein soll ([travel.md](travel.md)) |
 
+## Space 3.3.0
+
+- **Teichrennen:** Entenboot, Pfeil zum nächsten Tor, Schrift im Ziel, zu zweit gegeneinander. Sitzt man auf Bedrock richtig?
+- **Waffen:** beide Arme nach vorne, auch von außen und auf Bedrock. Laser-SMG: Tempo, Schaden, Ton.
+- **Wachen und Wächter in 3D:** laufen, schießen, sterben. Auf Bedrock: Höhe, und gehen sie mit?
+- **Nach dem Tod** aus der Maschine in der Krankenstation fallen.
+- **Seilbahn:** Kommt man oben gut hinein und hinaus? Fährt das Entchen mit?
+- **Fallschirm** beim Aussteigen hoch in der Luft, **UFO-Strahl** schmaler.
+- **Zeichen und Texte** über Lager, Stationskiste, Verladekiste und Upgrade-Bank: Größe und Höhe. Mülleimer und schwebender Text.
+- **Hilfe:** Findet man schnell, was man sucht? Klick auf einen Befehl in einem Menü, mit und ohne Mod.
+- **Modus anzeigen:** Leiste oben und Rand in der Mod bei `/build` und `/vanish`.
+- **Briefkästen:** zeigt InteractionVisualizer dort nichts mehr an?
+- **Kopf nach dem Tod** abbauen: alles am alten Platz?
+
+## Space 3.2.0
+
+- **Tutorial:** Fliegt die Kamera ruhig, sind die Texte lange genug zu lesen? Auf Bedrock: Ausblenden statt Flug, Tippen auf die Figur.
+- **Tafeln** in der Handelshalle und auf der Terrasse: Größe und Lesbarkeit, Antippen auf Bedrock.
+- **Runden mit Einsatz** zu zweit, in Lucky Block und Zufallsrezepten.
+- **`/build`:** Sachen weg und wieder da, auch nach Abmelden mitten im Modus. Jedes der acht Admin-Items einmal setzen.
+- **Eigene Basis** anlegen, danach Neustart: Steht alles noch, auch die Figuren?
+- **Stationskiste:** Ruckelt nicht mehr.
+- **Alte Endertruhen von Admins** in Basen öffnen kein Lager mehr, bis man sie mit `/bases admin chest assign <base>` zuordnet.
+
 ## Space 3.1.0
 
 - **Größere Space Station:** zweiter Ring, Handelshalle, Halle der Basen, Trainingshalle, Terrasse für Runden und äußere Landeplätze. Findet man sich zurecht?

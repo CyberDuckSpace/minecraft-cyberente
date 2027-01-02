@@ -122,6 +122,10 @@ ICONS = {
                     '<path d="M18 22C21 17 29 18 30 23 30 29 22 31 19 28 17 26 17 24 18 22Z" fill="#a8623a"/>',
     "med_kit": '<rect x="17" y="6" width="14" height="8" rx="2" fill="#3a4152"/><rect x="5" y="11" width="38" height="29" rx="3" fill="#f4f6f8"/>'
                '<path d="M21 16H27V22H33V28H27V34H21V28H15V22H21Z" fill="#e0363c"/>',
+    "laser_smg": '<path d="M40 7 43 10 31 22 28 19Z" fill="#555e73"/><path d="M40 4 44 8 41 11 37 7Z" fill="#4fe03c"/>'
+                 '<path d="M28 13 35 20 20 35 13 28Z" fill="#b4bcc8"/><path d="M27 17 30 20 20 30 17 27Z" fill="#4fe03c"/>'
+                 '<path d="M15 31 17 33 9 41 7 39ZM5 36 12 43 10 45 3 38Z" fill="#3a4152"/>'
+                 '<path d="M19 33 23 31 27 40 22 42Z" fill="#3a4152"/><path d="M28 27 32 23 38 30 34 34Z" fill="#4fe03c"/>',
     "laser_rifle": '<path d="M44 3 46 6 30 22 26 18Z" fill="#555e73"/><path d="M43 1 47 5 43 9 39 5Z" fill="#4fe03c"/>'
                    '<path d="M27 15 33 21 17 37 11 31Z" fill="#b4bcc8"/><path d="M27 18 29 20 17 32 15 30Z" fill="#4fe03c"/>'
                    '<path d="M11 31 17 37 10 46 3 38Z" fill="#3a4152"/><path d="M22 32 26 36 23 42 18 37ZM12 21 21 12 25 15 16 24Z" fill="#555e73"/>'
@@ -274,6 +278,7 @@ PICTURES = [
     (SPACE, f"{JAVA}/space/combat/gear/CombatItems.java", {
         "energy_blade": "Energieklinge", "energy_shield": "Energieschild", "space_ration": "Weltraum-Ration (8 Stück)",
         "med_kit": "Med-Kit"}),
+    (SPACE, f"{JAVA}/space/guns/LaserSmg.java", {"laser_smg": "Laser-SMG"}),
     (SPACE, f"{JAVA}/space/guns/LaserRifle.java", {"laser_rifle": "Lasergewehr"}),
     (SPACE, f"{JAVA}/space/mining/MiningRecipes.java", {"mining_drill": "Bohrer", "mining_laser": "Mining-Laser"}),
     (SPACE, f"{JAVA}/space/battery/charging/EnergyCell.java", {
