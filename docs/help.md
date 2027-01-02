@@ -1,91 +1,146 @@
 # ❓ Hilfe für Spieler
 
 Im Spiel öffnet **`/cyberente help`** (kurz `/ce`) ein Menü mit allem, worauf du Zugriff hast, mit Suche: Gruppen, darin die
-Anleitungen dieser Seite und die Befehle. Ein Klick auf einen Befehl zeigt im Chat, wie man ihn tippt. Wer lieber im Chat liest,
+Anleitungen dieser Seite und hinter „Alle Befehle“ die Befehle. Ein Klick auf einen Befehl zeigt im Chat, wie man ihn tippt. Wer lieber im Chat liest,
 stellt das in `/settings` ein (Bereich „Hilfe“). Ist eine Funktion ausgeschaltet, fehlen ihre Befehle, Themen und Zeilen.
 Die Themen heißen englisch wie die Befehle, die deutschen Namen (z. B. `schilder`) gehen auch. Die Texte gelten für Java und Bedrock und nennen
-Aktionen statt Java-Tasten (Schleichen statt Shift, „Rechtsklick bzw. Benutzen“). Die Übersicht aller Befehle mit Berechtigungen steht in
+Aktionen statt Java-Tasten (Schleichen statt Shift). Die Übersicht aller Befehle mit Berechtigungen steht in
 [commands.md](commands.md). Geld, Server wechseln und Updates stehen in der
 [Hilfe von Core](https://github.com/CyberDuckSpace/minecraft-cyberente-core/blob/master/docs/help.md), Flaggen, Fahrzeuge und alles
 Weitere in der [Hilfe von Space](https://github.com/CyberDuckSpace/minecraft-cyberente-space/blob/master/docs/help.md).
 
+
 ## 🪧 Farbige Schilder – `/cyberente help signs` (oder `schilder`)
 
-- Beim Beschriften gehen `&`-Codes (`&c`, `&l`, `&#ff8800`) und Style-Tags wie `<red>` oder
-  `<gradient:red:blue>`.
-- `/sign <1-4> <text>` setzt eine ganze Zeile des angeschauten Schilds, ohne Breitenlimit.
-- `/sign gradient <farbe1> <farbe2>` legt einen Verlauf über alle Zeilen, `/sign clear` entfernt die
-  Formatierung (der Text bleibt).
-- `/sign copy` und `/sign paste` übertragen Text samt Formatierung auf ein anderes Schild.
-- Das Schild darf höchstens 5 Blöcke entfernt und nicht gewachst sein.
+**Die wichtigsten Befehle**
+
+- Sieh das Schild dabei an, bis 5 Blöcke weit.
+- `/sign <1-4> <text>`: eine Zeile schreiben, so lang du willst
+- `/sign gradient <farbe1> <farbe2>`: Verlauf über alle Zeilen
+- `/sign copy` und `/sign paste`: Schild übertragen
+- `/sign clear`: Farben weg, der Text bleibt
+
+**Beim Beschriften**
+
+- Codes wie `&c`, `&l` und `&#ff8800` gehen direkt im Schild.
+- Tags wie `<red>` auch.
+- Gewachste Schilder kannst du nicht ändern.
 
 ## 🪑 Auf Treppen sitzen – `/cyberente help sit` (oder `sitzen`)
 
-- Stell ein Schild direkt neben eine Treppe (an eine der vier Seiten). Umgedrehte Treppen gehen nicht.
-- Rechtsklick bzw. Benutzen auf die Treppe setzt dich hin, mit **Schleichen** stehst du wieder auf.
+**So geht es**
 
-## 📦 DropChest – `/cyberente help dropchest`
+- Stell ein Schild direkt neben eine Treppe.
+- Rechtsklick (Benutzen) auf die Treppe: hinsetzen
+- **Schleichen**: aufstehen
+- Umgedrehte Treppen gehen nicht.
 
-- Schau eine Truhe an (bis 10 Blöcke entfernt) und wirf ein Item weg – es landet direkt in der Truhe.
-- Was nicht mehr hineinpasst, fällt auf den Boden.
+## 📦 In Truhen werfen – `/cyberente help dropchest`
+
+**So geht es**
+
+- Sieh eine Truhe an, bis 10 Blöcke weit, und wirf ein Item weg.
+- Es landet in der Truhe. Was nicht hineinpasst, fällt auf den Boden.
 
 ## 💀 Tod – `/cyberente help death` (oder `tod`)
 
-- Wenn du stirbst, erscheint ein Spielerkopf mit deinen Items und deiner XP.
-- Rechtsklick bzw. Benutzen öffnet ihn; er ist vor Abbau und Explosionen geschützt.
-- Unter der Todesmeldung steht ein frecher Spruch, `/deathmessages` schaltet ihn für deine Tode ab.
-- `/death` zeigt, wie oft du gestorben bist.
+**Deine Sachen**
+
+- Wo du stirbst, steht ein Spielerkopf mit deinen Items und deiner XP.
+- Rechtsklick (Benutzen) öffnet ihn.
+- Abbauen und Explosionen schaden ihm nicht.
+
+**Befehle**
+
+- `/death`: wie oft du gestorben bist
+- `/deathmessages`: den frechen Spruch unter deiner Todesmeldung an- oder ausschalten
 
 ## 💬 Chat – `/cyberente help chat`
 
-- Farben und Styles im Chat: `<red>`, `<bold>`, `<gradient:red:blue>`, `<rainbow>` …
-- `@Name` pingt einen Spieler mit Sound. Auf Java sind Links anklickbar.
+**Farben**
+
+- `<red>`, `<bold>`, `<gradient:red:blue>` oder `<rainbow>` vor den Text schreiben.
+
+**Jemanden rufen**
+
+- `@Name` gibt dem Spieler einen Ton.
+- Links kannst du auf Java anklicken.
 
 ## 🧭 Teleportieren – `/cyberente help teleport` (oder `teleportieren`, `tpa`)
 
-- `/spawn` bringt dich aus jeder Welt nach kurzem Countdown zum Spawn des Servers (nicht bewegen).
-- `/warp` zeigt alle Warps, `/warp <name>` bringt dich direkt hin, auch mit Countdown.
-- `/home list` zeigt deine Homes: Ein Klick bringt dich hin, dort setzt und löschst du sie auch. `/home <name>` geht direkt.
-- `/back` bringt dich zurück an den Ort vor deinem letzten Teleport, auch mit Countdown.
-- Nach einem Tod bringt dich `/back` an den Ort, an dem du gestorben bist, auch mit Countdown.
-- `/tpa <spieler>` fragt, ob du dich zu ihm teleportieren darfst, `/tpahere <spieler>`, ob er zu dir kommt. Ohne
-  Namen wählst du den Spieler aus einer Liste.
-- Wer gefragt wird, klickt **[Annehmen]** oder **[Ablehnen]** (Bedrock: Formular) bzw. schreibt `/tpaccept` oder
-  `/tpdeny`. Die Anfrage gilt eine Minute.
-- Nach dem Annehmen läuft ein kurzer Countdown: stehen bleiben – wer geht oder Schaden nimmt, bricht den Teleport ab.
-- Du landest immer sicher neben dem anderen, fliegt er, auf dem Boden unter ihm. Gibt es keinen sicheren Platz, bleibst du, wo du bist.
-- Beim Teleportieren und beim Reisen mit einem Raumschiff wird es kurz dunkel, bei Befehlen schon kurz vorher. Das schaltest du in
-  `/settings` mit „Kurz blind beim Reisen“ ab.
+**Die wichtigsten Befehle**
+
+- `/spawn`: zum Spawn des Servers
+- `/home list`: deine Homes, anlegen und löschen. Direkt hin: `/home <name>`
+- `/warp`: alle Warps. Direkt hin: `/warp <name>`
+- `/back`: dahin, wo du vor dem letzten Teleport warst
+- `/back` nach einem Tod: dahin, wo du gestorben bist
+
+**Zu anderen Spielern**
+
+- `/tpa <spieler>`: fragt, ob du zu ihm darfst
+- `/tpahere <spieler>`: fragt, ob er zu dir kommt
+- `/tpaccept` oder `/tpdeny`: antworten, eine Minute lang. Oder den Knopf anklicken.
+- Ohne Namen wählst du aus einer Liste.
+
+**Gut zu wissen**
+
+- Vor dem Teleport läuft ein kurzer Countdown: stehen bleiben und keinen Schaden nehmen.
+- Du landest immer sicher auf dem Boden neben dem anderen.
+- Dabei wird es kurz dunkel. Abschalten: `/settings`, **Kurz blind beim Reisen**
 
 ## 👋 Freunde – `/cyberente help friends` (oder `friend`, `freunde`)
 
-- `/friend` öffnet das Menü: wer online ist und auf welchem Server, Anfragen und neue Freunde.
-- `/friend add <spieler>` schickt eine Anfrage, auch wenn der Spieler offline oder auf einem anderen Server ist. Mit
-  `/friend cancel` ziehst du sie zurück.
-- Beantworten: anklicken oder `/friend accept` und `/friend deny`. Offene Anfragen öffnet `/friend requests`.
-- `/friend jump <spieler>` bringt dich auf den Server eines Freundes. Direkt zum Spieler geht es dann mit `/tpa`.
-- In `/settings` oder mit `/friend toggle` stellst du ein: Anfragen bekommen, nachspringen erlauben, Online-Status zeigen,
-  Meldungen im Chat. Das gilt auf allen Servern.
-- `/friend remove <spieler>` beendet eine Freundschaft.
+**Die wichtigsten Befehle**
+
+- `/friend` öffnet das Menü: wer ist online und wo
+- `/friend add <spieler>`: Anfrage schicken, auch wenn er offline ist
+- `/friend accept` oder `/friend deny`: antworten
+- `/friend jump <spieler>`: auf seinen Server wechseln
+
+**Verwalten**
+
+- `/friend requests`: offene Anfragen
+- `/friend cancel`: deine Anfrage zurückziehen
+- `/friend remove <spieler>`: Freundschaft beenden
+
+**Einstellen**
+
+- `/friend toggle` oder `/settings`
+- Anfragen, Nachspringen, Online-Status und Meldungen im Chat.
+- Gilt auf allen Servern.
 
 ## 🛡️ OP-Werkzeuge (nur OPs) – `/cyberente help staff` (oder `op`)
 
-- `/tp <spieler>`, `/tp <spieler> <ziel>`, `/tp [spieler] <x> <y> <z> [welt]` – auch in andere Welten; mit `@p`, `~`
-  oder `^` gilt der Vanilla-Befehl.
-- `/tpo <spieler>` bringt dich sofort zu einem Spieler, `/tphere <spieler>` holt ihn sofort zu dir, `/tphere all` alle. Mit
-  Anfrage: `/tpahere all`.
-- `/setspawn` verschiebt den Spawn des Servers an deine Position, auch in eine andere Welt.
-- `/setwarp <name> [item]` legt hier einen Warp an oder verschiebt ihn, das Item ist sein Symbol in Kisten-Menüs.
-- `/npc create warp <name>` stellt eine Figur auf, die beim Klick zu diesem Warp führt.
-  `/delwarp <name>` löscht ihn.
-- `/heal` und `/feed` gehen für dich oder einen Spieler.
-- `/god` (kein Schaden, kein Hunger) geht für dich oder einen Spieler und bleibt nach Rejoin und Neustart an, bis du es
-  ausschaltest.
-- `/vanish` macht dich für alle unsichtbar, die nicht selbst unsichtbar sind, auch in der Tab-Liste und ohne
-  Join-Meldung. Unsichtbare sehen sich leuchtend, Truhen öffnen leise, Druckplatten und Mobs reagieren nicht. Es bleibt
-  nach Rejoin und Neustart an, bis du es ausschaltest.
-- `/player <spieler>` zeigt und ändert das Inventar eines Spielers, auch offline; `ender` dahinter die Endertruhe, `log`
-  alle Änderungen. `/player <spieler> clear` leert Inventar, Endertruhe und XP in allen Weltgruppen, `/player all clear`
-  die von allen. Erst nach `confirm`, dann endgültig.
-- `[God]` hinter einem Namen heißt unverwundbar, `[Vanish]` unsichtbar. Das Erste sieht nur das Team, das Zweite nur, wer selbst
-  unsichtbar ist. Dafür muss `staffMarks` an sein.
+**Teleportieren**
+
+- `/tp <spieler>` oder `/tp <spieler> <ziel>`
+- `/tp [spieler] <x> <y> <z> [welt]`: auch in andere Welten. Mit `@p`, `~` oder `^` gilt der Befehl von Minecraft.
+- `/tpo <spieler>`: sofort hin, ohne Anfrage
+- `/tphere <spieler|all>`: sofort zu dir. Mit Anfrage: `/tpahere all`
+
+**Modi**
+
+- `/vanish`: unsichtbar, auch in der Spielerliste und beim Beitritt. Truhen öffnen leise, Mobs und Druckplatten merken nichts.
+- Nur wer selbst unsichtbar ist, sieht dich (leuchtend).
+- `/god [spieler]`: kein Schaden, kein Hunger
+- Was an ist, bleibt nach Neustart und Beitritt an.
+- Solange du unsichtbar bist, steht oben eine rote Leiste.
+- **[God]** hinter einem Namen sieht nur das Team, **[Vanish]** nur, wer selbst unsichtbar ist.
+
+**Spieler**
+
+- `/heal [spieler]` und `/feed [spieler]`
+- `/player <spieler>`: Inventar ansehen und ändern, auch offline
+- `/player <spieler> ender`: Endertruhe
+- `/player <spieler> log`: alle Änderungen
+- `/player <spieler> clear`: Inventar, Endertruhe und XP leeren. Mit `/player all clear` bei allen. Erst nach `confirm`, dann für immer.
+
+**Spawn und Warps**
+
+- `/setspawn`: Spawn des Servers hierher
+- `/setwarp <name> [item]`: Warp anlegen oder verschieben. Das Item ist sein Bild im Menü.
+- `/delwarp <name>`: löschen
+- `/npc create warp <name>`: eine Figur, die dorthin führt
+
+Die Zeichen `[God]` und `[Vanish]` gibt es nur mit `staffMarks`.

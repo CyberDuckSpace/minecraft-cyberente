@@ -143,6 +143,8 @@ final class MenuChecks {
         this.test.onServer(() -> root.execute(player.player(), "cyberente", new String[] {"help"}));
         CyberEnteServerTest.isTrue(player.lastMessage().contains("Reisen"), player.lastMessage());
         player.click(player.line("Reisen"));
+        CyberEnteServerTest.eventually(() -> player.lastMessage().contains("Teleportieren"), "no guides");
+        player.click(player.line("Alle Befehle"));
         CyberEnteServerTest.eventually(() -> player.lastMessage().contains("/home"), "no commands");
         player.click(player.line("/home"));
         CyberEnteServerTest.eventually(() -> player.lastMessage().startsWith("/home"), "not what to type");

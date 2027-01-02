@@ -30,12 +30,15 @@ import java.util.Optional;
 
 /** The groups of {@code /cyberente help}, in display order. Topics name theirs in {@code help.json}. */
 public enum HelpGroup {
-    GENERAL("general", "allgemein", "help.group.general", "help.group.general-info"),
-    TRAVEL("travel", "reisen", "help.group.travel", "help.group.travel-info"),
-    ECONOMY("economy", "wirtschaft", "help.group.economy", "help.group.economy-info"),
-    NETWORK("network", "mitspieler", "help.group.network", "help.group.network-info"),
-    SPACE("space", "weltraum", "help.group.space", "help.group.space-info"),
-    BUILDING("building", "bauen", "help.group.building", "help.group.building-info"),
+    GENERAL("general", "allgemein", "help.group.general", "help.group.general-about"),
+    TRAVEL("travel", "reisen", "help.group.travel", "help.group.travel-about"),
+    SPACE("space", "weltraum", "help.group.missions", "help.group.missions-info"),
+    PLANETS("planets", "planeten", "help.group.planets", "help.group.planets-info"),
+    VEHICLES("vehicles", "fahrzeuge", "help.group.vehicles", "help.group.vehicles-info"),
+    ECONOMY("economy", "wirtschaft", "help.group.trade", "help.group.trade-info"),
+    GAMES("games", "spiele", "help.group.games", "help.group.games-info"),
+    NETWORK("network", "mitspieler", "help.group.players", "help.group.players-info"),
+    BUILDING("building", "bauen", "help.group.building", "help.group.building-about"),
     TEAM("team", "verwaltung", "help.group.team", "help.group.team-info");
 
     private final String id;

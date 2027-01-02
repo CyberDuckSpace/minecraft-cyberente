@@ -131,6 +131,7 @@ final class FakePlayer implements InvocationHandler {
                 return view();
             }
             case "closeInventory" -> this.chest = null;
+            case "showBossBar", "hideBossBar" -> {}
             // Without the resource pack
             case "closeDialog", "getResourcePackStatus" -> {}
             case "displayName" -> this.displayName = (Component) args[0];
