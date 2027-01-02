@@ -41,8 +41,8 @@ nach einem Update auf dem Space-Server einschalten, auf dem CyberEnte-Server aus
 
 ## CoreProtect
 
-Läuft seit 2027-01-02 auf dem CyberEnte-Server (User): zeichnet Blöcke und Kisten auf, `/co inspect` zeigt den Verlauf. Es speichert in der eigenen Datenbank `s6_coreprotect`, der Zugang steht im Panel.
-Auf dem Space-Server ist es nicht.
+Läuft seit 2027-01-02 auf beiden Servern (User): zeichnet Blöcke, Kisten, Chat und Befehle auf, `/co inspect` zeigt den Verlauf. Eigene Datenbanken `s6_coreprotect` und `s36_coreprotect`, der Zugang steht
+im Panel. Einträge bleiben 90 Tage: Der Zeitplan „CoreProtect aufräumen“ im Panel führt montags `co purge t:90d` aus.
 
 ## Zugang
 

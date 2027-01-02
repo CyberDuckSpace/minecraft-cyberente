@@ -15,8 +15,10 @@ Karte (BlueMap) und Statistik (Plan) auf einer eigenen Seite, aufgeräumter als 
 - **Öffentlich:** Status und Adressen, Karte mit den Spielern live, Bestenlisten, Spielerprofile.
 - **Code:** eigenes privates Repo `minecraft-cyberente-website`. Die übrigen Repos bleiben öffentlich.
 - **Adminbereich:** Anmeldung über authentik. Er kann mindestens die [Whitelist](https://github.com/CyberDuckSpace/minecraft-cyberente-core/blob/master/docs/whitelist.md) bearbeiten, Core ist dafür vorbereitet (`source` = `WEBSITE`).
-- **Server verwalten** (User, 2027-01-02): Beide Server lassen sich im Adminbereich verwalten.
-- **Chat** (User, 2027-01-02): Man liest den Chat der Server mit und schreibt selbst. Er sieht aus wie WhatsApp, mit Sprechblasen, die man anklicken kann.
+- **Server verwalten** (User, 2027-01-02), nur für Admins: starten, stoppen, neu starten; Spieler kicken, bannen, stummschalten, Whitelist; Konsole mit Log. Die Konsole steht mit Protokoll nur dem User offen.
+- **Funktionen als Übersicht:** Was es gibt und was an ist, steht gut lesbar da und verweist auf die Doku auf GitHub. Umschalten geht dort nicht.
+- **Chat** (User, 2027-01-02): sieht aus wie WhatsApp, mit Sprechblasen, die man anklicken kann. Man liest mit und schreibt selbst. Zuerst nur Admins, angemeldete Spieler mit verknüpftem
+  Minecraft-Konto später. Mit Datenschutz und starker Verschlüsselung.
 - **Einrichtung** über einen Assistenten beim ersten Start, der User richtet damit selbst ein.
 
 ## Vorschläge, noch nicht bestätigt
@@ -29,6 +31,5 @@ Karte (BlueMap) und Statistik (Plan) auf einer eigenen Seite, aufgeräumter als 
 
 ## Vor dem Bauen klären
 
-- Was „verwalten“ umfasst: starten, stoppen, Konsole, Spieler kicken und bannen? Alles nur für Admins, mit Protokoll.
-- Wer den Chat auf der Webseite lesen und dort schreiben darf: nur Admins oder auch angemeldete Spieler? Bisher vorgeschlagen: nie öffentlich.
+- Chat: wie lange er gespeichert bleibt, wer private Nachrichten sieht und was verschlüsselt wird (Übertragung, Speicher).
 - Ob Spieler ihr Profil selbst verbergen können. Bis dahin blenden Admins einzelne Spieler aus.

@@ -34,6 +34,7 @@ Das Warten auf Platz gibt es schon (`space_storage_deliveries`, `Deliveries`), d
 
 ## Entschieden am 2027-01-01
 
+- **Party** (2027-01-02): Jeder findet seinen Anteil im eigenen Lager.
 - **Eigene Basis:** Name, Menü, Schutzbereich und Lager immer, dazu Warp und Missionsleiter.
 - **Items im Admin-Modus:** Lagerkiste, Stationskiste, Werkzeug für die zwei Ecken des Schutzbereichs (Lage und Größe), Lade-Pad, Landeplatz, Lufterzeuger, Missionsleiter, Händler.
 - **Luft:** keine Sonderregel. Dichte Räume mit Lufterzeuger haben sie wie überall auf Mond und Mars.
@@ -41,4 +42,3 @@ Das Warten auf Platz gibt es schon (`space_storage_deliveries`, `Deliveries`), d
 ## Vor dem Bauen klären
 
 - Was ohne Lager gilt: Schalter `storage` aus, Datenbank weg, oder Mission ohne Basis angenommen.
-- Geteilte Belohnungen einer Party.

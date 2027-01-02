@@ -5,31 +5,56 @@ Auf „Was sind die nächsten Punkte?“ gilt diese Liste, je Thema von oben nac
 
 Veröffentlicht: CyberEnte **6.1.0**, Core **7.1.0**, Space **3.1.0**, Resource Pack **7.1.0**, Java-Addon **2.5.0**, Bedrock-Addon **2.1.0** (Minecraft 26.3).
 
+## Stufen
+
+Entschieden vom User am 2027-01-02. **Jede Stufe ist ein Update:** bauen, alle Tests, Release, gleich auf die Server, berichten. Erst der alte Plan (1 bis 5), dann die neuen Wünsche von klein nach groß
+(6 bis 15). Echte Fehler dürfen dazwischen, neue Wünsche kommen in die passende spätere Stufe. Details stehen in der [Tabelle](#beim-spielen-aufgefallen) und bei den [Themen](#themen).
+
+| Stufe | Inhalt |
+|---|---|
+| **1. Fehler** | Stationskiste ruckelt, Boot am Steg, Honig an den Briefkästen |
+| **2. Lager** | Lagerkisten, Belohnungen direkt ins Lager (C1), Tafel mit neuen Angeboten (B1) |
+| **3. Runden und Admin-Modus** | Runden mit Einsatz (B2), `/build` als Admin-Modus (C2) |
+| **4. Eigene Basen durch Admins** | `/bases admin` (C3) |
+| **5. Tutorial** | Kamerafahrten und Aufgaben auf der Space Station (B3) |
+| **6. Kleine Sachen** | Symbole im Shop, über Kisten und Upgrade-Bank, Hilfe-Bücher, anklickbare Befehle, Töne, Anzeige der Modi mit Ring in der Mod, Verlauf der Stationskiste nur mit Recht, Mülleimer, schwebender Text, Creative kostenlos, Text der Nachtsicht, Teichkekse, Quak-Klicker, Quakophon |
+| **7. Teich und Himmel** | Teichrennen, Briefe austragen, Seilbahn, UFO-Strahl, Traktorstrahl, Fallschirm |
+| **8. Kampf** | Haltung der Waffen, SMG, Wächter in 3D, Schießen in Schutzzonen, Maschine nach dem Tod, Kopf abbauen, Modul zum Schwimmen, Hornschilde für die Upgrade-Bank |
+| **9. Mond und Mars neu** | beide Welten neu mit besseren Basen und mehr Erzen, Mars mit Zaun, Abwehr-Laser mit wählbaren Zielen, keine Luft, zweiter Ring um Schutzzonen |
+| **10. Fahrzeuge** | alle als Item mit festem Besitzer, großer Bohrer |
+| **11. Coins und Entdecken** | eine Tasche für alle Coins, `/warp` und `/bases` nach Welten, Bases durch Missionen finden, Entdecker-Fortschritt und eigene Erfolge (H) |
+| **12. CyberEnten-Stadt** | die Stadt auf Verdania (L) mit Zügen (D1) und Rennstrecken (I) |
+| **13. Haustiere** | G |
+| **14. Bases von Spielern** | `/base` mit Freunden und Werbung (K) |
+| **15. Webseite** | cookieplanet.de mit Verwaltung und Chat (F2), AGB beim ersten Join (J) |
+
+**Nebenher, ohne feste Stufe:** Deploy-Server (F1, der Plan dafür kommt als Nächstes), Minecraft 26.4, Umbau und Doku (A), Menüs auf Bedrock (E).
+
 ## Beim Spielen aufgefallen
 
-Der User spielt und sagt, was nicht passt; hier steht es gesammelt für die spätere Planung. Neue Wünsche unterbrechen die laufende Arbeit nicht. **Was hier offen ist, kommt erst nach den Themen A bis F dran**; nur echte Fehler dürfen dazwischen (User, 2027-01-01).
+Der User spielt und sagt, was nicht passt; hier steht es gesammelt für die spätere Planung. Wann was drankommt, sagen die [Stufen](#stufen).
 
 | Wo | Was | Stand |
 |---|---|---|
 | Teichrennen | Das Boot ist ein normales Eichenboot. Es soll ein eigenes 3D-Modell sein: ein Entenboot, das zur Stadt passt | offen |
 | Teichrennen | Das Boot liegt falsch ausgerichtet am Steg: Es schaut nach Süden zum Steg, das erste Tor liegt im Osten | offen |
 | Teichrennen | Man erkennt nicht, welches Tor als nächstes kommt. Bisher nur grüne Funken über den zwei Bojen und „Tor 2/4“ über der Hotbar. Gewünscht: vor dem Spieler ein Text oder Symbol (zum Beispiel ein Pfeil), das in die Richtung zeigt | offen |
-| Teichrennen | Im Ziel groß auf dem Bildschirm: gewonnen und wie lange man gebraucht hat. Dazu „hin und wieder zurück“ (noch klären, ob Strecke oder Rückweg gemeint ist) | offen |
+| Teichrennen | Im Ziel groß auf dem Bildschirm: gewonnen und wie lange man gebraucht hat. Die Strecke führt hin und wieder zurück | offen |
 | Teichrennen | Gegeneinander fahren, mit Startsequenz. Bisher fährt jeder allein gegen die Uhr | offen |
 | UFO | Der Strahl ist zu dick, er soll schmaler werden (`UfoBeam`, unten 3,5 Blöcke Radius) | offen |
 | UFO | Sind die Plätze für Tiere voll, hält der Strahl heute mehrere Mobs unter dem UFO fest. Dann soll es nur noch einer sein | offen |
 | Traktorstrahl | Wer darin hängt, soll sich ein Stück hoch und runter schieben lassen, Tiere und Spieler. Für Spieler per Config abschaltbar | offen |
 | Aussteigen in der Luft | Kurz vor dem Boden fangen einen heute nur weiße Partikel ab. Dort soll sich kurz ein Fallschirm öffnen | offen |
 | Seilbahn, oben | Man kommt schwer in die Gondel und wieder heraus, die Ente des Users passt dort nicht hin. Wunsch: ein kleiner Vorsprung, damit oben mehr Platz ist. Enten und später Haustiere bekommen in der Gondel einen eigenen Platz | offen |
-| Wächter | Sie sollen mit Resource Pack ein eigenes 3D-Modell bekommen. Ohne Pack bleiben sie, wie sie sind | offen |
+| Wächter | Alle bekommen mit Resource Pack ein eigenes 3D-Modell, an den Stationen und in den Missionen. Ohne Pack bleiben sie, wie sie sind | offen |
 | Nach dem Tod | Man soll aus einer Maschine fallen, die einem neues Leben gegeben hat: erst halb blind, mit Partikeln, dann fällt man heraus und ist wieder da | offen |
-| Kopf nach dem Tod | Wer ihn abbaut, bekommt sein Inventar genau so zurück, wie es war: jedes Item am alten Platz, Rüstung angezogen. Rechtsklick öffnet ihn weiter wie bisher. Heute lässt er sich nicht abbauen | offen |
+| Kopf nach dem Tod | Wer ihn abbaut, bekommt sein Inventar genau so zurück, wie es war: jedes Item am alten Platz, Rüstung angezogen. Rechtsklick öffnet ihn weiter wie bisher. Heute lässt er sich nicht abbauen. Abbauen darf ihn der Besitzer, seine Party nur, wenn er das einschaltet, nach 30 Minuten jeder | offen |
 | Creative | Im Creative-Modus kostet nichts Coins oder Items. Drei Schalter für den Server in der `config.json` und mit `/space features`: Coins, Items und Missionen. Braucht eine Mission Items, genügt damit im Creative-Modus der Rechtsklick | offen |
 | Shop | Die Symbole vor den Gruppen sind echte Waren, zum Beispiel der Helm des Raumanzugs. Das sieht aus, als würde man genau das kaufen. Jede Gruppe soll ein eigenes Symbol bekommen, das nur für ihre Art steht | offen |
-| Mars-Station | Der Mars ist gefährlicher, deshalb bekommt die Station einen Schutzwall und einen Abwehr-Laser. Auf dem Mond hält er Raketen ab, auf dem Mars Gegner. Er schießt etwas weiter als der Bereich, in dem die Wachen kommen | offen |
+| Mars-Station | Der Mars ist gefährlicher, deshalb bekommt die Station einen Zaun als Schutzwall und einen Abwehr-Laser. Auf dem Mond hält er Raketen ab, auf dem Mars Gegner. Er schießt etwas weiter als der Bereich, in dem die Wachen kommen | offen |
 | Abwehr-Laser | Man stellt ein, worauf er schießt. An den Stationen fest: nur Monster. Wer selbst einen aufstellt, entscheidet es für seinen | offen |
 | Schwebender Text | Neues Item: hinstellen, und dort schwebt ein Text. Der Besitzer kann ihn später ändern | offen |
-| Modus anzeigen | Eine zusätzliche Leiste oben (Bossbar) zeigt, welcher Modus gerade an ist: `/vanish`, `/build`, später der Admin-Modus und ähnliche. In der Java-Mod dazu ein leuchtender Ring: gelb im Bau-Modus, rot im Admin-Modus | offen |
+| Modus anzeigen | Eine zusätzliche Leiste oben (Bossbar) zeigt, welcher Modus gerade an ist: `/vanish`, `/build`, später der Admin-Modus und ähnliche. In der Java-Mod dazu ein leuchtender Ring: gelb im Bau-Modus, rot im Admin-Modus, als Rand um den Bildschirm | offen |
 | Quakophon | Aufrüsten bei Professor Zahnrad, damit man schneller quaken kann: Pause 8, 5, 3, 1 Sekunden, mit jeder Stufe tiefer und lauter. Fremdes Quaken kann jeder in seinen Einstellungen leiser oder ausstellen | offen |
 | Töne | In `/settings` ein eigenes Menü „Töne“, in dem jeder die Töne einzeln an- und ausschaltet, auch fremdes Quaken | offen |
 | Kisten | Über besonderen Kisten schwebt ein Symbol, das zeigt, was sie sind, wie die Zeichen über den NPCs. Beim Öffnen steht dasselbe Symbol mit seiner Bedeutung im Fenster | offen |
@@ -40,8 +65,9 @@ Der User spielt und sagt, was nicht passt; hier steht es gesammelt für die spä
 | Stationen | Mülleimer mit eigenem Modell aufstellen, ein Rechtsklick öffnet `/trash` | offen |
 | Upgrade-Bank | Statt des Schilds schweben darüber ein Text und ein Symbol, wie bei NPCs und Kisten | offen |
 | Nachtsicht | „auch beim Wärter“ versteht man nicht. Der Text soll sagen, dass Stufe 3 die Dunkelheit aufhebt, die der Wärter (Warden) in der Tiefe macht | offen |
+| Panzerlinge | Ihre Hornschilde braucht man zum Aufrüsten an der Upgrade-Bank, als Material wie Mondkristall | offen |
 | Raumanzug | Neues Modul, mit dem man im Wasser schneller schwimmt, zum Beispiel für spätere Wasserwelten | offen |
-| Waffen in Schutzzonen | Raketen und Fahrzeug-Laser schießen dort heute nicht, es kommt ein rotes X. Man soll auch dort schießen können, ohne X: innen ohne Schaden, von innen nach außen mit Schaden. Noch klären: auch gegen Spieler draußen? Handwaffen treffen von drinnen heute nur Monster | offen |
+| Waffen in Schutzzonen | Raketen und Fahrzeug-Laser schießen dort heute nicht, es kommt ein rotes X. Man soll auch dort schießen können, ohne X: innen ohne Schaden, von innen nach außen mit Schaden, aber nur gegen Monster, nicht gegen Spieler | offen |
 | Quakenburg | Teichkekse soll man essen können | offen |
 | Quakenburg | **Quak-Klicker** am Teich, ein sinnloses kleines Spiel wie Cookie Clicker: Man schlägt auf ein einziges Ding und bekommt mehr Teichkekse. Sie zählen nur als Zahl und kommen nicht ins Inventar | offen |
 | Städte | Mission **Briefe austragen**: In Quakenburg und später in der CyberEnten-Stadt wirft man Briefe in die Briefkästen | offen |
@@ -49,11 +75,10 @@ Der User spielt und sagt, was nicht passt; hier steht es gesammelt für die spä
 | Hilfe | Die Bücher der Hilfe sollen viel besser gruppiert sein: mehrere Abschnitte je Buch, das Wichtigste zuerst und auf einen Blick, kein Fließtext | offen |
 | Upgrade-Bank | „Du hast nichts dabei, was sich hier ausbauen lässt. Hilfe: `/cyberente help suit`“: Der Befehl steht nur da, man kann ihn nicht anklicken. Gilt für alle Texte, in denen ein Befehl steht | offen |
 
-## Reihenfolge
+## Themen
 
-Nach Themen sortiert (User, 2027-01-01). **Innerhalb eines Themas von oben nach unten,** eins nach dem anderen. **Die Themen laufen nebeneinander,** solange sie sich nicht
-in die Quere kommen, höchstens 4 Agenten. Neue Themen, wo es passt, als API oder mit Factory bauen,
-damit sich später leicht etwas ergänzen lässt (User, 2027-01-01). Was fertig ist, kommt gesammelt ins nächste Update: erst alle Tests, dann Release, dann gleich auf die Server.
+Die Einzelheiten zu den [Stufen](#stufen). Was sich nicht in die Quere kommt, läuft nebeneinander, höchstens 4 Agenten. Neues, wo es passt, als API oder mit Factory bauen, damit sich
+später leicht etwas ergänzen lässt (User, 2027-01-01).
 
 ### A. Server und Technik
 
@@ -94,10 +119,8 @@ damit sich später leicht etwas ergänzen lässt (User, 2027-01-01). Was fertig 
 
 ### Später: größere Wünsche vom 1. Januar 2027
 
-Erst nach A bis F, zusammen mit dem, was [beim Spielen aufgefallen](#beim-spielen-aufgefallen) ist.
-
 1. **Eine Tasche für alle Coins auf dem Space-Server** (User, 2027-01-01): Lobby, Planeten und alle Spielmodi teilen sich die Coins, auch die Autorennen. Die Bank gleicht nur noch zwischen
-   den Servern aus. Ein eigener Server für Rennen entfällt, er bräuchte eine eigene Lobby. Vor dem Umbau klären, was mit den Coins passiert, die heute in den Modi liegen.
+   den Servern aus. Ein eigener Server für Rennen entfällt, er bräuchte eine eigene Lobby. Was heute in den Modi liegt, wird zusammengezählt.
 2. **Keine Luft auf Mond und Mars** (User, 2027-01-01): Bisher ändert fehlende Luft nur die Schwerkraft. Künftig:
    - Wer ohne Raumanzug nach draußen geht, erstickt in der Schutzzone noch nicht, sieht aber groß auf dem Bildschirm eine Warnung.
    - Verlässt er die Schutzzone, geht die Luft nach und nach aus wie unter Wasser, danach nimmt er Schaden, bis er stirbt.
@@ -106,18 +129,19 @@ Erst nach A bis F, zusammen mit dem, was [beim Spielen aufgefallen](#beim-spiele
 4. **Alle Fahrzeuge wie das Aufzieh-Entchen** (User, 2027-01-01): Autos, Flugzeuge und Raumschiffe.
    - Das Item bleibt im Inventar, ein Rechtsklick stellt das Fahrzeug hin oder packt es ein. Ohne Item im Inventar gibt es kein Fahrzeug, so hat jedes immer einen Besitzer.
    - Loggt sich der Besitzer aus, verschwindet es, beim Einloggen steht es wieder dort. Die Regel „nach 30 Minuten frei für alle“ entfällt.
-   - Nur der Besitzer fährt und fliegt, auch die Party nicht mehr. Besitzer ist, wer das Item hat: Zum Übergeben packt man das Fahrzeug ein und gibt oder wirft das Item weiter.
+   - Nur der Besitzer fährt und fliegt. Die Party darf mitfahren und auf ihren Plätzen schießen. Besitzer ist, wer das Item hat: Zum Übergeben packt man das Fahrzeug ein und gibt oder wirft das Item weiter.
    - Admins stellen Fahrzeuge und andere Objekte ohne Besitzer auf und löschen sie wieder per Befehl.
-   - Vorschläge, noch zu bestätigen: Mitfahrer werden beim Ausloggen sicher abgesetzt; Ladung bleibt gespeichert; ist der Platz beim Einloggen belegt, gilt der nächste freie; beim Tod bleibt
-     das Item beim Besitzer.
+   - Beim Tod bleibt das Item beim Besitzer.
+   - Vorschläge, noch zu bestätigen: Mitfahrer werden beim Ausloggen sicher abgesetzt; Ladung bleibt gespeichert; ist der Platz beim Einloggen belegt, gilt der nächste freie.
 5. **Obergruppen bei `/warp`** (User, 2027-01-01): zum Beispiel „Mond“, darunter wählt man im Menü die Bases auf dem Mond aus.
 6. **`/bases` nach Welten** (User, 2027-01-01): Zuerst stehen nur die Bases der Welt da, in der man gerade ist. Ein Knopf „Andere Welten“ führt zu den übrigen.
 7. **Neue Bases durch Missionen finden** (User, 2027-01-01), hängt mit 5, 6 und Thema C zusammen:
    - Spieler finden sie nur durch Missionen: etwas dorthin bringen, dabei erfährt man den Ort, oder eine Geschichte, in der man etwas bekämpft und dabei die Base entdeckt.
    - Städte wie Quakenburg und die CyberEnten-Stadt liegen weiter auseinander, damit es etwas zu erkunden gibt. Den Anfang machen Erkundungsmissionen: Sie führen zum Beispiel zur CyberEnten-Stadt.
    - Im Creative-Modus und für Admins zeigen `/warp` und `/bases` alle Bases, und man kommt überall hin.
-   - Noch klären: ob eine gefundene Base danach auch im Survival bei `/warp` steht.
-8. **Mehr Erze auf Mond und Mars** (User, 2027-01-01): Unter der Erde sollen es wesentlich mehr sein.
+   - Eine gefundene Base steht danach auch im Survival bei `/warp`.
+8. **Mehr Erze auf Mond und Mars** (User, 2027-01-01): Unter der Erde sollen es wesentlich mehr sein. Beide Welten werden dafür neu erstellt, mit besseren Basen (User, 2027-01-02).
+   Backup davor, Bauten dort gehen verloren.
 9. **Großer Bohrer als Fahrzeug** (User, 2027-01-01): Man stellt ihn hin, steigt ein und baut damit richtig ab, wie ein Schiff zum Graben. Er hat Laderaum und lässt sich aufrüsten. Folgt den Regeln aus Punkt 4.
 
 ### G. Haustiere
@@ -153,14 +177,13 @@ Erst nach A bis F, zusammen mit dem, was [beim Spielen aufgefallen](#beim-spiele
 
 ### K. Eigene Stationen für Spieler
 
-1. **Eigenes Schutz-System mit `/station`** (User, 2027-01-01, **ganz am Ende, nur gemerkt**), braucht vorher ein Konzept:
+1. **Eigenes Schutz-System mit `/base`** (User, 2027-01-01, **ganz am Ende, nur gemerkt**), braucht vorher ein Konzept:
    - Jeder Spieler kann sich selbst eine Base erstellen und dort viel selbst bauen. Bauen dürfen nur er und seine Freunde.
    - Er stellt ein, ob andere darauf landen dürfen.
    - Ein Menü als Inventar für alles, mit Freunden: hinzufügen und festlegen, wer mitbauen darf.
-   - Admins haben unter `/station` einen eigenen Teil mit Admin-Modus und können damit in fremden Basen bauen.
+   - Admins haben unter `/base` einen eigenen Teil mit Admin-Modus und können damit in fremden Basen bauen.
    - Auch Bases von Spielern muss man erst entdecken: Man fliegt selbst hin, sie stehen nicht einfach bei `/warp`.
    - Oder der Besitzer schaltet beim Auktionator **Werbung**: Dort findet man Shops anderer Spieler und teleportiert sich hin.
-   - Noch klären: Verwaltet man sie mit `/base` (zuletzt genannt) oder `/station`?
    - Abgrenzen zu Thema C: Dort geht es um Basen, die Admins anlegen.
 
 ### L. CyberEnten-Stadt
