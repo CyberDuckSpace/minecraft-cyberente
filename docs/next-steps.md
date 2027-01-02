@@ -47,6 +47,7 @@ Noch zu beheben: Auf Folia kommt im Servertest beim Tippen auf Fridolin während
 - **Mars-Festung:** Die Tore bleiben offen, die Wächter halten die Monster ab.
 - **Keine Luft, zweiter Ring und Abwehr-Laser** sind mit dem Release gleich an.
 - **Bases entdecken:** Alle fangen bei null an, auch wer schon auf dem Server war.
+- **`/bases admin`** zeigt Admins alle Bases, auch die von Spielern (Stufe 14), und bringt sie per Klick hin. `/warp` und `/bases` zeigen jedem nur Entdecktes, auch Admins.
 
 ### Entscheiden nach dem Update
 
@@ -122,7 +123,7 @@ später leicht etwas ergänzen lässt (User, 2027-01-01).
 7. **Neue Bases durch Missionen finden** (User, 2027-01-01), hängt mit 5, 6 und Thema C zusammen:
    - Spieler finden sie nur durch Missionen: etwas dorthin bringen, dabei erfährt man den Ort, oder eine Geschichte, in der man etwas bekämpft und dabei die Base entdeckt.
    - Städte wie Quakenburg und die CyberEnten-Stadt liegen weiter auseinander, damit es etwas zu erkunden gibt. Den Anfang machen Erkundungsmissionen: Sie führen zum Beispiel zur CyberEnten-Stadt.
-   - Im Creative-Modus und für Admins zeigen `/warp` und `/bases` alle Bases, und man kommt überall hin.
+   - Alle Bases sehen und überall hinkommen: nur Admins über `/bases admin` (User, 2027-01-02).
    - Eine gefundene Base steht danach auch im Survival bei `/warp`.
 8. **Mehr Erze auf Mond und Mars** (User, 2027-01-01): Unter der Erde sollen es wesentlich mehr sein. Beide Welten werden dafür neu erstellt, mit besseren Basen (User, 2027-01-02).
    Backup davor, Bauten dort gehen verloren.
