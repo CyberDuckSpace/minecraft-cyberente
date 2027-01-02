@@ -1,7 +1,7 @@
 # Konzept: Spielmodi auf einem Server
 
 Status: **in Arbeit**. Die Trennung in Core und `/player` ist gebaut, aber noch nicht veröffentlicht
-([ADR-075](../decisions/database.md#adr-075-spielmodi-mit-eigenen-inventaren-und-eigenem-geld-auf-einem-server), [Aufbau und Config](https://github.com/CyberDuckSpace/minecraft-cyberente-core/blob/master/docs/modes.md)).
+([ADR-075](../../../docs/decisions/database.md#adr-075-spielmodi-mit-eigenen-inventaren-und-eigenem-geld-auf-einem-server), [Aufbau und Config](https://github.com/CyberDuckSpace/minecraft-cyberente-core/blob/master/docs/modes.md)).
 Lucky Block folgt in Space, die Space Station ist noch offen.
 
 ## Entschieden (User, 2027-01-01)
@@ -47,4 +47,4 @@ Obergrenze, auch null.
 - Dafür werden **alle Welten nur auf dem Space-Server** neu erstellt, mit Backup davor und erst mit dem passenden Release. Der ganze Spielstand des
   Space-Servers beginnt dabei neu, dazu die gemeinsame Bank, also auch das Guthaben auf dem CyberEnte-Server (User, 2027-01-01). Es bleiben Freunde, Einstellungen, Whitelist und alle
   übrigen Daten des CyberEnte-Servers. Davor ein neuer Dump, beide Server müssen dabei aus sein.
-- **Größere Space Station:** zweiter Ring mit vier Räumen, wird angebaut, siehe [Plan](space-station.md).
+- **Größere Space Station:** zweiter Ring mit vier Räumen, wird angebaut, siehe [Plan](../../../docs/concepts/space-station.md).
