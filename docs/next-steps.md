@@ -41,12 +41,12 @@ Beim Zusammenführen stoßen beide in `help.json`, `messages.json`, `shards.json
 
 Noch zu beheben: Auf Folia kommt im Servertest beim Tippen auf Fridolin während der Führung manchmal kein Menü (`BedrockTownChecks`, „Diesen Halt überspringen“), Ursache offen.
 
-**Fragen zu Stufe 9 und 11:**
+**Entschieden zu Stufe 9 und 11** (User, 2027-01-02), in den Branches noch anzupassen:
 
-- Reicht draußen der Helm, oder muss es der ganze Raumanzug sein?
-- Sollen die Tore der Mars-Festung zu sein (Monster bleiben draußen) oder für Autos offen?
-- Keine Luft, zweiter Ring und Abwehr-Laser: mit dem Release gleich einschalten?
-- Bases entdecken: Wer schon auf dem Server war, kennt alle heutigen Bases, nur Neue müssen sie finden. Passt das?
+- **Keine Luft:** Der Helm reicht. Wer nicht den ganzen Raumanzug trägt, ist draußen langsamer.
+- **Mars-Festung:** Die Tore bleiben offen, die Wächter halten die Monster ab.
+- **Keine Luft, zweiter Ring und Abwehr-Laser** sind mit dem Release gleich an.
+- **Bases entdecken:** Alle fangen bei null an, auch wer schon auf dem Server war.
 
 ### Entscheiden nach dem Update
 
@@ -108,7 +108,7 @@ später leicht etwas ergänzen lässt (User, 2027-01-01).
 2. **Keine Luft auf Mond und Mars** (User, 2027-01-01): Bisher ändert fehlende Luft nur die Schwerkraft. Künftig:
    - Wer ohne Raumanzug nach draußen geht, erstickt in der Schutzzone noch nicht, sieht aber groß auf dem Bildschirm eine Warnung.
    - Verlässt er die Schutzzone, geht die Luft nach und nach aus wie unter Wasser, danach nimmt er Schaden, bis er stirbt.
-   - Mit Raumanzug passiert nichts. Räume mit Luft bleiben sicher.
+   - Mit Helm passiert nichts, ohne den ganzen Raumanzug ist man aber langsamer. Räume mit Luft bleiben sicher.
 3. **Zweiter Ring um die Schutzzonen** (User, 2027-01-01): Auch dort kann niemand bauen, Schaden bekommt man aber schon. Passt zu Punkt 2.
 4. **Alle Fahrzeuge wie das Aufzieh-Entchen** (User, 2027-01-01): Autos, Flugzeuge und Raumschiffe.
    - Das Item bleibt im Inventar, ein Rechtsklick stellt das Fahrzeug hin oder packt es ein. Ohne Item im Inventar gibt es kein Fahrzeug, so hat jedes immer einen Besitzer.
