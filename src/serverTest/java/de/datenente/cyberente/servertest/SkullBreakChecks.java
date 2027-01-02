@@ -687,7 +687,14 @@ final class SkullBreakChecks {
         this.test.onServer(() -> {
             Bukkit.getPluginManager()
                     .registerEvent(
-                            type, owner, priority, (self, event) -> listener.accept(type.cast(event)), this.test);
+                            type,
+                            owner,
+                            priority,
+                            (self, event) -> {
+                                // Subclasses share the handler list: a dying mob arrives here too
+                                if (type.isInstance(event)) listener.accept(type.cast(event));
+                            },
+                            this.test);
             return true;
         });
         try {
