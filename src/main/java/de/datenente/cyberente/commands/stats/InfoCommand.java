@@ -24,6 +24,7 @@
 package de.datenente.cyberente.commands.stats;
 
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import de.datenente.cyberente.commands.Replies;
 import de.datenente.cyberente.commands.brigadier.Nodes;
 import de.datenente.cyberente.commands.brigadier.TreeCommand;
 import de.datenente.cyberente.hibernate.Databases;
@@ -142,7 +143,7 @@ public class InfoCommand extends Command implements TreeCommand {
         this.databases
                 .getPlayerDatabase()
                 .countPlayers()
-                .whenComplete((known, error) -> reply(sender, () -> {
+                .whenComplete((known, error) -> Replies.run(this.scheduler, sender, () -> {
                     this.messages.send(
                             sender, "info.server", this.plugin.getPluginMeta().getVersion(), this.platform.getName());
                     this.messages.send(sender, "info.players", online, error == null ? known : "?");
@@ -173,7 +174,7 @@ public class InfoCommand extends Command implements TreeCommand {
                     if (found.isEmpty()) return CompletableFuture.completedFuture((PlayerInfo) null);
                     return load(sender, found.get());
                 })
-                .whenComplete((info, error) -> reply(sender, () -> {
+                .whenComplete((info, error) -> Replies.run(this.scheduler, sender, () -> {
                     if (error != null) {
                         this.messages.send(sender, "common.database-unavailable");
                     } else if (info == null) {
@@ -259,15 +260,6 @@ public class InfoCommand extends Command implements TreeCommand {
         if (location != null && sender.hasPermission(LOCATION_PERMISSION)) {
             this.messages.send(
                     sender, "info.position", location.getBlockX(), location.getBlockY(), location.getBlockZ());
-        }
-    }
-
-    /** Runs {@code task} on the sender's thread: the player's entity scheduler or the global region. */
-    void reply(CommandSender sender, Runnable task) {
-        if (sender instanceof Player player) {
-            this.scheduler.runOn(player, task, null);
-        } else {
-            this.scheduler.runGlobal(task);
         }
     }
 

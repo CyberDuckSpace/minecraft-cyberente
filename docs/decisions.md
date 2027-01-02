@@ -20,6 +20,7 @@ Nach Themen geordnet. Neue bekommen die nächste freie Nummer und kommen in die 
 | [057](decisions/basics.md#adr-057-alle-funktionen-von-cyberente-schaltbar-worlds-in-space) | Alle Funktionen von CyberEnte schaltbar, `/worlds` in Space | umgesetzt |
 | [062](decisions/basics.md#adr-062-nur-core-installieren-jedes-plugin-mit-eigenem-ordner) | Nur Core installieren, jedes Plugin mit eigenem Ordner | – |
 | [071](decisions/basics.md#adr-071-befehle-beim-passenden-plugin-ein-fenster-für-alle-schalter) | Befehle beim passenden Plugin, ein Fenster für alle Schalter | umgesetzt |
+| [076](decisions/basics.md#adr-076-warnung-wenn-core-cyberente-und-space-nicht-zusammenpassen) | Warnung, wenn Core, CyberEnte und Space nicht zusammenpassen | umgesetzt |
 
 ## [Datenbank, Inventare und Netzwerk](decisions/database.md)
 

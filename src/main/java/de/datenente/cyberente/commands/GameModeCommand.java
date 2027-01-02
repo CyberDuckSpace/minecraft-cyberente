@@ -109,19 +109,16 @@ public class GameModeCommand extends Command implements TreeCommand {
                     target.setGameMode(mode);
                     this.messages.send(target, "gamemode.changed", name);
                     if (answer && !target.equals(sender)) {
-                        reply(sender, "gamemode.changed-other", target.getName(), name);
+                        Replies.send(
+                                this.scheduler,
+                                this.messages,
+                                sender,
+                                "gamemode.changed-other",
+                                target.getName(),
+                                name);
                     }
                 },
-                () -> reply(sender, "common.player-left", target.getName()));
-    }
-
-    /** Answers the sender in its own thread (a player belongs to its own region on Folia). */
-    void reply(CommandSender sender, String key, Object... replacements) {
-        if (sender instanceof Player player) {
-            this.scheduler.runOn(player, () -> this.messages.send(player, key, replacements), null);
-        } else {
-            this.messages.send(sender, key, replacements);
-        }
+                () -> Replies.send(this.scheduler, this.messages, sender, "common.player-left", target.getName()));
     }
 
     /** Game mode from its name, a short form (s, c, a, sp) or its number (0-3); null if unknown. */

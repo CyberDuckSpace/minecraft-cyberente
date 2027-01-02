@@ -170,11 +170,11 @@ public class ChatImageCommand extends Command {
             playerLines = lines(image, sizes.player());
             consoleLines = toConsole ? lines(image, sizes.console()) : List.of();
         } catch (ImageRejectedException ex) {
-            this.reply(sender, () -> this.messages.send(sender, ex.key(), ex.replacements()));
+            Replies.run(this.scheduler, sender, () -> this.messages.send(sender, ex.key(), ex.replacements()));
             return;
         } catch (IOException | RuntimeException ex) {
             this.logger.log(Level.WARNING, "Image cannot be loaded: " + url, ex);
-            this.reply(sender, () -> this.messages.send(sender, "chatimage.load-failed"));
+            Replies.run(this.scheduler, sender, () -> this.messages.send(sender, "chatimage.load-failed"));
             return;
         } finally {
             if (playerId != null) this.inFlight.remove(playerId);
@@ -215,15 +215,6 @@ public class ChatImageCommand extends Command {
         }
         if (!bypass) this.lastUse.put(playerId, now);
         return true;
-    }
-
-    /** Runs {@code task} on the sender's thread: the player's entity scheduler or the global region. */
-    void reply(CommandSender sender, Runnable task) {
-        if (sender instanceof Player player) {
-            this.scheduler.runOn(player, task, null);
-        } else {
-            this.scheduler.runGlobal(task);
-        }
     }
 
     @Override

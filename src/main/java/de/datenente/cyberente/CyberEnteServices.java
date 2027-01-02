@@ -30,7 +30,6 @@ import de.datenente.cyberente.core.CyberEnteCore;
 import de.datenente.cyberente.deathmessages.DeathMessages;
 import de.datenente.cyberente.features.Feature;
 import de.datenente.cyberente.features.Switches;
-import de.datenente.cyberente.flags.FlagRegistry;
 import de.datenente.cyberente.friends.Friends;
 import de.datenente.cyberente.invsee.InvseeListener;
 import de.datenente.cyberente.listeners.DeathSkullListener;
@@ -105,9 +104,6 @@ public final class CyberEnteServices {
 
     /** Other plugins can add fixed ones. */
     private Warps warps;
-
-    /** For Space up to 0.2.10 only. */
-    private final FlagRegistry flagRegistry = new FlagRegistry();
 
     DeathMessages deathMessages;
     Messages messages;

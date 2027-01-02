@@ -331,8 +331,8 @@ Format: Kontext → Entscheidung → Konsequenzen. Übersicht aller: [decisions.
   - Tabelle `flags`, Schlüssel der Items, `cyberente:flag`, Rechte und Befehle heißen wie vorher.
   - Space übernimmt Schalter, Grenzen und `flags.json` einmal aus dem Ordner von CyberEnte. Das Zeichen dafür ist seine `flag-settings.json`: eine eigene
     Datei, weil ein älteres Space fremde Abschnitte aus seiner `config.json` entfernt. CyberEnte behält die alten Werte, und `MovedTexts` gibt geänderte Texte weiter.
-  - Kennt der Schalter-Enum von CyberEnte `flags` noch (bis 3.11.6), lässt Space ihm die Flaggen und übernimmt erst nach dessen Update.
-  - Space bis 0.2.10 fragt beim Start nach `getFlagRegistry()` und startet sonst nicht. Dafür bleibt in CyberEnte eine leere `FlagRegistry`.
+  - Die Reste für alte Versionen sind seit 2027-01-01 weg: die leere `FlagRegistry` in CyberEnte (für Space bis 0.2.10) und die Abfrage in Space, ob
+    CyberEnte die Flaggen noch selbst hat (bis 3.11.6).
 - **Konsequenzen:** Mit neuem CyberEnte und altem oder ohne Space ruhen die Flaggen, gelöscht wird nichts. Wird in dieser Zeit eine Welt gelöscht, bleiben ihre
-  Einträge in der Tabelle. Die leere `FlagRegistry` kann weg, wenn kein Server mehr Space 0.2.10 hat und Space ein CyberEnte ohne Flaggen verlangt.
+  Einträge in der Tabelle.
 - **Status:** umgesetzt, noch nicht veröffentlicht
