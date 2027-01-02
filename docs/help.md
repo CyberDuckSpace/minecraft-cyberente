@@ -72,7 +72,7 @@ Weitere in der [Hilfe von Space](https://github.com/CyberDuckSpace/minecraft-cyb
 
 - `/spawn`: zum Spawn des Servers
 - `/home list`: deine Homes, anlegen und löschen. Direkt hin: `/home <name>`
-- `/warp`: alle Warps. Direkt hin: `/warp <name>`
+- `/warp`: alle Warps, nach Orten geordnet. Direkt hin: `/warp <name>`
 - `/back`: dahin, wo du vor dem letzten Teleport warst
 - `/back` nach einem Tod: dahin, wo du gestorben bist
 

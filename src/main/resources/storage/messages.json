@@ -404,6 +404,7 @@
   "warp.blocked": "<red>Bei</red> <green>{0}</green> <red>ist gerade kein freier Platz.</red>",
   "warp.deleted": "<green>{0}</green> <gray>ist gelöscht.</gray>",
   "warp.fixed": "<green>{0}</green> <red>ist ein fester Warp und lässt sich nicht ändern.</red>",
+  "warp.group": "{0} <gray>({1})</gray>",
   "warp.invalid-name": "<red>Namen dürfen nur Buchstaben, Zahlen, _ und - enthalten (höchstens 32 Zeichen).</red>",
   "warp.none": "<gray>Es gibt noch keine Warps.</gray>",
   "warp.npc.description": "<gray>Klick: hinreisen</gray>",

@@ -28,6 +28,7 @@ import java.util.function.Supplier;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * A warp of another plugin ({@link Warps#add}): commands can neither delete nor overwrite it.
@@ -37,12 +38,31 @@ import org.bukkit.Material;
  * @param icon its item for players who see menus as chest
  * @param place asked often and from any thread, so it must answer at once; empty while it is not there. A blocked place is
  *     replaced by a free one beside it
+ * @param group the button in the menu behind which it is, null for the menu itself
  */
-public record FixedWarp(String id, Component name, Material icon, Supplier<Optional<Location>> place) {
+public record FixedWarp(
+        String id,
+        Component name,
+        Material icon,
+        Supplier<Optional<Location>> place,
+        @Nullable WarpGroup group) {
 
     public FixedWarp {
         if (!Warps.isValidName(id) || !id.equals(Warps.normalize(id))) {
             throw new IllegalArgumentException("Not a name for a warp: " + id);
         }
+    }
+
+    /** Directly in the menu. */
+    public FixedWarp(String id, Component name, Material icon, Supplier<Optional<Location>> place) {
+        this(id, name, icon, place, null);
+    }
+
+    public FixedWarp in(WarpGroup group) {
+        return new FixedWarp(this.id, this.name, this.icon, this.place, group);
+    }
+
+    Warp at(Location now) {
+        return new Warp(this.id, this.name, this.icon, now.clone(), this.group);
     }
 }

@@ -29,10 +29,11 @@ import de.datenente.cyberente.menu.Menus;
 import de.datenente.cyberente.messages.Messages;
 import java.util.List;
 import java.util.function.Consumer;
+import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.Nullable;
 
-/** All warps as buttons. On the player's thread. */
+/** All warps as buttons, those of a {@link WarpGroup} behind one of their own. On the player's thread. */
 public final class WarpMenu {
 
     private final Menus menus;
@@ -56,11 +57,46 @@ public final class WarpMenu {
             this.messages.send(player, "warp.none");
             return;
         }
-        Menu.Builder menu = Menu.list(this.messages.text("menu.warps.title")).searchable();
-        for (Warp warp : all) {
-            menu.button(MenuEntry.of(warp.name(), warp.icon(), clicker -> clicker.performCommand("warp " + warp.id())));
+        List<WarpList.Entry> entries = WarpList.of(all);
+        // Only one place to go to: no button that leads to nothing but a second menu
+        List<Warp> only = entries.size() == 1 ? entries.getFirst().warps() : List.of();
+        if (!only.isEmpty()) {
+            show(player, this.messages.text("menu.warps.title"), only, back);
+            return;
         }
+        Menu.Builder menu = Menu.list(this.messages.text("menu.warps.title")).searchable();
+        for (WarpList.Entry entry : entries) menu.button(button(entry, back));
         if (back != null) menu.back(back);
         this.menus.show(player, menu.build());
+    }
+
+    private MenuEntry button(WarpList.Entry entry, @Nullable Consumer<Player> back) {
+        WarpGroup group = entry.group();
+        if (group == null) return button(entry.warps().getFirst());
+        return MenuEntry.of(
+                this.messages.text("warp.group", group.name(), entry.warps().size()),
+                group.icon(),
+                clicker -> openGroup(clicker, group, back));
+    }
+
+    /** Asks again: meanwhile there can be more or less of them. */
+    private void openGroup(Player player, WarpGroup group, @Nullable Consumer<Player> back) {
+        List<Warp> warps = this.warps.all().stream()
+                .filter(warp -> warp.group() != null && warp.group().id().equals(group.id()))
+                .toList();
+        Consumer<Player> toAll = clicker -> open(clicker, back);
+        if (warps.isEmpty()) toAll.accept(player);
+        else show(player, group.name(), warps, toAll);
+    }
+
+    private void show(Player player, Component title, List<Warp> warps, @Nullable Consumer<Player> back) {
+        Menu.Builder menu = Menu.list(title).searchable();
+        for (Warp warp : warps) menu.button(button(warp));
+        if (back != null) menu.back(back);
+        this.menus.show(player, menu.build());
+    }
+
+    private static MenuEntry button(Warp warp) {
+        return MenuEntry.of(warp.name(), warp.icon(), clicker -> clicker.performCommand("warp " + warp.id()));
     }
 }

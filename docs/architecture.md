@@ -163,8 +163,7 @@ gespeichert.
 `places.json` hält je Server den Hauptspawn und die Warps. Andere Plugins hängen sich über `CyberEnteServices` ein:
 
 - `getMainSpawn().homeIn(supplier)`: die Heimatwelt statt der Hauptwelt, gefragt im globalen Thread. Space nennt die Space Station.
-- `getWarps().add(new FixedWarp(id, name, icon, supplier))`: ein fester Warp. Der Ort wird oft und aus jedem Thread gefragt, leer heißt
-  „gerade nicht da“.
+- `getWarps().add(new FixedWarp(id, name, icon, supplier))`: ein fester Warp, mit `.in(group)` hinter einem Knopf: [warps.md](warps.md)
 
 Befehle teleportieren Spieler nur über `back/Teleports`: Es merkt sich den Ort davor für `/back`. `places/Arrival` lädt die Chunks und sucht vorher einen
 sicheren Platz.

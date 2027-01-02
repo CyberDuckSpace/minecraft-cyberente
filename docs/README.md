@@ -16,6 +16,7 @@
 |---|---|
 | [architecture.md](architecture.md) | Aufbau: Scheduler, Plattform-Erkennung, Datenbank, Lifecycle |
 | [folia.md](folia.md) | Regeln für Paper **und** Folia |
+| [warps.md](warps.md) | feste Warps und Gruppen aus anderen Plugins |
 | [release-signing.md](release-signing.md) | Releases signieren: Schlüssel anlegen, einschalten, wechseln |
 | [decisions.md](decisions.md) | Entscheidungen (ADR) nach Themen |
 | [findings.md](findings.md) | bekannte Probleme und akzeptierte Risiken |

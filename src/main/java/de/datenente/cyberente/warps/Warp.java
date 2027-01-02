@@ -26,6 +26,21 @@ package de.datenente.cyberente.warps;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.jetbrains.annotations.Nullable;
 
-/** A warp that can be used now: its world is loaded. */
-public record Warp(String id, Component name, Material icon, Location place) {}
+/**
+ * A warp that can be used now: its world is loaded.
+ *
+ * @param group see {@link FixedWarp#group}
+ */
+public record Warp(
+        String id,
+        Component name,
+        Material icon,
+        Location place,
+        @Nullable WarpGroup group) {
+
+    public Warp(String id, Component name, Material icon, Location place) {
+        this(id, name, icon, place, null);
+    }
+}

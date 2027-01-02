@@ -99,7 +99,7 @@
         { "type": "section", "text": "Die wichtigsten Befehle" },
         { "feature": "spawn", "text": "<yellow>/spawn</yellow>: zum Spawn des Servers" },
         { "feature": "homes", "text": "<yellow>/home list</yellow>: deine Homes, anlegen und löschen. Direkt hin: <yellow>/home \\<name></yellow>" },
-        { "feature": "warps", "text": "<yellow>/warp</yellow>: alle Warps. Direkt hin: <yellow>/warp \\<name></yellow>" },
+        { "feature": "warps", "text": "<yellow>/warp</yellow>: alle Warps, nach Orten geordnet. Direkt hin: <yellow>/warp \\<name></yellow>" },
         { "feature": "backTeleport", "text": "<yellow>/back</yellow>: dahin, wo du vor dem letzten Teleport warst" },
         { "feature": "backDeath", "text": "<yellow>/back</yellow> nach einem Tod: dahin, wo du gestorben bist" },
         { "type": "section", "text": "Zu anderen Spielern", "feature": "tpa" },

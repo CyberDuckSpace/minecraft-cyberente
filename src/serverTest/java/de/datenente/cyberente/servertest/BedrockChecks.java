@@ -30,9 +30,14 @@ import static de.datenente.cyberente.servertest.ServerTestPlugin.isTrue;
 import de.datenente.cyberente.CyberEnteServices;
 import de.datenente.cyberente.features.Feature;
 import de.datenente.cyberente.hibernate.database.HomeDatabase;
+import de.datenente.cyberente.warps.FixedWarp;
+import de.datenente.cyberente.warps.WarpGroup;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
+import java.util.concurrent.atomic.AtomicReference;
+import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -71,6 +76,7 @@ final class BedrockChecks {
         check("somebody who asks for a teleport is answered in a form", "Asked", this::answersRequests);
         check("a friend answers with a command", "Friend", this::answersFriends);
         check("the warps are a form", "Warps", this::travels);
+        check("warps of a group are behind one button", "WarpGroup", this::travelsInGroup);
         check("homes are set once and only deleted after a yes", "Homes", this::keepsHomes);
         check("a tap with the menu item opens the menu", "Item", this::tapsMenuItem);
         check("a sign is written in a form", "Sign", this::writesSign);
@@ -276,6 +282,42 @@ final class BedrockChecks {
             old.press("teich");
             player.reads("gibt es nicht");
         } finally {
+            this.test.switches(this.services, Feature.WARPS, false);
+        }
+    }
+
+    /** Ordinary ones stay beside the group, and the name alone is still enough. */
+    private void travelsInGroup(BedrockPlayer player) throws Exception {
+        Location far = ground(60);
+        AtomicReference<Location> place = new AtomicReference<>(far);
+        WarpGroup group = new WarpGroup("berge", Component.text("Berge"), Material.STONE);
+        for (String id : List.of("gipfel", "tal")) {
+            FixedWarp warp = new FixedWarp(
+                    id,
+                    Component.text(id),
+                    Material.STONE,
+                    () -> Optional.ofNullable(place.get()).map(Location::clone));
+            this.services.getWarps().add(warp.in(group));
+        }
+        this.test.switches(this.services, Feature.WARPS, true);
+        try {
+            player.client().teleport(far.clone().add(-30, 0, 0));
+            player.command("setwarp wiese");
+            player.reads("gespeichert");
+            player.command("warp");
+            BedrockForm all = player.form("wiese");
+            isTrue(!all.has("gipfel"), "the group is open: " + all.buttons());
+            all.press("Berge (2)");
+            player.form("gipfel").press("tal");
+            player.reads("Du bist jetzt hier");
+            isTrue(
+                    player.client().act(() -> player.player().getLocation().distance(far)) < 2,
+                    "somewhere else than " + far);
+            isTrue(this.test.isUsable("warp gipfel"), "no warp by name");
+            player.command("delwarp wiese");
+            player.reads("gelöscht");
+        } finally {
+            place.set(null);
             this.test.switches(this.services, Feature.WARPS, false);
         }
     }

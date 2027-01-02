@@ -78,9 +78,7 @@ public final class Warps {
     public List<Warp> all() {
         List<Warp> all = new ArrayList<>();
         for (FixedWarp warp : this.fixed) {
-            warp.place()
-                    .get()
-                    .ifPresent(place -> all.add(new Warp(warp.id(), warp.name(), warp.icon(), place.clone())));
+            warp.place().get().ifPresent(place -> all.add(warp.at(place)));
         }
         this.file.warps().forEach((name, warp) -> {
             if (isFixed(name)) return;
